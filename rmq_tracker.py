@@ -91,6 +91,7 @@ def fetch_cheapest_flight(route):
         "hl": "zh-tw",
         "gl": "tw",
         "type": "1",  # 1 = 來回票
+        "deep_search": "true",  # 加上這行，完整載入虎航等廉航報價
         "api_key": SERPAPI_API_KEY,
     }
     if route["direct_only"]:
