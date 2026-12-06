@@ -41,6 +41,7 @@ jobs:
           git add sent_history.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: update flight sent history"
+            git pull --rebase origin main
             git push
           else
             echo "sent_history.json 無變動，略過 commit。"
