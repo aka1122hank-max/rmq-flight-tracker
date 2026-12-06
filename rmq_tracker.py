@@ -10,11 +10,11 @@ LINE_USER_ID = os.environ["LINE_USER_ID"].strip()  # 支援個人 ID (U開頭) �
 IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == "true"
 
 # ==========================================
-# 1. 核心策略設定（台中 8 航線 + 桃園日本精選，月耗 ~217/250 次）
+# 1. 核心策略設定（台中 8 航線 + 桃園日本廉航/北九州，月耗 ~186/250 次）
 # ==========================================
 HISTORY_FILE = "sent_history.json"
 COOLDOWN_HOURS = 48
-FB_SEEN_DAYS = 14               # 已推播過的 FB 貼文保留 14 天不重複推播
+FB_SEEN_DAYS = 14
 PRICE_DROP_OVERRIDE = 500       # 48小時內再降價達 NT$ 500 破例重發
 LOW_QUOTA_THRESHOLD = 10        # SerpApi 剩餘額度低於此值時發送提醒
 
@@ -22,11 +22,17 @@ TRAVEL_DURATION = 2             # 1 = 週末, 2 = 1週 (約 5~7 天), 3 = 2週
 MAX_PREFERRED_DAYS = 7          # 超過 7 天不刪除，改標註 ⚠️偏長 提醒
 MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期清艙
 EXCLUDE_LAST_MINUTE = False     # 保留即期清艙票，說走就走
-ENABLE_TPE_JAPAN = True         # 是否啟用桃園日本專區（每日 +2 次額度）
-ENABLE_FB_CLEARANCE = False     # 是否啟用飛趣 FB 台中清艙貼文監控（每日 +1 次額度）
+ENABLE_TPE_JAPAN = True         # 啟用桃園日本專區（每日 +2 次額度）
+ENABLE_FB_CLEARANCE = False     # 關閉不準確的 FB 搜尋（省下每日 1 次額度）
 
-# "overview" = 每日推播行情總覽 + 清艙傳送門 (+ 有新貼文時附飛趣 FB 卡)
-# "alert"    = 僅推播跌破目標價、破歷史新低，或有新的飛趣台中清艙貼文
+# 桃園出發排除傳統航空（只留虎航等廉航 ＋ 星悅北九州）
+TPE_EXCLUDED_AIRLINES = [
+    "長榮", "中華", "華航", "星宇", "日本航空", "全日空",
+    "eva", "china airlines", "starlux", "jal", "ana", "japan airlines", "all nippon",
+]
+
+# "overview" = 每日推播雙輪播總覽（台中專區 + 桃園廉航 Top 12）
+# "alert"    = 僅推播跌破目標價或破歷史新低的航線
 PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
 
 TW_TZ = timezone(timedelta(hours=8))
@@ -44,7 +50,7 @@ TW_HOLIDAYS = [
     ("2027-10-09", "2027-10-11", "國慶連假"),
 ]
 
-# 監控航線（台中 8 條 + 桃園日本精選 2 條，共 10 條）
+# 監控航線（台中 8 條 + 桃園日本廉航全線與北九州 22 條，共 30 條）
 # 註：台中鍵值維持原代碼（如 "OKA"）以完整保留既有的歷史低價紀錄
 ROUTES = {
     # --- 台中出發 (RMQ) ---
@@ -56,12 +62,12 @@ ROUTES = {
     "CTS": {"origin": "RMQ", "origin_name": "台中", "dest": "CTS", "name": "札幌", "target": 13500, "market": 15500},
     "ICN": {"origin": "RMQ", "origin_name": "台中", "dest": "ICN", "name": "首爾仁川", "target": 6500, "market": 7500},
     "HAN": {"origin": "RMQ", "origin_name": "台中", "dest": "HAN", "name": "河內", "target": 5500, "market": 6500},
-    # --- 桃園出發・日本冷門便宜精選 (TPE) ---
+    # --- 桃園出發・日本虎航/廉航全線 + 北九州 (TPE) ---
     # 北海道
+    "TPE_CTS": {"origin": "TPE", "origin_name": "桃園", "dest": "CTS", "name": "札幌", "target": 8500, "market": 11000},
     "TPE_HKD": {"origin": "TPE", "origin_name": "桃園", "dest": "HKD", "name": "函館", "target": 7500, "market": 9500},
     "TPE_AKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "AKJ", "name": "旭川", "target": 7500, "market": 9500},
-    # 東北 / 北陸 / 關東冷門
-    "TPE_AOJ": {"origin": "TPE", "origin_name": "桃園", "dest": "AOJ", "name": "青森", "target": 8000, "market": 10000},
+    # 東北 / 北陸 / 關東
     "TPE_SDJ": {"origin": "TPE", "origin_name": "桃園", "dest": "SDJ", "name": "仙台", "target": 7000, "market": 9000},
     "TPE_HNA": {"origin": "TPE", "origin_name": "桃園", "dest": "HNA", "name": "花卷", "target": 6500, "market": 8000},
     "TPE_AXT": {"origin": "TPE", "origin_name": "桃園", "dest": "AXT", "name": "秋田", "target": 6500, "market": 8000},
@@ -69,13 +75,15 @@ ROUTES = {
     "TPE_KIJ": {"origin": "TPE", "origin_name": "桃園", "dest": "KIJ", "name": "新潟", "target": 6500, "market": 8000},
     "TPE_KMQ": {"origin": "TPE", "origin_name": "桃園", "dest": "KMQ", "name": "小松", "target": 6500, "market": 8500},
     "TPE_IBR": {"origin": "TPE", "origin_name": "桃園", "dest": "IBR", "name": "茨城", "target": 6000, "market": 7500},
+    "TPE_NRT": {"origin": "TPE", "origin_name": "桃園", "dest": "NRT", "name": "東京成田", "target": 7000, "market": 9000},
+    "TPE_HND": {"origin": "TPE", "origin_name": "桃園", "dest": "HND", "name": "東京羽田", "target": 7500, "market": 9500},
     # 關西 / 中國 / 四國
-    "TPE_UKB": {"origin": "TPE", "origin_name": "桃園", "dest": "UKB", "name": "神戶", "target": 7000, "market": 9000},
+    "TPE_KIX": {"origin": "TPE", "origin_name": "桃園", "dest": "KIX", "name": "大阪關西", "target": 6500, "market": 8500},
     "TPE_OKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "OKJ", "name": "岡山", "target": 6000, "market": 7500},
     "TPE_YGJ": {"origin": "TPE", "origin_name": "桃園", "dest": "YGJ", "name": "米子", "target": 6500, "market": 8000},
     "TPE_KCZ": {"origin": "TPE", "origin_name": "桃園", "dest": "KCZ", "name": "高知", "target": 6500, "market": 8000},
-    "TPE_MYJ": {"origin": "TPE", "origin_name": "桃園", "dest": "MYJ", "name": "愛媛松山", "target": 7500, "market": 9500},
     # 九州 / 沖繩離島
+    "TPE_FUK": {"origin": "TPE", "origin_name": "桃園", "dest": "FUK", "name": "福岡", "target": 6500, "market": 8500},
     "TPE_KKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "KKJ", "name": "北九州", "target": 6000, "market": 7500},
     "TPE_HSG": {"origin": "TPE", "origin_name": "桃園", "dest": "HSG", "name": "佐賀", "target": 6000, "market": 7500},
     "TPE_OIT": {"origin": "TPE", "origin_name": "桃園", "dest": "OIT", "name": "大分", "target": 6000, "market": 7500},
@@ -122,6 +130,13 @@ def get_serpapi_remaining_quota():
         return resp.json().get("plan_searches_left", "N/A")
     except Exception:
         return "N/A"
+
+
+def is_excluded_tpe_airline(airline_name):
+    if not airline_name:
+        return False
+    lower_name = airline_name.lower()
+    return any(kw in lower_name for kw in TPE_EXCLUDED_AIRLINES)
 
 
 def calc_trip_days(dep_str, ret_str):
@@ -182,7 +197,12 @@ def detect_holiday(dep_str, ret_str):
 
 def build_hotel_search_url(city_name, dep_str, ret_str):
     """零額度組合 Google Hotels 同日期查房連結（已 URL 編碼）"""
-    clean_city = city_name.replace("成田", "").replace("仁川", "").replace("關西", "")
+    clean_city = (
+        city_name.replace("成田", "")
+        .replace("羽田", "")
+        .replace("仁川", "")
+        .replace("關西", "")
+    )
     if dep_str and ret_str and dep_str != "彈性日期" and ret_str != "彈性日期":
         q = quote(f"{clean_city} 飯店 {dep_str} to {ret_str}")
     else:
@@ -239,7 +259,7 @@ def evaluate_price_status(price, target, market, is_last_minute, is_record_low, 
 
 
 # ==========================================
-# 3. 歷史紀錄（48 小時冷卻 + 永久最低價 + FB 去重）
+# 3. 歷史紀錄（48 小時冷卻 + 永久最低價）
 # ==========================================
 def load_history():
     default_data = {"sent": {}, "stats": {}, "fb_seen": {}}
@@ -307,7 +327,7 @@ def should_notify(sent_records, flight_key, current_price):
 
 
 # ==========================================
-# 4. SerpApi 查詢（台中 4 次 + 桃園日本 2 次 + 飛趣 FB 1 次）
+# 4. SerpApi 查詢（台中 4 次 + 桃園日本 2 次，共 6 次）
 # ==========================================
 def fetch_dual_month_explore():
     url = "https://serpapi.com/search.json"
@@ -320,14 +340,12 @@ def fetch_dual_month_explore():
         {"key": "next_month", "month": next_month, "label": f"{next_month}月規劃"},
     ]
 
-    # 依出發地配置查詢範圍（台中查日本+亞洲共4次；桃園僅查日本專區共2次）
     origin_plans = [
         {"origin": "RMQ", "areas": ["/m/03_3d", None]},
     ]
     if ENABLE_TPE_JAPAN:
         origin_plans.append({"origin": "TPE", "areas": ["/m/03_3d"]})
 
-    # 建立 (origin, dest) -> route_key 反查表
     lookup = {(r["origin"], r["dest"]): key for key, r in ROUTES.items()}
     results = {key: {} for key in ROUTES}
 
@@ -365,6 +383,11 @@ def fetch_dual_month_explore():
                     if not route_key or not price:
                         continue
 
+                    airline = dest.get("airline", "直飛航空")
+                    # 桃園出發自動排除傳統航空（只留廉航與星悅北九州）
+                    if origin == "TPE" and is_excluded_tpe_airline(airline):
+                        continue
+
                     dep_date = dest.get("start_date", "")
                     ret_date = dest.get("end_date", "")
                     lead_days = days_until_departure(dep_date)
@@ -393,7 +416,7 @@ def fetch_dual_month_explore():
                         "price": int(price),
                         "dep_date": dep_date or "彈性日期",
                         "ret_date": ret_date or "彈性日期",
-                        "airline": dest.get("airline", "直飛航空"),
+                        "airline": airline,
                         "is_last_minute": is_last_minute,
                         "is_long_trip": is_long_trip,
                         "holiday": detect_holiday(dep_date, ret_date),
@@ -403,49 +426,8 @@ def fetch_dual_month_explore():
     return results
 
 
-def fetch_fb_clearance_posts(fb_seen):
-    """借道 SerpApi Google Search 抓取近一週「飛趣旅遊 台中出發」新貼文（扣 1 次額度）"""
-    params = {
-        "engine": "google",
-        "q": 'site:facebook.com ("飛趣旅遊" OR "Go Fly Trip") "台中出發"',
-        "tbs": "qdr:w",
-        "hl": "zh-tw",
-        "gl": "tw",
-        "num": "5",
-        "api_key": SERPAPI_API_KEY,
-    }
-    resp = requests.get("https://serpapi.com/search.json", params=params, timeout=20)
-    resp.raise_for_status()
-    data = resp.json()
-
-    new_posts = []
-    for item in data.get("organic_results") or []:
-        link = (item.get("link") or "").split("?")[0]
-        if not link or "facebook.com" not in link:
-            continue
-        if not IGNORE_COOLDOWN and link in fb_seen:
-            continue
-
-        snippet = (item.get("snippet") or item.get("title") or "").strip()
-        if len(snippet) > 75:
-            snippet = snippet[:75] + "…"
-
-        new_posts.append(
-            {
-                "title": (item.get("title") or "飛趣旅遊 台中出發清艙")[:40],
-                "snippet": snippet or "點擊查看最新台中出發清艙機票貼文",
-                "date": item.get("date", "近期"),
-                "link": link,
-            }
-        )
-        if len(new_posts) >= 3:
-            break
-
-    return new_posts
-
-
 # ==========================================
-# 5. LINE 推播卡片（機票卡 + 清艙傳送門 + 飛趣 FB 卡）
+# 5. LINE 推播卡片（機票卡 + 清艙傳送門）
 # ==========================================
 def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, updated_at, quota_left):
     price = primary["price"]
@@ -733,94 +715,6 @@ def build_clearance_portal_bubble():
     }
 
 
-def build_fb_clearance_bubble(posts):
-    """條件卡片：偵測到飛趣旅遊 FB 台中出發新貼文時顯示"""
-    post_blocks = []
-    for idx, p in enumerate(posts):
-        if idx > 0:
-            post_blocks.append({"type": "separator", "margin": "sm"})
-        post_blocks.append(
-            {
-                "type": "box",
-                "layout": "vertical",
-                "spacing": "xs",
-                "margin": "sm" if idx > 0 else "none",
-                "contents": [
-                    {
-                        "type": "text",
-                        "text": f"📌 {p['date']}",
-                        "size": "xxs",
-                        "color": "#B91C1C",
-                        "weight": "bold",
-                    },
-                    {
-                        "type": "text",
-                        "text": p["snippet"],
-                        "size": "xs",
-                        "color": "#3C4043",
-                        "wrap": True,
-                    },
-                    {
-                        "type": "button",
-                        "style": "secondary",
-                        "height": "sm",
-                        "margin": "xs",
-                        "action": {
-                            "type": "uri",
-                            "label": f"👉 查看 FB 貼文 #{idx + 1}",
-                            "uri": p["link"],
-                        },
-                    },
-                ],
-            }
-        )
-
-    return {
-        "type": "bubble",
-        "size": "kilo",
-        "header": {
-            "type": "box",
-            "layout": "horizontal",
-            "backgroundColor": "#991B1B",
-            "paddingAll": "12px",
-            "alignItems": "center",
-            "contents": [
-                {
-                    "type": "text",
-                    "text": "🔥 飛趣 FB｜台中清艙新貼文",
-                    "color": "#FFFFFF",
-                    "weight": "bold",
-                    "size": "sm",
-                    "flex": 1,
-                    "adjustMode": "shrink-to-fit",
-                }
-            ],
-        },
-        "body": {
-            "type": "box",
-            "layout": "vertical",
-            "spacing": "xs",
-            "paddingAll": "14px",
-            "contents": post_blocks,
-        },
-        "footer": {
-            "type": "box",
-            "layout": "vertical",
-            "paddingTop": "0px",
-            "contents": [
-                {
-                    "type": "text",
-                    "text": "⚠️ 清艙名額極少，請私訊確認成團與開票日期",
-                    "size": "xxs",
-                    "color": "#9AA0A6",
-                    "align": "center",
-                    "wrap": True,
-                }
-            ],
-        },
-    }
-
-
 def send_line_carousels(carousel_list):
     """一次推播多排輪播（LINE 單次最多 5 則，只計 1 次推播額度）"""
     url = "https://api.line.me/v2/bot/message/push"
@@ -868,7 +762,6 @@ def main():
     history = load_history()
     sent_records = history["sent"]
     stats = history["stats"]
-    fb_seen = history["fb_seen"]
 
     matched_items = []
     pending_sent_updates = {}
@@ -890,7 +783,7 @@ def main():
         month_map = dual_results.get(key, {})
         candidates = list(month_map.values())
         if not candidates:
-            print(f"[{route['origin_name']}➔{route['name']}] 本月與下月皆無直飛票價")
+            print(f"[{route['origin_name']}➔{route['name']}] 本月與下月皆無符合條件之直飛票價")
             continue
 
         candidates.sort(key=lambda x: x["price"])
@@ -941,19 +834,10 @@ def main():
             else:
                 print(f"  ↳ 48 小時冷卻中，略過重複推播 ({flight_key})")
 
-    # 2. 查詢飛趣旅遊 FB 台中出發清艙新貼文（1 次 SerpApi，失敗不影響主流程）
-    fb_new_posts = []
-    if ENABLE_FB_CLEARANCE:
-        try:
-            fb_new_posts = fetch_fb_clearance_posts(fb_seen)
-            print(f"[飛趣 FB 清艙] 偵測到 {len(fb_new_posts)} 篇新貼文")
-        except Exception as e:
-            print(f"[飛趣 FB 清艙] 查詢略過（不影響機票推播）：{e}")
-
     quota_left = get_serpapi_remaining_quota()
 
-    # 3. 拆成雙輪播：第 1 排「台中出發 + 清艙傳送門」，第 2 排「桃園日本冷門 Top 12」
-    if matched_items or fb_new_posts:
+    # 2. 拆成雙輪播：第 1 排「台中出發 + 清艙傳送門」，第 2 排「桃園日本廉航/北九州 Top 12」
+    if matched_items:
         updated_at = datetime.now(TW_TZ).strftime("%m/%d %H:%M")
 
         rmq_items = sorted(
@@ -969,12 +853,9 @@ def main():
 
         carousels = []
 
-        # 第 1 排：台中出發專區（保留給 FB 新貼文與清艙傳送門）
+        # 第 1 排：台中出發專區（最多 11 張機票 + 1 張旅行社清艙傳送門）
         rmq_bubbles = []
-        if rmq_items or fb_new_posts:
-            extra_slots = (1 if fb_new_posts else 0) + 1  # +1 保留給旅行社清艙傳送門
-            max_rmq_cards = 12 - extra_slots
-
+        if rmq_items:
             rmq_bubbles = [
                 build_flight_bubble(
                     item["route"],
@@ -985,15 +866,8 @@ def main():
                     updated_at,
                     quota_left,
                 )
-                for item in rmq_items[:max_rmq_cards]
+                for item in rmq_items[:11]
             ]
-
-            if fb_new_posts:
-                rmq_bubbles.append(build_fb_clearance_bubble(fb_new_posts))
-                now_iso = datetime.now(timezone.utc).isoformat()
-                for p in fb_new_posts:
-                    fb_seen[p["link"]] = now_iso
-
             rmq_bubbles.append(build_clearance_portal_bubble())
             carousels.append(
                 {
@@ -1002,7 +876,7 @@ def main():
                 }
             )
 
-        # 第 2 排：桃園出發・日本冷門精選（最多 12 張）
+        # 第 2 排：桃園出發・日本廉航與北九州（最多 12 張）
         tpe_bubbles = []
         if tpe_items:
             tpe_bubbles = [
@@ -1019,7 +893,7 @@ def main():
             ]
             carousels.append(
                 {
-                    "alt_text": "🚄 桃園出發｜日本冷門便宜機票 Top 12！",
+                    "alt_text": "🚄 桃園出發｜日本廉航＆北九州便宜機票 Top 12！",
                     "bubbles": tpe_bubbles,
                 }
             )
@@ -1027,10 +901,10 @@ def main():
         send_line_carousels(carousels)
         sent_records.update(pending_sent_updates)
         print(
-            f"已推播雙輪播：台中區 {len(rmq_bubbles)} 張 ＋ 桃園區 {len(tpe_bubbles)} 張（剩餘額度：{quota_left}）"
+            f"已推播雙輪播：台中區 {len(rmq_bubbles)} 張 ＋ 桃園廉航區 {len(tpe_bubbles)} 張（剩餘額度：{quota_left}）"
         )
     else:
-        print("今日無新的達標特價機票或清艙貼文，不發送推播。")
+        print("今日無新的達標特價機票，不發送推播。")
 
     if isinstance(quota_left, int) and quota_left <= LOW_QUOTA_THRESHOLD:
         send_line_text(f"⚠️ 機票雷達提醒：SerpApi 本月剩餘查詢額度僅剩 {quota_left} 次。")
