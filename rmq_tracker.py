@@ -23,7 +23,7 @@ MAX_PREFERRED_DAYS = 7          # 超過 7 天不刪除，改標註 ⚠️偏長
 MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期清艙
 EXCLUDE_LAST_MINUTE = False     # 保留即期清艙票，說走就走
 ENABLE_TPE_JAPAN = True         # 是否啟用桃園日本專區（每日 +2 次額度）
-ENABLE_FB_CLEARANCE = True      # 是否啟用飛趣 FB 台中清艙貼文監控（每日 +1 次額度）
+ENABLE_FB_CLEARANCE = False     # 是否啟用飛趣 FB 台中清艙貼文監控（每日 +1 次額度）
 
 # "overview" = 每日推播行情總覽 + 清艙傳送門 (+ 有新貼文時附飛趣 FB 卡)
 # "alert"    = 僅推播跌破目標價、破歷史新低，或有新的飛趣台中清艙貼文
