@@ -23,7 +23,7 @@ MIN_DAYS_AHEAD = 14             # 前置天數門檻（過濾 14 天內即期清
 EXCLUDE_LAST_MINUTE = False      # True = 直接排除即期票；False = 保留並標註 ⚡即期清艙
 
 # "alert" = 僅推播達目標價且未冷卻；"overview" = 每次推播全部撈到的追蹤航線
-PUSH_MODE = os.environ.get("PUSH_MODE", "alert").strip().lower()
+PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
 
 TW_TZ = timezone(timedelta(hours=8))
 WEEKDAYS_ZH = ["一", "二", "三", "四", "五", "六", "日"]
