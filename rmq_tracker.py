@@ -4,12 +4,23 @@ from datetime import datetime, timezone
 import requests
 
 TRAVELPAYOUTS_TOKEN = os.environ["TRAVELPAYOUTS_TOKEN"]
-LINE_CHANNEL_ACCESS_TOKEN = os.environ["LINE_CHANNEL_ACCESS_TOKEN"]
+# 相容兩種常見命名，避免 Secret 名稱不一致導致報錯
+LINE_ACCESS_TOKEN = os.environ.get("LINE_ACCESS_TOKEN") or os.environ["LINE_CHANNEL_ACCESS_TOKEN"]
 LINE_USER_ID = os.environ["LINE_USER_ID"]
+IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").lower() == "true"
 
 HISTORY_FILE = "sent_history.json"
 COOLDOWN_HOURS = 48
 PRICE_DROP_OVERRIDE = 500  # 48小時內若再降價達 NT$ 500 以上，破例重發
+
+AIRLINE_NAMES = {
+    "IT": "台灣虎航",
+    "JX": "星宇航空",
+    "CI": "中華航空",
+    "BR": "長榮航空",
+    "MM": "樂桃航空",
+    "GK": "捷星日本",
+}
 
 ROUTES = [
     {"dest": "OKA", "name": "沖繩", "target": 6500, "direct_only": True},
@@ -32,7 +43,6 @@ def load_history():
 
 def save_history(history):
     now = datetime.now(timezone.utc)
-    # 清除超過冷卻時間的過期紀錄，避免檔案無限膨脹
     cleaned = {}
     for key, record in history.items():
         sent_at = datetime.fromisoformat(record["sent_at"])
@@ -44,6 +54,10 @@ def save_history(history):
 
 
 def should_notify(history, flight_key, current_price):
+    if IGNORE_COOLDOWN:
+        print("  ↳ 手動模式：強制忽略冷卻限制")
+        return True
+
     if flight_key not in history:
         return True
 
@@ -51,11 +65,9 @@ def should_notify(history, flight_key, current_price):
     sent_at = datetime.fromisoformat(record["sent_at"])
     hours_passed = (datetime.now(timezone.utc) - sent_at).total_seconds() / 3600
 
-    # 超過 48 小時冷卻期 -> 允許推播
     if hours_passed >= COOLDOWN_HOURS:
         return True
 
-    # 仍在冷卻期內，但價格又大幅下降 -> 破例推播
     if current_price <= record["price"] - PRICE_DROP_OVERRIDE:
         print(f"  ↳ 冷卻中但再降價 NT$ {record['price'] - current_price:,}，破例通知！")
         return True
@@ -69,6 +81,7 @@ def fetch_cheapest_flight(route):
         "origin": "RMQ",
         "destination": route["dest"],
         "currency": "twd",
+        "one_way": "false",  # 強制只查來回票，避免誤抓單程票
         "sorting": "price",
         "direct": str(route["direct_only"]).lower(),
         "limit": 1,
@@ -85,7 +98,8 @@ def build_flight_bubble(route, flight):
     diff = route["target"] - price
     dep_date = flight.get("departure_at", "")[:10]
     ret_date = flight.get("return_at", "")[:10]
-    airline = flight.get("airline", "N/A")
+    airline_code = flight.get("airline", "N/A")
+    airline_display = AIRLINE_NAMES.get(airline_code, airline_code)
     link = f"https://www.aviasales.com{flight.get('link', '')}"
 
     return {
@@ -107,7 +121,7 @@ def build_flight_bubble(route, flight):
                 },
                 {
                     "type": "text",
-                    "text": airline,
+                    "text": airline_display,
                     "color": "#E8F0FE",
                     "size": "sm",
                     "align": "end",
@@ -145,7 +159,7 @@ def build_flight_bubble(route, flight):
                     "spacing": "xs",
                     "contents": [
                         {"type": "text", "text": f"去程：{dep_date}", "size": "sm", "color": "#555555"},
-                        {"type": "text", "text": f"回程：{ret_date or '單程/待確認'}", "size": "sm", "color": "#555555"},
+                        {"type": "text", "text": f"回程：{ret_date or '待確認'}", "size": "sm", "color": "#555555"},
                     ],
                 },
             ],
@@ -170,7 +184,7 @@ def send_line_carousel(bubbles):
     url = "https://api.line.me/v2/bot/message/push"
     headers = {
         "Content-Type": "application/json",
-        "Authorization": f"Bearer {LINE_CHANNEL_ACCESS_TOKEN}",
+        "Authorization": f"Bearer {LINE_ACCESS_TOKEN}",
     }
     payload = {
         "to": LINE_USER_ID,
@@ -219,7 +233,6 @@ def main():
 
     if bubbles:
         send_line_carousel(bubbles)
-        # 確認 LINE 推播成功後才寫入紀錄，避免推播失敗卻被鎖住
         history.update(pending_updates)
         print(f"已推播 {len(bubbles)} 張特價卡片")
     else:
