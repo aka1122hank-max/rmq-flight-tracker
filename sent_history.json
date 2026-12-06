@@ -141,6 +141,12 @@
       "dep_date": "2027-01-02",
       "ret_date": "2027-01-08",
       "recorded_at": "2026-12-06"
+    },
+    "TAK": {
+      "min_price": 11860,
+      "dep_date": "2026-12-10",
+      "ret_date": "2026-12-17",
+      "recorded_at": "2026-12-06"
     }
   },
   "fb_seen": {}
