@@ -821,22 +821,25 @@ def build_fb_clearance_bubble(posts):
     }
 
 
-def send_line_carousel(bubbles):
+def send_line_carousels(carousel_list):
+    """一次推播多排輪播（LINE 單次最多 5 則，只計 1 次推播額度）"""
     url = "https://api.line.me/v2/bot/message/push"
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {LINE_ACCESS_TOKEN}",
     }
-    payload = {
-        "to": LINE_USER_ID,
-        "messages": [
-            {
-                "type": "flex",
-                "altText": "機票雷達：台中＋桃園日本雙區間行情與清艙情報！",
-                "contents": {"type": "carousel", "contents": bubbles[:12]},
-            }
-        ],
-    }
+    messages = [
+        {
+            "type": "flex",
+            "altText": item["alt_text"],
+            "contents": {"type": "carousel", "contents": item["bubbles"][:12]},
+        }
+        for item in carousel_list[:5]
+        if item.get("bubbles")
+    ]
+    if not messages:
+        return
+    payload = {"to": LINE_USER_ID, "messages": messages}
     resp = requests.post(url, headers=headers, json=payload, timeout=15)
     resp.raise_for_status()
 
@@ -949,39 +952,83 @@ def main():
 
     quota_left = get_serpapi_remaining_quota()
 
-    # 3. 組裝並推播輪播卡片（精準保留額度給 FB 與清艙傳送門，總數不超過 12 張）
+    # 3. 拆成雙輪播：第 1 排「台中出發 + 清艙傳送門」，第 2 排「桃園日本冷門 Top 12」
     if matched_items or fb_new_posts:
-        matched_items.sort(key=lambda x: x["score"], reverse=True)
         updated_at = datetime.now(TW_TZ).strftime("%m/%d %H:%M")
 
-        extra_slots = (1 if fb_new_posts else 0) + (1 if matched_items else 0)
-        max_flight_cards = 12 - extra_slots
+        rmq_items = sorted(
+            [x for x in matched_items if x["route"]["origin"] == "RMQ"],
+            key=lambda x: x["score"],
+            reverse=True,
+        )
+        tpe_items = sorted(
+            [x for x in matched_items if x["route"]["origin"] == "TPE"],
+            key=lambda x: x["score"],
+            reverse=True,
+        )
 
-        bubbles = [
-            build_flight_bubble(
-                item["route"],
-                item["primary"],
-                item["secondary"],
-                item["is_record_low"],
-                item["prev_min"],
-                updated_at,
-                quota_left,
+        carousels = []
+
+        # 第 1 排：台中出發專區（保留給 FB 新貼文與清艙傳送門）
+        rmq_bubbles = []
+        if rmq_items or fb_new_posts:
+            extra_slots = (1 if fb_new_posts else 0) + 1  # +1 保留給旅行社清艙傳送門
+            max_rmq_cards = 12 - extra_slots
+
+            rmq_bubbles = [
+                build_flight_bubble(
+                    item["route"],
+                    item["primary"],
+                    item["secondary"],
+                    item["is_record_low"],
+                    item["prev_min"],
+                    updated_at,
+                    quota_left,
+                )
+                for item in rmq_items[:max_rmq_cards]
+            ]
+
+            if fb_new_posts:
+                rmq_bubbles.append(build_fb_clearance_bubble(fb_new_posts))
+                now_iso = datetime.now(timezone.utc).isoformat()
+                for p in fb_new_posts:
+                    fb_seen[p["link"]] = now_iso
+
+            rmq_bubbles.append(build_clearance_portal_bubble())
+            carousels.append(
+                {
+                    "alt_text": "✈️ 台中機票雷達：最新直飛雙區間行情 ＋ 清艙傳送門！",
+                    "bubbles": rmq_bubbles,
+                }
             )
-            for item in matched_items[:max_flight_cards]
-        ]
 
-        if fb_new_posts:
-            bubbles.append(build_fb_clearance_bubble(fb_new_posts))
-            now_iso = datetime.now(timezone.utc).isoformat()
-            for p in fb_new_posts:
-                fb_seen[p["link"]] = now_iso
+        # 第 2 排：桃園出發・日本冷門精選（最多 12 張）
+        tpe_bubbles = []
+        if tpe_items:
+            tpe_bubbles = [
+                build_flight_bubble(
+                    item["route"],
+                    item["primary"],
+                    item["secondary"],
+                    item["is_record_low"],
+                    item["prev_min"],
+                    updated_at,
+                    quota_left,
+                )
+                for item in tpe_items[:12]
+            ]
+            carousels.append(
+                {
+                    "alt_text": "🚄 桃園出發｜日本冷門便宜機票 Top 12！",
+                    "bubbles": tpe_bubbles,
+                }
+            )
 
-        if matched_items:
-            bubbles.append(build_clearance_portal_bubble())
-
-        send_line_carousel(bubbles)
+        send_line_carousels(carousels)
         sent_records.update(pending_sent_updates)
-        print(f"已推播 {len(bubbles)} 張卡片（剩餘額度：{quota_left}）")
+        print(
+            f"已推播雙輪播：台中區 {len(rmq_bubbles)} 張 ＋ 桃園區 {len(tpe_bubbles)} 張（剩餘額度：{quota_left}）"
+        )
     else:
         print("今日無新的達標特價機票或清艙貼文，不發送推播。")
 
