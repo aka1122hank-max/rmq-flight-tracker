@@ -72,9 +72,10 @@ CLEARANCE_PORTALS = [
         "uri": "https://www.travel4u.com.tw/group/area/106/default/",
     },
     {
-        "label": "⚡ 飛趣旅遊｜官方網站",
-        "uri": "https://goflytrip.travelertour.com.tw/",
+        "label": "⚡ 飛趣旅遊｜FB 清艙粉專",
+        "uri": "https://www.facebook.com/share/1McPQb4qAS/",
     },
+
 ]
 
 
