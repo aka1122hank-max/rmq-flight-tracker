@@ -19,15 +19,16 @@ TRIP_DAYS = 4
 ROUTES = [
     # 日本線 (6 條)
     {"dest": "OKA", "name": "沖繩", "target": 6500, "direct_only": True},
-    {"dest": "NGO", "name": "名古屋", "target": 7500, "direct_only": True},
-    {"dest": "TAK", "name": "高松", "target": 9500, "direct_only": True},
+    {"dest": "NGO", "name": "名古屋", "target": 7500, "direct_only": True, "dep_weekday": 0, "trip_days": 4},  # 鎖定週一去、週五回（必抓虎航）
+    {"dest": "TAK", "name": "高松", "target": 9500, "direct_only": True, "dep_weekday": 2, "trip_days": 4},   # 鎖定週三去、週日回（避開無航班日）
     {"dest": "KMJ", "name": "熊本", "target": 10500, "direct_only": True},
     {"dest": "NRT", "name": "東京成田", "target": 11500, "direct_only": True},
     {"dest": "CTS", "name": "札幌", "target": 13500, "direct_only": True},
-    # 韓國 / 越南線 (2 條，合計 8 條剛好壓在每月 250 次免費額度內)
+    # 韓國 / 越南線 (2 條)
     {"dest": "ICN", "name": "首爾仁川", "target": 6500, "direct_only": True},
-    {"dest": "HAN", "name": "河內", "target": 5500, "direct_only": True},  # 若偏好韓國可改為 {"dest": "PUS", "name": "釜山", "target": 7000, "direct_only": True}
+    {"dest": "HAN", "name": "河內", "target": 5500, "direct_only": True},
 ]
+
 
 
 
@@ -76,9 +77,16 @@ def should_notify(history, flight_key, current_price):
 
 
 def fetch_cheapest_flight(route):
-    today = datetime.now(timezone.utc)
-    dep_date = (today + timedelta(days=DAYS_AHEAD)).strftime("%Y-%m-%d")
-    ret_date = (today + timedelta(days=DAYS_AHEAD + TRIP_DAYS)).strftime("%Y-%m-%d")
+    base_date = datetime.now(timezone.utc) + timedelta(days=DAYS_AHEAD)
+
+    # 若該航線有指定出發星期幾，自動往後對齊到最近的有飛日
+    if "dep_weekday" in route:
+        days_ahead = (route["dep_weekday"] - base_date.weekday()) % 7
+        base_date += timedelta(days=days_ahead)
+
+    trip_days = route.get("trip_days", TRIP_DAYS)
+    dep_date = base_date.strftime("%Y-%m-%d")
+    ret_date = (base_date + timedelta(days=trip_days)).strftime("%Y-%m-%d")
 
     url = "https://serpapi.com/search.json"
     params = {
@@ -90,18 +98,17 @@ def fetch_cheapest_flight(route):
         "currency": "TWD",
         "hl": "zh-tw",
         "gl": "tw",
-        "type": "1",  # 1 = 來回票
-        "deep_search": "true",  # 加上這行，完整載入虎航等廉航報價
+        "type": "1",
+        "deep_search": "true",  # 強制完整載入虎航等廉航報價
         "api_key": SERPAPI_API_KEY,
     }
     if route["direct_only"]:
-        params["stops"] = "1"  # 1 = 僅限直飛
+        params["stops"] = "1"
 
-    resp = requests.get(url, params=params, timeout=20)
+    resp = requests.get(url, params=params, timeout=30)  # deep_search 較花時間，timeout 放寬至 30 秒
     resp.raise_for_status()
     data = resp.json()
 
-    # 合併 best_flights 與 other_flights 找出最低價
     candidates = (data.get("best_flights") or []) + (data.get("other_flights") or [])
     candidates = [f for f in candidates if f.get("price")]
     if not candidates:
@@ -120,7 +127,6 @@ def fetch_cheapest_flight(route):
         "airline": airline,
         "link": google_url,
     }
-
 
 def build_flight_bubble(route, flight):
     price = flight["price"]
