@@ -19,6 +19,8 @@ PRICE_DROP_OVERRIDE = 500       # 48小時內再降價達 NT$ 500 破例重發
 LOW_QUOTA_THRESHOLD = 10        # SerpApi 剩餘額度低於此值時發送提醒
 
 TRAVEL_DURATION = 2             # 1 = 週末, 2 = 1週 (約 5~7 天), 3 = 2週
+MIN_TRIP_DAYS = 5               # 最少幾天（5天4夜）
+MAX_TRIP_DAYS = 7               # 最多幾天（7天6夜）
 MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期清艙
 EXCLUDE_LAST_MINUTE = False     # 保留即期清艙票，說走就走
 ENABLE_FB_CLEARANCE = True      # 是否啟用飛趣 FB 台中清艙貼文監控（每日多扣 1 次額度）
@@ -318,6 +320,17 @@ def fetch_dual_month_explore():
 
                 dep_date = dest.get("start_date", "")
                 ret_date = dest.get("end_date", "")
+                # 過濾天數：只保留 5~7 天（4~6 晚）
+                if dep_date and ret_date:
+                    try:
+                        d1 = datetime.strptime(dep_date, "%Y-%m-%d")
+                        d2 = datetime.strptime(ret_date, "%Y-%m-%d")
+                        trip_days = (d2 - d1).days + 1
+                        if not (MIN_TRIP_DAYS <= trip_days <= MAX_TRIP_DAYS):
+                            continue
+                    except Exception:
+                        pass
+
                 lead_days = days_until_departure(dep_date)
                 is_last_minute = lead_days < MIN_DAYS_AHEAD
 
