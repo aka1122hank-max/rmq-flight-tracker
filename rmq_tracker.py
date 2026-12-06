@@ -32,7 +32,7 @@ TPE_EXCLUDED_AIRLINES = [
 # "auto"     = 週六推播完整雙輪播大盤，其餘日子只推播跌破目標價或破歷史新低的甜價票
 # "overview" = 每日推播雙輪播總覽（台中專區 + 桃園廉航 Top 12）
 # "alert"    = 僅推播跌破目標價或破歷史新低的航線
-PUSH_MODE = os.environ.get("PUSH_MODE", "auto").strip().lower()
+PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
 OVERVIEW_WEEKDAYS = [5]         # 0=週一 ... 5=週六, 6=週日（auto 模式下週六推大盤）
 
 TW_TZ = timezone(timedelta(hours=8))
