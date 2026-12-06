@@ -27,7 +27,7 @@ PRICE_DROP_OVERRIDE = 300 # 若冷卻期內又再降價超過 300 元，則破�
 
 WATCHLIST = [
     # 主力航點：週一、三、五、日掃描
-    {"dest": "NGO", "name": "台中 → 名古屋", "target_price": 5500, "days": [0, 2, 4, 6]},
+    {"dest": "NGO", "name": "台中 → 名古屋", "target_price": 55000, "days": [0, 2, 4, 6]},
     {"dest": "NRT", "name": "台中 → 東京成田", "target_price": 8000, "days": [0, 2, 4, 6]},
     # 次要航點：週二、四、六掃描
     {"dest": "OKA", "name": "台中 → 沖繩", "target_price": 6000, "days": [1, 3, 5]},
