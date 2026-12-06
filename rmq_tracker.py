@@ -1,11 +1,10 @@
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import requests
 
-TRAVELPAYOUTS_TOKEN = os.environ["TRAVELPAYOUTS_TOKEN"]
-# 相容兩種常見命名，避免 Secret 名稱不一致導致報錯
-LINE_ACCESS_TOKEN = os.environ.get("LINE_ACCESS_TOKEN") or os.environ["LINE_CHANNEL_ACCESS_TOKEN"]
+SERPAPI_API_KEY = os.environ["SERPAPI_API_KEY"]
+LINE_ACCESS_TOKEN = os.environ["LINE_ACCESS_TOKEN"]
 LINE_USER_ID = os.environ["LINE_USER_ID"]
 IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").lower() == "true"
 
@@ -13,14 +12,9 @@ HISTORY_FILE = "sent_history.json"
 COOLDOWN_HOURS = 48
 PRICE_DROP_OVERRIDE = 500  # 48小時內若再降價達 NT$ 500 以上，破例重發
 
-AIRLINE_NAMES = {
-    "IT": "台灣虎航",
-    "JX": "星宇航空",
-    "CI": "中華航空",
-    "BR": "長榮航空",
-    "MM": "樂桃航空",
-    "GK": "捷星日本",
-}
+# 預設掃描：30 天後出發，玩 5 天 4 夜（可依需求調整）
+DAYS_AHEAD = 30
+TRIP_DAYS = 4
 
 ROUTES = [
     {"dest": "OKA", "name": "沖繩", "target": 6500, "direct_only": True},
@@ -76,31 +70,54 @@ def should_notify(history, flight_key, current_price):
 
 
 def fetch_cheapest_flight(route):
-    url = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
+    today = datetime.now(timezone.utc)
+    dep_date = (today + timedelta(days=DAYS_AHEAD)).strftime("%Y-%m-%d")
+    ret_date = (today + timedelta(days=DAYS_AHEAD + TRIP_DAYS)).strftime("%Y-%m-%d")
+
+    url = "https://serpapi.com/search.json"
     params = {
-        "origin": "RMQ",
-        "destination": route["dest"],
-        "currency": "twd",
-        "one_way": "false",  # 強制只查來回票，避免誤抓單程票
-        "sorting": "price",
-        "direct": str(route["direct_only"]).lower(),
-        "limit": 1,
-        "token": TRAVELPAYOUTS_TOKEN,
+        "engine": "google_flights",
+        "departure_id": "RMQ",
+        "arrival_id": route["dest"],
+        "outbound_date": dep_date,
+        "return_date": ret_date,
+        "currency": "TWD",
+        "hl": "zh-tw",
+        "gl": "tw",
+        "type": "1",  # 1 = 來回票
+        "api_key": SERPAPI_API_KEY,
     }
-    resp = requests.get(url, params=params, timeout=15)
+    if route["direct_only"]:
+        params["stops"] = "1"  # 1 = 僅限直飛
+
+    resp = requests.get(url, params=params, timeout=20)
     resp.raise_for_status()
-    data = resp.json().get("data", [])
-    return data[0] if data else None
+    data = resp.json()
+
+    # 合併 best_flights 與 other_flights 找出最低價
+    candidates = (data.get("best_flights") or []) + (data.get("other_flights") or [])
+    candidates = [f for f in candidates if f.get("price")]
+    if not candidates:
+        return None
+
+    cheapest = min(candidates, key=lambda x: x["price"])
+    airline = cheapest.get("flights", [{}])[0].get("airline", "N/A")
+    google_url = data.get("search_metadata", {}).get(
+        "google_flights_url", "https://www.google.com/travel/flights"
+    )
+
+    return {
+        "price": int(cheapest["price"]),
+        "dep_date": dep_date,
+        "ret_date": ret_date,
+        "airline": airline,
+        "link": google_url,
+    }
 
 
 def build_flight_bubble(route, flight):
-    price = int(flight["price"])
+    price = flight["price"]
     diff = route["target"] - price
-    dep_date = flight.get("departure_at", "")[:10]
-    ret_date = flight.get("return_at", "")[:10]
-    airline_code = flight.get("airline", "N/A")
-    airline_display = AIRLINE_NAMES.get(airline_code, airline_code)
-    link = f"https://www.aviasales.com{flight.get('link', '')}"
 
     return {
         "type": "bubble",
@@ -121,7 +138,7 @@ def build_flight_bubble(route, flight):
                 },
                 {
                     "type": "text",
-                    "text": airline_display,
+                    "text": flight["airline"],
                     "color": "#E8F0FE",
                     "size": "sm",
                     "align": "end",
@@ -158,8 +175,8 @@ def build_flight_bubble(route, flight):
                     "margin": "md",
                     "spacing": "xs",
                     "contents": [
-                        {"type": "text", "text": f"去程：{dep_date}", "size": "sm", "color": "#555555"},
-                        {"type": "text", "text": f"回程：{ret_date or '待確認'}", "size": "sm", "color": "#555555"},
+                        {"type": "text", "text": f"去程：{flight['dep_date']}", "size": "sm", "color": "#555555"},
+                        {"type": "text", "text": f"回程：{flight['ret_date']}", "size": "sm", "color": "#555555"},
                     ],
                 },
             ],
@@ -173,7 +190,7 @@ def build_flight_bubble(route, flight):
                     "style": "primary",
                     "color": "#1A73E8",
                     "height": "sm",
-                    "action": {"type": "uri", "label": "立即查看機票", "uri": link},
+                    "action": {"type": "uri", "label": "前往 Google Flights 查看", "uri": flight["link"]},
                 }
             ],
         },
@@ -209,15 +226,16 @@ def main():
         try:
             flight = fetch_cheapest_flight(route)
             if not flight:
-                print(f"[{route['name']}] 無符合條件航班")
+                print(f"[{route['name']}] 該日期無直飛航班")
                 continue
 
-            price = int(flight["price"])
-            dep_date = flight.get("departure_at", "")[:10]
-            ret_date = flight.get("return_at", "")[:10]
-            flight_key = f"{route['dest']}_{dep_date}_{ret_date}"
+            price = flight["price"]
+            flight_key = f"{route['dest']}_{flight['dep_date']}_{flight['ret_date']}"
 
-            print(f"[{route['name']}] {dep_date}~{ret_date} | NT$ {price:,} / 目標 {route['target']:,}")
+            print(
+                f"[{route['name']}] {flight['dep_date']}~{flight['ret_date']} "
+                f"| {flight['airline']} | NT$ {price:,} / 目標 {route['target']:,}"
+            )
 
             if price <= route["target"]:
                 if should_notify(history, flight_key, price):
