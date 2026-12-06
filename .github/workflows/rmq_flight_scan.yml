@@ -1,8 +1,6 @@
 name: RMQ Cheap Flight Tracker
 
 on:
-  schedule:
-    - cron: '0 1 * * *' # 每日 UTC 01:00 = 台灣時間 09:00 自動掃描
   workflow_dispatch:
     inputs:
       ignore_cooldown:
@@ -12,7 +10,7 @@ on:
         type: boolean
 
 permissions:
-  contents: write  # 允許 Workflow 將 sent_history.json 自動 commit 回儲存庫
+  contents: write
 
 jobs:
   track-flights:
@@ -30,7 +28,7 @@ jobs:
 
       - name: Run RMQ Flight Tracker
         env:
-          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
           IGNORE_COOLDOWN: ${{ inputs.ignore_cooldown || 'false' }}
