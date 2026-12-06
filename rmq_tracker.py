@@ -309,9 +309,11 @@ def save_history(history):
             continue
 
     payload = {
+        "last_run": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M"),
         "sent": cleaned_sent,
         "stats": history.get("stats", {}),
     }
+
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
