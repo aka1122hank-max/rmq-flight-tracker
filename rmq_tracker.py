@@ -29,9 +29,11 @@ TPE_EXCLUDED_AIRLINES = [
     "eva", "china airlines", "starlux", "jal", "ana", "japan airlines", "all nippon",
 ]
 
+# "auto"     = 週六推播完整雙輪播大盤，其餘日子只推播跌破目標價或破歷史新低的甜價票
 # "overview" = 每日推播雙輪播總覽（台中專區 + 桃園廉航 Top 12）
 # "alert"    = 僅推播跌破目標價或破歷史新低的航線
-PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
+PUSH_MODE = os.environ.get("PUSH_MODE", "auto").strip().lower()
+OVERVIEW_WEEKDAYS = [5]         # 0=週一 ... 5=週六, 6=週日（auto 模式下週六推大盤）
 
 TW_TZ = timezone(timedelta(hours=8))
 WEEKDAYS_ZH = ["一", "二", "三", "四", "五", "六", "日"]
@@ -137,8 +139,33 @@ def calc_trip_days(dep_str, ret_str):
         return 0
 
 
+def is_tw_holiday(date_obj):
+    for h_start, h_end, _ in TW_HOLIDAYS:
+        hs = datetime.strptime(h_start, "%Y-%m-%d")
+        he = datetime.strptime(h_end, "%Y-%m-%d")
+        if hs <= date_obj <= he:
+            return True
+    return False
+
+
+def calc_leave_days(dep_str, ret_str):
+    """計算去回區間內實際需要請假的工作天數（扣除週六、週日與國定連假）"""
+    try:
+        d1 = datetime.strptime(dep_str, "%Y-%m-%d")
+        d2 = datetime.strptime(ret_str, "%Y-%m-%d")
+        leave = 0
+        cur = d1
+        while cur <= d2:
+            if cur.weekday() < 5 and not is_tw_holiday(cur):
+                leave += 1
+            cur += timedelta(days=1)
+        return leave
+    except Exception:
+        return None
+
+
 def format_date_range(dep_str, ret_str):
-    """將 YYYY-MM-DD 轉為 01/01(五) ~ 01/06(三)（6天5夜）"""
+    """將 YYYY-MM-DD 轉為 01/01(五) ~ 01/06(三)（6天5夜｜請3天假）"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
@@ -146,7 +173,11 @@ def format_date_range(dep_str, ret_str):
         days = nights + 1
         w1 = WEEKDAYS_ZH[d1.weekday()]
         w2 = WEEKDAYS_ZH[d2.weekday()]
-        return f"{d1.strftime('%m/%d')}({w1}) ~ {d2.strftime('%m/%d')}({w2})（{days}天{nights}夜）"
+        leave = calc_leave_days(dep_str, ret_str)
+        leave_str = ""
+        if leave is not None:
+            leave_str = "｜免請假" if leave == 0 else f"｜請{leave}天假"
+        return f"{d1.strftime('%m/%d')}({w1}) ~ {d2.strftime('%m/%d')}({w2})（{days}天{nights}夜{leave_str}）"
     except Exception:
         return f"{dep_str} ~ {ret_str}"
 
@@ -381,9 +412,10 @@ def fetch_dual_month_explore():
                     if existing and int(price) >= existing["price"]:
                         continue
 
+                    # 加上 %20nonstop 直接鎖定直飛航班
                     direct_link = (
                         f"https://www.google.com/travel/flights?q=Flights%20to%20{dest_code}%20from%20{origin}"
-                        f"%20on%20{dep_date}%20through%20{ret_date}"
+                        f"%20on%20{dep_date}%20through%20{ret_date}%20nonstop"
                         if dep_date and ret_date
                         else explore_url
                     )
@@ -589,7 +621,7 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
                     "height": "sm",
                     "action": {
                         "type": "uri",
-                        "label": f"🔍 查看 {primary['label']} 機票",
+                        "label": f"🔍 查看 {primary['label']} 直飛時刻",
                         "uri": primary["link"],
                     },
                 },
@@ -664,9 +696,16 @@ def main():
     sent_records = history["sent"]
     stats = history["stats"]
 
+    now_tw = datetime.now(TW_TZ)
+    if PUSH_MODE == "auto":
+        effective_mode = "overview" if now_tw.weekday() in OVERVIEW_WEEKDAYS else "alert"
+    else:
+        effective_mode = PUSH_MODE
+    print(f"目前推播模式：{effective_mode}（設定：{PUSH_MODE}，星期{WEEKDAYS_ZH[now_tw.weekday()]}）")
+
     matched_items = []
     pending_sent_updates = {}
-    today_str = datetime.now(TW_TZ).strftime("%Y-%m-%d")
+    today_str = now_tw.strftime("%Y-%m-%d")
 
     try:
         dual_results = fetch_dual_month_explore()
@@ -714,8 +753,8 @@ def main():
         flight_key = f"{key}_{primary['dep_date']}_{primary['ret_date']}"
         is_deal = price <= route["target"]
 
-        if PUSH_MODE == "overview" or is_deal or is_record_low:
-            if PUSH_MODE == "overview" or should_notify(sent_records, flight_key, price):
+        if effective_mode == "overview" or is_deal or is_record_low:
+            if effective_mode == "overview" or should_notify(sent_records, flight_key, price):
                 deal_score = (route["market"] - price) / route["market"]
                 matched_items.append(
                     {
@@ -738,7 +777,7 @@ def main():
     quota_left = get_serpapi_remaining_quota()
 
     if matched_items:
-        updated_at = datetime.now(TW_TZ).strftime("%m/%d %H:%M")
+        updated_at = now_tw.strftime("%m/%d %H:%M")
 
         rmq_items = sorted(
             [x for x in matched_items if x["route"]["origin"] == "RMQ"],
