@@ -21,7 +21,7 @@ TRAVEL_DURATION = 2             # 1 = 週末, 2 = 1週 (約 5~7 天), 3 = 2週
 MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期清艙
 EXCLUDE_LAST_MINUTE = False     # 保留即期清艙票，說走就走
 
-# "overview" = 每日推播 8 條航線行情總覽輪播
+# "overview" = 每日推播 8 條航線行情總覽 + 第 9 張清艙傳送門
 # "alert"    = 僅推播跌破目標價或破歷史新低且未冷卻的航線
 PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
 
@@ -50,6 +50,30 @@ ROUTES = {
     "ICN": {"dest": "ICN", "name": "首爾仁川", "target": 6500, "market": 7500},
     "HAN": {"dest": "HAN", "name": "河內", "target": 5500, "market": 6500},
 }
+
+# 第 9 張固定卡片：台中出發旅行社清艙傳送門（零額度消耗，可自由增修）
+CLEARANCE_PORTALS = [
+    {
+        "label": "🦁 雄獅旅遊｜台中出發日本",
+        "uri": "https://www.liontravel.com/category/zh-tw/fromtaichung/northeastasia",
+    },
+    {
+        "label": "🥤 可樂旅遊｜台中出發總站",
+        "uri": "https://txg.colatour.com.tw/",
+    },
+    {
+        "label": "✈️ 易遊網｜台中出發專區",
+        "uri": "https://www.eztravel.com.tw/taichung/",
+    },
+    {
+        "label": "⛰️ 山富旅遊｜台中出發專區",
+        "uri": "https://www.travel4u.com.tw/group/area/106/default/",
+    },
+    {
+        "label": "⚡ 飛趣旅遊｜官方網站",
+        "uri": "https://goflytrip.travelertour.com.tw/",
+    },
+]
 
 
 # ==========================================
@@ -117,7 +141,6 @@ def detect_holiday(dep_str, ret_str):
 
 def build_hotel_search_url(city_name, dep_str, ret_str):
     """零額度組合 Google Hotels 同日期查房連結（已 URL 編碼）"""
-    # 簡化機場名以利飯店搜尋（例如「東京成田」->「東京」、「首爾仁川」->「首爾」）
     clean_city = city_name.replace("成田", "").replace("仁川", "")
     if dep_str and ret_str and dep_str != "彈性日期" and ret_str != "彈性日期":
         q = quote(f"{clean_city} 飯店 {dep_str} to {ret_str}")
@@ -184,7 +207,6 @@ def load_history():
     try:
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-        # 向下相容舊版扁平結構
         if "sent" not in data and "stats" not in data:
             return {"sent": data, "stats": {}}
         data.setdefault("sent", {})
@@ -207,7 +229,7 @@ def save_history(history):
 
     payload = {
         "sent": cleaned_sent,
-        "stats": history.get("stats", {}),  # stats 永久保存不清除
+        "stats": history.get("stats", {}),
     }
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
@@ -315,7 +337,7 @@ def fetch_dual_month_explore():
 
 
 # ==========================================
-# 5. LINE 推播（標準化雙區間輪播卡 + 飯店直達 + 異常提醒）
+# 5. LINE 推播（雙區間機票卡 + 第 9 張清艙傳送門）
 # ==========================================
 def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, updated_at, quota_left):
     price = primary["price"]
@@ -520,6 +542,85 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
     }
 
 
+def build_clearance_portal_bubble():
+    """第 9 張固定卡片：⚡ 說走就走｜旅行社清艙傳送門（5 家台中出發）"""
+    portal_buttons = [
+        {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+                "type": "uri",
+                "label": p["label"],
+                "uri": p["uri"],
+            },
+        }
+        for p in CLEARANCE_PORTALS
+    ]
+
+    return {
+        "type": "bubble",
+        "size": "kilo",
+        "header": {
+            "type": "box",
+            "layout": "horizontal",
+            "backgroundColor": "#B45309",
+            "paddingAll": "12px",
+            "alignItems": "center",
+            "contents": [
+                {
+                    "type": "text",
+                    "text": "⚡ 說走就走｜旅行社清艙傳送門",
+                    "color": "#FFFFFF",
+                    "weight": "bold",
+                    "size": "sm",
+                    "flex": 1,
+                    "adjustMode": "shrink-to-fit",
+                }
+            ],
+        },
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "xs",
+            "paddingAll": "14px",
+            "contents": [
+                {
+                    "type": "text",
+                    "text": "臨時請假撿便宜？直達 5 家台中出發清艙與計畫機票專區：",
+                    "size": "xs",
+                    "color": "#5F6368",
+                    "wrap": True,
+                    "margin": "none",
+                },
+                {"type": "separator", "margin": "sm"},
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "spacing": "xs",
+                    "margin": "sm",
+                    "contents": portal_buttons,
+                },
+            ],
+        },
+        "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "paddingTop": "0px",
+            "contents": [
+                {
+                    "type": "text",
+                    "text": "💡 飛趣即時流血票可同步鎖定 LINE 清艙社群",
+                    "size": "xxs",
+                    "color": "#9AA0A6",
+                    "align": "center",
+                    "wrap": True,
+                }
+            ],
+        },
+    }
+
+
 def send_line_carousel(bubbles):
     url = "https://api.line.me/v2/bot/message/push"
     headers = {
@@ -531,7 +632,7 @@ def send_line_carousel(bubbles):
         "messages": [
             {
                 "type": "flex",
-                "altText": f"台中機票雷達：本月清艙＋下月規劃 {len(bubbles)} 條航線最新行情！",
+                "altText": "台中機票雷達：最新雙區間行情 ＋ 旅行社清艙傳送門！",
                 "contents": {"type": "carousel", "contents": bubbles[:12]},
             }
         ],
@@ -651,9 +752,12 @@ def main():
             )
             for item in matched_items
         ]
+        # 最後補上第 9 張固定卡片：旅行社清艙傳送門
+        bubbles.append(build_clearance_portal_bubble())
+
         send_line_carousel(bubbles)
         sent_records.update(pending_sent_updates)
-        print(f"已依划算度排序推播 {len(bubbles)} 張卡片（剩餘額度：{quota_left}）")
+        print(f"已依划算度排序推播 {len(bubbles)} 張卡片（含旅行社清艙傳送門，剩餘額度：{quota_left}）")
     else:
         print("今日無新的達標特價機票，不發送推播。")
 
