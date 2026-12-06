@@ -10,7 +10,7 @@ LINE_USER_ID = os.environ["LINE_USER_ID"].strip()  # 支援個人 ID (U開頭) �
 IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == "true"
 
 # ==========================================
-# 1. 核心策略設定（方案 B：本月清艙 + 下月規劃）
+# 1. 核心策略設定（台中 8 航線 + 桃園日本精選，月耗 ~217/250 次）
 # ==========================================
 HISTORY_FILE = "sent_history.json"
 COOLDOWN_HOURS = 48
@@ -19,13 +19,13 @@ PRICE_DROP_OVERRIDE = 500       # 48小時內再降價達 NT$ 500 破例重發
 LOW_QUOTA_THRESHOLD = 10        # SerpApi 剩餘額度低於此值時發送提醒
 
 TRAVEL_DURATION = 2             # 1 = 週末, 2 = 1週 (約 5~7 天), 3 = 2週
-MIN_TRIP_DAYS = 5               # 最少幾天（5天4夜）
-MAX_TRIP_DAYS = 7               # 最多幾天（7天6夜）
+MAX_PREFERRED_DAYS = 7          # 超過 7 天不刪除，改標註 ⚠️偏長 提醒
 MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期清艙
 EXCLUDE_LAST_MINUTE = False     # 保留即期清艙票，說走就走
-ENABLE_FB_CLEARANCE = True      # 是否啟用飛趣 FB 台中清艙貼文監控（每日多扣 1 次額度）
+ENABLE_TPE_JAPAN = True         # 是否啟用桃園日本專區（每日 +2 次額度）
+ENABLE_FB_CLEARANCE = True      # 是否啟用飛趣 FB 台中清艙貼文監控（每日 +1 次額度）
 
-# "overview" = 每日推播 8 條航線行情總覽 + 清艙傳送門 (+ 有新貼文時附飛趣 FB 卡)
+# "overview" = 每日推播行情總覽 + 清艙傳送門 (+ 有新貼文時附飛趣 FB 卡)
 # "alert"    = 僅推播跌破目標價、破歷史新低，或有新的飛趣台中清艙貼文
 PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
 
@@ -44,15 +44,43 @@ TW_HOLIDAYS = [
     ("2027-10-09", "2027-10-11", "國慶連假"),
 ]
 
+# 監控航線（台中 8 條 + 桃園日本精選 2 條，共 10 條）
+# 註：台中鍵值維持原代碼（如 "OKA"）以完整保留既有的歷史低價紀錄
 ROUTES = {
-    "OKA": {"dest": "OKA", "name": "沖繩", "target": 6500, "market": 7500},
-    "NGO": {"dest": "NGO", "name": "名古屋", "target": 7500, "market": 8500},
-    "TAK": {"dest": "TAK", "name": "高松", "target": 9500, "market": 10500},
-    "KMJ": {"dest": "KMJ", "name": "熊本", "target": 10500, "market": 11800},
-    "NRT": {"dest": "NRT", "name": "東京成田", "target": 11500, "market": 13000},
-    "CTS": {"dest": "CTS", "name": "札幌", "target": 13500, "market": 15500},
-    "ICN": {"dest": "ICN", "name": "首爾仁川", "target": 6500, "market": 7500},
-    "HAN": {"dest": "HAN", "name": "河內", "target": 5500, "market": 6500},
+    # --- 台中出發 (RMQ) ---
+    "OKA": {"origin": "RMQ", "origin_name": "台中", "dest": "OKA", "name": "沖繩", "target": 6500, "market": 7500},
+    "NGO": {"origin": "RMQ", "origin_name": "台中", "dest": "NGO", "name": "名古屋", "target": 7500, "market": 8500},
+    "TAK": {"origin": "RMQ", "origin_name": "台中", "dest": "TAK", "name": "高松", "target": 9500, "market": 10500},
+    "KMJ": {"origin": "RMQ", "origin_name": "台中", "dest": "KMJ", "name": "熊本", "target": 10500, "market": 11800},
+    "NRT": {"origin": "RMQ", "origin_name": "台中", "dest": "NRT", "name": "東京成田", "target": 11500, "market": 13000},
+    "CTS": {"origin": "RMQ", "origin_name": "台中", "dest": "CTS", "name": "札幌", "target": 13500, "market": 15500},
+    "ICN": {"origin": "RMQ", "origin_name": "台中", "dest": "ICN", "name": "首爾仁川", "target": 6500, "market": 7500},
+    "HAN": {"origin": "RMQ", "origin_name": "台中", "dest": "HAN", "name": "河內", "target": 5500, "market": 6500},
+    # --- 桃園出發・日本冷門便宜精選 (TPE) ---
+    # 北海道
+    "TPE_HKD": {"origin": "TPE", "origin_name": "桃園", "dest": "HKD", "name": "函館", "target": 7500, "market": 9500},
+    "TPE_AKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "AKJ", "name": "旭川", "target": 7500, "market": 9500},
+    # 東北 / 北陸 / 關東冷門
+    "TPE_AOJ": {"origin": "TPE", "origin_name": "桃園", "dest": "AOJ", "name": "青森", "target": 8000, "market": 10000},
+    "TPE_SDJ": {"origin": "TPE", "origin_name": "桃園", "dest": "SDJ", "name": "仙台", "target": 7000, "market": 9000},
+    "TPE_HNA": {"origin": "TPE", "origin_name": "桃園", "dest": "HNA", "name": "花卷", "target": 6500, "market": 8000},
+    "TPE_AXT": {"origin": "TPE", "origin_name": "桃園", "dest": "AXT", "name": "秋田", "target": 6500, "market": 8000},
+    "TPE_FKS": {"origin": "TPE", "origin_name": "桃園", "dest": "FKS", "name": "福島", "target": 6500, "market": 8000},
+    "TPE_KIJ": {"origin": "TPE", "origin_name": "桃園", "dest": "KIJ", "name": "新潟", "target": 6500, "market": 8000},
+    "TPE_KMQ": {"origin": "TPE", "origin_name": "桃園", "dest": "KMQ", "name": "小松", "target": 6500, "market": 8500},
+    "TPE_IBR": {"origin": "TPE", "origin_name": "桃園", "dest": "IBR", "name": "茨城", "target": 6000, "market": 7500},
+    # 關西 / 中國 / 四國
+    "TPE_UKB": {"origin": "TPE", "origin_name": "桃園", "dest": "UKB", "name": "神戶", "target": 7000, "market": 9000},
+    "TPE_OKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "OKJ", "name": "岡山", "target": 6000, "market": 7500},
+    "TPE_YGJ": {"origin": "TPE", "origin_name": "桃園", "dest": "YGJ", "name": "米子", "target": 6500, "market": 8000},
+    "TPE_KCZ": {"origin": "TPE", "origin_name": "桃園", "dest": "KCZ", "name": "高知", "target": 6500, "market": 8000},
+    "TPE_MYJ": {"origin": "TPE", "origin_name": "桃園", "dest": "MYJ", "name": "愛媛松山", "target": 7500, "market": 9500},
+    # 九州 / 沖繩離島
+    "TPE_KKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "KKJ", "name": "北九州", "target": 6000, "market": 7500},
+    "TPE_HSG": {"origin": "TPE", "origin_name": "桃園", "dest": "HSG", "name": "佐賀", "target": 6000, "market": 7500},
+    "TPE_OIT": {"origin": "TPE", "origin_name": "桃園", "dest": "OIT", "name": "大分", "target": 6000, "market": 7500},
+    "TPE_KMI": {"origin": "TPE", "origin_name": "桃園", "dest": "KMI", "name": "宮崎", "target": 6000, "market": 7500},
+    "TPE_ISG": {"origin": "TPE", "origin_name": "桃園", "dest": "ISG", "name": "石垣島", "target": 5000, "market": 6500},
 }
 
 # 固定卡片：台中出發旅行社清艙傳送門（零額度消耗，可自由增修）
@@ -77,7 +105,6 @@ CLEARANCE_PORTALS = [
         "label": "⚡ 飛趣旅遊｜FB 清艙粉專",
         "uri": "https://www.facebook.com/share/1McPQb4qAS/",
     },
-
 ]
 
 
@@ -95,6 +122,15 @@ def get_serpapi_remaining_quota():
         return resp.json().get("plan_searches_left", "N/A")
     except Exception:
         return "N/A"
+
+
+def calc_trip_days(dep_str, ret_str):
+    try:
+        d1 = datetime.strptime(dep_str, "%Y-%m-%d")
+        d2 = datetime.strptime(ret_str, "%Y-%m-%d")
+        return (d2 - d1).days + 1
+    except Exception:
+        return 0
 
 
 def format_date_range(dep_str, ret_str):
@@ -146,7 +182,7 @@ def detect_holiday(dep_str, ret_str):
 
 def build_hotel_search_url(city_name, dep_str, ret_str):
     """零額度組合 Google Hotels 同日期查房連結（已 URL 編碼）"""
-    clean_city = city_name.replace("成田", "").replace("仁川", "")
+    clean_city = city_name.replace("成田", "").replace("仁川", "").replace("關西", "")
     if dep_str and ret_str and dep_str != "彈性日期" and ret_str != "彈性日期":
         q = quote(f"{clean_city} 飯店 {dep_str} to {ret_str}")
     else:
@@ -271,7 +307,7 @@ def should_notify(sent_records, flight_key, current_price):
 
 
 # ==========================================
-# 4. SerpApi 查詢（機票雙區間 4 次 + 飛趣 FB 搜尋 1 次）
+# 4. SerpApi 查詢（台中 4 次 + 桃園日本 2 次 + 飛趣 FB 1 次）
 # ==========================================
 def fetch_dual_month_explore():
     url = "https://serpapi.com/search.json"
@@ -283,82 +319,86 @@ def fetch_dual_month_explore():
         {"key": "this_month", "month": this_month, "label": f"{this_month}月清艙"},
         {"key": "next_month", "month": next_month, "label": f"{next_month}月規劃"},
     ]
-    area_queries = ["/m/03_3d", None]  # 日本專區 + 一般亞洲
 
-    results = {code: {} for code in ROUTES}
+    # 依出發地配置查詢範圍（台中查日本+亞洲共4次；桃園僅查日本專區共2次）
+    origin_plans = [
+        {"origin": "RMQ", "areas": ["/m/03_3d", None]},
+    ]
+    if ENABLE_TPE_JAPAN:
+        origin_plans.append({"origin": "TPE", "areas": ["/m/03_3d"]})
 
-    for m_cfg in month_configs:
-        for area_id in area_queries:
-            params = {
-                "engine": "google_travel_explore",
-                "departure_id": "RMQ",
-                "month": str(m_cfg["month"]),
-                "travel_duration": str(TRAVEL_DURATION),
-                "stops": "1",
-                "currency": "TWD",
-                "hl": "zh-tw",
-                "gl": "tw",
-                "type": "1",
-                "api_key": SERPAPI_API_KEY,
-            }
-            if area_id:
-                params["arrival_area_id"] = area_id
+    # 建立 (origin, dest) -> route_key 反查表
+    lookup = {(r["origin"], r["dest"]): key for key, r in ROUTES.items()}
+    results = {key: {} for key in ROUTES}
 
-            resp = requests.get(url, params=params, timeout=30)
-            resp.raise_for_status()
-            data = resp.json()
+    for plan in origin_plans:
+        origin = plan["origin"]
+        for m_cfg in month_configs:
+            for area_id in plan["areas"]:
+                params = {
+                    "engine": "google_travel_explore",
+                    "departure_id": origin,
+                    "month": str(m_cfg["month"]),
+                    "travel_duration": str(TRAVEL_DURATION),
+                    "stops": "1",
+                    "currency": "TWD",
+                    "hl": "zh-tw",
+                    "gl": "tw",
+                    "type": "1",
+                    "api_key": SERPAPI_API_KEY,
+                }
+                if area_id:
+                    params["arrival_area_id"] = area_id
 
-            explore_url = data.get("search_metadata", {}).get(
-                "google_travel_explore_url", "https://www.google.com/travel/explore"
-            )
+                resp = requests.get(url, params=params, timeout=30)
+                resp.raise_for_status()
+                data = resp.json()
 
-            for dest in data.get("destinations") or []:
-                code = dest.get("destination_airport", {}).get("code")
-                price = dest.get("flight_price")
-                if not code or not price or code not in ROUTES:
-                    continue
-
-                dep_date = dest.get("start_date", "")
-                ret_date = dest.get("end_date", "")
-                # 過濾天數：只保留 5~7 天（4~6 晚）
-                if dep_date and ret_date:
-                    try:
-                        d1 = datetime.strptime(dep_date, "%Y-%m-%d")
-                        d2 = datetime.strptime(ret_date, "%Y-%m-%d")
-                        trip_days = (d2 - d1).days + 1
-                        if not (MIN_TRIP_DAYS <= trip_days <= MAX_TRIP_DAYS):
-                            continue
-                    except Exception:
-                        pass
-
-                lead_days = days_until_departure(dep_date)
-                is_last_minute = lead_days < MIN_DAYS_AHEAD
-
-                if is_last_minute and EXCLUDE_LAST_MINUTE:
-                    continue
-
-                m_key = m_cfg["key"]
-                existing = results[code].get(m_key)
-                if existing and int(price) >= existing["price"]:
-                    continue
-
-                direct_link = (
-                    f"https://www.google.com/travel/flights?q=Flights%20to%20{code}%20from%20RMQ"
-                    f"%20on%20{dep_date}%20through%20{ret_date}"
-                    if dep_date and ret_date
-                    else explore_url
+                explore_url = data.get("search_metadata", {}).get(
+                    "google_travel_explore_url", "https://www.google.com/travel/explore"
                 )
 
-                results[code][m_key] = {
-                    "label": m_cfg["label"],
-                    "price": int(price),
-                    "dep_date": dep_date or "彈性日期",
-                    "ret_date": ret_date or "彈性日期",
-                    "airline": dest.get("airline", "直飛航空"),
-                    "is_last_minute": is_last_minute,
-                    "holiday": detect_holiday(dep_date, ret_date),
-                    "link": direct_link,
-                }
+                for dest in data.get("destinations") or []:
+                    dest_code = dest.get("destination_airport", {}).get("code")
+                    price = dest.get("flight_price")
+                    route_key = lookup.get((origin, dest_code))
+                    if not route_key or not price:
+                        continue
+
+                    dep_date = dest.get("start_date", "")
+                    ret_date = dest.get("end_date", "")
+                    lead_days = days_until_departure(dep_date)
+                    is_last_minute = lead_days < MIN_DAYS_AHEAD
+
+                    if is_last_minute and EXCLUDE_LAST_MINUTE:
+                        continue
+
+                    trip_days = calc_trip_days(dep_date, ret_date)
+                    is_long_trip = trip_days > MAX_PREFERRED_DAYS
+
+                    m_key = m_cfg["key"]
+                    existing = results[route_key].get(m_key)
+                    if existing and int(price) >= existing["price"]:
+                        continue
+
+                    direct_link = (
+                        f"https://www.google.com/travel/flights?q=Flights%20to%20{dest_code}%20from%20{origin}"
+                        f"%20on%20{dep_date}%20through%20{ret_date}"
+                        if dep_date and ret_date
+                        else explore_url
+                    )
+
+                    results[route_key][m_key] = {
+                        "label": m_cfg["label"],
+                        "price": int(price),
+                        "dep_date": dep_date or "彈性日期",
+                        "ret_date": ret_date or "彈性日期",
+                        "airline": dest.get("airline", "直飛航空"),
+                        "is_last_minute": is_last_minute,
+                        "is_long_trip": is_long_trip,
+                        "holiday": detect_holiday(dep_date, ret_date),
+                        "link": direct_link,
+                    }
 
     return results
 
@@ -368,7 +408,7 @@ def fetch_fb_clearance_posts(fb_seen):
     params = {
         "engine": "google",
         "q": 'site:facebook.com ("飛趣旅遊" OR "Go Fly Trip") "台中出發"',
-        "tbs": "qdr:w",  # 只抓過去一週內收錄的新貼文
+        "tbs": "qdr:w",
         "hl": "zh-tw",
         "gl": "tw",
         "num": "5",
@@ -387,7 +427,6 @@ def fetch_fb_clearance_posts(fb_seen):
             continue
 
         snippet = (item.get("snippet") or item.get("title") or "").strip()
-        # 簡潔截斷避免卡片過長
         if len(snippet) > 75:
             snippet = snippet[:75] + "…"
 
@@ -413,6 +452,7 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
     target = route["target"]
     market = route["market"]
     holiday_name = primary.get("holiday")
+    is_tpe = route["origin"] == "TPE"
     status = evaluate_price_status(
         price, target, market, primary["is_last_minute"], is_record_low, holiday_name
     )
@@ -425,6 +465,8 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
     tags = []
     if primary["is_last_minute"]:
         tags.append("⚡即期")
+    if primary.get("is_long_trip"):
+        tags.append("⚠️偏長")
     if holiday_name:
         tags.append(f"🎉含{holiday_name}")
     tag_suffix = f" {' '.join(tags)}" if tags else ""
@@ -495,6 +537,8 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
         )
 
     hotel_url = build_hotel_search_url(route["name"], primary["dep_date"], primary["ret_date"])
+    header_bg = "#0F766E" if is_tpe else "#1A365D"
+    title_icon = "🚄" if is_tpe else "✈️"
 
     return {
         "type": "bubble",
@@ -502,13 +546,13 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
         "header": {
             "type": "box",
             "layout": "horizontal",
-            "backgroundColor": "#1A365D",
+            "backgroundColor": header_bg,
             "paddingAll": "12px",
             "alignItems": "center",
             "contents": [
                 {
                     "type": "text",
-                    "text": f"✈️ 台中 ➔ {route['name']}",
+                    "text": f"{title_icon} {route['origin_name']} ➔ {route['name']}",
                     "color": "#FFFFFF",
                     "weight": "bold",
                     "size": "md",
@@ -788,7 +832,7 @@ def send_line_carousel(bubbles):
         "messages": [
             {
                 "type": "flex",
-                "altText": "台中機票雷達：最新雙區間行情 ＋ 旅行社清艙情報！",
+                "altText": "機票雷達：台中＋桃園日本雙區間行情與清艙情報！",
                 "contents": {"type": "carousel", "contents": bubbles[:12]},
             }
         ],
@@ -827,20 +871,23 @@ def main():
     pending_sent_updates = {}
     today_str = datetime.now(TW_TZ).strftime("%Y-%m-%d")
 
-    # 1. 查詢 8 條航線雙區間機票（4 次 SerpApi）
+    # 1. 查詢台中 + 桃園日本雙區間機票（共 6 次 SerpApi）
     try:
         dual_results = fetch_dual_month_explore()
     except Exception as e:
-        err_msg = f"⚠️ 台中機票雷達查詢異常：{e}\n請檢查 GitHub Actions Log 或 SerpApi 額度狀態。"
+        err_msg = f"⚠️ 機票雷達查詢異常：{e}\n請檢查 GitHub Actions Log 或 SerpApi 額度狀態。"
         print(err_msg)
         send_line_text(err_msg)
         return
 
-    for code, route in ROUTES.items():
-        month_map = dual_results.get(code, {})
+    for key, route in ROUTES.items():
+        if route["origin"] == "TPE" and not ENABLE_TPE_JAPAN:
+            continue
+
+        month_map = dual_results.get(key, {})
         candidates = list(month_map.values())
         if not candidates:
-            print(f"[{route['name']}] 本月與下月皆無直飛票價")
+            print(f"[{route['origin_name']}➔{route['name']}] 本月與下月皆無直飛票價")
             continue
 
         candidates.sort(key=lambda x: x["price"])
@@ -848,12 +895,12 @@ def main():
         secondary = candidates[1] if len(candidates) > 1 else None
         price = primary["price"]
 
-        prev_stat = stats.get(code)
+        prev_stat = stats.get(key)
         prev_min = prev_stat["min_price"] if prev_stat else None
         is_record_low = prev_min is not None and price < prev_min
 
         if prev_min is None or price < prev_min:
-            stats[code] = {
+            stats[key] = {
                 "min_price": price,
                 "dep_date": primary["dep_date"],
                 "ret_date": primary["ret_date"],
@@ -863,11 +910,11 @@ def main():
         sec_log = f" | {secondary['label']} NT$ {secondary['price']:,}" if secondary else ""
         low_tag = " [🔥破新低]" if is_record_low else ""
         print(
-            f"[{route['name']}] 主推 {primary['label']} {primary['dep_date']}~{primary['ret_date']} "
+            f"[{route['origin_name']}➔{route['name']}] 主推 {primary['label']} {primary['dep_date']}~{primary['ret_date']} "
             f"NT$ {price:,} ({primary['airline']}){low_tag}{sec_log}"
         )
 
-        flight_key = f"{code}_{primary['dep_date']}_{primary['ret_date']}"
+        flight_key = f"{key}_{primary['dep_date']}_{primary['ret_date']}"
         is_deal = price <= route["target"]
 
         if PUSH_MODE == "overview" or is_deal or is_record_low:
@@ -902,10 +949,13 @@ def main():
 
     quota_left = get_serpapi_remaining_quota()
 
-    # 3. 組裝並推播輪播卡片
+    # 3. 組裝並推播輪播卡片（精準保留額度給 FB 與清艙傳送門，總數不超過 12 張）
     if matched_items or fb_new_posts:
         matched_items.sort(key=lambda x: x["score"], reverse=True)
         updated_at = datetime.now(TW_TZ).strftime("%m/%d %H:%M")
+
+        extra_slots = (1 if fb_new_posts else 0) + (1 if matched_items else 0)
+        max_flight_cards = 12 - extra_slots
 
         bubbles = [
             build_flight_bubble(
@@ -917,7 +967,7 @@ def main():
                 updated_at,
                 quota_left,
             )
-            for item in matched_items
+            for item in matched_items[:max_flight_cards]
         ]
 
         if fb_new_posts:
@@ -936,7 +986,7 @@ def main():
         print("今日無新的達標特價機票或清艙貼文，不發送推播。")
 
     if isinstance(quota_left, int) and quota_left <= LOW_QUOTA_THRESHOLD:
-        send_line_text(f"⚠️ 台中機票雷達提醒：SerpApi 本月剩餘查詢額度僅剩 {quota_left} 次。")
+        send_line_text(f"⚠️ 機票雷達提醒：SerpApi 本月剩餘查詢額度僅剩 {quota_left} 次。")
 
     save_history(history)
 
