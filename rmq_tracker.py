@@ -14,15 +14,17 @@ IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == 
 # ==========================================
 HISTORY_FILE = "sent_history.json"
 COOLDOWN_HOURS = 48
+FB_SEEN_DAYS = 14               # 已推播過的 FB 貼文保留 14 天不重複推播
 PRICE_DROP_OVERRIDE = 500       # 48小時內再降價達 NT$ 500 破例重發
 LOW_QUOTA_THRESHOLD = 10        # SerpApi 剩餘額度低於此值時發送提醒
 
 TRAVEL_DURATION = 2             # 1 = 週末, 2 = 1週 (約 5~7 天), 3 = 2週
 MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期清艙
 EXCLUDE_LAST_MINUTE = False     # 保留即期清艙票，說走就走
+ENABLE_FB_CLEARANCE = True      # 是否啟用飛趣 FB 台中清艙貼文監控（每日多扣 1 次額度）
 
-# "overview" = 每日推播 8 條航線行情總覽 + 第 9 張清艙傳送門
-# "alert"    = 僅推播跌破目標價或破歷史新低且未冷卻的航線
+# "overview" = 每日推播 8 條航線行情總覽 + 清艙傳送門 (+ 有新貼文時附飛趣 FB 卡)
+# "alert"    = 僅推播跌破目標價、破歷史新低，或有新的飛趣台中清艙貼文
 PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
 
 TW_TZ = timezone(timedelta(hours=8))
@@ -51,7 +53,7 @@ ROUTES = {
     "HAN": {"dest": "HAN", "name": "河內", "target": 5500, "market": 6500},
 }
 
-# 第 9 張固定卡片：台中出發旅行社清艙傳送門（零額度消耗，可自由增修）
+# 固定卡片：台中出發旅行社清艙傳送門（零額度消耗，可自由增修）
 CLEARANCE_PORTALS = [
     {
         "label": "🦁 雄獅旅遊｜台中出發日本",
@@ -198,19 +200,20 @@ def evaluate_price_status(price, target, market, is_last_minute, is_record_low, 
 
 
 # ==========================================
-# 3. 歷史紀錄（48 小時冷卻 + 永久最低價統計）
+# 3. 歷史紀錄（48 小時冷卻 + 永久最低價 + FB 去重）
 # ==========================================
 def load_history():
-    default_data = {"sent": {}, "stats": {}}
+    default_data = {"sent": {}, "stats": {}, "fb_seen": {}}
     if not os.path.exists(HISTORY_FILE):
         return default_data
     try:
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
         if "sent" not in data and "stats" not in data:
-            return {"sent": data, "stats": {}}
+            return {"sent": data, "stats": {}, "fb_seen": {}}
         data.setdefault("sent", {})
         data.setdefault("stats", {})
+        data.setdefault("fb_seen", {})
         return data
     except (json.JSONDecodeError, OSError):
         return default_data
@@ -227,9 +230,19 @@ def save_history(history):
         except Exception:
             continue
 
+    cleaned_fb = {}
+    for url, seen_at_str in history.get("fb_seen", {}).items():
+        try:
+            seen_at = datetime.fromisoformat(seen_at_str)
+            if (now - seen_at).total_seconds() < FB_SEEN_DAYS * 86400:
+                cleaned_fb[url] = seen_at_str
+        except Exception:
+            continue
+
     payload = {
         "sent": cleaned_sent,
         "stats": history.get("stats", {}),
+        "fb_seen": cleaned_fb,
     }
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
@@ -255,7 +268,7 @@ def should_notify(sent_records, flight_key, current_price):
 
 
 # ==========================================
-# 4. SerpApi 雙區間查詢（本月 + 下月，共扣 4 次額度）
+# 4. SerpApi 查詢（機票雙區間 4 次 + 飛趣 FB 搜尋 1 次）
 # ==========================================
 def fetch_dual_month_explore():
     url = "https://serpapi.com/search.json"
@@ -336,8 +349,50 @@ def fetch_dual_month_explore():
     return results
 
 
+def fetch_fb_clearance_posts(fb_seen):
+    """借道 SerpApi Google Search 抓取近一週「飛趣旅遊 台中出發」新貼文（扣 1 次額度）"""
+    params = {
+        "engine": "google",
+        "q": 'site:facebook.com ("飛趣旅遊" OR "Go Fly Trip") "台中出發"',
+        "tbs": "qdr:w",  # 只抓過去一週內收錄的新貼文
+        "hl": "zh-tw",
+        "gl": "tw",
+        "num": "5",
+        "api_key": SERPAPI_API_KEY,
+    }
+    resp = requests.get("https://serpapi.com/search.json", params=params, timeout=20)
+    resp.raise_for_status()
+    data = resp.json()
+
+    new_posts = []
+    for item in data.get("organic_results") or []:
+        link = (item.get("link") or "").split("?")[0]
+        if not link or "facebook.com" not in link:
+            continue
+        if not IGNORE_COOLDOWN and link in fb_seen:
+            continue
+
+        snippet = (item.get("snippet") or item.get("title") or "").strip()
+        # 簡潔截斷避免卡片過長
+        if len(snippet) > 75:
+            snippet = snippet[:75] + "…"
+
+        new_posts.append(
+            {
+                "title": (item.get("title") or "飛趣旅遊 台中出發清艙")[:40],
+                "snippet": snippet or "點擊查看最新台中出發清艙機票貼文",
+                "date": item.get("date", "近期"),
+                "link": link,
+            }
+        )
+        if len(new_posts) >= 3:
+            break
+
+    return new_posts
+
+
 # ==========================================
-# 5. LINE 推播（雙區間機票卡 + 第 9 張清艙傳送門）
+# 5. LINE 推播卡片（機票卡 + 清艙傳送門 + 飛趣 FB 卡）
 # ==========================================
 def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, updated_at, quota_left):
     price = primary["price"]
@@ -543,7 +598,7 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
 
 
 def build_clearance_portal_bubble():
-    """第 9 張固定卡片：⚡ 說走就走｜旅行社清艙傳送門（5 家台中出發）"""
+    """固定卡片：⚡ 說走就走｜旅行社清艙傳送門（5 家台中出發）"""
     portal_buttons = [
         {
             "type": "button",
@@ -591,7 +646,6 @@ def build_clearance_portal_bubble():
                     "size": "xs",
                     "color": "#5F6368",
                     "wrap": True,
-                    "margin": "none",
                 },
                 {"type": "separator", "margin": "sm"},
                 {
@@ -621,6 +675,94 @@ def build_clearance_portal_bubble():
     }
 
 
+def build_fb_clearance_bubble(posts):
+    """條件卡片：偵測到飛趣旅遊 FB 台中出發新貼文時顯示"""
+    post_blocks = []
+    for idx, p in enumerate(posts):
+        if idx > 0:
+            post_blocks.append({"type": "separator", "margin": "sm"})
+        post_blocks.append(
+            {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "xs",
+                "margin": "sm" if idx > 0 else "none",
+                "contents": [
+                    {
+                        "type": "text",
+                        "text": f"📌 {p['date']}",
+                        "size": "xxs",
+                        "color": "#B91C1C",
+                        "weight": "bold",
+                    },
+                    {
+                        "type": "text",
+                        "text": p["snippet"],
+                        "size": "xs",
+                        "color": "#3C4043",
+                        "wrap": True,
+                    },
+                    {
+                        "type": "button",
+                        "style": "secondary",
+                        "height": "sm",
+                        "margin": "xs",
+                        "action": {
+                            "type": "uri",
+                            "label": f"👉 查看 FB 貼文 #{idx + 1}",
+                            "uri": p["link"],
+                        },
+                    },
+                ],
+            }
+        )
+
+    return {
+        "type": "bubble",
+        "size": "kilo",
+        "header": {
+            "type": "box",
+            "layout": "horizontal",
+            "backgroundColor": "#991B1B",
+            "paddingAll": "12px",
+            "alignItems": "center",
+            "contents": [
+                {
+                    "type": "text",
+                    "text": "🔥 飛趣 FB｜台中清艙新貼文",
+                    "color": "#FFFFFF",
+                    "weight": "bold",
+                    "size": "sm",
+                    "flex": 1,
+                    "adjustMode": "shrink-to-fit",
+                }
+            ],
+        },
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "xs",
+            "paddingAll": "14px",
+            "contents": post_blocks,
+        },
+        "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "paddingTop": "0px",
+            "contents": [
+                {
+                    "type": "text",
+                    "text": "⚠️ 清艙名額極少，請私訊確認成團與開票日期",
+                    "size": "xxs",
+                    "color": "#9AA0A6",
+                    "align": "center",
+                    "wrap": True,
+                }
+            ],
+        },
+    }
+
+
 def send_line_carousel(bubbles):
     url = "https://api.line.me/v2/bot/message/push"
     headers = {
@@ -632,7 +774,7 @@ def send_line_carousel(bubbles):
         "messages": [
             {
                 "type": "flex",
-                "altText": "台中機票雷達：最新雙區間行情 ＋ 旅行社清艙傳送門！",
+                "altText": "台中機票雷達：最新雙區間行情 ＋ 旅行社清艙情報！",
                 "contents": {"type": "carousel", "contents": bubbles[:12]},
             }
         ],
@@ -665,11 +807,13 @@ def main():
     history = load_history()
     sent_records = history["sent"]
     stats = history["stats"]
+    fb_seen = history["fb_seen"]
 
     matched_items = []
     pending_sent_updates = {}
     today_str = datetime.now(TW_TZ).strftime("%Y-%m-%d")
 
+    # 1. 查詢 8 條航線雙區間機票（4 次 SerpApi）
     try:
         dual_results = fetch_dual_month_explore()
     except Exception as e:
@@ -690,7 +834,6 @@ def main():
         secondary = candidates[1] if len(candidates) > 1 else None
         price = primary["price"]
 
-        # 檢查並更新永久歷史最低價統計
         prev_stat = stats.get(code)
         prev_min = prev_stat["min_price"] if prev_stat else None
         is_record_low = prev_min is not None and price < prev_min
@@ -734,9 +877,19 @@ def main():
             else:
                 print(f"  ↳ 48 小時冷卻中，略過重複推播 ({flight_key})")
 
+    # 2. 查詢飛趣旅遊 FB 台中出發清艙新貼文（1 次 SerpApi，失敗不影響主流程）
+    fb_new_posts = []
+    if ENABLE_FB_CLEARANCE:
+        try:
+            fb_new_posts = fetch_fb_clearance_posts(fb_seen)
+            print(f"[飛趣 FB 清艙] 偵測到 {len(fb_new_posts)} 篇新貼文")
+        except Exception as e:
+            print(f"[飛趣 FB 清艙] 查詢略過（不影響機票推播）：{e}")
+
     quota_left = get_serpapi_remaining_quota()
 
-    if matched_items:
+    # 3. 組裝並推播輪播卡片
+    if matched_items or fb_new_posts:
         matched_items.sort(key=lambda x: x["score"], reverse=True)
         updated_at = datetime.now(TW_TZ).strftime("%m/%d %H:%M")
 
@@ -752,14 +905,21 @@ def main():
             )
             for item in matched_items
         ]
-        # 最後補上第 9 張固定卡片：旅行社清艙傳送門
-        bubbles.append(build_clearance_portal_bubble())
+
+        if fb_new_posts:
+            bubbles.append(build_fb_clearance_bubble(fb_new_posts))
+            now_iso = datetime.now(timezone.utc).isoformat()
+            for p in fb_new_posts:
+                fb_seen[p["link"]] = now_iso
+
+        if matched_items:
+            bubbles.append(build_clearance_portal_bubble())
 
         send_line_carousel(bubbles)
         sent_records.update(pending_sent_updates)
-        print(f"已依划算度排序推播 {len(bubbles)} 張卡片（含旅行社清艙傳送門，剩餘額度：{quota_left}）")
+        print(f"已推播 {len(bubbles)} 張卡片（剩餘額度：{quota_left}）")
     else:
-        print("今日無新的達標特價機票，不發送推播。")
+        print("今日無新的達標特價機票或清艙貼文，不發送推播。")
 
     if isinstance(quota_left, int) and quota_left <= LOW_QUOTA_THRESHOLD:
         send_line_text(f"⚠️ 台中機票雷達提醒：SerpApi 本月剩餘查詢額度僅剩 {quota_left} 次。")
