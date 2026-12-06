@@ -20,7 +20,7 @@ TARGET_MONTH = 0                # 0 = 未來 6 個月最佳票價；1~12 = 指�
 TRAVEL_DURATION = 2             # 1 = 週末, 2 = 1週 (約 5~7 天), 3 = 2週
 
 MIN_DAYS_AHEAD = 14             # 前置天數門檻（過濾 14 天內即期清艙票）
-EXCLUDE_LAST_MINUTE = True      # True = 直接排除即期票；False = 保留並標註 ⚡即期清艙
+EXCLUDE_LAST_MINUTE = False      # True = 直接排除即期票；False = 保留並標註 ⚡即期清艙
 
 # "alert" = 僅推播達目標價且未冷卻；"overview" = 每次推播全部撈到的追蹤航線
 PUSH_MODE = os.environ.get("PUSH_MODE", "alert").strip().lower()
@@ -158,65 +158,74 @@ def should_notify(history, flight_key, current_price):
     return False
 
 
-# ==========================================
-# 4. SerpApi 一次掃描所有台中直飛航點（僅扣 1 次額度）
-# ==========================================
 def fetch_all_rmq_explore():
     url = "https://serpapi.com/search.json"
-    params = {
-        "engine": "google_travel_explore",
-        "departure_id": "RMQ",
-        "month": str(TARGET_MONTH),
-        "travel_duration": str(TRAVEL_DURATION),
-        "stops": "1",  # 1 = 僅限直飛
-        "currency": "TWD",
-        "hl": "zh-tw",
-        "gl": "tw",
-        "type": "1",
-        "api_key": SERPAPI_API_KEY,
-    }
-    resp = requests.get(url, params=params, timeout=30)
-    resp.raise_for_status()
-    data = resp.json()
-
     results = {}
-    explore_url = data.get("search_metadata", {}).get(
-        "google_travel_explore_url", "https://www.google.com/travel/explore"
-    )
 
-    for dest in data.get("destinations") or []:
-        code = dest.get("destination_airport", {}).get("code")
-        price = dest.get("flight_price")
-        if not code or not price or code not in ROUTES:
-            continue
+    # 拆成兩次查詢：1. 鎖定日本 (/m/03_3d) 確保二線航點都出現；2. 一般亞洲撈韓越
+    area_queries = ["/m/03_3d", None]
 
-        dep_date = dest.get("start_date", "")
-        ret_date = dest.get("end_date", "")
-        lead_days = days_until_departure(dep_date)
-        is_last_minute = lead_days < MIN_DAYS_AHEAD
+    for area_id in area_queries:
+        params = {
+            "engine": "google_travel_explore",
+            "departure_id": "RMQ",
+            "month": str(TARGET_MONTH),
+            "travel_duration": str(TRAVEL_DURATION),
+            "stops": "1",  # 1 = 僅限直飛
+            "currency": "TWD",
+            "hl": "zh-tw",
+            "gl": "tw",
+            "type": "1",
+            "api_key": SERPAPI_API_KEY,
+        }
+        if area_id:
+            params["arrival_area_id"] = area_id
 
-        if is_last_minute and EXCLUDE_LAST_MINUTE:
-            print(f"[{ROUTES[code]['name']}] 略過即期清艙票 ({dep_date}，距今 {lead_days} 天)")
-            continue
+        resp = requests.get(url, params=params, timeout=30)
+        resp.raise_for_status()
+        data = resp.json()
 
-        # 組合該航點的 Google Flights 直達連結
-        direct_link = (
-            f"https://www.google.com/travel/flights?q=Flights%20to%20{code}%20from%20RMQ"
-            f"%20on%20{dep_date}%20through%20{ret_date}"
-            if dep_date and ret_date
-            else explore_url
+        explore_url = data.get("search_metadata", {}).get(
+            "google_travel_explore_url", "https://www.google.com/travel/explore"
         )
 
-        results[code] = {
-            "price": int(price),
-            "dep_date": dep_date or "彈性日期",
-            "ret_date": ret_date or "彈性日期",
-            "airline": dest.get("airline", "直飛航空"),
-            "is_last_minute": is_last_minute,
-            "link": direct_link,
-        }
+        for dest in data.get("destinations") or []:
+            code = dest.get("destination_airport", {}).get("code")
+            price = dest.get("flight_price")
+            if not code or not price or code not in ROUTES:
+                continue
+
+            dep_date = dest.get("start_date", "")
+            ret_date = dest.get("end_date", "")
+            lead_days = days_until_departure(dep_date)
+            is_last_minute = lead_days < MIN_DAYS_AHEAD
+
+            if is_last_minute and EXCLUDE_LAST_MINUTE:
+                print(f"[{ROUTES[code]['name']}] 略過即期清艙票 ({dep_date}，距今 {lead_days} 天)")
+                continue
+
+            # 若兩次查詢都抓到同航點，保留價格較低的那一筆
+            if code in results and int(price) >= results[code]["price"]:
+                continue
+
+            direct_link = (
+                f"https://www.google.com/travel/flights?q=Flights%20to%20{code}%20from%20RMQ"
+                f"%20on%20{dep_date}%20through%20{ret_date}"
+                if dep_date and ret_date
+                else explore_url
+            )
+
+            results[code] = {
+                "price": int(price),
+                "dep_date": dep_date or "彈性日期",
+                "ret_date": ret_date or "彈性日期",
+                "airline": dest.get("airline", "直飛航空"),
+                "is_last_minute": is_last_minute,
+                "link": direct_link,
+            }
 
     return results
+
 
 
 # ==========================================
