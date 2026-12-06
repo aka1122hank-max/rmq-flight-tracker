@@ -1,0 +1,47 @@
+name: RMQ Cheap Flight Tracker
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_scan_all:
+        description: '強制掃描全部 5 個日本航點（忽略星期幾限制）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write  # 允許 Workflow 將 sent_history.json 自動 commit 回儲存庫
+
+jobs:
+  track-flights:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run RMQ Flight Tracker
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          FORCE_SCAN_ALL: ${{ inputs.force_scan_all || 'false' }}
+        run: python rmq_tracker.py
+
+      - name: Commit and push sent history
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add sent_history.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update flight sent history"
+            git push
+          else
+            echo "sent_history.json 無變動，略過 commit。"
+          fi
