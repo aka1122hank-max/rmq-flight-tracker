@@ -3,32 +3,29 @@ import os
 from datetime import datetime, timedelta, timezone
 import requests
 
-# 加上 .strip() 防止 Secret 貼上時多出空白或換行
 SERPAPI_API_KEY = os.environ["SERPAPI_API_KEY"].strip()
 LINE_ACCESS_TOKEN = os.environ["LINE_ACCESS_TOKEN"].strip()
 LINE_USER_ID = os.environ["LINE_USER_ID"].strip()
 IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == "true"
 
 # ==========================================
-# 1. 核心策略設定
+# 1. 核心策略設定（方案 B：本月清艙 + 下月規劃）
 # ==========================================
 HISTORY_FILE = "sent_history.json"
 COOLDOWN_HOURS = 48
 PRICE_DROP_OVERRIDE = 500       # 48小時內再降價達 NT$ 500 破例重發
 
-TARGET_MONTH = 0                # 0 = 未來 6 個月最佳票價；1~12 = 指定月份
 TRAVEL_DURATION = 2             # 1 = 週末, 2 = 1週 (約 5~7 天), 3 = 2週
+MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期清艙
+EXCLUDE_LAST_MINUTE = False     # 保留即期清艙票，說走就走
 
-MIN_DAYS_AHEAD = 14             # 前置天數門檻（過濾 14 天內即期清艙票）
-EXCLUDE_LAST_MINUTE = False      # True = 直接排除即期票；False = 保留並標註 ⚡即期清艙
-
-# "alert" = 僅推播達目標價且未冷卻；"overview" = 每次推播全部撈到的追蹤航線
+# "overview" = 每日推播 8 條航線行情總覽輪播（扣 1 則 LINE 額度）
+# "alert"    = 僅推播跌破目標價且未冷卻的航線
 PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
 
 TW_TZ = timezone(timedelta(hours=8))
 WEEKDAYS_ZH = ["一", "二", "三", "四", "五", "六", "日"]
 
-# 以機場代碼為 Key，方便一次比對全部航線
 ROUTES = {
     "OKA": {"dest": "OKA", "name": "沖繩", "target": 6500, "market": 7500},
     "NGO": {"dest": "NGO", "name": "名古屋", "target": 7500, "market": 8500},
@@ -69,6 +66,15 @@ def format_date_range(dep_str, ret_str):
         return f"{dep_str} ~ {ret_str}"
 
 
+def format_short_date(dep_str, ret_str):
+    try:
+        d1 = datetime.strptime(dep_str, "%Y-%m-%d")
+        d2 = datetime.strptime(ret_str, "%Y-%m-%d")
+        return f"{d1.strftime('%m/%d')}~{d2.strftime('%m/%d')}"
+    except Exception:
+        return f"{dep_str}~{ret_str}"
+
+
 def days_until_departure(dep_str):
     try:
         dep = datetime.strptime(dep_str, "%Y-%m-%d").replace(tzinfo=TW_TZ)
@@ -86,7 +92,7 @@ def evaluate_price_status(price, target, market, is_last_minute):
         badge_bg = "#E6F4EA"
         badge_color = "#137333"
         advice = (
-            f"⚡ 即期清艙票！低於行情 {max(pct_diff, 0)}%，適合說走就走。"
+            f"⚡ 即期清艙票！低於行情 {max(pct_diff, 0)}%，適合說走就走！"
             if is_last_minute
             else f"💡 低於近季行情 {max(pct_diff, 0)}%，直飛甜價，建議直接入手！"
         )
@@ -95,7 +101,11 @@ def evaluate_price_status(price, target, market, is_last_minute):
         badge_text = "🟡 合理行情"
         badge_bg = "#FEF7E0"
         badge_color = "#B06000"
-        advice = "💡 落在近季合理區間，若有確定旅遊檔期可考慮下手。"
+        advice = (
+            "⚡ 即期出發落在合理區間，臨時想出國可考慮。"
+            if is_last_minute
+            else "💡 落在近季合理區間，若有確定旅遊檔期可考慮下手。"
+        )
         level = "yellow"
     else:
         badge_text = "🔴 偏高觀望"
@@ -158,95 +168,139 @@ def should_notify(history, flight_key, current_price):
     return False
 
 
-def fetch_all_rmq_explore():
+# ==========================================
+# 4. SerpApi 雙區間查詢（本月 + 下月，共扣 4 次額度）
+# ==========================================
+def fetch_dual_month_explore():
     url = "https://serpapi.com/search.json"
-    results = {}
+    now_tw = datetime.now(TW_TZ)
+    this_month = now_tw.month
+    next_month = (this_month % 12) + 1
 
-    # 拆成兩次查詢：1. 鎖定日本 (/m/03_3d) 確保二線航點都出現；2. 一般亞洲撈韓越
-    area_queries = ["/m/03_3d", None]
+    month_configs = [
+        {"key": "this_month", "month": this_month, "label": f"{this_month}月清艙"},
+        {"key": "next_month", "month": next_month, "label": f"{next_month}月規劃"},
+    ]
+    area_queries = ["/m/03_3d", None]  # 日本專區 + 一般亞洲
 
-    for area_id in area_queries:
-        params = {
-            "engine": "google_travel_explore",
-            "departure_id": "RMQ",
-            "month": str(TARGET_MONTH),
-            "travel_duration": str(TRAVEL_DURATION),
-            "stops": "1",  # 1 = 僅限直飛
-            "currency": "TWD",
-            "hl": "zh-tw",
-            "gl": "tw",
-            "type": "1",
-            "api_key": SERPAPI_API_KEY,
-        }
-        if area_id:
-            params["arrival_area_id"] = area_id
+    # 結構: results[code] = {"this_month": {...}, "next_month": {...}}
+    results = {code: {} for code in ROUTES}
 
-        resp = requests.get(url, params=params, timeout=30)
-        resp.raise_for_status()
-        data = resp.json()
+    for m_cfg in month_configs:
+        for area_id in area_queries:
+            params = {
+                "engine": "google_travel_explore",
+                "departure_id": "RMQ",
+                "month": str(m_cfg["month"]),
+                "travel_duration": str(TRAVEL_DURATION),
+                "stops": "1",
+                "currency": "TWD",
+                "hl": "zh-tw",
+                "gl": "tw",
+                "type": "1",
+                "api_key": SERPAPI_API_KEY,
+            }
+            if area_id:
+                params["arrival_area_id"] = area_id
 
-        explore_url = data.get("search_metadata", {}).get(
-            "google_travel_explore_url", "https://www.google.com/travel/explore"
-        )
+            resp = requests.get(url, params=params, timeout=30)
+            resp.raise_for_status()
+            data = resp.json()
 
-        for dest in data.get("destinations") or []:
-            code = dest.get("destination_airport", {}).get("code")
-            price = dest.get("flight_price")
-            if not code or not price or code not in ROUTES:
-                continue
-
-            dep_date = dest.get("start_date", "")
-            ret_date = dest.get("end_date", "")
-            lead_days = days_until_departure(dep_date)
-            is_last_minute = lead_days < MIN_DAYS_AHEAD
-
-            if is_last_minute and EXCLUDE_LAST_MINUTE:
-                print(f"[{ROUTES[code]['name']}] 略過即期清艙票 ({dep_date}，距今 {lead_days} 天)")
-                continue
-
-            # 若兩次查詢都抓到同航點，保留價格較低的那一筆
-            if code in results and int(price) >= results[code]["price"]:
-                continue
-
-            direct_link = (
-                f"https://www.google.com/travel/flights?q=Flights%20to%20{code}%20from%20RMQ"
-                f"%20on%20{dep_date}%20through%20{ret_date}"
-                if dep_date and ret_date
-                else explore_url
+            explore_url = data.get("search_metadata", {}).get(
+                "google_travel_explore_url", "https://www.google.com/travel/explore"
             )
 
-            results[code] = {
-                "price": int(price),
-                "dep_date": dep_date or "彈性日期",
-                "ret_date": ret_date or "彈性日期",
-                "airline": dest.get("airline", "直飛航空"),
-                "is_last_minute": is_last_minute,
-                "link": direct_link,
-            }
+            for dest in data.get("destinations") or []:
+                code = dest.get("destination_airport", {}).get("code")
+                price = dest.get("flight_price")
+                if not code or not price or code not in ROUTES:
+                    continue
+
+                dep_date = dest.get("start_date", "")
+                ret_date = dest.get("end_date", "")
+                lead_days = days_until_departure(dep_date)
+                is_last_minute = lead_days < MIN_DAYS_AHEAD
+
+                if is_last_minute and EXCLUDE_LAST_MINUTE:
+                    continue
+
+                m_key = m_cfg["key"]
+                existing = results[code].get(m_key)
+                if existing and int(price) >= existing["price"]:
+                    continue
+
+                direct_link = (
+                    f"https://www.google.com/travel/flights?q=Flights%20to%20{code}%20from%20RMQ"
+                    f"%20on%20{dep_date}%20through%20{ret_date}"
+                    if dep_date and ret_date
+                    else explore_url
+                )
+
+                results[code][m_key] = {
+                    "label": m_cfg["label"],
+                    "price": int(price),
+                    "dep_date": dep_date or "彈性日期",
+                    "ret_date": ret_date or "彈性日期",
+                    "airline": dest.get("airline", "直飛航空"),
+                    "is_last_minute": is_last_minute,
+                    "link": direct_link,
+                }
 
     return results
 
 
-
 # ==========================================
-# 5. 標準化 LINE Flex Message 卡片
+# 5. 標準化雙區間 LINE Flex Message 卡片
 # ==========================================
-def build_flight_bubble(route, flight, updated_at, quota_left):
-    price = flight["price"]
+def build_flight_bubble(route, primary, secondary, updated_at, quota_left):
+    price = primary["price"]
     target = route["target"]
     market = route["market"]
-    status = evaluate_price_status(price, target, market, flight["is_last_minute"])
+    status = evaluate_price_status(price, target, market, primary["is_last_minute"])
 
     diff_target = target - price
     target_str = f"低於目標 {diff_target:,}" if diff_target >= 0 else f"高於目標 {abs(diff_target):,}"
     pct_str = f"省 {status['pct_diff']}%" if status["pct_diff"] > 0 else f"高 {abs(status['pct_diff'])}%"
     compare_text = f"行情約 NT$ {market:,}（{pct_str}｜{target_str}）"
 
-    date_line = f"📅 {format_date_range(flight['dep_date'], flight['ret_date'])}"
-    if flight["is_last_minute"]:
-        date_line += " ⚡即期清艙"
+    date_line = f"📅 【{primary['label']}】{format_date_range(primary['dep_date'], primary['ret_date'])}"
+    if primary["is_last_minute"]:
+        date_line += " ⚡即期"
 
-    airline_line = f"✈️ {flight['airline']}｜直飛來回"
+    airline_line = f"✈️ {primary['airline']}｜直飛來回"
+
+    detail_contents = [
+        {
+            "type": "text",
+            "text": date_line,
+            "size": "xs",
+            "color": "#3C4043",
+            "weight": "bold",
+            "wrap": True,
+        },
+        {
+            "type": "text",
+            "text": airline_line,
+            "size": "xs",
+            "color": "#5F6368",
+            "wrap": True,
+        },
+    ]
+
+    # 若另一月份也有票價，補上一行對照
+    if secondary:
+        sec_date = format_short_date(secondary["dep_date"], secondary["ret_date"])
+        detail_contents.append(
+            {
+                "type": "text",
+                "text": f"🗓️ {secondary['label']}：NT$ {secondary['price']:,}（{sec_date}）",
+                "size": "xs",
+                "color": "#1A73E8",
+                "margin": "xs",
+                "wrap": True,
+            }
+        )
 
     return {
         "type": "bubble",
@@ -316,23 +370,7 @@ def build_flight_bubble(route, flight, updated_at, quota_left):
                     "layout": "vertical",
                     "margin": "md",
                     "spacing": "xs",
-                    "contents": [
-                        {
-                            "type": "text",
-                            "text": date_line,
-                            "size": "xs",
-                            "color": "#3C4043",
-                            "weight": "bold",
-                            "wrap": True,
-                        },
-                        {
-                            "type": "text",
-                            "text": airline_line,
-                            "size": "xs",
-                            "color": "#5F6368",
-                            "wrap": True,
-                        },
-                    ],
+                    "contents": detail_contents,
                 },
                 {
                     "type": "box",
@@ -366,8 +404,8 @@ def build_flight_bubble(route, flight, updated_at, quota_left):
                     "height": "sm",
                     "action": {
                         "type": "uri",
-                        "label": "🔍 前往 Google Flights 查看",
-                        "uri": flight["link"],
+                        "label": f"🔍 查看 {primary['label']} 機票",
+                        "uri": primary["link"],
                     },
                 },
                 {
@@ -394,7 +432,7 @@ def send_line_carousel(bubbles):
         "messages": [
             {
                 "type": "flex",
-                "altText": f"台中機票雷達：發現 {len(bubbles)} 條航線最新行情！",
+                "altText": f"台中機票雷達：本月清艙＋下月規劃 {len(bubbles)} 條航線最新行情！",
                 "contents": {"type": "carousel", "contents": bubbles[:12]},
             }
         ],
@@ -412,31 +450,42 @@ def main():
     pending_updates = {}
 
     try:
-        all_deals = fetch_all_rmq_explore()
+        dual_results = fetch_dual_month_explore()
     except Exception as e:
-        print(f"SerpApi 探索查詢失敗：{e}")
+        print(f"SerpApi 雙區間查詢失敗：{e}")
         return
 
     for code, route in ROUTES.items():
-        flight = all_deals.get(code)
-        if not flight:
-            print(f"[{route['name']}] 本次探索清單未出現此直飛航點")
+        month_map = dual_results.get(code, {})
+        candidates = list(month_map.values())
+        if not candidates:
+            print(f"[{route['name']}] 本月與下月皆無直飛票價")
             continue
 
-        price = flight["price"]
-        flight_key = f"{code}_{flight['dep_date']}_{flight['ret_date']}"
+        # 依價格排序：較便宜的當主角 (primary)，另一月份當對照 (secondary)
+        candidates.sort(key=lambda x: x["price"])
+        primary = candidates[0]
+        secondary = candidates[1] if len(candidates) > 1 else None
+
+        sec_log = (
+            f" | {secondary['label']} NT$ {secondary['price']:,}"
+            if secondary
+            else ""
+        )
         print(
-            f"[{route['name']}] {flight['dep_date']}~{flight['ret_date']} "
-            f"| {flight['airline']} | NT$ {price:,} / 目標 {route['target']:,} (行情 {route['market']:,})"
+            f"[{route['name']}] 主推 {primary['label']} {primary['dep_date']}~{primary['ret_date']} "
+            f"NT$ {primary['price']:,} ({primary['airline']}){sec_log}"
         )
 
-        is_deal = price <= route["target"]
+        flight_key = f"{code}_{primary['dep_date']}_{primary['ret_date']}"
+        is_deal = primary["price"] <= route["target"]
+
         if PUSH_MODE == "overview" or is_deal:
-            if PUSH_MODE == "overview" or should_notify(history, flight_key, price):
-                matched_flights.append((route, flight))
+            if PUSH_MODE == "overview" or should_notify(history, flight_key, primary["price"]):
+                matched_flights.append((route, primary, secondary))
                 if is_deal:
                     pending_updates[flight_key] = {
-                        "price": price,
+                        "price": primary["price"],
                         "sent_at": datetime.now(timezone.utc).isoformat(),
                     }
             else:
@@ -447,12 +496,12 @@ def main():
         updated_at = datetime.now(TW_TZ).strftime("%m/%d %H:%M")
 
         bubbles = [
-            build_flight_bubble(route, flight, updated_at, quota_left)
-            for route, flight in matched_flights
+            build_flight_bubble(route, primary, secondary, updated_at, quota_left)
+            for route, primary, secondary in matched_flights
         ]
         send_line_carousel(bubbles)
         history.update(pending_updates)
-        print(f"已推播 {len(bubbles)} 張卡片（剩餘額度：{quota_left}）")
+        print(f"已推播 {len(bubbles)} 張雙區間行情卡片（剩餘額度：{quota_left}）")
     else:
         print("今日無新的達標特價機票，不發送推播。")
 
