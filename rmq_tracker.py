@@ -13,8 +13,8 @@ COOLDOWN_HOURS = 48
 PRICE_DROP_OVERRIDE = 500  # 48小時內若再降價達 NT$ 500 以上，破例重發
 
 # 預設掃描：30 天後出發，玩 5 天 4 夜（可依需求調整）
-DAYS_AHEAD = 30
-TRIP_DAYS = 4
+DAYS_AHEAD = 1
+TRIP_DAYS = 5
 
 ROUTES = [
     # 日本線 (6 條)
@@ -77,7 +77,8 @@ def should_notify(history, flight_key, current_price):
 
 
 def fetch_cheapest_flight(route):
-    base_date = datetime.now(timezone.utc) + timedelta(days=DAYS_AHEAD)
+    tw_tz = timezone(timedelta(hours=8))
+    base_date = datetime.now(tw_tz) + timedelta(days=DAYS_AHEAD)
 
     # 若該航線有指定出發星期幾，自動往後對齊到最近的有飛日
     if "dep_weekday" in route:
