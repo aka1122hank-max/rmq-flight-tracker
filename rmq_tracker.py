@@ -32,7 +32,7 @@ TPE_EXCLUDED_AIRLINES = [
 # "auto"     = 週六推播完整雙輪播大盤，其餘日子只推播跌破目標價或破歷史新低的甜價票
 # "overview" = 每日推播雙輪播總覽（台中專區 + 桃園廉航 Top 12）
 # "alert"    = 僅推播跌破目標價或破歷史新低的航線
-PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
+PUSH_MODE = os.environ.get("PUSH_MODE", "auto").strip().lower()
 OVERVIEW_WEEKDAYS = [5]         # 0=週一 ... 5=週六, 6=週日（auto 模式下週六推大盤）
 
 TW_TZ = timezone(timedelta(hours=8))
@@ -107,6 +107,31 @@ def get_serpapi_remaining_quota():
         return "N/A"
 
 
+def get_line_quota_str():
+    """零成本查詢 LINE 本月已推播則數與上限（例如 12/200）"""
+    headers = {"Authorization": f"Bearer {LINE_ACCESS_TOKEN}"}
+    try:
+        c_resp = requests.get(
+            "https://api.line.me/v2/bot/message/quota/consumption",
+            headers=headers,
+            timeout=10,
+        )
+        c_resp.raise_for_status()
+        used = c_resp.json().get("totalUsage", "?")
+
+        q_resp = requests.get(
+            "https://api.line.me/v2/bot/message/quota",
+            headers=headers,
+            timeout=10,
+        )
+        q_resp.raise_for_status()
+        q_data = q_resp.json()
+        limit = q_data.get("value") if q_data.get("type") == "limited" else "∞"
+        return f"{used}/{limit}"
+    except Exception:
+        return "N/A"
+
+
 def is_excluded_tpe_airline(airline_name):
     if not airline_name:
         return False
@@ -165,7 +190,7 @@ def calc_leave_days(dep_str, ret_str):
 
 
 def format_date_range(dep_str, ret_str):
-    """將 YYYY-MM-DD 轉為 01/01(五) ~ 01/06(三)（6天5夜｜請3天假）"""
+    """將 YYYY-MM-DD 轉為 01/01(五) ~ 01/06(三)（6天5夜）"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
@@ -173,11 +198,7 @@ def format_date_range(dep_str, ret_str):
         days = nights + 1
         w1 = WEEKDAYS_ZH[d1.weekday()]
         w2 = WEEKDAYS_ZH[d2.weekday()]
-        leave = calc_leave_days(dep_str, ret_str)
-        leave_str = ""
-        if leave is not None:
-            leave_str = "｜免請假" if leave == 0 else f"｜請{leave}天假"
-        return f"{d1.strftime('%m/%d')}({w1}) ~ {d2.strftime('%m/%d')}({w2})（{days}天{nights}夜{leave_str}）"
+        return f"{d1.strftime('%m/%d')}({w1}) ~ {d2.strftime('%m/%d')}({w2})（{days}天{nights}夜）"
     except Exception:
         return f"{dep_str} ~ {ret_str}"
 
@@ -279,7 +300,7 @@ def evaluate_price_status(price, target, market, is_last_minute, is_record_low, 
 
 
 # ==========================================
-# 3. 歷史紀錄（48 小時冷卻 + 永久最低價）
+# 3. 歷史紀錄（48 小時冷卻 + 永久最低價 + last_run 防停用）
 # ==========================================
 def load_history():
     default_data = {"sent": {}, "stats": {}}
@@ -313,7 +334,6 @@ def save_history(history):
         "sent": cleaned_sent,
         "stats": history.get("stats", {}),
     }
-
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
@@ -414,7 +434,6 @@ def fetch_dual_month_explore():
                     if existing and int(price) >= existing["price"]:
                         continue
 
-                    # 加上 %20nonstop 直接鎖定直飛航班
                     direct_link = (
                         f"https://www.google.com/travel/flights?q=Flights%20to%20{dest_code}%20from%20{origin}"
                         f"%20on%20{dep_date}%20through%20{ret_date}%20nonstop"
@@ -429,6 +448,7 @@ def fetch_dual_month_explore():
                         "ret_date": ret_date or "彈性日期",
                         "airline": airline,
                         "duration": format_duration(dest.get("flight_duration")),
+                        "leave_days": calc_leave_days(dep_date, ret_date),
                         "is_last_minute": is_last_minute,
                         "is_long_trip": is_long_trip,
                         "holiday": detect_holiday(dep_date, ret_date),
@@ -439,9 +459,34 @@ def fetch_dual_month_explore():
 
 
 # ==========================================
-# 5. LINE 推播卡片
+# 5. LINE 推播卡片（膠囊標籤列 + 左右並排按鈕 + 雙額度）
 # ==========================================
-def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, updated_at, quota_left):
+def make_pill(text, bg_color, text_color):
+    return {
+        "type": "box",
+        "layout": "vertical",
+        "backgroundColor": bg_color,
+        "cornerRadius": "10px",
+        "paddingStart": "7px",
+        "paddingEnd": "7px",
+        "paddingTop": "2px",
+        "paddingBottom": "2px",
+        "flex": 0,
+        "contents": [
+            {
+                "type": "text",
+                "text": text,
+                "color": text_color,
+                "size": "xxs",
+                "weight": "bold",
+            }
+        ],
+    }
+
+
+def build_flight_bubble(
+    route, primary, secondary, is_record_low, prev_min, updated_at, quota_left, line_quota_str
+):
     price = primary["price"]
     target = route["target"]
     market = route["market"]
@@ -456,16 +501,24 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
     pct_str = f"省 {status['pct_diff']}%" if status["pct_diff"] > 0 else f"高 {abs(status['pct_diff'])}%"
     compare_text = f"行情約 NT$ {market:,}（{pct_str}｜{target_str}）"
 
-    tags = []
-    if primary["is_last_minute"]:
-        tags.append("⚡即期")
-    if primary.get("is_long_trip"):
-        tags.append("⚠️偏長")
+    # 獨立彩色小膠囊標籤列（避免日期文字過長折行）
+    pills = []
+    leave = primary.get("leave_days")
+    if leave is not None:
+        if leave == 0:
+            pills.append(make_pill("🏖️免請假", "#E6F4EA", "#137333"))
+        elif leave <= 3:
+            pills.append(make_pill(f"🏖️請{leave}天假", "#E6F4EA", "#137333"))
+        else:
+            pills.append(make_pill(f"📅請{leave}天假", "#F1F3F4", "#3C4043"))
     if holiday_name:
-        tags.append(f"🎉含{holiday_name}")
-    tag_suffix = f" {' '.join(tags)}" if tags else ""
+        pills.append(make_pill(f"🎉{holiday_name}", "#FCE8E6", "#C5221F"))
+    if primary["is_last_minute"]:
+        pills.append(make_pill("⚡即期", "#FEF7E0", "#B06000"))
+    if primary.get("is_long_trip"):
+        pills.append(make_pill("⚠️偏長", "#F1F3F4", "#5F6368"))
 
-    date_line = f"📅 【{primary['label']}】{format_date_range(primary['dep_date'], primary['ret_date'])}{tag_suffix}"
+    date_line = f"📅 【{primary['label']}】{format_date_range(primary['dep_date'], primary['ret_date'])}"
     dur_suffix = f"（約 {primary['duration']}）" if primary.get("duration") else ""
     airline_line = f"✈️ {primary['airline']}｜直飛{dur_suffix}"
 
@@ -508,14 +561,29 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
             "weight": "bold",
             "wrap": True,
         },
+    ]
+
+    if pills:
+        detail_contents.append(
+            {
+                "type": "box",
+                "layout": "horizontal",
+                "spacing": "xs",
+                "margin": "xs",
+                "contents": pills[:3],
+            }
+        )
+
+    detail_contents.append(
         {
             "type": "text",
             "text": airline_line,
             "size": "xs",
             "color": "#5F6368",
+            "margin": "xs",
             "wrap": True,
-        },
-    ]
+        }
+    )
 
     if secondary:
         sec_date = format_short_date(secondary["dep_date"], secondary["ret_date"])
@@ -617,29 +685,38 @@ def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, upda
             "paddingTop": "0px",
             "contents": [
                 {
-                    "type": "button",
-                    "style": "primary",
-                    "color": "#1A73E8",
-                    "height": "sm",
-                    "action": {
-                        "type": "uri",
-                        "label": f"🔍 查看 {primary['label']} 直飛時刻",
-                        "uri": primary["link"],
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "uri",
-                        "label": "🏨 查同日期飯店",
-                        "uri": hotel_url,
-                    },
+                    "type": "box",
+                    "layout": "horizontal",
+                    "spacing": "sm",
+                    "contents": [
+                        {
+                            "type": "button",
+                            "style": "primary",
+                            "color": "#1A73E8",
+                            "height": "sm",
+                            "flex": 1,
+                            "action": {
+                                "type": "uri",
+                                "label": "🔍 直飛時刻",
+                                "uri": primary["link"],
+                            },
+                        },
+                        {
+                            "type": "button",
+                            "style": "secondary",
+                            "height": "sm",
+                            "flex": 1,
+                            "action": {
+                                "type": "uri",
+                                "label": "🏨 同日飯店",
+                                "uri": hotel_url,
+                            },
+                        },
+                    ],
                 },
                 {
                     "type": "text",
-                    "text": f"更新 {updated_at} ｜ 本月剩餘查詢 {quota_left} 次",
+                    "text": f"{updated_at} ｜ Serp 剩 {quota_left} ｜ LINE {line_quota_str}",
                     "size": "xxs",
                     "color": "#9AA0A6",
                     "align": "center",
@@ -777,6 +854,7 @@ def main():
                 print(f"  ↳ 48 小時冷卻中，略過重複推播 ({flight_key})")
 
     quota_left = get_serpapi_remaining_quota()
+    line_quota_str = get_line_quota_str()
 
     if matched_items:
         updated_at = now_tw.strftime("%m/%d %H:%M")
@@ -804,6 +882,7 @@ def main():
                     item["prev_min"],
                     updated_at,
                     quota_left,
+                    line_quota_str,
                 )
                 for item in rmq_items[:12]
             ]
@@ -824,6 +903,7 @@ def main():
                     item["prev_min"],
                     updated_at,
                     quota_left,
+                    line_quota_str,
                 )
                 for item in tpe_items[:12]
             ]
@@ -837,7 +917,8 @@ def main():
         send_line_carousels(carousels)
         sent_records.update(pending_sent_updates)
         print(
-            f"已推播雙輪播：台中區 {len(rmq_items[:12])} 張 ＋ 桃園廉航區 {len(tpe_items[:12])} 張（剩餘額度：{quota_left}）"
+            f"已推播雙輪播：台中區 {len(rmq_items[:12])} 張 ＋ 桃園廉航區 {len(tpe_items[:12])} 張"
+            f"（Serp 剩 {quota_left} ｜ LINE {line_quota_str}）"
         )
     else:
         print("今日無新的達標特價機票，不發送推播。")
