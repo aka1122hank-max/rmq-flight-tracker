@@ -1,11 +1,12 @@
 import json
 import os
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 import requests
 
 SERPAPI_API_KEY = os.environ["SERPAPI_API_KEY"].strip()
 LINE_ACCESS_TOKEN = os.environ["LINE_ACCESS_TOKEN"].strip()
-LINE_USER_ID = os.environ["LINE_USER_ID"].strip()
+LINE_USER_ID = os.environ["LINE_USER_ID"].strip()  # 支援個人 ID (U開頭) 或群組 ID (C開頭)
 IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == "true"
 
 # ==========================================
@@ -14,17 +15,30 @@ IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == 
 HISTORY_FILE = "sent_history.json"
 COOLDOWN_HOURS = 48
 PRICE_DROP_OVERRIDE = 500       # 48小時內再降價達 NT$ 500 破例重發
+LOW_QUOTA_THRESHOLD = 10        # SerpApi 剩餘額度低於此值時發送提醒
 
 TRAVEL_DURATION = 2             # 1 = 週末, 2 = 1週 (約 5~7 天), 3 = 2週
 MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期清艙
 EXCLUDE_LAST_MINUTE = False     # 保留即期清艙票，說走就走
 
-# "overview" = 每日推播 8 條航線行情總覽輪播（扣 1 則 LINE 額度）
-# "alert"    = 僅推播跌破目標價且未冷卻的航線
+# "overview" = 每日推播 8 條航線行情總覽輪播
+# "alert"    = 僅推播跌破目標價或破歷史新低且未冷卻的航線
 PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
 
 TW_TZ = timezone(timedelta(hours=8))
 WEEKDAYS_ZH = ["一", "二", "三", "四", "五", "六", "日"]
+
+# 2027 台灣主要國定連假區間（可視需求自行增修）
+TW_HOLIDAYS = [
+    ("2027-01-01", "2027-01-03", "元旦連假"),
+    ("2027-02-05", "2027-02-11", "春節"),
+    ("2027-02-27", "2027-03-01", "228連假"),
+    ("2027-04-03", "2027-04-06", "清明連假"),
+    ("2027-05-01", "2027-05-03", "勞動連假"),
+    ("2027-06-09", "2027-06-09", "端午節"),
+    ("2027-09-15", "2027-09-15", "中秋節"),
+    ("2027-10-09", "2027-10-11", "國慶連假"),
+]
 
 ROUTES = {
     "OKA": {"dest": "OKA", "name": "沖繩", "target": 6500, "market": 7500},
@@ -55,13 +69,15 @@ def get_serpapi_remaining_quota():
 
 
 def format_date_range(dep_str, ret_str):
+    """將 YYYY-MM-DD 轉為 01/01(五) ~ 01/06(三)（6天5夜）"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
-        days = (d2 - d1).days
+        nights = (d2 - d1).days
+        days = nights + 1
         w1 = WEEKDAYS_ZH[d1.weekday()]
         w2 = WEEKDAYS_ZH[d2.weekday()]
-        return f"{d1.strftime('%m/%d')}({w1}) ~ {d2.strftime('%m/%d')}({w2})（{days}天）"
+        return f"{d1.strftime('%m/%d')}({w1}) ~ {d2.strftime('%m/%d')}({w2})（{days}天{nights}夜）"
     except Exception:
         return f"{dep_str} ~ {ret_str}"
 
@@ -84,35 +100,69 @@ def days_until_departure(dep_str):
         return 999
 
 
-def evaluate_price_status(price, target, market, is_last_minute):
+def detect_holiday(dep_str, ret_str):
+    """檢查去回區間是否涵蓋台灣國定連假"""
+    try:
+        d1 = datetime.strptime(dep_str, "%Y-%m-%d")
+        d2 = datetime.strptime(ret_str, "%Y-%m-%d")
+        for h_start, h_end, h_name in TW_HOLIDAYS:
+            hs = datetime.strptime(h_start, "%Y-%m-%d")
+            he = datetime.strptime(h_end, "%Y-%m-%d")
+            if d1 <= he and d2 >= hs:
+                return h_name
+    except Exception:
+        pass
+    return None
+
+
+def build_hotel_search_url(city_name, dep_str, ret_str):
+    """零額度組合 Google Hotels 同日期查房連結（已 URL 編碼）"""
+    # 簡化機場名以利飯店搜尋（例如「東京成田」->「東京」、「首爾仁川」->「首爾」）
+    clean_city = city_name.replace("成田", "").replace("仁川", "")
+    if dep_str and ret_str and dep_str != "彈性日期" and ret_str != "彈性日期":
+        q = quote(f"{clean_city} 飯店 {dep_str} to {ret_str}")
+    else:
+        q = quote(f"{clean_city} 飯店")
+    return f"https://www.google.com/travel/hotels?q={q}"
+
+
+def evaluate_price_status(price, target, market, is_last_minute, is_record_low, holiday_name):
     pct_diff = round((market - price) / market * 100)
 
     if price <= target or price <= market * 0.9:
         badge_text = "🟢 偏低甜價"
         badge_bg = "#E6F4EA"
         badge_color = "#137333"
-        advice = (
-            f"⚡ 即期清艙票！低於行情 {max(pct_diff, 0)}%，適合說走就走！"
-            if is_last_minute
-            else f"💡 低於近季行情 {max(pct_diff, 0)}%，直飛甜價，建議直接入手！"
-        )
         level = "green"
     elif price <= market * 1.1:
         badge_text = "🟡 合理行情"
         badge_bg = "#FEF7E0"
         badge_color = "#B06000"
-        advice = (
-            "⚡ 即期出發落在合理區間，臨時想出國可考慮。"
-            if is_last_minute
-            else "💡 落在近季合理區間，若有確定旅遊檔期可考慮下手。"
-        )
         level = "yellow"
     else:
         badge_text = "🔴 偏高觀望"
         badge_bg = "#FCE8E6"
         badge_color = "#C5221F"
-        advice = f"💡 高於近季行情 {abs(pct_diff)}%，目前偏貴建議繼續觀望。"
         level = "red"
+
+    if is_record_low:
+        advice = f"🔥 創下系統監控以來新低價！低於行情 {max(pct_diff, 0)}%，非常值得優先鎖定！"
+    elif level == "green":
+        if holiday_name:
+            advice = f"🎉 涵蓋{holiday_name}且低於行情 {max(pct_diff, 0)}%，連假甜價建議直接入手！"
+        elif is_last_minute:
+            advice = f"⚡ 即期清艙票！低於行情 {max(pct_diff, 0)}%，適合說走就走！"
+        else:
+            advice = f"💡 低於近季行情 {max(pct_diff, 0)}%，直飛甜價，建議直接入手！"
+    elif level == "yellow":
+        if holiday_name:
+            advice = f"🎉 涵蓋{holiday_name}且落在合理行情，連假檔期可考慮提早卡位。"
+        elif is_last_minute:
+            advice = "⚡ 即期出發落在合理區間，臨時想出國可考慮。"
+        else:
+            advice = "💡 落在近季合理區間，若有確定旅遊檔期可考慮下手。"
+    else:
+        advice = f"💡 高於近季行情 {abs(pct_diff)}%，目前偏貴建議繼續觀望。"
 
     return {
         "level": level,
@@ -125,37 +175,51 @@ def evaluate_price_status(price, target, market, is_last_minute):
 
 
 # ==========================================
-# 3. 歷史紀錄與 48 小時冷卻機制
+# 3. 歷史紀錄（48 小時冷卻 + 永久最低價統計）
 # ==========================================
 def load_history():
+    default_data = {"sent": {}, "stats": {}}
     if not os.path.exists(HISTORY_FILE):
-        return {}
+        return default_data
     try:
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
+        # 向下相容舊版扁平結構
+        if "sent" not in data and "stats" not in data:
+            return {"sent": data, "stats": {}}
+        data.setdefault("sent", {})
+        data.setdefault("stats", {})
+        return data
     except (json.JSONDecodeError, OSError):
-        return {}
+        return default_data
 
 
 def save_history(history):
     now = datetime.now(timezone.utc)
-    cleaned = {}
-    for key, record in history.items():
-        sent_at = datetime.fromisoformat(record["sent_at"])
-        if (now - sent_at).total_seconds() < COOLDOWN_HOURS * 3600:
-            cleaned[key] = record
+    cleaned_sent = {}
+    for key, record in history.get("sent", {}).items():
+        try:
+            sent_at = datetime.fromisoformat(record["sent_at"])
+            if (now - sent_at).total_seconds() < COOLDOWN_HOURS * 3600:
+                cleaned_sent[key] = record
+        except Exception:
+            continue
 
+    payload = {
+        "sent": cleaned_sent,
+        "stats": history.get("stats", {}),  # stats 永久保存不清除
+    }
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-        json.dump(cleaned, f, ensure_ascii=False, indent=2)
+        json.dump(payload, f, ensure_ascii=False, indent=2)
 
 
-def should_notify(history, flight_key, current_price):
+def should_notify(sent_records, flight_key, current_price):
     if IGNORE_COOLDOWN:
         return True
-    if flight_key not in history:
+    if flight_key not in sent_records:
         return True
 
-    record = history[flight_key]
+    record = sent_records[flight_key]
     sent_at = datetime.fromisoformat(record["sent_at"])
     hours_passed = (datetime.now(timezone.utc) - sent_at).total_seconds() / 3600
 
@@ -183,7 +247,6 @@ def fetch_dual_month_explore():
     ]
     area_queries = ["/m/03_3d", None]  # 日本專區 + 一般亞洲
 
-    # 結構: results[code] = {"this_month": {...}, "next_month": {...}}
     results = {code: {} for code in ROUTES}
 
     for m_cfg in month_configs:
@@ -244,6 +307,7 @@ def fetch_dual_month_explore():
                     "ret_date": ret_date or "彈性日期",
                     "airline": dest.get("airline", "直飛航空"),
                     "is_last_minute": is_last_minute,
+                    "holiday": detect_holiday(dep_date, ret_date),
                     "link": direct_link,
                 }
 
@@ -251,24 +315,61 @@ def fetch_dual_month_explore():
 
 
 # ==========================================
-# 5. 標準化雙區間 LINE Flex Message 卡片
+# 5. LINE 推播（標準化雙區間輪播卡 + 飯店直達 + 異常提醒）
 # ==========================================
-def build_flight_bubble(route, primary, secondary, updated_at, quota_left):
+def build_flight_bubble(route, primary, secondary, is_record_low, prev_min, updated_at, quota_left):
     price = primary["price"]
     target = route["target"]
     market = route["market"]
-    status = evaluate_price_status(price, target, market, primary["is_last_minute"])
+    holiday_name = primary.get("holiday")
+    status = evaluate_price_status(
+        price, target, market, primary["is_last_minute"], is_record_low, holiday_name
+    )
 
     diff_target = target - price
     target_str = f"低於目標 {diff_target:,}" if diff_target >= 0 else f"高於目標 {abs(diff_target):,}"
     pct_str = f"省 {status['pct_diff']}%" if status["pct_diff"] > 0 else f"高 {abs(status['pct_diff'])}%"
     compare_text = f"行情約 NT$ {market:,}（{pct_str}｜{target_str}）"
 
-    date_line = f"📅 【{primary['label']}】{format_date_range(primary['dep_date'], primary['ret_date'])}"
+    tags = []
     if primary["is_last_minute"]:
-        date_line += " ⚡即期"
+        tags.append("⚡即期")
+    if holiday_name:
+        tags.append(f"🎉含{holiday_name}")
+    tag_suffix = f" {' '.join(tags)}" if tags else ""
 
+    date_line = f"📅 【{primary['label']}】{format_date_range(primary['dep_date'], primary['ret_date'])}{tag_suffix}"
     airline_line = f"✈️ {primary['airline']}｜直飛來回"
+
+    price_block = [
+        {
+            "type": "text",
+            "text": f"NT$ {price:,}",
+            "weight": "bold",
+            "size": "xxl",
+            "color": "#D93025" if status["level"] == "green" or is_record_low else "#202124",
+            "adjustMode": "shrink-to-fit",
+        },
+        {
+            "type": "text",
+            "text": compare_text,
+            "size": "xs",
+            "color": "#5F6368",
+            "adjustMode": "shrink-to-fit",
+        },
+    ]
+
+    if is_record_low:
+        price_block.insert(
+            0,
+            {
+                "type": "text",
+                "text": f"🔥 破近期新低（原紀錄 NT$ {prev_min:,}）",
+                "size": "xs",
+                "color": "#D93025",
+                "weight": "bold",
+            },
+        )
 
     detail_contents = [
         {
@@ -288,19 +389,21 @@ def build_flight_bubble(route, primary, secondary, updated_at, quota_left):
         },
     ]
 
-    # 若另一月份也有票價，補上一行對照
     if secondary:
         sec_date = format_short_date(secondary["dep_date"], secondary["ret_date"])
+        sec_holiday = f" 🎉{secondary['holiday']}" if secondary.get("holiday") else ""
         detail_contents.append(
             {
                 "type": "text",
-                "text": f"🗓️ {secondary['label']}：NT$ {secondary['price']:,}（{sec_date}）",
+                "text": f"🗓️ {secondary['label']}：NT$ {secondary['price']:,}（{sec_date}{sec_holiday}）",
                 "size": "xs",
                 "color": "#1A73E8",
                 "margin": "xs",
                 "wrap": True,
             }
         )
+
+    hotel_url = build_hotel_search_url(route["name"], primary["dep_date"], primary["ret_date"])
 
     return {
         "type": "bubble",
@@ -349,21 +452,7 @@ def build_flight_bubble(route, primary, secondary, updated_at, quota_left):
             "spacing": "sm",
             "paddingAll": "14px",
             "contents": [
-                {
-                    "type": "text",
-                    "text": f"NT$ {price:,}",
-                    "weight": "bold",
-                    "size": "xxl",
-                    "color": "#D93025" if status["level"] == "green" else "#202124",
-                    "adjustMode": "shrink-to-fit",
-                },
-                {
-                    "type": "text",
-                    "text": compare_text,
-                    "size": "xs",
-                    "color": "#5F6368",
-                    "adjustMode": "shrink-to-fit",
-                },
+                *price_block,
                 {"type": "separator", "margin": "md"},
                 {
                     "type": "box",
@@ -409,6 +498,16 @@ def build_flight_bubble(route, primary, secondary, updated_at, quota_left):
                     },
                 },
                 {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "action": {
+                        "type": "uri",
+                        "label": "🏨 查同日期飯店",
+                        "uri": hotel_url,
+                    },
+                },
+                {
                     "type": "text",
                     "text": f"更新 {updated_at} ｜ 本月剩餘查詢 {quota_left} 次",
                     "size": "xxs",
@@ -441,18 +540,41 @@ def send_line_carousel(bubbles):
     resp.raise_for_status()
 
 
+def send_line_text(message):
+    """系統異常或低額度防呆提醒"""
+    try:
+        url = "https://api.line.me/v2/bot/message/push"
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {LINE_ACCESS_TOKEN}",
+        }
+        payload = {
+            "to": LINE_USER_ID,
+            "messages": [{"type": "text", "text": message}],
+        }
+        requests.post(url, headers=headers, json=payload, timeout=10)
+    except Exception as e:
+        print(f"發送系統提醒失敗：{e}")
+
+
 # ==========================================
 # 6. 主流程
 # ==========================================
 def main():
     history = load_history()
-    matched_flights = []
-    pending_updates = {}
+    sent_records = history["sent"]
+    stats = history["stats"]
+
+    matched_items = []
+    pending_sent_updates = {}
+    today_str = datetime.now(TW_TZ).strftime("%Y-%m-%d")
 
     try:
         dual_results = fetch_dual_month_explore()
     except Exception as e:
-        print(f"SerpApi 雙區間查詢失敗：{e}")
+        err_msg = f"⚠️ 台中機票雷達查詢異常：{e}\n請檢查 GitHub Actions Log 或 SerpApi 額度狀態。"
+        print(err_msg)
+        send_line_text(err_msg)
         return
 
     for code, route in ROUTES.items():
@@ -462,48 +584,81 @@ def main():
             print(f"[{route['name']}] 本月與下月皆無直飛票價")
             continue
 
-        # 依價格排序：較便宜的當主角 (primary)，另一月份當對照 (secondary)
         candidates.sort(key=lambda x: x["price"])
         primary = candidates[0]
         secondary = candidates[1] if len(candidates) > 1 else None
+        price = primary["price"]
 
-        sec_log = (
-            f" | {secondary['label']} NT$ {secondary['price']:,}"
-            if secondary
-            else ""
-        )
+        # 檢查並更新永久歷史最低價統計
+        prev_stat = stats.get(code)
+        prev_min = prev_stat["min_price"] if prev_stat else None
+        is_record_low = prev_min is not None and price < prev_min
+
+        if prev_min is None or price < prev_min:
+            stats[code] = {
+                "min_price": price,
+                "dep_date": primary["dep_date"],
+                "ret_date": primary["ret_date"],
+                "recorded_at": today_str,
+            }
+
+        sec_log = f" | {secondary['label']} NT$ {secondary['price']:,}" if secondary else ""
+        low_tag = " [🔥破新低]" if is_record_low else ""
         print(
             f"[{route['name']}] 主推 {primary['label']} {primary['dep_date']}~{primary['ret_date']} "
-            f"NT$ {primary['price']:,} ({primary['airline']}){sec_log}"
+            f"NT$ {price:,} ({primary['airline']}){low_tag}{sec_log}"
         )
 
         flight_key = f"{code}_{primary['dep_date']}_{primary['ret_date']}"
-        is_deal = primary["price"] <= route["target"]
+        is_deal = price <= route["target"]
 
-        if PUSH_MODE == "overview" or is_deal:
-            if PUSH_MODE == "overview" or should_notify(history, flight_key, primary["price"]):
-                matched_flights.append((route, primary, secondary))
-                if is_deal:
-                    pending_updates[flight_key] = {
-                        "price": primary["price"],
+        if PUSH_MODE == "overview" or is_deal or is_record_low:
+            if PUSH_MODE == "overview" or should_notify(sent_records, flight_key, price):
+                deal_score = (route["market"] - price) / route["market"]
+                matched_items.append(
+                    {
+                        "score": deal_score,
+                        "route": route,
+                        "primary": primary,
+                        "secondary": secondary,
+                        "is_record_low": is_record_low,
+                        "prev_min": prev_min,
+                    }
+                )
+                if is_deal or is_record_low:
+                    pending_sent_updates[flight_key] = {
+                        "price": price,
                         "sent_at": datetime.now(timezone.utc).isoformat(),
                     }
             else:
                 print(f"  ↳ 48 小時冷卻中，略過重複推播 ({flight_key})")
 
-    if matched_flights:
-        quota_left = get_serpapi_remaining_quota()
+    quota_left = get_serpapi_remaining_quota()
+
+    if matched_items:
+        matched_items.sort(key=lambda x: x["score"], reverse=True)
         updated_at = datetime.now(TW_TZ).strftime("%m/%d %H:%M")
 
         bubbles = [
-            build_flight_bubble(route, primary, secondary, updated_at, quota_left)
-            for route, primary, secondary in matched_flights
+            build_flight_bubble(
+                item["route"],
+                item["primary"],
+                item["secondary"],
+                item["is_record_low"],
+                item["prev_min"],
+                updated_at,
+                quota_left,
+            )
+            for item in matched_items
         ]
         send_line_carousel(bubbles)
-        history.update(pending_updates)
-        print(f"已推播 {len(bubbles)} 張雙區間行情卡片（剩餘額度：{quota_left}）")
+        sent_records.update(pending_sent_updates)
+        print(f"已依划算度排序推播 {len(bubbles)} 張卡片（剩餘額度：{quota_left}）")
     else:
         print("今日無新的達標特價機票，不發送推播。")
+
+    if isinstance(quota_left, int) and quota_left <= LOW_QUOTA_THRESHOLD:
+        send_line_text(f"⚠️ 台中機票雷達提醒：SerpApi 本月剩餘查詢額度僅剩 {quota_left} 次。")
 
     save_history(history)
 
