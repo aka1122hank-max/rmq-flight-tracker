@@ -147,6 +147,18 @@
       "dep_date": "2026-12-10",
       "ret_date": "2026-12-17",
       "recorded_at": "2026-12-06"
+    },
+    "TPE_CTS": {
+      "min_price": 11200,
+      "dep_date": "2027-01-03",
+      "ret_date": "2027-01-12",
+      "recorded_at": "2026-12-06"
+    },
+    "TPE_FUK": {
+      "min_price": 7580,
+      "dep_date": "2026-12-07",
+      "ret_date": "2026-12-16",
+      "recorded_at": "2026-12-06"
     }
   },
   "fb_seen": {}
