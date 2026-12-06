@@ -17,12 +17,18 @@ DAYS_AHEAD = 30
 TRIP_DAYS = 4
 
 ROUTES = [
+    # 日本線 (6 條)
     {"dest": "OKA", "name": "沖繩", "target": 6500, "direct_only": True},
     {"dest": "NGO", "name": "名古屋", "target": 7500, "direct_only": True},
     {"dest": "TAK", "name": "高松", "target": 9500, "direct_only": True},
     {"dest": "KMJ", "name": "熊本", "target": 10500, "direct_only": True},
     {"dest": "NRT", "name": "東京成田", "target": 11500, "direct_only": True},
+    {"dest": "CTS", "name": "札幌", "target": 13500, "direct_only": True},
+    # 韓國 / 越南線 (2 條，合計 8 條剛好壓在每月 250 次免費額度內)
+    {"dest": "ICN", "name": "首爾仁川", "target": 6500, "direct_only": True},
+    {"dest": "HAN", "name": "河內", "target": 5500, "direct_only": True},  # 若偏好韓國可改為 {"dest": "PUS", "name": "釜山", "target": 7000, "direct_only": True}
 ]
+
 
 
 def load_history():
