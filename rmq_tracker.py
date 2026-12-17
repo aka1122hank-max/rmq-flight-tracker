@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 import requests
@@ -19,7 +20,7 @@ LOW_QUOTA_THRESHOLD = 10        # SerpApi 剩餘額度低於此值時發送提�
 
 TRAVEL_DURATION = 2             # 1 = 週末, 2 = 1週 (約 5~7 天), 3 = 2週
 MAX_PREFERRED_DAYS = 7          # 超過 7 天不刪除，改標註 ⚠️偏長 提醒
-MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期清艙
+MIN_DAYS_AHEAD = 14             # 14 天內出發自動標記 ⚡即期
 EXCLUDE_LAST_MINUTE = False     # 保留即期清艙票，說走就走
 ENABLE_TPE_JAPAN = True         # 啟用桃園日本專區（每日 +2 次額度）
 
@@ -32,19 +33,19 @@ TPE_EXCLUDED_AIRLINES = [
 # "auto"     = 週六推播完整雙輪播大盤，其餘日子只推播跌破目標價或破歷史新低的甜價票
 # "overview" = 每日推播雙輪播總覽（台中專區 + 桃園廉航 Top 12）
 # "alert"    = 僅推播跌破目標價或破歷史新低的航線
-PUSH_MODE = os.environ.get("PUSH_MODE", "overview").strip().lower()
+PUSH_MODE = os.environ.get("PUSH_MODE", "auto").strip().lower()
 OVERVIEW_WEEKDAYS = [5]         # 0=週一 ... 5=週六, 6=週日（auto 模式下週六推大盤）
 
 TW_TZ = timezone(timedelta(hours=8))
 WEEKDAYS_ZH = ["一", "二", "三", "四", "五", "六", "日"]
 
-# 2027 台灣主要國定連假區間（可視需求自行增修）
+# 2027 台灣主要國定連假區間（已修正 2027 勞動節為 4/30~5/2）
 TW_HOLIDAYS = [
     ("2027-01-01", "2027-01-03", "元旦連假"),
     ("2027-02-05", "2027-02-11", "春節"),
     ("2027-02-27", "2027-03-01", "228連假"),
     ("2027-04-03", "2027-04-06", "清明連假"),
-    ("2027-05-01", "2027-05-03", "勞動連假"),
+    ("2027-04-30", "2027-05-02", "勞動連假"),
     ("2027-06-09", "2027-06-09", "端午節"),
     ("2027-09-15", "2027-09-15", "中秋節"),
     ("2027-10-09", "2027-10-11", "國慶連假"),
@@ -99,7 +100,7 @@ def get_serpapi_remaining_quota():
         resp = requests.get(
             "https://serpapi.com/account.json",
             params={"api_key": SERPAPI_API_KEY},
-            timeout=10,
+            timeout=15,
         )
         resp.raise_for_status()
         return resp.json().get("plan_searches_left", "N/A")
@@ -114,7 +115,7 @@ def get_line_quota_str():
         c_resp = requests.get(
             "https://api.line.me/v2/bot/message/quota/consumption",
             headers=headers,
-            timeout=10,
+            timeout=15,
         )
         c_resp.raise_for_status()
         used = c_resp.json().get("totalUsage", "?")
@@ -122,7 +123,7 @@ def get_line_quota_str():
         q_resp = requests.get(
             "https://api.line.me/v2/bot/message/quota",
             headers=headers,
-            timeout=10,
+            timeout=15,
         )
         q_resp.raise_for_status()
         q_data = q_resp.json()
@@ -140,7 +141,6 @@ def is_excluded_tpe_airline(airline_name):
 
 
 def format_duration(minutes):
-    """將飛行分鐘數轉為 2小時30分"""
     try:
         m = int(minutes)
         if m <= 0:
@@ -190,7 +190,6 @@ def calc_leave_days(dep_str, ret_str):
 
 
 def format_date_range(dep_str, ret_str):
-    """將 YYYY-MM-DD 轉為 01/01(五) ~ 01/06(三)（6天5夜）"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
@@ -222,7 +221,6 @@ def days_until_departure(dep_str):
 
 
 def detect_holiday(dep_str, ret_str):
-    """檢查去回區間是否涵蓋台灣國定連假"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
@@ -237,7 +235,6 @@ def detect_holiday(dep_str, ret_str):
 
 
 def build_hotel_search_url(city_name, dep_str, ret_str):
-    """零額度組合 Google Hotels 同日期查房連結（已 URL 編碼）"""
     clean_city = (
         city_name.replace("成田", "")
         .replace("羽田", "")
@@ -358,7 +355,7 @@ def should_notify(sent_records, flight_key, current_price):
 
 
 # ==========================================
-# 4. SerpApi 查詢（台中 4 次 + 桃園日本 2 次，共 6 次）
+# 4. SerpApi 查詢（timeout=60s + 最多重試 3 次）
 # ==========================================
 def fetch_dual_month_explore():
     url = "https://serpapi.com/search.json"
@@ -399,9 +396,18 @@ def fetch_dual_month_explore():
                 if area_id:
                     params["arrival_area_id"] = area_id
 
-                resp = requests.get(url, params=params, timeout=30)
-                resp.raise_for_status()
-                data = resp.json()
+                data = None
+                for attempt in range(3):
+                    try:
+                        resp = requests.get(url, params=params, timeout=60)
+                        resp.raise_for_status()
+                        data = resp.json()
+                        break
+                    except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+                        if attempt == 2:
+                            raise
+                        print(f"  ↳ 查詢逾時，等待 5 秒後進行第 {attempt + 2} 次重試：{e}")
+                        time.sleep(5)
 
                 explore_url = data.get("search_metadata", {}).get(
                     "google_travel_explore_url", "https://www.google.com/travel/explore"
@@ -446,6 +452,7 @@ def fetch_dual_month_explore():
                         "price": int(price),
                         "dep_date": dep_date or "彈性日期",
                         "ret_date": ret_date or "彈性日期",
+                        "trip_days": trip_days,
                         "airline": airline,
                         "duration": format_duration(dest.get("flight_duration")),
                         "leave_days": calc_leave_days(dep_date, ret_date),
@@ -459,7 +466,7 @@ def fetch_dual_month_explore():
 
 
 # ==========================================
-# 5. LINE 推播卡片（膠囊標籤列 + 左右並排按鈕 + 雙額度）
+# 5. LINE 旗艦版推播卡片（每日攤提 + 請X玩Y + 距史低 + 修復按鈕）
 # ==========================================
 def make_pill(text, bg_color, text_color):
     return {
@@ -490,27 +497,42 @@ def build_flight_bubble(
     price = primary["price"]
     target = route["target"]
     market = route["market"]
+    trip_days = primary.get("trip_days", 0)
     holiday_name = primary.get("holiday")
     is_tpe = route["origin"] == "TPE"
     status = evaluate_price_status(
         price, target, market, primary["is_last_minute"], is_record_low, holiday_name
     )
 
+    # 計算每日攤提成本與距離歷史新低價差
+    per_day_str = f"均 NT$ {round(price / trip_days):,}/天" if trip_days > 0 else ""
     diff_target = target - price
     target_str = f"低於目標 {diff_target:,}" if diff_target >= 0 else f"高於目標 {abs(diff_target):,}"
     pct_str = f"省 {status['pct_diff']}%" if status["pct_diff"] > 0 else f"高 {abs(status['pct_diff'])}%"
-    compare_text = f"行情約 NT$ {market:,}（{pct_str}｜{target_str}）"
 
-    # 獨立彩色小膠囊標籤列（避免日期文字過長折行）
+    compare_parts = [f"行情約 {market:,}（{pct_str}）"]
+    if prev_min is not None and not is_record_low:
+        diff_min = price - prev_min
+        if diff_min == 0:
+            compare_parts.append("平史低")
+        else:
+            compare_parts.append(f"距史低 +{diff_min:,}")
+    else:
+        compare_parts.append(target_str)
+    compare_text = " ｜ ".join(compare_parts)
+
+    # 獨立彩色小膠囊標籤列（升級顯示 請X玩Y）
     pills = []
     leave = primary.get("leave_days")
     if leave is not None:
         if leave == 0:
             pills.append(make_pill("🏖️免請假", "#E6F4EA", "#137333"))
         elif leave <= 3:
-            pills.append(make_pill(f"🏖️請{leave}天假", "#E6F4EA", "#137333"))
+            lbl = f"🏖️請{leave}玩{trip_days}" if trip_days > 0 else f"🏖️請{leave}天"
+            pills.append(make_pill(lbl, "#E6F4EA", "#137333"))
         else:
-            pills.append(make_pill(f"📅請{leave}天假", "#F1F3F4", "#3C4043"))
+            lbl = f"📅請{leave}玩{trip_days}" if trip_days > 0 else f"📅請{leave}天"
+            pills.append(make_pill(lbl, "#F1F3F4", "#3C4043"))
     if holiday_name:
         pills.append(make_pill(f"🎉{holiday_name}", "#FCE8E6", "#C5221F"))
     if primary["is_last_minute"]:
@@ -522,14 +544,36 @@ def build_flight_bubble(
     dur_suffix = f"（約 {primary['duration']}）" if primary.get("duration") else ""
     airline_line = f"✈️ {primary['airline']}｜直飛{dur_suffix}"
 
-    price_block = [
+    price_row_contents = [
         {
             "type": "text",
             "text": f"NT$ {price:,}",
             "weight": "bold",
             "size": "xxl",
             "color": "#D93025" if status["level"] == "green" or is_record_low else "#202124",
+            "flex": 0,
             "adjustMode": "shrink-to-fit",
+        }
+    ]
+    if per_day_str:
+        price_row_contents.append(
+            {
+                "type": "text",
+                "text": per_day_str,
+                "size": "xs",
+                "color": "#1A73E8",
+                "weight": "bold",
+                "align": "end",
+                "gravity": "bottom",
+                "margin": "sm",
+            }
+        )
+
+    price_block = [
+        {
+            "type": "box",
+            "layout": "baseline",
+            "contents": price_row_contents,
         },
         {
             "type": "text",
@@ -697,7 +741,7 @@ def build_flight_bubble(
                             "flex": 1,
                             "action": {
                                 "type": "uri",
-                                "label": "🔍 直飛時刻",
+                                "label": "🔍 查時刻",
                                 "uri": primary["link"],
                             },
                         },
@@ -708,7 +752,7 @@ def build_flight_bubble(
                             "flex": 1,
                             "action": {
                                 "type": "uri",
-                                "label": "🏨 同日飯店",
+                                "label": "🏨 查飯店",
                                 "uri": hotel_url,
                             },
                         },
@@ -728,7 +772,6 @@ def build_flight_bubble(
 
 
 def send_line_carousels(carousel_list):
-    """一次推播多排輪播（LINE 單次最多 5 則，只計 1 次推播額度）"""
     url = "https://api.line.me/v2/bot/message/push"
     headers = {
         "Content-Type": "application/json",
@@ -751,7 +794,6 @@ def send_line_carousels(carousel_list):
 
 
 def send_line_text(message):
-    """系統異常或低額度防呆提醒"""
     try:
         url = "https://api.line.me/v2/bot/message/push"
         headers = {
@@ -789,7 +831,7 @@ def main():
     try:
         dual_results = fetch_dual_month_explore()
     except Exception as e:
-        err_msg = f"⚠️ 機票雷達查詢異常：{e}\n請檢查 GitHub Actions Log 或 SerpApi 額度狀態。"
+        err_msg = f"⚠️ 機票雷達查詢異常（已重試 3 次）：{e}\n請檢查 GitHub Actions Log 或 SerpApi 額度狀態。"
         print(err_msg)
         send_line_text(err_msg)
         return
