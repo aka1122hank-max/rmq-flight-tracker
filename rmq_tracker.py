@@ -118,6 +118,12 @@ TW_HOLIDAYS = [
     ("2027-10-09", "2027-10-11", "國慶連假"),
 ]
 
+# 2027（115學年度）會考與畢業典禮鎖定避雷區間（重疊即亮警示，避免誤訂撞期）
+KEY_SCHOOL_CONFLICTS = [
+    ("2027-05-15", "2027-05-16", "卡國中會考(5/15-16)"),
+    ("2027-06-08", "2027-06-11", "卡畢典區間(6/8-11)"),
+]
+
 # 目的地旺季／公休避雷針
 DEST_PEAK_CALENDAR = [
     ((12, 29), (1, 3), "日年末公休", {"jp"}),
@@ -388,21 +394,35 @@ def detect_dest_peak(dep_str, ret_str, region):
     return None
 
 
+def detect_school_conflict(dep_str, ret_str):
+    """檢查航段是否撞到 2027 國中會考（5/15-16）或畢業典禮候選區間（6/8-11）"""
+    try:
+        d1 = datetime.strptime(dep_str, "%Y-%m-%d")
+        d2 = datetime.strptime(ret_str, "%Y-%m-%d")
+        for c_start, c_end, c_label in KEY_SCHOOL_CONFLICTS:
+            if d1 <= datetime.strptime(c_end, "%Y-%m-%d") and d2 >= datetime.strptime(c_start, "%Y-%m-%d"):
+                return c_label
+    except Exception:
+        pass
+    return None
+
+
 def classify_travel_window(dep_str, ret_str):
-    """依據學期／寒暑假／考後畢業季自動分類出遊情景"""
+    """依 2027 精準行事曆分類出遊情景：會考 5/15-16、畢典 6/8-11、考後黃金檔 5/17-6/7、畢後 6/12-28"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
     except Exception:
         return {
             "code": "couple",
-            "badge": "2人說走就走",
-            "short": "雙人快閃",
+            "badge": "學期間・2人說走就走",
+            "short": "2人說走就走",
             "suggested_pax": 2,
             "suggested_rooms": 1,
+            "conflict": None,
         }
 
-    # 檢查整段旅程是否落在寒假、大考結束／畢業前夕、或暑假
+    conflict = detect_school_conflict(dep_str, ret_str)
     mid = d1 + timedelta(days=max((d2 - d1).days // 2, 0))
     md = (mid.month, mid.day)
 
@@ -413,14 +433,37 @@ def classify_travel_window(dep_str, ret_str):
             "short": "寒假檔",
             "suggested_pax": 5,
             "suggested_rooms": 2,
+            "conflict": conflict,
         }
-    if (5, 18) <= md <= (6, 28):
+    # 2027 精準切分：會考後～畢典前（5/17~6/7）與畢典後～暑假前（6/12~6/28）
+    if d1.year == 2027 and d1 >= datetime(2027, 5, 17) and d2 <= datetime(2027, 6, 7):
         return {
             "code": "grad_mother_daughter",
-            "badge": "考後畢業季・母女出發",
-            "short": "母女畢業檔",
+            "badge": "考後畢典前・母女黃金檔",
+            "short": "考後母女檔",
             "suggested_pax": 2,
             "suggested_rooms": 1,
+            "conflict": None,
+        }
+    if d1.year == 2027 and d1 >= datetime(2027, 6, 12) and d2 <= datetime(2027, 6, 28):
+        return {
+            "code": "grad_mother_daughter",
+            "badge": "畢典後暑假前・母女輕旅",
+            "short": "畢後母女檔",
+            "suggested_pax": 2,
+            "suggested_rooms": 1,
+            "conflict": None,
+        }
+    if (5, 17) <= md <= (6, 28):
+        badge = f"畢業季・注意{conflict}" if conflict else "考後畢業季・母女輕旅"
+        short = "畢典撞期風險" if (conflict and "畢典" in conflict) else ("會考撞期風險" if conflict else "母女畢業檔")
+        return {
+            "code": "grad_mother_daughter",
+            "badge": badge,
+            "short": short,
+            "suggested_pax": 2,
+            "suggested_rooms": 1,
+            "conflict": conflict,
         }
     if (6, 29) <= md <= (8, 30):
         return {
@@ -429,6 +472,7 @@ def classify_travel_window(dep_str, ret_str):
             "short": "暑假檔",
             "suggested_pax": 5,
             "suggested_rooms": 2,
+            "conflict": conflict,
         }
     return {
         "code": "couple",
@@ -436,6 +480,7 @@ def classify_travel_window(dep_str, ret_str):
         "short": "2人說走就走",
         "suggested_pax": 2,
         "suggested_rooms": 1,
+        "conflict": conflict,
     }
 
 
@@ -1237,12 +1282,14 @@ def score_and_grade(route, primary, is_record_low, quant):
         advice = f"真實成本高於行情 {abs(discount_pct)}%，目前偏貴建議先觀望。"
 
     warnings = []
+    if primary.get("school_conflict"):
+        warnings.append(f"{primary['school_conflict']}（母女出遊請避開）")
     if primary.get("dest_peak"):
         warnings.append(f"卡到{primary['dest_peak']}")
     if primary.get("is_expensive_hotel"):
         warnings.append(f"住宿超 $5,000 預算(約${primary['hotel_price']:,}/晚)")
     if warnings:
-        advice += f" 提醒：{'、'.join(warnings)}，建議先比房再開票。"
+        advice += f" 提醒：{'、'.join(warnings)}。"
 
     return {
         "grade": grade,
@@ -1879,8 +1926,12 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
         {"type": "text", "text": quant_line, "size": "xxs", "color": "#78716C", "adjustMode": "shrink-to-fit"},
     ])
 
-    # 精選膠囊標籤（最多 3 個保持留白質感）
-    pills = [make_pill(tw["short"], "#EFECE6", "#1C232B")]
+    # 精選膠囊標籤（最多 3 個保持留白質感；若撞會考/畢典優先紅橘警示）
+    pills = []
+    if primary.get("school_conflict"):
+        pills.append(make_pill(f"⚠{primary['school_conflict'].split('(')[0]}", "#FDECE6", "#A94424"))
+    else:
+        pills.append(make_pill(tw["short"], "#EFEBF3" if tw["code"] == "grad_mother_daughter" else "#EFECE6", "#584266" if tw["code"] == "grad_mother_daughter" else "#1C232B"))
     if route.get("priority"):
         pills.append(make_pill("VIP 精選", "#E4F1EE", "#1E5650"))
     leave = primary.get("leave_days")
@@ -2198,6 +2249,7 @@ def build_dashboard_payload(
             "in_sweet_spot": p["in_sweet_spot"],
             "pkg_2p_total": p["pkg_2p_total"],
             "travel_window": p["travel_window"],
+            "school_conflict": p.get("school_conflict"),
             "holiday": p.get("holiday"),
             "dest_peak": p.get("dest_peak"),
             "source": p["source"],
@@ -2306,6 +2358,7 @@ def run_scan_phase(defer_notify=False):
         nights = max(primary.get("trip_days", 5) - 1, 1)
         primary["nights"] = nights
         primary["travel_window"] = classify_travel_window(primary["dep_date"], primary["ret_date"])
+        primary["school_conflict"] = primary["travel_window"].get("conflict")
         hotel_info = resolve_boutique_hotel(key, route, primary, cands, ledger)
         primary.update(hotel_info)
         primary["pkg_2p_total"] = primary["cost"]["real_cost"] * 2 + primary["hotel_price"] * nights

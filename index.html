@@ -624,7 +624,7 @@
     <section class="config-bar">
       <div class="preset-group">
         <button class="preset-pill active" data-preset="couple" onclick="applyPreset('couple')">2人說走就走 (1房)</button>
-        <button class="preset-pill" data-preset="mother_daughter" onclick="applyPreset('mother_daughter')">母女考後輕旅 (2人1房)</button>
+        <button class="preset-pill" data-preset="mother_daughter" onclick="applyPreset('mother_daughter')">母女考後／畢後 (2人1房)</button>
         <button class="preset-pill" data-preset="family4" onclick="applyPreset('family4')">親子4人行 (2房)</button>
         <button class="preset-pill" data-preset="family5" onclick="applyPreset('family5')">全家5人出動 (2房)</button>
       </div>
@@ -721,7 +721,7 @@
           <select class="filter-input" id="fWindow" onchange="renderList()">
             <option value="ALL">全部檔期情景</option>
             <option value="couple">學期間・2人說走就走</option>
-            <option value="grad_mother_daughter">考後畢業季・母女出發</option>
+            <option value="grad_mother_daughter">考後5/17-6/7・畢後6/12-28 母女檔</option>
             <option value="winter_family">寒假・親子全家</option>
             <option value="summer_family">暑假・親子全家</option>
           </select>
@@ -877,9 +877,9 @@
       routes: [
         { key: "TAK", origin: "RMQ", origin_name: "台中", dest: "TAK", name: "高松", region: "jp", priority: false, grade: "S", score: 89.8, price: 8616, real_cost: 8616, bag_cost: 0, tpe_cost: 0, is_fsc: true, real_target: 9500, real_market: 10800, discount_pct: 20, prev_min_real: 8877, is_record_low: true, pr_pct: 5, momentum_pct: -6.8, consecutive_drops: 3, dep_date: "2027-01-22", ret_date: "2027-01-27", trip_days: 6, nights: 5, lead_days: 33, leave_days: 4, airline: "星宇航空", duration: "2h30m", time_slot: "08:50➔12:20", hotel_price: 3650, hotel_source: "live", hotel_source_label: "實測", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔" }, advice: "創監控以來真實成本新低（省 20%），寒假檔期全家或母女皆宜。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
         { key: "NGO", origin: "RMQ", origin_name: "台中", dest: "NGO", name: "名古屋", region: "jp", priority: false, grade: "A", score: 79.4, price: 6990, real_cost: 9190, bag_cost: 2200, tpe_cost: 0, is_fsc: false, real_target: 9700, real_market: 10700, discount_pct: 14, prev_min_real: 8900, is_record_low: false, pr_pct: 16, momentum_pct: -3.5, consecutive_drops: 2, dep_date: "2027-03-11", ret_date: "2027-03-16", trip_days: 6, nights: 5, lead_days: 22, leave_days: 4, airline: "台灣虎航", duration: "2h45m", time_slot: "約12:00去/16:45回", hotel_price: 3900, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "couple", badge: "學期間・2人說走就走", short: "2人說走就走" }, advice: "真實落地達標（省 14%），學期間適合 2 人說走就走、重訪犬山與名古屋質感旅宿。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
-        { key: "TPE_KKJ", origin: "TPE", origin_name: "桃園", dest: "KKJ", name: "北九州", region: "jp", priority: true, grade: "A", score: 78.6, price: 7380, real_cost: 9580, bag_cost: 0, tpe_cost: 2200, is_fsc: true, real_target: 9700, real_market: 11400, discount_pct: 16, prev_min_real: 9400, is_record_low: false, pr_pct: 14, momentum_pct: -4.1, consecutive_drops: 2, dep_date: "2027-05-24", ret_date: "2027-05-29", trip_days: 6, nights: 5, lead_days: 28, leave_days: 5, airline: "星悅航空", duration: "2h15m", time_slot: "", hotel_price: 3450, hotel_source: "live", hotel_source_label: "實測", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "考後畢業季・母女出發", short: "母女畢業檔" }, advice: "星悅含託運達標，考後畢業季非常適合母女雙人慢旅門司港與小倉。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
+        { key: "TPE_KKJ", origin: "TPE", origin_name: "桃園", dest: "KKJ", name: "北九州", region: "jp", priority: true, grade: "A", score: 78.6, price: 7380, real_cost: 9580, bag_cost: 0, tpe_cost: 2200, is_fsc: true, real_target: 9700, real_market: 11400, discount_pct: 16, prev_min_real: 9400, is_record_low: false, pr_pct: 14, momentum_pct: -4.1, consecutive_drops: 2, dep_date: "2027-05-24", ret_date: "2027-05-29", trip_days: 6, nights: 5, lead_days: 28, leave_days: 5, airline: "星悅航空", duration: "2h15m", time_slot: "", hotel_price: 3450, hotel_source: "live", hotel_source_label: "實測", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "考後畢典前・母女黃金檔", short: "考後母女檔" }, school_conflict: null, advice: "星悅含託運達標，考後畢業季非常適合母女雙人慢旅門司港與小倉。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
         { key: "TPE_OIT", origin: "TPE", origin_name: "桃園", dest: "OIT", name: "大分", region: "jp", priority: true, grade: "A", score: 74.2, price: 5890, real_cost: 10290, bag_cost: 2200, tpe_cost: 2200, is_fsc: false, real_target: 10400, real_market: 11900, discount_pct: 14, prev_min_real: 9900, is_record_low: false, pr_pct: 22, momentum_pct: -2.8, consecutive_drops: 1, dep_date: "2027-03-14", ret_date: "2027-03-19", trip_days: 6, nights: 5, lead_days: 27, leave_days: 5, airline: "台灣虎航", duration: "2h", time_slot: "", hotel_price: 4100, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "couple", badge: "學期間・2人說走就走", short: "2人說走就走" }, advice: "由布院／別府質感溫泉旅宿落在 $4,100 甜帶，雙人快閃首選。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
-        { key: "TPE_KMQ", origin: "TPE", origin_name: "桃園", dest: "KMQ", name: "小松", region: "jp", priority: true, grade: "B", score: 64.5, price: 6950, real_cost: 11350, bag_cost: 2200, tpe_cost: 2200, is_fsc: false, real_target: 10900, real_market: 12900, discount_pct: 12, prev_min_real: 10500, is_record_low: false, pr_pct: 35, momentum_pct: 0.8, consecutive_drops: 0, dep_date: "2027-06-04", ret_date: "2027-06-09", trip_days: 6, nights: 5, lead_days: 30, leave_days: 3, airline: "台灣虎航", duration: "2h45m", time_slot: "", hotel_price: 3850, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "考後畢業季・母女出發", short: "母女畢業檔" }, advice: "金澤質感旅宿價格穩定，距機票目標價差 $450 列入優先觀察。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
+        { key: "TPE_KMQ", origin: "TPE", origin_name: "桃園", dest: "KMQ", name: "小松", region: "jp", priority: true, grade: "B", score: 64.5, price: 6950, real_cost: 11350, bag_cost: 2200, tpe_cost: 2200, is_fsc: false, real_target: 10900, real_market: 12900, discount_pct: 12, prev_min_real: 10500, is_record_low: false, pr_pct: 35, momentum_pct: 0.8, consecutive_drops: 0, dep_date: "2027-06-04", ret_date: "2027-06-09", trip_days: 6, nights: 5, lead_days: 30, leave_days: 3, airline: "台灣虎航", duration: "2h45m", time_slot: "", hotel_price: 3850, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "畢業季・注意卡畢典區間(6/8-11)", short: "撞期風險" }, school_conflict: "卡畢典區間(6/8-11)", advice: "此檔期重疊 6/8-11 畢典候選區間，母女出遊建議改抓 5/17-6/7 或 6/12-28；金澤質感旅宿價格穩定，距機票目標價差 $450 列入優先觀察。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
         { key: "DAD", origin: "RMQ", origin_name: "台中", dest: "DAD", name: "峴港", region: "sea", priority: false, grade: "A", score: 77.2, price: 7050, real_cost: 7050, bag_cost: 0, tpe_cost: 0, is_fsc: true, real_target: 7200, real_market: 9000, discount_pct: 22, prev_min_real: 7200, is_record_low: true, pr_pct: 8, momentum_pct: -5.4, consecutive_drops: 2, dep_date: "2027-01-24", ret_date: "2027-01-29", trip_days: 6, nights: 5, lead_days: 35, leave_days: 5, airline: "星宇航空", duration: "2h35m", time_slot: "07:50➔10:40", hotel_price: 3650, hotel_source: "live", hotel_source_label: "實測", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔" }, advice: "台中星宇直飛破史低，搭配海景精品四星每晚僅 $3,650，全家出遊極具 CP 值。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" }
       ],
       route_meta: {}
@@ -973,7 +973,21 @@
       checkLock();
     }
 
+    const SCHOOL_CONFLICTS_2027 = [
+      ["2027-05-15", "2027-05-16", "卡國中會考(5/15-16)"],
+      ["2027-06-08", "2027-06-11", "卡畢典區間(6/8-11)"]
+    ];
+
+    function detectSchoolConflictJs(depStr, retStr) {
+      if (!depStr || !retStr || depStr.includes("彈性")) return null;
+      for (const [s, e, lbl] of SCHOOL_CONFLICTS_2027) {
+        if (depStr <= e && retStr >= s) return lbl;
+      }
+      return null;
+    }
+
     function classifyWindowClient(depStr, retStr) {
+      const conflict = detectSchoolConflictJs(depStr, retStr);
       try {
         const d1 = new Date(depStr + "T00:00:00");
         const d2 = new Date(retStr + "T00:00:00");
@@ -981,11 +995,24 @@
         const mid = new Date((d1.getTime() + d2.getTime()) / 2);
         const mm = mid.getMonth() + 1, dd = mid.getDate();
         const key = mm * 100 + dd;
-        if (key >= 120 && key <= 216) return { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔" };
-        if (key >= 518 && key <= 628) return { code: "grad_mother_daughter", badge: "考後畢業季・母女出發", short: "母女畢業檔" };
-        if (key >= 629 && key <= 830) return { code: "summer_family", badge: "暑假・全家2-5人/母女", short: "暑假檔" };
+        if (key >= 120 && key <= 216) return { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔", conflict };
+        if (depStr >= "2027-05-17" && retStr <= "2027-06-07") {
+          return { code: "grad_mother_daughter", badge: "考後畢典前・母女黃金檔", short: "考後母女檔", conflict: null };
+        }
+        if (depStr >= "2027-06-12" && retStr <= "2027-06-28") {
+          return { code: "grad_mother_daughter", badge: "畢典後暑假前・母女輕旅", short: "畢後母女檔", conflict: null };
+        }
+        if (key >= 517 && key <= 628) {
+          return {
+            code: "grad_mother_daughter",
+            badge: conflict ? `畢業季・注意${conflict}` : "考後畢業季・母女輕旅",
+            short: conflict ? "撞期風險" : "母女畢業檔",
+            conflict
+          };
+        }
+        if (key >= 629 && key <= 830) return { code: "summer_family", badge: "暑假・全家2-5人/母女", short: "暑假檔", conflict };
       } catch (_) {}
-      return { code: "couple", badge: "學期間・2人說走就走", short: "2人說走就走" };
+      return { code: "couple", badge: "學期間・2人說走就走", short: "2人說走就走", conflict };
     }
 
     // 相容舊版 v3.1 dashboard_data.json，確保 100% 補齊飯店與情景欄位
@@ -997,6 +1024,7 @@
         const hSrc = r.hotel_source || (hasLiveHotel ? "live" : "model");
         const hLbl = r.hotel_source_label || (hSrc === "live" ? "實測" : (hSrc === "history" ? "歷史均" : "質感估"));
         const tw = r.travel_window || classifyWindowClient(r.dep_date, r.ret_date);
+        const sc = r.school_conflict || tw.conflict || detectSchoolConflictJs(r.dep_date, r.ret_date);
         return {
           ...r,
           nights,
@@ -1005,7 +1033,8 @@
           hotel_source_label: hLbl,
           is_expensive_hotel: hp > 5000,
           in_sweet_spot: hp >= 3000 && hp <= 5000,
-          travel_window: tw
+          travel_window: tw,
+          school_conflict: sc
         };
       });
 
@@ -1110,8 +1139,11 @@
 
       document.getElementById("updatedMeta").textContent =
         `最後更新 ${DASH.updated_at} ｜ 窗口 ${(DASH.windows || []).join("・")}（${DASH.duration_bucket || "-"}）`;
+      const gradHint = ACTIVE_PRESET === "mother_daughter"
+        ? " ｜ 2027 會考 5/15-16・畢典避雷 6/8-11・黃金窗 5/17-6/7 & 6/12-28"
+        : "（已含廉航行李 +$2,200、桃園接駁 +$2,200/人）";
       document.getElementById("scenarioNote").textContent =
-        `目前試算：${PAX} 人・${ROOMS} 房・${tierText}（已含廉航行李 +$2,200、桃園接駁 +$2,200/人）`;
+        `目前試算：${PAX} 人・${ROOMS} 房・${tierText}${gradHint}`;
 
       const fx = DASH.fx_rates || {};
       const fxEl = document.getElementById("fxChips");
@@ -1281,6 +1313,7 @@
               <span class="route-iata">${r.origin} ✈ ${r.dest}</span>
               <span class="badge ${gCls}">${r.grade}級</span>
               <span class="badge ${twCls}">${r.travel_window.short}</span>
+              ${r.school_conflict ? `<span class="badge b-s">⚠ ${r.school_conflict}</span>` : ''}
               ${r.is_record_low ? '<span class="badge b-s">史低</span>' : ''}
             </div>
             <div class="route-city serif">${r.origin_name} ➔ ${r.name}</div>
