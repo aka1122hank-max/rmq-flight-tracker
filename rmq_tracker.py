@@ -1897,16 +1897,22 @@ def send_line_messages(messages):
 
 
 def send_line_text(message):
+    token = (os.environ.get("LINE_ACCESS_TOKEN") or LINE_ACCESS_TOKEN or "").strip()
+    user_id = (os.environ.get("LINE_USER_ID") or LINE_USER_ID or "").strip()
+    if not token or not user_id:
+        print("發送 LINE 文字失敗：缺少 LINE_ACCESS_TOKEN 或 LINE_USER_ID")
+        return
     try:
-        requests.post(
+        resp = requests.post(
             "https://api.line.me/v2/bot/message/push",
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {LINE_ACCESS_TOKEN}"},
-            json={"to": LINE_USER_ID, "messages": [{"type": "text", "text": message}]},
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+            json={"to": user_id, "messages": [{"type": "text", "text": message}]},
             timeout=15,
         )
+        if not resp.ok:
+            print(f"發送 LINE 文字失敗：status={resp.status_code} body={resp.text}")
     except Exception as e:
         print(f"發送 LINE 文字失敗：{e}")
-
 
 # ==========================================
 # 12. 匯出前端戰情室資料 (dashboard_data.json)
