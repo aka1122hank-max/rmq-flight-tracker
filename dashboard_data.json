@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "updated_at": "2026-12-20 11:19",
+  "updated_at": "2026-12-20 11:33",
   "cost_model": {
     "lcc_baggage": 2200,
     "tpe_transfer": 1400,
@@ -25,7 +25,7 @@
     "sniper_cap": 2,
     "windows": 2,
     "run_rmq_global": true,
-    "projected_end": 16
+    "projected_end": 8
   },
   "weekly_summary": {
     "region_avg": {},
@@ -35,7 +35,7 @@
     "a_count": 1
   },
   "health": {
-    "timestamp": "2026-12-20 11:19:40",
+    "timestamp": "2026-12-20 11:33:12",
     "mode": "overview",
     "circuit_breaker": {
       "level": 0,
@@ -43,12 +43,12 @@
       "sniper_cap": 2,
       "windows": 2,
       "run_rmq_global": true,
-      "projected_end": 16
+      "projected_end": 8
     },
-    "duration_sec": 39.6,
+    "duration_sec": 11.5,
     "api_calls": 8,
     "retries": 0,
-    "serpapi_left": 93,
+    "serpapi_left": 90,
     "line_quota": "53/200",
     "windows": [
       "1月規劃",
@@ -56,20 +56,19 @@
     ],
     "duration_bucket": "標準5-7天",
     "coverage_hit": 24,
-    "coverage_total": 34,
-    "coverage_pct": 70.6,
+    "coverage_total": 33,
+    "coverage_pct": 72.7,
     "sniper": {
       "attempted": [
-        "桃園➔清邁(2027-01-31)",
-        "桃園➔小松(2027-01-31)"
+        "台中➔峴港(2027-02-03)",
+        "台中➔河內(2027-01-31)"
       ],
       "hits": [
-        "桃園➔清邁"
+        "台中➔河內"
       ]
     },
     "missed_routes": [
       "台中➔峴港",
-      "台中➔河內",
       "台中➔富國島",
       "台中➔清邁",
       "桃園➔小松",
@@ -770,25 +769,25 @@
       "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E9%A3%AF%E5%BA%97%202027-01-01%20to%202027-01-07"
     },
     {
-      "key": "TPE_CNX",
-      "origin": "TPE",
-      "origin_name": "桃園",
-      "dest": "CNX",
-      "name": "清邁",
+      "key": "HAN",
+      "origin": "RMQ",
+      "origin_name": "台中",
+      "dest": "HAN",
+      "name": "河內",
       "region": "sea",
       "priority": false,
       "grade": "C",
       "score": 16.0,
-      "price": 14463,
-      "real_cost": 18863,
+      "price": 18425,
+      "real_cost": 20625,
       "bag_cost": 2200,
-      "tpe_cost": 2200,
+      "tpe_cost": 0,
       "is_fsc": false,
       "is_fsc_inversion": false,
-      "real_target": 10900,
-      "real_market": 12900,
-      "discount_pct": -46,
-      "prev_min_real": null,
+      "real_target": 7700,
+      "real_market": 9000,
+      "discount_pct": -129,
+      "prev_min_real": 7906,
       "is_record_low": false,
       "pr_pct": null,
       "momentum_pct": null,
@@ -798,9 +797,9 @@
       "trip_days": 6,
       "lead_days": 42,
       "leave_days": 4,
-      "airline": "泰國亞洲航空",
-      "duration": "4小時5分",
-      "time_slot": "18:55➔22:00",
+      "airline": "越捷航空",
+      "duration": "2小時50分",
+      "time_slot": "18:00➔19:50",
       "is_ref_time": false,
       "hotel_price": null,
       "is_expensive_hotel": false,
@@ -808,9 +807,9 @@
       "dest_peak": "越南春節",
       "source": "sniper",
       "label": "1月補狙",
-      "advice": "⏳ 真實成本高於行情 46%，目前偏貴建議觀望。 ⚠️注意：卡到越南春節，建議先查房再開票。",
-      "flight_url": "https://www.google.com/travel/flights?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAhogEgoyMDI3LTAxLTMxKABqBwgBEgNUUEVyBwgBEgNDTlgaIBIKMjAyNy0wMi0wNSgAagcIARIDQ05YcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%B8%85%E9%82%81%20%E9%A3%AF%E5%BA%97%202027-01-31%20to%202027-02-05"
+      "advice": "⏳ 真實成本高於行情 129%，目前偏貴建議觀望。 ⚠️注意：卡到越南春節，建議先查房再開票。",
+      "flight_url": "https://www.google.com/travel/flights?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAhogEgoyMDI3LTAxLTMxKABqBwgBEgNSTVFyBwgBEgNIQU4aIBIKMjAyNy0wMi0wNSgAagcIARIDSEFOcgcIARIDUk1RQAFIAXABmAEB&tfu=EgIIAQ",
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%B2%B3%E5%85%A7%20%E9%A3%AF%E5%BA%97%202027-01-31%20to%202027-02-05"
     },
     {
       "key": "TPE_KCZ",

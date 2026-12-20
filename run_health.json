@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20 11:19:40",
+  "timestamp": "2026-12-20 11:33:12",
   "mode": "overview",
   "circuit_breaker": {
     "level": 0,
@@ -7,12 +7,12 @@
     "sniper_cap": 2,
     "windows": 2,
     "run_rmq_global": true,
-    "projected_end": 16
+    "projected_end": 8
   },
-  "duration_sec": 39.6,
+  "duration_sec": 11.5,
   "api_calls": 8,
   "retries": 0,
-  "serpapi_left": 93,
+  "serpapi_left": 90,
   "line_quota": "53/200",
   "windows": [
     "1月規劃",
@@ -20,20 +20,19 @@
   ],
   "duration_bucket": "標準5-7天",
   "coverage_hit": 24,
-  "coverage_total": 34,
-  "coverage_pct": 70.6,
+  "coverage_total": 33,
+  "coverage_pct": 72.7,
   "sniper": {
     "attempted": [
-      "桃園➔清邁(2027-01-31)",
-      "桃園➔小松(2027-01-31)"
+      "台中➔峴港(2027-02-03)",
+      "台中➔河內(2027-01-31)"
     ],
     "hits": [
-      "桃園➔清邁"
+      "台中➔河內"
     ]
   },
   "missed_routes": [
     "台中➔峴港",
-    "台中➔河內",
     "台中➔富國島",
     "台中➔清邁",
     "桃園➔小松",
