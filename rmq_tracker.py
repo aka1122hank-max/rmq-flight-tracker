@@ -18,12 +18,16 @@ IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == 
 PUSH_MODE = os.environ.get("PUSH_MODE", "auto").strip().lower()  # auto / overview / alert
 TRAVELERS = max(1, int(os.environ.get("TRAVELERS", "2") or "2"))  # 預設雙人快閃總計參考
 
-# 自動偵測 GitHub Repo 以組裝戰情室網頁與週報圖表網址
+# 自動偵測 GitHub Repo 與戰情室 / 圖表網址（相容 Cloudflare Pages 與 GitHub Pages）
 GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "").strip()
-DASHBOARD_URL_ENV = os.environ.get("DASHBOARD_URL", "").strip()
+DASHBOARD_URL_ENV = (
+    os.environ.get("DASHBOARD_URL", "").strip()
+    or os.environ.get("CLOUDFLARE_PAGES_URL", "").strip()
+)
+CHART_BASE_URL_ENV = os.environ.get("CHART_BASE_URL", "").strip()
 
 # ==========================================
-# 1. 旗艦 v3.0 核心策略與真實落地成本參數
+# 1. 旗艦 v3.1 核心策略與真實落地成本參數
 # ==========================================
 LEDGER_FILE = "price_ledger.json"
 LEGACY_HISTORY_FILE = "sent_history.json"
@@ -38,6 +42,7 @@ LOW_QUOTA_THRESHOLD = 15           # SerpApi 剩餘低於此值發警告
 HEALTH_COVERAGE_FLOOR = 55         # 主動掃描覆蓋率低於 55% 發出健康異常警報
 MAX_SNIPER_CALLS_PER_RUN = 2       # 每日精準補狙上限（~60 次/月）
 HISTORY_RETENTION_DAYS = 60        # 每條航線保留 60 天報價時序
+MAX_FLEX_CAROUSEL_BYTES = 46000    # LINE 單組 Carousel 上限 50 KB，留 4 KB 緩衝
 
 # 真實落地成本加權基準（台中人視角）
 LCC_BAGGAGE_COST = 2200            # 廉航來回 20kg 託運行李還原費
@@ -82,7 +87,7 @@ RMQ_TIMETABLE_MAP = [
     ("RMQ", "HAN", ("越捷", "vietjet"), "約16:00去/20:30回"),
 ]
 
-# 2027 台灣國定連假（已校正 2027 勞動連假為 4/30~5/2）
+# 2027 台灣國定連假
 TW_HOLIDAYS = [
     ("2027-01-01", "2027-01-03", "元旦連假"),
     ("2027-02-05", "2027-02-11", "春節"),
@@ -94,8 +99,7 @@ TW_HOLIDAYS = [
     ("2027-10-09", "2027-10-11", "國慶連假"),
 ]
 
-# 目的地旺季／公休避雷針（跨年、黃金週、櫻花、潑水節等）
-# 格式：(start_mmdd, end_mmdd, label, target_regions)
+# 目的地旺季／公休避雷針
 DEST_PEAK_CALENDAR = [
     ((12, 29), (1, 3), "日年末公休", {"jp"}),
     ((3, 25), (4, 10), "日櫻花旺季", {"jp"}),
@@ -162,18 +166,41 @@ VIP_KEYS = [k for k, r in ROUTES.items() if r.get("priority")]
 
 
 # ==========================================
-# 3. 網址解析、即時匯率與基礎工具
+# 3. 動態憑證、網址解析、即時匯率與基礎工具
 # ==========================================
+def get_line_credentials():
+    token = (os.environ.get("LINE_ACCESS_TOKEN") or LINE_ACCESS_TOKEN or "").strip()
+    user_id = (os.environ.get("LINE_USER_ID") or LINE_USER_ID or "").strip()
+    return token, user_id
+
+
 def resolve_public_urls(now_tw):
-    """自動推導 GitHub Pages 儀表板網址與 Raw 圖表網址"""
-    dashboard_url = DASHBOARD_URL_ENV
-    chart_url = ""
-    if GITHUB_REPOSITORY and "/" in GITHUB_REPOSITORY:
+    """優先使用 DASHBOARD_URL / CHART_BASE_URL；自動相容 Cloudflare Pages 與 GitHub Pages"""
+    dashboard_url = (
+        os.environ.get("DASHBOARD_URL", "").strip()
+        or os.environ.get("CLOUDFLARE_PAGES_URL", "").strip()
+        or DASHBOARD_URL_ENV
+    )
+    if not dashboard_url and GITHUB_REPOSITORY and "/" in GITHUB_REPOSITORY:
         owner, repo = GITHUB_REPOSITORY.split("/", 1)
-        if not dashboard_url:
-            dashboard_url = f"https://{owner}.github.io/{repo}/"
-        ts = int(now_tw.timestamp())
+        dashboard_url = f"https://{owner}.github.io/{repo}/"
+
+    chart_base = os.environ.get("CHART_BASE_URL", "").strip() or CHART_BASE_URL_ENV
+    ts = int(now_tw.timestamp())
+    chart_url = ""
+
+    if chart_base:
+        chart_url = f"{chart_base.rstrip('/')}/{CHART_FILE}?v={ts}"
+    elif dashboard_url and ".pages.dev" in dashboard_url:
+        chart_url = f"{dashboard_url.rstrip('/')}/{CHART_FILE}?v={ts}"
+    elif GITHUB_REPOSITORY and "/" in GITHUB_REPOSITORY:
+        owner, repo = GITHUB_REPOSITORY.split("/", 1)
         chart_url = f"https://raw.githubusercontent.com/{owner}/{repo}/main/{CHART_FILE}?v={ts}"
+    elif dashboard_url:
+        chart_url = f"{dashboard_url.rstrip('/')}/{CHART_FILE}?v={ts}"
+
+    if dashboard_url and not dashboard_url.endswith("/"):
+        dashboard_url = dashboard_url + "/"
     return dashboard_url, chart_url
 
 
@@ -181,19 +208,17 @@ def fetch_fx_rates():
     """免費免金鑰抓取即時匯率（TWD 兌 JPY / THB / VND / KRW）"""
     try:
         resp = requests.get("https://open.er-api.com/v6/latest/TWD", timeout=10)
-        if not resp.ok:
-            print("LINE 400 detail:", resp.status_code, resp.text)
         resp.raise_for_status()
         rates = resp.json().get("rates", {})
         out = {}
         if rates.get("JPY"):
-            out["JPY"] = round(1.0 / rates["JPY"], 4)        # 1 JPY = x TWD
+            out["JPY"] = round(1.0 / rates["JPY"], 4)
         if rates.get("THB"):
-            out["THB"] = round(1.0 / rates["THB"], 3)        # 1 THB = x TWD
+            out["THB"] = round(1.0 / rates["THB"], 3)
         if rates.get("VND"):
-            out["VND_1K"] = round(1000.0 / rates["VND"], 2)  # 1000 VND = x TWD
+            out["VND_1K"] = round(1000.0 / rates["VND"], 2)
         if rates.get("KRW"):
-            out["KRW_1K"] = round(1000.0 / rates["KRW"], 2)  # 1000 KRW = x TWD
+            out["KRW_1K"] = round(1000.0 / rates["KRW"], 2)
         return out
     except Exception:
         return {}
@@ -332,7 +357,6 @@ def detect_dest_peak(dep_str, ret_str, region):
                 if start_md <= md <= end_md:
                     return label
             else:
-                # 跨年區間（如 12/29 ~ 01/03）
                 if md >= start_md or md <= end_md:
                     return label
         cur += timedelta(days=1)
@@ -404,7 +428,10 @@ def get_serpapi_remaining_quota():
 
 
 def get_line_quota_str():
-    headers = {"Authorization": f"Bearer {LINE_ACCESS_TOKEN}"}
+    token, _ = get_line_credentials()
+    if not token:
+        return "N/A"
+    headers = {"Authorization": f"Bearer {token}"}
     try:
         c = requests.get("https://api.line.me/v2/bot/message/quota/consumption", headers=headers, timeout=15)
         c.raise_for_status()
@@ -516,7 +543,6 @@ def update_series_and_quant(ledger, route_key, today_str, price, real_cost, sour
         if ref_7 > 0:
             momentum_pct = round((real_cost - ref_7) / ref_7 * 100, 1)
 
-        # 計算連跌天數（相較前一個觀察日嚴格走低）
         seq = [p["r"] for p in past_pts[-10:]] + [real_cost]
         for idx in range(len(seq) - 1, 0, -1):
             if seq[idx] < seq[idx - 1]:
@@ -558,7 +584,6 @@ def compute_weekly_market_summary(all_evaluated, ledger):
         if vals:
             region_avg[reg] = round(statistics.mean(vals), 1)
 
-    # Top 3 跳水榜（7 日跌幅最深）
     movers = [x for x in all_evaluated if x["quant"].get("momentum_pct") is not None]
     movers.sort(key=lambda x: (x["quant"]["momentum_pct"], -x["quant"]["consecutive_drops"]))
     top_drops = [
@@ -574,7 +599,6 @@ def compute_weekly_market_summary(all_evaluated, ledger):
         if x["quant"]["momentum_pct"] < 0
     ]
 
-    # 最佳進場視窗統計（依據歷史 lead_days 分桶比較平均折價）
     buckets = {"14天內": [], "15-30天": [], "31-60天": []}
     total_pts = 0
     for rk, pts in ledger.get("series", {}).items():
@@ -732,7 +756,6 @@ def fetch_wide_explore(now_tw, cb, metrics):
                     trip_days = calc_trip_days(dep_date, ret_date)
                     lead_days = days_until_departure(dep_date)
 
-                    # 零成本榨取當地飯店均價
                     raw_hotel = dest.get("hotel_price")
                     try:
                         hotel_price = int(raw_hotel) if raw_hotel and int(raw_hotel) > 0 else None
@@ -872,7 +895,6 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
             dep_h, dep_hm = parse_hour_min(leg.get("departure_airport", {}).get("time", ""))
             arr_h, arr_hm = parse_hour_min(leg.get("arrival_airport", {}).get("time", ""))
 
-            # 嚴格過濾紅眼班機
             if dep_h is not None and (dep_h < 6 or dep_h >= 23):
                 continue
             if arr_h is not None and (1 <= arr_h <= 5):
@@ -974,7 +996,6 @@ def score_and_grade(route, primary, is_record_low, quant):
         grade = "C"
         badge_text, badge_bg, badge_color = "🔴 C級觀望", "#F1F3F4", "#5F6368"
 
-    # 專業戰情點評（納入當地旺季與房價提醒）
     if grade == "S":
         if primary["cost"]["is_fsc_inversion"]:
             advice = f"👑 傳航倒掛神價！免加行李真實成本省 {max(discount_pct, 0)}%，直接鎖定！"
@@ -1032,7 +1053,6 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         print(f"matplotlib 無法載入，略過圖表繪製：{e}")
         return False
 
-    # 偵測可用繁中/日文字型；若無則降級為 IATA 英文代碼避免亂碼
     preferred_fonts = [
         "Noto Sans CJK TC", "Noto Sans TC", "Noto Sans CJK JP",
         "Microsoft JhengHei", "PingFang TC", "WenQuanYi Zen Hei", "SimHei",
@@ -1044,9 +1064,8 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         plt.rcParams["font.sans-serif"] = [chosen_font, "DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
 
-    # 準備資料：取評分前 10 條航線
     top10 = sorted(all_evaluated, key=lambda x: x["eval"]["score"], reverse=True)[:10]
-    top10.reverse()  # 讓冠軍排在橫條圖最上方
+    top10.reverse()
 
     fig, (ax1, ax2) = plt.subplots(
         1, 2, figsize=(12, 6.3), dpi=120,
@@ -1059,11 +1078,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
             spine.set_color("#334155")
         ax.tick_params(colors="#CBD5E1", labelsize=9.5)
 
-    # 左圖：Top 10 真實落地成本 vs 目標線
-    labels = []
-    reals = []
-    targets = []
-    colors = []
+    labels, reals, targets, colors = [], [], [], []
     grade_color = {"S": "#F43F5E", "A": "#10B981", "B": "#F59E0B", "C": "#64748B"}
 
     for x in top10:
@@ -1102,7 +1117,6 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
             va="center", ha="left", color="#F8FAFC", fontsize=8.5, fontweight="bold",
         )
 
-    # 右圖：近 30 天區域均價走勢（樣本不足 3 天則改畫折價率散佈圖，保證第一天就好看）
     date_reg = {}
     for rk, pts in ledger.get("series", {}).items():
         r = ROUTES.get(rk)
@@ -1139,7 +1153,6 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         )
         ax2.legend(loc="best", facecolor="#0F172A", edgecolor="#334155", labelcolor="#F8FAFC", fontsize=8.5)
     else:
-        # 首日/初期：繪製全航線「真實成本 vs 行情折價率」CP 雷達散佈圖
         xs = [x["primary"]["cost"]["real_cost"] for x in all_evaluated]
         ys = [x["eval"]["discount_pct"] for x in all_evaluated]
         cs = [grade_color.get(x["eval"]["grade"], "#64748B") for x in all_evaluated]
@@ -1162,9 +1175,9 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         )
 
     sup = (
-        f"台中機票戰情室 v3.0 ｜ {now_tw.strftime('%Y-%m-%d %H:%M')} CST"
+        f"台中機票戰情室 v3.1 ｜ {now_tw.strftime('%Y-%m-%d %H:%M')} CST"
         if use_zh
-        else f"RMQ Flight Radar v3.0 | {now_tw.strftime('%Y-%m-%d %H:%M')} CST"
+        else f"RMQ Flight Radar v3.1 | {now_tw.strftime('%Y-%m-%d %H:%M')} CST"
     )
     fig.suptitle(sup, color="#38BDF8", fontsize=13.5, fontweight="bold", y=0.97)
     plt.tight_layout(rect=[0, 0.02, 1, 0.93])
@@ -1175,7 +1188,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
 
 
 # ==========================================
-# 11. LINE 旗艦 v3.0 圖卡（水位條 + 雙欄KPI + 微日曆 + 機酒 + Card 0/1）
+# 11. LINE 旗艦 v3.1 圖卡（水位條 + 雙欄KPI + 微日曆 + 機酒 + 自動拆包防 50KB）
 # ==========================================
 def make_pill(text, bg_color, text_color):
     return {
@@ -1559,7 +1572,6 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
     nights = max(trip_days - 1, 1) if trip_days > 1 else 0
     is_tpe = route["origin"] == "TPE"
 
-    # 雙欄 KPI 副標
     ticket_sub = "含託運" if cost["is_fsc"] else f"不含託運(+{cost['bag_cost']:,})"
     landed_parts = []
     if cost["bag_cost"] > 0:
@@ -1572,7 +1584,6 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
     right_bg = "#FEF2F2" if is_hot else "#EFF6FF"
     right_fg = "#DC2626" if is_hot else "#1D4ED8"
 
-    # 雙人總計與日均
     per_day_str = f"均${round(real_cost / trip_days):,}/人天" if trip_days > 0 else ""
     multi_line = (
         f"👥 {TRAVELERS}人落地 NT$ {real_cost * TRAVELERS:,}（{per_day_str}）"
@@ -1580,7 +1591,6 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
         else f"📌 單人日均 {per_day_str}"
     )
 
-    # 量化指標條
     q_parts = [f"行情{'省' if ev['discount_pct'] >= 0 else '高'}{abs(ev['discount_pct'])}%"]
     if quant["pr_pct"] is not None:
         q_parts.append(f"PR{quant['pr_pct']}(勝{100 - quant['pr_pct']}%)")
@@ -1602,7 +1612,6 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
         q_parts.append(f"連跌{quant['consecutive_drops']}天")
     quant_line = " ｜ ".join(q_parts)
 
-    # 頂部亮點 + 雙欄 KPI + 價格水位條
     price_block = []
     if is_record_low and prev_min_real is not None:
         price_block.append(
@@ -1652,7 +1661,6 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
         {"type": "text", "text": quant_line, "size": "xxs", "color": "#6B7280", "adjustMode": "shrink-to-fit"},
     ])
 
-    # 標籤膠囊（優先顯示避雷與 VIP）
     pills = []
     if route.get("priority"):
         pills.append(make_pill("⭐VIP", "#CCFBF1", "#0F766E"))
@@ -1675,7 +1683,6 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
     elif primary["is_last_minute"]:
         pills.append(make_pill("⚡即期", "#FEF7E0", "#B06000"))
 
-    # 日期 ＋ 倒數 ＋ 請假微日曆
     lead_d = primary.get("lead_days", 999)
     cd_str = f" ⏳倒數{lead_d}天" if 0 <= lead_d <= 90 else ""
     date_text = f"📅【{primary['label']}】{format_date_range(primary['dep_date'], primary['ret_date'])}{cd_str}"
@@ -1694,7 +1701,6 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
         detail_contents.append({"type": "box", "layout": "horizontal", "spacing": "xs", "margin": "xs", "contents": pills[:3]})
     detail_contents.append({"type": "text", "text": airline_line, "size": "xs", "color": "#4B5563", "margin": "xs", "wrap": True})
 
-    # 零成本機+酒預估
     if primary.get("hotel_price") and nights > 0:
         hp = primary["hotel_price"]
         pkg_total = real_cost * TRAVELERS + hp * nights
@@ -1803,18 +1809,24 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
 
 
 def verify_hero_image_accessible(url):
-    """推播前快速確認 GitHub Raw 圖表可公開存取，避免私有倉出現破圖"""
+    """確認戰情圖表可公開存取；若走 Cloudflare Pages 允許短暫輪詢等待建置上線"""
     if not url or not url.startswith("https://"):
         return False
-    try:
-        r = requests.head(url, timeout=8, allow_redirects=True)
-        return r.status_code == 200
-    except Exception:
-        return False
+    attempts = 5 if ".pages.dev" in url else 2
+    for idx in range(attempts):
+        try:
+            r = requests.head(url, timeout=8, allow_redirects=True)
+            if r.status_code == 200:
+                return True
+        except Exception:
+            pass
+        if idx < attempts - 1:
+            time.sleep(5)
+    return False
 
 
 def strip_unavailable_heroes(messages):
-    """若圖表無法公開讀取（例如 Repo 為 Private），優雅移除 hero 欄位確保卡片正常送達"""
+    """若圖表無法公開讀取（例如私有倉或建置延遲），優雅移除 hero 確保卡片正常送達"""
     for msg in messages:
         if msg.get("type") != "flex":
             continue
@@ -1827,13 +1839,13 @@ def strip_unavailable_heroes(messages):
                     b.pop("hero", None)
 
 
-MAX_FLEX_CAROUSEL_BYTES = 46000
 def _encode_compact_json(obj):
     raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return raw, len(raw)
 
 
 def _split_carousel_message(msg, max_bytes=MAX_FLEX_CAROUSEL_BYTES):
+    """確保每組 LINE Carousel 嚴格低於 50 KB 上限（超過 46 KB 自動對半拆分）"""
     contents = msg.get("contents") or {}
     if contents.get("type") != "carousel":
         return [msg]
@@ -1849,11 +1861,12 @@ def _split_carousel_message(msg, max_bytes=MAX_FLEX_CAROUSEL_BYTES):
             "contents": {"type": "carousel", "contents": chunk},
         }
 
-    _, size = _encode_compact_json(build_msg(bubbles))
-    if size <= max_bytes:
-        return [build_msg(bubbles)]
+    candidate = build_msg(bubbles)
+    _, size = _encode_compact_json(candidate)
+    if size <= max_bytes or len(bubbles) == 1:
+        return [candidate]
 
-    mid = max(1, len(bubbles) // 2)
+    mid = len(bubbles) // 2
     return (
         _split_carousel_message(build_msg(bubbles[:mid]), max_bytes)
         + _split_carousel_message(build_msg(bubbles[mid:]), max_bytes)
@@ -1863,10 +1876,9 @@ def _split_carousel_message(msg, max_bytes=MAX_FLEX_CAROUSEL_BYTES):
 def send_line_messages(messages):
     if not messages:
         return
-    token = (os.environ.get("LINE_ACCESS_TOKEN") or LINE_ACCESS_TOKEN or "").strip()
-    user_id = (os.environ.get("LINE_USER_ID") or LINE_USER_ID or "").strip()
-    if not token:
-        raise RuntimeError(f"LINE_ACCESS_TOKEN 為空；LINE_USER_ID len={len(user_id)}")
+    token, user_id = get_line_credentials()
+    if not token or not user_id:
+        raise RuntimeError(f"缺少 LINE 憑證（token_len={len(token)}, user_id_len={len(user_id)}）")
 
     strip_unavailable_heroes(messages)
 
@@ -1890,15 +1902,15 @@ def send_line_messages(messages):
         resp = requests.post(url, headers=headers, data=raw_bytes, timeout=20)
         if not resp.ok:
             print(
-                f"LINE Push 失敗：batch={i // 5 + 1} size={size}B "
+                f"LINE Push 失敗：batch={i // 5 + 1} msgs={len(batch)} size={size}B "
                 f"status={resp.status_code} body={resp.text}"
             )
         resp.raise_for_status()
+        print(f"  ↳ LINE Push 成功：batch={i // 5 + 1} msgs={len(batch)} size={size}B")
 
 
 def send_line_text(message):
-    token = (os.environ.get("LINE_ACCESS_TOKEN") or LINE_ACCESS_TOKEN or "").strip()
-    user_id = (os.environ.get("LINE_USER_ID") or LINE_USER_ID or "").strip()
+    token, user_id = get_line_credentials()
     if not token or not user_id:
         print("發送 LINE 文字失敗：缺少 LINE_ACCESS_TOKEN 或 LINE_USER_ID")
         return
@@ -1913,6 +1925,7 @@ def send_line_text(message):
             print(f"發送 LINE 文字失敗：status={resp.status_code} body={resp.text}")
     except Exception as e:
         print(f"發送 LINE 文字失敗：{e}")
+
 
 # ==========================================
 # 12. 匯出前端戰情室資料 (dashboard_data.json)
@@ -2127,7 +2140,6 @@ def run_scan_phase(defer_notify=False):
             else:
                 print(f"  ↳ 48h 冷卻中略過 ({flight_key})")
 
-    # 產出週報總結與深色戰情圖
     weekly_summary = compute_weekly_market_summary(all_evaluated, ledger)
     chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw)
     active_chart_url = chart_url if chart_ok else ""
@@ -2138,7 +2150,7 @@ def run_scan_phase(defer_notify=False):
     coverage_hit = len([x for x in all_evaluated if x["key"] in active_keys])
     coverage_pct = round(coverage_hit / coverage_total * 100, 1) if coverage_total else 0.0
 
-    # 準備推播訊息清單
+    # 組裝推播訊息（每組上限 6 張搭配 _split_carousel_message 雙保險防 50KB 限制）
     line_messages = []
     if notify_items:
         card0 = build_card0_overview(
@@ -2159,31 +2171,35 @@ def run_scan_phase(defer_notify=False):
         tpe_jp_selected = (tpe_vip + tpe_rest)[:12]
 
         head_cards = [card0] + ([card1] if card1 else [])
-        room_for_main = 12 - len(head_cards)
 
         if main_items:
-            bubbles_1 = head_cards + [build_flight_bubble(x, updated_at, quota_after, line_quota_str) for x in main_items[:room_for_main]]
-            line_messages.append({
-                "type": "flex",
-                "altText": "✈️ 機票戰情室 v3：台中直飛＆越泰真實成本排行！",
-                "contents": {"type": "carousel", "contents": bubbles_1[:12]},
-            })
+            main_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str) for x in main_items[:10]]
+            all_main_bubbles = head_cards + main_bubbles
+            for idx in range(0, len(all_main_bubbles), 6):
+                line_messages.append({
+                    "type": "flex",
+                    "altText": "✈️ 機票戰情室 v3：台中直飛＆越泰真實成本排行！",
+                    "contents": {"type": "carousel", "contents": all_main_bubbles[idx:idx + 6]},
+                })
         elif tpe_jp_selected:
-            bubbles_1 = head_cards + [build_flight_bubble(x, updated_at, quota_after, line_quota_str) for x in tpe_jp_selected[:room_for_main]]
-            line_messages.append({
-                "type": "flex",
-                "altText": "🚄 機票戰情室 v3：桃園日本甜價警報！",
-                "contents": {"type": "carousel", "contents": bubbles_1[:12]},
-            })
+            jp_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str) for x in tpe_jp_selected[:10]]
+            all_jp_bubbles = head_cards + jp_bubbles
+            for idx in range(0, len(all_jp_bubbles), 6):
+                line_messages.append({
+                    "type": "flex",
+                    "altText": "🚄 機票戰情室 v3：桃園日本甜價警報！",
+                    "contents": {"type": "carousel", "contents": all_jp_bubbles[idx:idx + 6]},
+                })
             tpe_jp_selected = []
 
         if tpe_jp_selected:
-            bubbles_2 = [build_flight_bubble(x, updated_at, quota_after, line_quota_str) for x in tpe_jp_selected[:12]]
-            line_messages.append({
-                "type": "flex",
-                "altText": "🚄 桃園日本廉航＆VIP 關注（北九州/大分/小松）！",
-                "contents": {"type": "carousel", "contents": bubbles_2[:12]},
-            })
+            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str) for x in tpe_jp_selected[:12]]
+            for idx in range(0, len(tpe_bubbles), 6):
+                line_messages.append({
+                    "type": "flex",
+                    "altText": "🚄 桃園日本廉航＆VIP 關注（北九州/大分/小松）！",
+                    "contents": {"type": "carousel", "contents": tpe_bubbles[idx:idx + 6]},
+                })
 
         sent_records.update(pending_sent_updates)
     else:
@@ -2203,7 +2219,6 @@ def run_scan_phase(defer_notify=False):
             "text": f"⚠️ SerpApi 額度偏低：本月僅剩 {quota_after} 次，系統將自動啟動省電降級。",
         })
 
-    # 輸出健康紀錄、戰情室 JSON 與時序庫
     health_payload = {
         "timestamp": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
         "mode": effective_mode,
@@ -2257,7 +2272,7 @@ def run_notify_phase():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v3.0")
+    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v3.1")
     parser.add_argument("--phase", choices=["all", "scan", "notify"], default="all")
     args = parser.parse_args()
 

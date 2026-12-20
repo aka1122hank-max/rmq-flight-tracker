@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中機票戰情室 v3.0 ｜ 60 天真實落地成本儀表板</title>
+  <title>台中機票戰情室 v3.1 ｜ 60 天真實落地成本儀表板</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -62,7 +62,61 @@
 
     .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
 
-    /* Header */
+    /* Passcode Lock Overlay */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lock-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .lock-box h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .lock-box p { margin: 0 0 16px; font-size: 0.84rem; color: var(--muted); }
+    .lock-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+    .lock-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lock-err {
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--red);
+      font-weight: 600;
+    }
+
     header {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -118,7 +172,6 @@
       font-weight: 600;
     }
 
-    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -136,7 +189,6 @@
     .kpi-value { font-size: 1.35rem; font-weight: 800; margin: 4px 0; }
     .kpi-sub { font-size: 0.78rem; color: var(--muted); }
 
-    /* VIP Strip */
     .section-title {
       font-size: 0.95rem;
       font-weight: 800;
@@ -159,7 +211,6 @@
     }
     .vip-card:hover { transform: translateY(-2px); }
 
-    /* Charts Section */
     .chart-card { margin-bottom: 16px; }
     .chart-toolbar {
       display: flex;
@@ -171,7 +222,6 @@
     }
     .chart-wrap { position: relative; height: 300px; width: 100%; }
 
-    /* Filters */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -190,7 +240,6 @@
     }
     select:focus, input:focus { border-color: var(--blue); }
 
-    /* Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td {
@@ -242,7 +291,6 @@
     .link-flight { background: var(--blue-soft); color: var(--blue); }
     .link-hotel { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
 
-    /* Health Panel */
     .health-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -266,17 +314,32 @@
   </style>
 </head>
 <body>
+  <!-- Passcode Lock Overlay -->
+  <div class="lock-overlay" id="lockOverlay" style="display:flex;">
+    <div class="lock-box">
+      <h2>🔐 台中機票戰情室</h2>
+      <p>請輸入存取密碼以檢視 60 天行情與遙測</p>
+      <form onsubmit="submitPasscode(event)">
+        <input class="lock-input" id="lockInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="請輸入存取密碼" required />
+        <button class="lock-btn" type="submit">解鎖進入戰情室</button>
+      </form>
+      <div class="lock-err" id="lockErr"></div>
+      <div style="margin-top:10px;font-size:0.72rem;color:var(--muted);">驗證成功後將於本機記住；LINE 頂部戰情圖不受影響</div>
+    </div>
+  </div>
+
   <div class="container">
     <header>
       <div class="brand">
-        <h1>✈️ 台中機票戰情室 <span class="badge b-vip">v3.0</span></h1>
-        <div class="brand-sub" id="updatedMeta">資料載入中...</div>
+        <h1>✈️ 台中機票戰情室 <span class="badge b-vip">v3.1</span></h1>
+        <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情...</div>
       </div>
       <div class="header-controls">
         <div id="fxChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         <button class="btn active" id="pax1Btn" onclick="setPax(1)">1 人</button>
         <button class="btn" id="pax2Btn" onclick="setPax(2)">2 人</button>
         <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
+        <button class="btn" onclick="lockNow()">🔒 鎖定</button>
       </div>
     </header>
 
@@ -284,7 +347,6 @@
       ℹ️ 尚未偵測到正式掃描檔（dashboard_data.json），目前顯示範例模擬數據。待 GitHub Actions 跑完首趟掃描即自動同步真實行情。
     </div>
 
-    <!-- KPI Row -->
     <div class="kpi-grid">
       <div class="card">
         <div class="kpi-label">🏆 本日真實 CP 冠軍</div>
@@ -308,14 +370,12 @@
       </div>
     </div>
 
-    <!-- VIP Watchlist -->
     <div class="section-title">
       <span>⭐ VIP 優先追蹤（北九州 / 大分 / 小松）</span>
       <span style="font-size:0.78rem;color:var(--muted);font-weight:500;">點擊卡片直接查看 60 天走勢</span>
     </div>
     <div class="vip-grid" id="vipGrid"></div>
 
-    <!-- Interactive 60-Day Chart -->
     <div class="card chart-card">
       <div class="chart-toolbar">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -330,7 +390,6 @@
       </div>
     </div>
 
-    <!-- Filter & Full Matrix -->
     <div class="card" style="margin-bottom:16px;">
       <div class="section-title">
         <span>📋 全航線真實落地成本矩陣（<span id="rowCount">0</span> 條）</span>
@@ -381,7 +440,6 @@
       </div>
     </div>
 
-    <!-- System Health Telemetry -->
     <div class="card">
       <div class="section-title">
         <span>🩺 系統健康度與補狙遙測（run_health.json）</span>
@@ -392,10 +450,18 @@
       <div class="missed-list" id="missedList"></div>
     </div>
 
-    <footer>台中機票雷達 Flagship v3.0 ｜ 自動同步 GitHub Actions 60 天時序庫</footer>
+    <footer>台中機票雷達 Flagship v3.1 ｜ 自動同步 GitHub Actions 60 天時序庫</footer>
   </div>
 
   <script>
+    // ==========================================
+    // 簡易前端密碼鎖設定（預設密碼：8616）
+    // 更換密碼方式：將 PASSCODE_SHA256 替換為新密碼的 SHA-256 雜湊值
+    // 並將 LOCK_STORAGE_KEY 版本尾碼改為 v2，即可讓所有已記住的裝置重新輸入密碼
+    // ==========================================
+    const PASSCODE_SHA256 = "14bc33c0f01c50400af4395f3811f18624cf606be0e7ce3760c6fae9ed26d4bb";
+    const LOCK_STORAGE_KEY = "rmq_radar_unlocked_v1";
+
     let DASH = null;
     let LEDGER = null;
     let PAX = 1;
@@ -403,6 +469,7 @@
     let CHART_MODE = "route";
     let SORT_KEY = "score";
     let SORT_ASC = false;
+    let DATA_LOADED = false;
 
     const DEMO_DASH = {
       updated_at: "2026-12-20 09:30 (展示模式)",
@@ -472,14 +539,62 @@
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("rmq_theme", next);
       document.getElementById("themeBtn").textContent = next === "dark" ? "☀️ 日間" : "🌙 深色";
-      renderChart();
+      if (DASH) renderChart();
     }
 
     function setPax(n) {
       PAX = n;
       document.getElementById("pax1Btn").classList.toggle("active", n === 1);
       document.getElementById("pax2Btn").classList.toggle("active", n === 2);
-      renderAll();
+      if (DASH) renderAll();
+    }
+
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(str);
+        const hash = await window.crypto.subtle.digest("SHA-256", buf);
+        return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      return null;
+    }
+
+    function ensureDataLoaded() {
+      if (!DATA_LOADED) {
+        DATA_LOADED = true;
+        loadData();
+      }
+    }
+
+    function checkLock() {
+      if (localStorage.getItem(LOCK_STORAGE_KEY) === PASSCODE_SHA256) {
+        document.getElementById("lockOverlay").style.display = "none";
+        ensureDataLoaded();
+        return;
+      }
+      document.getElementById("lockOverlay").style.display = "flex";
+      setTimeout(() => document.getElementById("lockInput")?.focus(), 50);
+    }
+
+    async function submitPasscode(e) {
+      e.preventDefault();
+      const val = (document.getElementById("lockInput").value || "").trim();
+      const digest = await sha256Hex(val);
+      if (digest === PASSCODE_SHA256) {
+        localStorage.setItem(LOCK_STORAGE_KEY, PASSCODE_SHA256);
+        document.getElementById("lockOverlay").style.display = "none";
+        document.getElementById("lockErr").textContent = "";
+        ensureDataLoaded();
+      } else if (digest === null) {
+        document.getElementById("lockErr").textContent = "請透過 HTTPS 網址開啟以啟用密碼驗證";
+      } else {
+        document.getElementById("lockErr").textContent = "密碼錯誤，請再試一次";
+      }
+    }
+
+    function lockNow() {
+      localStorage.removeItem(LOCK_STORAGE_KEY);
+      document.getElementById("lockInput").value = "";
+      checkLock();
     }
 
     async function loadData() {
@@ -519,7 +634,6 @@
       document.getElementById("costFormulaNote").textContent =
         `基準：廉航行李+$${(cm.lcc_baggage || 2200).toLocaleString()}｜桃園接駁時間+$${(cm.tpe_total || 2200).toLocaleString()}｜目前顯示 ${PAX} 人`;
 
-      // FX Chips
       const fx = DASH.fx_rates || {};
       const fxEl = document.getElementById("fxChips");
       fxEl.innerHTML = "";
@@ -527,22 +641,18 @@
       if (fx.THB) fxEl.innerHTML += `<span class="chip">🇹🇭 THB ${fx.THB.toFixed(2)}</span>`;
       if (fx.VND_1K) fxEl.innerHTML += `<span class="chip">🇻🇳 千盾 ${fx.VND_1K.toFixed(2)}</span>`;
 
-      // KPI 1: Champ
       if (DASH.routes && DASH.routes.length) {
         const champ = [...DASH.routes].sort((a, b) => b.score - a.score)[0];
         document.getElementById("kpiChamp").textContent = `${champ.origin_name}➔${champ.name} (${champ.grade}級)`;
         document.getElementById("kpiChampSub").textContent =
           `票面 ${fmt(champ.price * PAX)} ｜ 真實落地 ${fmt(champ.real_cost * PAX)}`;
       }
-      // KPI 2: Coverage
       document.getElementById("kpiCov").textContent = `${h.coverage_hit || 0}/${h.coverage_total || 0} (${h.coverage_pct || 0}%)`;
       const sn = h.sniper || { attempted: [], hits: [] };
       document.getElementById("kpiCovSub").textContent = `精準補狙命中 ${sn.hits.length}/${sn.attempted.length} ｜ API ${h.api_calls || 0} 次`;
-      // KPI 3: Quota
       const proj = typeof cb.projected_end === "number" ? (cb.projected_end >= 0 ? `+${cb.projected_end}` : cb.projected_end) : "N/A";
       document.getElementById("kpiQuota").textContent = `剩 ${h.serpapi_left ?? "N/A"} 次`;
       document.getElementById("kpiQuotaSub").textContent = `${cb.label || "-"} ｜ 月底預估 ${proj} ｜ LINE ${h.line_quota || "N/A"}`;
-      // KPI 4: Market temp
       const ra = ws.region_avg || {};
       const jpTxt = ra.jp != null ? `日 ${ra.jp > 0 ? "+" : ""}${ra.jp}%` : "日 累積中";
       const seaTxt = ra.sea != null ? `越泰 ${ra.sea > 0 ? "+" : ""}${ra.sea}%` : "越泰 累積中";
@@ -832,7 +942,7 @@
     }
 
     initTheme();
-    loadData();
+    checkLock();
   </script>
 </body>
 </html>
