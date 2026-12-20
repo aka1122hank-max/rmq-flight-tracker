@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台中機票戰情室 v3.0 ｜ 60 天真實落地成本儀表板</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1b2742;
+      --border: #273554;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.16);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.16);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .brand h1 { margin: 0; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; }
+    .brand-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--blue); color: var(--blue); }
+    .btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .demo-banner {
+      display: none;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.35rem; font-weight: 800; margin: 4px 0; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+
+    /* VIP Strip */
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .vip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vip-card {
+      cursor: pointer;
+      border-left: 4px solid var(--accent);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .vip-card:hover { transform: translateY(-2px); }
+
+    /* Charts Section */
+    .chart-card { margin-bottom: 16px; }
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .chart-wrap { position: relative; height: 300px; width: 100%; }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    select, input[type="text"], input[type="number"] {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--blue); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface-alt);
+    }
+    th:hover { color: var(--blue); }
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:hover { background: var(--surface-alt); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 3px;
+    }
+    .b-s { background: var(--red-soft); color: var(--red); }
+    .b-a { background: var(--green-soft); color: var(--green); }
+    .b-b { background: var(--amber-soft); color: var(--amber); }
+    .b-c { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+    .b-vip { background: var(--accent-soft); color: var(--accent); }
+    .b-sniper { background: var(--blue-soft); color: var(--blue); }
+    .b-inv { background: var(--purple-soft); color: var(--purple); }
+    .b-warn { background: var(--amber-soft); color: var(--amber); }
+
+    .price-main { font-weight: 800; font-size: 0.95rem; }
+    .price-sub { font-size: 0.74rem; color: var(--muted); display: block; }
+    .action-link {
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-right: 4px;
+    }
+    .link-flight { background: var(--blue-soft); color: var(--blue); }
+    .link-hotel { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+
+    /* Health Panel */
+    .health-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .health-item {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    .missed-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.76rem; padding: 18px 0 28px; }
+
+    @media (max-width: 720px) {
+      .container { padding: 10px; }
+      header { padding: 12px; }
+      .chart-wrap { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>✈️ 台中機票戰情室 <span class="badge b-vip">v3.0</span></h1>
+        <div class="brand-sub" id="updatedMeta">資料載入中...</div>
+      </div>
+      <div class="header-controls">
+        <div id="fxChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        <button class="btn active" id="pax1Btn" onclick="setPax(1)">1 人</button>
+        <button class="btn" id="pax2Btn" onclick="setPax(2)">2 人</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
+      </div>
+    </header>
+
+    <div class="demo-banner" id="demoBanner">
+      ℹ️ 尚未偵測到正式掃描檔（dashboard_data.json），目前顯示範例模擬數據。待 GitHub Actions 跑完首趟掃描即自動同步真實行情。
+    </div>
+
+    <!-- KPI Row -->
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">🏆 本日真實 CP 冠軍</div>
+        <div class="kpi-value" id="kpiChamp">-</div>
+        <div class="kpi-sub" id="kpiChampSub">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">📡 覆蓋率 ＆ 精準補狙</div>
+        <div class="kpi-value" id="kpiCov">-</div>
+        <div class="kpi-sub" id="kpiCovSub">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">⚡ SerpApi 額度壽命</div>
+        <div class="kpi-value" id="kpiQuota">-</div>
+        <div class="kpi-sub" id="kpiQuotaSub">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">🌡️ 大盤 7 日溫濕度</div>
+        <div class="kpi-value" id="kpiTemp">-</div>
+        <div class="kpi-sub" id="kpiTempSub">-</div>
+      </div>
+    </div>
+
+    <!-- VIP Watchlist -->
+    <div class="section-title">
+      <span>⭐ VIP 優先追蹤（北九州 / 大分 / 小松）</span>
+      <span style="font-size:0.78rem;color:var(--muted);font-weight:500;">點擊卡片直接查看 60 天走勢</span>
+    </div>
+    <div class="vip-grid" id="vipGrid"></div>
+
+    <!-- Interactive 60-Day Chart -->
+    <div class="card chart-card">
+      <div class="chart-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn active" id="tabRouteBtn" onclick="switchChartMode('route')">📈 單航線 60 天走勢</button>
+          <button class="btn" id="tabRegionBtn" onclick="switchChartMode('region')">🌏 區域大盤指數</button>
+          <select id="chartRouteSelect" onchange="renderChart()"></select>
+        </div>
+        <div id="chartHint" style="font-size:0.78rem;color:var(--muted);"></div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="mainChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Filter & Full Matrix -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="section-title">
+        <span>📋 全航線真實落地成本矩陣（<span id="rowCount">0</span> 條）</span>
+        <span style="font-size:0.76rem;color:var(--muted);font-weight:500;" id="costFormulaNote">基準：廉航行李+$2,200｜桃園接駁時間+$2,200</span>
+      </div>
+      <div class="filter-bar">
+        <select id="fOrigin" onchange="renderTable()">
+          <option value="ALL">全部出發地</option>
+          <option value="RMQ">✈️ 台中 (RMQ)</option>
+          <option value="TPE">🚄 桃園 (TPE)</option>
+        </select>
+        <select id="fRegion" onchange="renderTable()">
+          <option value="ALL">全部區域</option>
+          <option value="jp">🇯🇵 日本</option>
+          <option value="sea">🌴 越泰</option>
+          <option value="kr">🇰🇷 韓國</option>
+        </select>
+        <select id="fGrade" onchange="renderTable()">
+          <option value="ALL">全部評級</option>
+          <option value="S">🔥 S 級</option>
+          <option value="A">🟢 A 級以上</option>
+          <option value="B">🟡 B 級以上</option>
+        </select>
+        <input type="number" id="fMaxCost" placeholder="最高單人落地價" style="width:140px;" oninput="renderTable()" />
+        <input type="number" id="fMaxLeave" placeholder="最多請假天數" style="width:120px;" oninput="renderTable()" />
+        <input type="text" id="fSearch" placeholder="搜尋城市/航空..." style="width:150px;" oninput="renderTable()" />
+        <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="fVipOnly" onchange="renderTable()" /> 僅看 VIP
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortBy('name')">航線 / 標籤</th>
+              <th onclick="sortBy('score')">評級</th>
+              <th onclick="sortBy('price')">票面價</th>
+              <th onclick="sortBy('real_cost')">真實落地成本 ↕</th>
+              <th onclick="sortBy('hotel_price')">當地房均 / 機+酒</th>
+              <th onclick="sortBy('dep_date')">檔期 / 請假</th>
+              <th>航空 / 時刻</th>
+              <th onclick="sortBy('momentum_pct')">PR / 7日動能</th>
+              <th>快速操作</th>
+            </tr>
+          </thead>
+          <tbody id="routesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- System Health Telemetry -->
+    <div class="card">
+      <div class="section-title">
+        <span>🩺 系統健康度與補狙遙測（run_health.json）</span>
+        <span id="cbBadge" class="badge b-a">-</span>
+      </div>
+      <div class="health-grid" id="healthGrid"></div>
+      <div style="margin-top:10px;font-size:0.8rem;color:var(--muted);">本次廣掃未命中清單：</div>
+      <div class="missed-list" id="missedList"></div>
+    </div>
+
+    <footer>台中機票雷達 Flagship v3.0 ｜ 自動同步 GitHub Actions 60 天時序庫</footer>
+  </div>
+
+  <script>
+    let DASH = null;
+    let LEDGER = null;
+    let PAX = 1;
+    let CHART = null;
+    let CHART_MODE = "route";
+    let SORT_KEY = "score";
+    let SORT_ASC = false;
+
+    const DEMO_DASH = {
+      updated_at: "2026-12-20 09:30 (展示模式)",
+      cost_model: { lcc_baggage: 2200, tpe_transfer: 1400, tpe_time_penalty: 800, tpe_total: 2200, default_travelers: 2 },
+      fx_rates: { JPY: 0.2115, THB: 0.94, VND_1K: 1.28 },
+      windows: ["1月規劃", "2月規劃"],
+      duration_bucket: "標準5-7天",
+      circuit_breaker: { level: 0, label: "🟢 健康", projected_end: 34 },
+      weekly_summary: {
+        region_avg: { jp: -4.6, sea: -2.1 },
+        top_drops: [],
+        best_window_text: "【15-30天】最易撿便宜（均低於行情 +11.4%）",
+        s_count: 1, a_count: 3
+      },
+      health: {
+        timestamp: "2026-12-20 09:30:00", mode: "overview", duration_sec: 42.5,
+        api_calls: 6, retries: 0, serpapi_left: 126, line_quota: "45/200",
+        coverage_hit: 25, coverage_total: 31, coverage_pct: 80.6,
+        sniper: { attempted: ["台中➔高松(2027-01-15)", "台中➔峴港(2027-01-17)"], hits: ["台中➔高松", "台中➔峴港"] },
+        missed_routes: ["台中➔富國島", "桃園➔茨城"]
+      },
+      routes: [
+        { key: "TAK", origin: "RMQ", origin_name: "台中", dest: "TAK", name: "高松", region: "jp", priority: false, grade: "S", score: 89.4, price: 8616, real_cost: 8616, bag_cost: 0, tpe_cost: 0, is_fsc: true, is_fsc_inversion: false, real_target: 9500, real_market: 10800, discount_pct: 20, prev_min_real: 8877, is_record_low: true, pr_pct: 4, momentum_pct: -7.5, consecutive_drops: 3, dep_date: "2027-01-15", ret_date: "2027-01-20", trip_days: 6, lead_days: 26, leave_days: 4, airline: "星宇航空", duration: "2小時30分", time_slot: "08:50➔12:20", hotel_price: 2650, is_expensive_hotel: false, holiday: null, dest_peak: null, source: "sniper", label: "1月補狙", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
+        { key: "TPE_KKJ", origin: "TPE", origin_name: "桃園", dest: "KKJ", name: "北九州", region: "jp", priority: true, grade: "A", score: 78.2, price: 7380, real_cost: 9580, bag_cost: 0, tpe_cost: 2200, is_fsc: true, is_fsc_inversion: false, real_target: 9700, real_market: 11400, discount_pct: 16, prev_min_real: 9400, is_record_low: false, pr_pct: 14, momentum_pct: -4.2, consecutive_drops: 2, dep_date: "2027-01-14", ret_date: "2027-01-19", trip_days: 6, lead_days: 25, leave_days: 4, airline: "星悅航空", duration: "2小時15分", time_slot: "", hotel_price: 2400, is_expensive_hotel: false, holiday: null, dest_peak: null, source: "explore", label: "1月規劃", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
+        { key: "TPE_OIT", origin: "TPE", origin_name: "桃園", dest: "OIT", name: "大分", region: "jp", priority: true, grade: "A", score: 74.0, price: 5890, real_cost: 10290, bag_cost: 2200, tpe_cost: 2200, is_fsc: false, is_fsc_inversion: false, real_target: 10400, real_market: 11900, discount_pct: 14, prev_min_real: 9900, is_record_low: false, pr_pct: 22, momentum_pct: -3.1, consecutive_drops: 1, dep_date: "2027-01-16", ret_date: "2027-01-21", trip_days: 6, lead_days: 27, leave_days: 4, airline: "台灣虎航", duration: "2小時", time_slot: "", hotel_price: 2900, is_expensive_hotel: false, holiday: null, dest_peak: null, source: "explore", label: "1月規劃", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
+        { key: "TPE_KMQ", origin: "TPE", origin_name: "桃園", dest: "KMQ", name: "小松", region: "jp", priority: true, grade: "B", score: 63.5, price: 6950, real_cost: 11350, bag_cost: 2200, tpe_cost: 2200, is_fsc: false, is_fsc_inversion: false, real_target: 10900, real_market: 12900, discount_pct: 12, prev_min_real: 10500, is_record_low: false, pr_pct: 35, momentum_pct: 1.0, consecutive_drops: 0, dep_date: "2027-01-18", ret_date: "2027-01-23", trip_days: 6, lead_days: 29, leave_days: 5, airline: "台灣虎航", duration: "2小時45分", time_slot: "", hotel_price: 2700, is_expensive_hotel: false, holiday: null, dest_peak: null, source: "explore", label: "1月規劃", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
+        { key: "DAD", origin: "RMQ", origin_name: "台中", dest: "DAD", name: "峴港", region: "sea", priority: false, grade: "A", score: 76.5, price: 7050, real_cost: 7050, bag_cost: 0, tpe_cost: 0, is_fsc: true, is_fsc_inversion: false, real_target: 7200, real_market: 9000, discount_pct: 22, prev_min_real: 7200, is_record_low: true, pr_pct: 8, momentum_pct: -5.4, consecutive_drops: 2, dep_date: "2027-01-17", ret_date: "2027-01-22", trip_days: 6, lead_days: 28, leave_days: 5, airline: "星宇航空", duration: "2小時35分", time_slot: "07:50➔10:40", hotel_price: 2100, is_expensive_hotel: false, holiday: null, dest_peak: null, source: "sniper", label: "1月補狙", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" }
+      ],
+      route_meta: {
+        TAK: { origin_name: "台中", name: "高松", region: "jp", priority: false, real_target: 9500, real_market: 10800 },
+        TPE_KKJ: { origin_name: "桃園", name: "北九州", region: "jp", priority: true, real_target: 9700, real_market: 11400 },
+        TPE_OIT: { origin_name: "桃園", name: "大分", region: "jp", priority: true, real_target: 10400, real_market: 11900 },
+        TPE_KMQ: { origin_name: "桃園", name: "小松", region: "jp", priority: true, real_target: 10900, real_market: 12900 },
+        DAD: { origin_name: "台中", name: "峴港", region: "sea", priority: false, real_target: 7200, real_market: 9000 }
+      }
+    };
+
+    const DEMO_LEDGER = {
+      series: {
+        TAK: [
+          { d: "2026-12-10", p: 10200, r: 10200 }, { d: "2026-12-13", p: 9600, r: 9600 },
+          { d: "2026-12-16", p: 9100, r: 9100 }, { d: "2026-12-18", p: 8877, r: 8877 },
+          { d: "2026-12-20", p: 8616, r: 8616 }
+        ],
+        TPE_KKJ: [
+          { d: "2026-12-10", p: 8400, r: 10600 }, { d: "2026-12-14", p: 7900, r: 10100 },
+          { d: "2026-12-18", p: 7600, r: 9800 }, { d: "2026-12-20", p: 7380, r: 9580 }
+        ],
+        DAD: [
+          { d: "2026-12-10", p: 8100, r: 8100 }, { d: "2026-12-15", p: 7600, r: 7600 },
+          { d: "2026-12-20", p: 7050, r: 7050 }
+        ]
+      }
+    };
+
+    function fmt(n) { return n == null ? "-" : "NT$ " + Math.round(n).toLocaleString(); }
+
+    function initTheme() {
+      const saved = localStorage.getItem("rmq_theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+      document.getElementById("themeBtn").textContent = saved === "dark" ? "☀️ 日間" : "🌙 深色";
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("rmq_theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️ 日間" : "🌙 深色";
+      renderChart();
+    }
+
+    function setPax(n) {
+      PAX = n;
+      document.getElementById("pax1Btn").classList.toggle("active", n === 1);
+      document.getElementById("pax2Btn").classList.toggle("active", n === 2);
+      renderAll();
+    }
+
+    async function loadData() {
+      const bust = "?t=" + Date.now();
+      try {
+        const [dRes, lRes] = await Promise.all([
+          fetch("./dashboard_data.json" + bust),
+          fetch("./price_ledger.json" + bust)
+        ]);
+        if (!dRes.ok) throw new Error("No dashboard_data.json");
+        DASH = await dRes.json();
+        LEDGER = lRes.ok ? await lRes.json() : { series: {} };
+      } catch (e) {
+        DASH = DEMO_DASH;
+        LEDGER = DEMO_LEDGER;
+        document.getElementById("demoBanner").style.display = "block";
+      }
+      populateRouteSelect();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHeaderAndKpis();
+      renderVipCards();
+      renderTable();
+      renderChart();
+      renderHealth();
+    }
+
+    function renderHeaderAndKpis() {
+      const h = DASH.health || {};
+      const cb = DASH.circuit_breaker || {};
+      const ws = DASH.weekly_summary || {};
+      const cm = DASH.cost_model || {};
+      document.getElementById("updatedMeta").textContent =
+        `最後更新：${DASH.updated_at} ｜ 窗口：${(DASH.windows || []).join(" / ")}（${DASH.duration_bucket || "-"}）`;
+      document.getElementById("costFormulaNote").textContent =
+        `基準：廉航行李+$${(cm.lcc_baggage || 2200).toLocaleString()}｜桃園接駁時間+$${(cm.tpe_total || 2200).toLocaleString()}｜目前顯示 ${PAX} 人`;
+
+      // FX Chips
+      const fx = DASH.fx_rates || {};
+      const fxEl = document.getElementById("fxChips");
+      fxEl.innerHTML = "";
+      if (fx.JPY) fxEl.innerHTML += `<span class="chip">💴 JPY ${fx.JPY.toFixed(3)}</span>`;
+      if (fx.THB) fxEl.innerHTML += `<span class="chip">🇹🇭 THB ${fx.THB.toFixed(2)}</span>`;
+      if (fx.VND_1K) fxEl.innerHTML += `<span class="chip">🇻🇳 千盾 ${fx.VND_1K.toFixed(2)}</span>`;
+
+      // KPI 1: Champ
+      if (DASH.routes && DASH.routes.length) {
+        const champ = [...DASH.routes].sort((a, b) => b.score - a.score)[0];
+        document.getElementById("kpiChamp").textContent = `${champ.origin_name}➔${champ.name} (${champ.grade}級)`;
+        document.getElementById("kpiChampSub").textContent =
+          `票面 ${fmt(champ.price * PAX)} ｜ 真實落地 ${fmt(champ.real_cost * PAX)}`;
+      }
+      // KPI 2: Coverage
+      document.getElementById("kpiCov").textContent = `${h.coverage_hit || 0}/${h.coverage_total || 0} (${h.coverage_pct || 0}%)`;
+      const sn = h.sniper || { attempted: [], hits: [] };
+      document.getElementById("kpiCovSub").textContent = `精準補狙命中 ${sn.hits.length}/${sn.attempted.length} ｜ API ${h.api_calls || 0} 次`;
+      // KPI 3: Quota
+      const proj = typeof cb.projected_end === "number" ? (cb.projected_end >= 0 ? `+${cb.projected_end}` : cb.projected_end) : "N/A";
+      document.getElementById("kpiQuota").textContent = `剩 ${h.serpapi_left ?? "N/A"} 次`;
+      document.getElementById("kpiQuotaSub").textContent = `${cb.label || "-"} ｜ 月底預估 ${proj} ｜ LINE ${h.line_quota || "N/A"}`;
+      // KPI 4: Market temp
+      const ra = ws.region_avg || {};
+      const jpTxt = ra.jp != null ? `日 ${ra.jp > 0 ? "+" : ""}${ra.jp}%` : "日 累積中";
+      const seaTxt = ra.sea != null ? `越泰 ${ra.sea > 0 ? "+" : ""}${ra.sea}%` : "越泰 累積中";
+      document.getElementById("kpiTemp").textContent = `${jpTxt} / ${seaTxt}`;
+      document.getElementById("kpiTempSub").textContent = ws.best_window_text || "樣本累積中";
+    }
+
+    function renderVipCards() {
+      const grid = document.getElementById("vipGrid");
+      const vipKeys = ["TPE_KKJ", "TPE_OIT", "TPE_KMQ"];
+      const map = Object.fromEntries((DASH.routes || []).map(r => [r.key, r]));
+      const meta = DASH.route_meta || {};
+      grid.innerHTML = vipKeys.map(k => {
+        const r = map[k];
+        const m = meta[k] || { origin_name: "桃園", name: k };
+        if (!r) {
+          return `<div class="card vip-card" onclick="focusRoute('${k}')">
+            <div style="font-weight:800;">⭐ ${m.origin_name} ➔ ${m.name}</div>
+            <div class="kpi-sub" style="margin-top:6px;">本日無直飛報價（點擊查歷史紀錄）</div>
+          </div>`;
+        }
+        const gClass = "b-" + r.grade.toLowerCase();
+        return `<div class="card vip-card" onclick="focusRoute('${k}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>⭐ ${r.origin_name} ➔ ${r.name}</strong>
+            <span class="badge ${gClass}">${r.grade}級 ${r.score}</span>
+          </div>
+          <div style="margin:6px 0 2px;font-size:1.15rem;font-weight:800;color:var(--accent);">
+            落地 ${fmt(r.real_cost * PAX)}
+          </div>
+          <div class="kpi-sub">
+            票面 ${fmt(r.price * PAX)} ｜ ${r.dep_date.slice(5)}~${r.ret_date.slice(5)}（請${r.leave_days ?? "-"}玩${r.trip_days}）
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function populateRouteSelect() {
+      const sel = document.getElementById("chartRouteSelect");
+      const routes = DASH.routes || [];
+      const meta = DASH.route_meta || {};
+      const keys = [...new Set([...routes.map(r => r.key), ...Object.keys(LEDGER.series || {})])];
+      sel.innerHTML = keys.map(k => {
+        const info = routes.find(r => r.key === k) || meta[k];
+        const label = info ? `${info.priority ? "⭐ " : ""}${info.origin_name}➔${info.name} (${k})` : k;
+        return `<option value="${k}">${label}</option>`;
+      }).join("");
+    }
+
+    function focusRoute(key) {
+      CHART_MODE = "route";
+      document.getElementById("tabRouteBtn").classList.add("active");
+      document.getElementById("tabRegionBtn").classList.remove("active");
+      const sel = document.getElementById("chartRouteSelect");
+      sel.style.display = "inline-block";
+      if ([...sel.options].some(o => o.value === key)) sel.value = key;
+      renderChart();
+      document.querySelector(".chart-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function switchChartMode(mode) {
+      CHART_MODE = mode;
+      document.getElementById("tabRouteBtn").classList.toggle("active", mode === "route");
+      document.getElementById("tabRegionBtn").classList.toggle("active", mode === "region");
+      document.getElementById("chartRouteSelect").style.display = mode === "route" ? "inline-block" : "none";
+      renderChart();
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById("mainChart").getContext("2d");
+      if (CHART) CHART.destroy();
+
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const gridColor = isDark ? "rgba(148,163,184,0.15)" : "rgba(15,23,42,0.08)";
+      const tickColor = isDark ? "#cbd5e1" : "#475569";
+
+      if (CHART_MODE === "route") {
+        const key = document.getElementById("chartRouteSelect").value;
+        const pts = (LEDGER.series && LEDGER.series[key]) || [];
+        const meta = (DASH.route_meta && DASH.route_meta[key]) || {};
+        const labels = pts.map(p => p.d.slice(5));
+        const realData = pts.map(p => p.r * PAX);
+        const ticketData = pts.map(p => p.p * PAX);
+        const targetVal = meta.real_target ? meta.real_target * PAX : null;
+
+        document.getElementById("chartHint").textContent =
+          pts.length ? `已累積 ${pts.length} 日歷史快照（${PAX}人計算）` : "此航線尚無歷史快照";
+
+        const datasets = [
+          {
+            label: `真實落地成本 (${PAX}人)`,
+            data: realData,
+            borderColor: "#0f766e",
+            backgroundColor: "rgba(15,118,110,0.14)",
+            fill: true,
+            tension: 0.25,
+            borderWidth: 2.5,
+            pointRadius: 3.5
+          },
+          {
+            label: `票面價 (${PAX}人)`,
+            data: ticketData,
+            borderColor: "#64748b",
+            borderDash: [5, 4],
+            fill: false,
+            tension: 0.25,
+            borderWidth: 1.8,
+            pointRadius: 2.5
+          }
+        ];
+        if (targetVal) {
+          datasets.push({
+            label: `真實目標線 (${fmt(targetVal)})`,
+            data: labels.map(() => targetVal),
+            borderColor: "#dc2626",
+            borderDash: [3, 3],
+            pointRadius: 0,
+            borderWidth: 1.5
+          });
+        }
+
+        CHART = new Chart(ctx, {
+          type: "line",
+          data: { labels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: { legend: { labels: { color: tickColor } } },
+            scales: {
+              x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+              y: { ticks: { color: tickColor, callback: v => "$" + v.toLocaleString() }, grid: { color: gridColor } }
+            }
+          }
+        });
+      } else {
+        const byDate = {};
+        const meta = DASH.route_meta || {};
+        for (const [rk, pts] of Object.entries(LEDGER.series || {})) {
+          const reg = meta[rk]?.region;
+          if (!reg || (reg !== "jp" && reg !== "sea")) continue;
+          for (const p of pts) {
+            if (!byDate[p.d]) byDate[p.d] = { jp: [], sea: [] };
+            byDate[p.d][reg].push(p.r * PAX);
+          }
+        }
+        const dates = Object.keys(byDate).sort();
+        const avg = arr => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+        document.getElementById("chartHint").textContent = `統計區間共 ${dates.length} 個交易日（${PAX}人落地均價）`;
+
+        CHART = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: dates.map(d => d.slice(5)),
+            datasets: [
+              { label: "🇯🇵 日本線落地均價", data: dates.map(d => avg(byDate[d].jp)), borderColor: "#2563eb", tension: 0.25, borderWidth: 2.4, spanGaps: true },
+              { label: "🌴 越泰線落地均價", data: dates.map(d => avg(byDate[d].sea)), borderColor: "#9333ea", tension: 0.25, borderWidth: 2.4, spanGaps: true }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: { legend: { labels: { color: tickColor } } },
+            scales: {
+              x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+              y: { ticks: { color: tickColor, callback: v => "$" + v.toLocaleString() }, grid: { color: gridColor } }
+            }
+          }
+        });
+      }
+    }
+
+    function sortBy(key) {
+      if (SORT_KEY === key) SORT_ASC = !SORT_ASC;
+      else { SORT_KEY = key; SORT_ASC = (key === "real_cost" || key === "price" || key === "dep_date"); }
+      renderTable();
+    }
+
+    function renderTable() {
+      const fOrigin = document.getElementById("fOrigin").value;
+      const fRegion = document.getElementById("fRegion").value;
+      const fGrade = document.getElementById("fGrade").value;
+      const fMaxCost = Number(document.getElementById("fMaxCost").value) || 0;
+      const fMaxLeave = document.getElementById("fMaxLeave").value;
+      const fSearch = document.getElementById("fSearch").value.trim().toLowerCase();
+      const fVip = document.getElementById("fVipOnly").checked;
+
+      let list = [...(DASH.routes || [])].filter(r => {
+        if (fOrigin !== "ALL" && r.origin !== fOrigin) return false;
+        if (fRegion !== "ALL" && r.region !== fRegion) return false;
+        if (fGrade === "S" && r.grade !== "S") return false;
+        if (fGrade === "A" && !["S", "A"].includes(r.grade)) return false;
+        if (fGrade === "B" && !["S", "A", "B"].includes(r.grade)) return false;
+        if (fMaxCost > 0 && r.real_cost > fMaxCost) return false;
+        if (fMaxLeave !== "" && r.leave_days != null && r.leave_days > Number(fMaxLeave)) return false;
+        if (fVip && !r.priority) return false;
+        if (fSearch && !`${r.origin_name}${r.name}${r.airline}${r.dest}`.toLowerCase().includes(fSearch)) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        let va = a[SORT_KEY], vb = b[SORT_KEY];
+        if (va == null) va = SORT_ASC ? 9e9 : -9e9;
+        if (vb == null) vb = SORT_ASC ? 9e9 : -9e9;
+        if (typeof va === "string") return SORT_ASC ? va.localeCompare(vb) : vb.localeCompare(va);
+        return SORT_ASC ? va - vb : vb - va;
+      });
+
+      document.getElementById("rowCount").textContent = list.length;
+      const tbody = document.getElementById("routesTbody");
+      tbody.innerHTML = list.map(r => {
+        const gClass = "b-" + r.grade.toLowerCase();
+        const badges = [];
+        if (r.priority) badges.push('<span class="badge b-vip">⭐VIP</span>');
+        if (r.source === "sniper") badges.push('<span class="badge b-sniper">🎯補狙</span>');
+        if (r.is_fsc_inversion) badges.push('<span class="badge b-inv">👑倒掛</span>');
+        if (r.is_record_low) badges.push('<span class="badge b-s">🔥史低</span>');
+        if (r.dest_peak) badges.push(`<span class="badge b-warn">⚠️${r.dest_peak}</span>`);
+        if (r.holiday) badges.push(`<span class="badge b-s">🎉${r.holiday}</span>`);
+
+        const nights = Math.max((r.trip_days || 1) - 1, 1);
+        const hotelCell = r.hotel_price
+          ? `<span class="price-main">$${r.hotel_price.toLocaleString()}/晚${r.is_expensive_hotel ? " ⚠️" : ""}</span>
+             <span class="price-sub">${PAX}人機+1房 ${fmt(r.real_cost * PAX + r.hotel_price * nights)}</span>`
+          : `<span class="price-sub">未提供房均</span>`;
+
+        const prTxt = r.pr_pct != null ? `PR${r.pr_pct}` : "累積中";
+        const momTxt = r.momentum_pct != null ? `${r.momentum_pct > 0 ? "↗+" : "↘"}${r.momentum_pct}%` : "-";
+        const streak = r.consecutive_drops >= 2 ? ` (連跌${r.consecutive_drops}天)` : "";
+
+        return `<tr onclick="focusRoute('${r.key}')">
+          <td>
+            <div style="font-weight:800;">${r.origin === "RMQ" ? "✈️" : "🚄"} ${r.origin_name} ➔ ${r.name}</div>
+            <div>${badges.join("")}</div>
+          </td>
+          <td><span class="badge ${gClass}">${r.grade}級</span><span class="price-sub">${r.score} 分</span></td>
+          <td>
+            <span class="price-main">${fmt(r.price * PAX)}</span>
+            <span class="price-sub">${r.is_fsc ? "含託運" : `行李+$${r.bag_cost.toLocaleString()}`}</span>
+          </td>
+          <td>
+            <span class="price-main" style="color:${["S","A"].includes(r.grade) ? "var(--red)" : "var(--text)"};">${fmt(r.real_cost * PAX)}</span>
+            <span class="price-sub">行情${r.discount_pct >= 0 ? "省" : "高"}${Math.abs(r.discount_pct)}%｜目標${fmt(r.real_target * PAX)}</span>
+          </td>
+          <td>${hotelCell}</td>
+          <td>
+            <div>${r.dep_date.slice(5)} ~ ${r.ret_date.slice(5)} (${r.trip_days}天)</div>
+            <span class="price-sub">請 ${r.leave_days ?? "-"} 天假${r.lead_days <= 90 ? ` ｜ 倒數${r.lead_days}天` : ""}</span>
+          </td>
+          <td>
+            <div>${r.airline}</div>
+            <span class="price-sub">${r.time_slot || r.duration || "-"}</span>
+          </td>
+          <td>
+            <div>${prTxt} ｜ ${momTxt}</div>
+            <span class="price-sub">${streak || (r.prev_min_real ? `史低 ${fmt(r.prev_min_real * PAX)}` : "")}</span>
+          </td>
+          <td onclick="event.stopPropagation()">
+            <a class="action-link link-flight" href="${r.flight_url}" target="_blank" rel="noopener">🔍 時刻</a>
+            <a class="action-link link-hotel" href="${r.hotel_url}" target="_blank" rel="noopener">🏨 飯店</a>
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderHealth() {
+      const h = DASH.health || {};
+      const cb = DASH.circuit_breaker || {};
+      document.getElementById("cbBadge").textContent = cb.label || "-";
+      const items = [
+        ["執行時間", h.timestamp || "-"],
+        ["模式 / 耗時", `${h.mode || "-"} / ${h.duration_sec ?? "-"}s`],
+        ["API 呼叫 / 重試", `${h.api_calls ?? 0} 次 / 重試 ${h.retries ?? 0}`],
+        ["補狙嘗試", (h.sniper?.attempted || []).join(", ") || "無"],
+        ["補狙命中", (h.sniper?.hits || []).join(", ") || "無"],
+        ["LINE 月額度", h.line_quota || "N/A"]
+      ];
+      document.getElementById("healthGrid").innerHTML = items.map(([k, v]) =>
+        `<div class="health-item"><div class="kpi-label">${k}</div><div style="font-weight:700;margin-top:2px;">${v}</div></div>`
+      ).join("");
+
+      const missed = h.missed_routes || [];
+      document.getElementById("missedList").innerHTML = missed.length
+        ? missed.map(m => `<span class="chip">${m}</span>`).join("")
+        : '<span class="badge b-a">🎉 本次主動掃描零漏網！</span>';
+    }
+
+    initTheme();
+    loadData();
+  </script>
+</body>
+</html>
