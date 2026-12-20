@@ -3,11 +3,24 @@ name: RMQ Cheap Flight Tracker
 on:
   workflow_dispatch:
     inputs:
+      push_mode:
+        description: '推播模式（auto=週六總覽平日警報 / overview=強制戰情總覽 / alert=僅警報）'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - overview
+          - alert
       ignore_cooldown:
-        description: '強制忽略 48 小時冷卻（手動測試推播用）'
+        description: '強制忽略 48 小時冷卻（手動測試用）'
         required: false
         default: false
         type: boolean
+
+concurrency:
+  group: rmq-flight-tracker
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -16,33 +29,34 @@ jobs:
   track-flights:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
       - name: Install dependencies
         run: pip install requests
 
-      - name: Run RMQ Flight Tracker
+      - name: Run RMQ Flight Tracker (Flagship v2)
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          PUSH_MODE: ${{ inputs.push_mode || 'auto' }}
           IGNORE_COOLDOWN: ${{ inputs.ignore_cooldown || 'false' }}
         run: python rmq_tracker.py
 
-      - name: Commit and push sent history
+      - name: Commit and push ledger & health telemetry
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add sent_history.json
+          git add -f price_ledger.json run_health.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update flight sent history [skip ci]"
+            git commit -m "chore: update flight ledger & health [skip ci]"
             git pull --rebase origin main
             git push
           else
-            echo "sent_history.json 無變動，略過 commit。"
+            echo "時序庫與健康紀錄無變動，略過 commit。"
           fi
