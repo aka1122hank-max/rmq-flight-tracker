@@ -2,6 +2,7 @@ import argparse
 import calendar
 import json
 import os
+import re
 import statistics
 import time
 from datetime import datetime, timedelta, timezone
@@ -28,7 +29,7 @@ DASHBOARD_URL_ENV = (
 CHART_BASE_URL_ENV = os.environ.get("CHART_BASE_URL", "").strip()
 
 # ==========================================
-# 1. 旗艦 v4.2 核心策略、真實落地成本與精品住宿參數
+# 1. 旗艦 v4.3 核心策略、真實落地成本與精品住宿參數
 # ==========================================
 LEDGER_FILE = "price_ledger.json"
 LEGACY_HISTORY_FILE = "sent_history.json"
@@ -97,6 +98,7 @@ FSC_KEYWORDS = [
 RMQ_TIMETABLE_MAP = [
     ("RMQ", "TAK", ("星宇", "starlux"), "約08:50去/13:20回"),
     ("RMQ", "KMJ", ("星宇", "starlux"), "約15:05去/19:15回"),
+    ("RMQ", "NRT", ("虎航", "tigerair"), "約15:30去/11:50回(二日)"),
     ("RMQ", "NRT", ("星宇", "starlux"), "約08:40去/14:00回"),
     ("RMQ", "CTS", ("星宇", "starlux"), "約09:00去/15:00回"),
     ("RMQ", "OKA", ("星宇", "starlux"), "約13:15去/16:45回"),
@@ -149,6 +151,7 @@ ARBITRAGE_PAIRS = [
 
 # 跨航點「不同點進出（Open-Jaw）」靈感配對（零額外 API 額度，以單程半價估算）
 OPEN_JAW_PAIRS = [
+    ("NRT", "NGO", "關東➔中部", "台中虎航東京進・名古屋回台中", "5/16 考完下午虎航飛東京玩迪士尼，順搭新幹線去犬山名古屋回台中。"),
     ("TPE_KMQ", "NGO", "北陸➔中部", "小松進・名古屋直飛回台中", "金澤與加賀溫泉一路向南接犬山、名古屋，不走回頭路。"),
     ("KMJ", "TPE_OIT", "九州橫斷", "台中飛熊本進・大分出", "熊本城➔阿蘇火山➔長湯氣泡湯➔別府由布院順路橫貫九州。"),
     ("KMJ", "TPE_KKJ", "九州縱貫", "台中飛熊本進・北九州出", "熊本山鹿溫泉一路向北收小倉與門司港百年洋樓。"),
@@ -164,7 +167,7 @@ ROUTES = {
     "NGO": {"origin": "RMQ", "origin_name": "台中", "dest": "NGO", "name": "名古屋", "region": "jp", "base_type": "lcc", "target": 7500, "market": 8500, "sniper_tier": 1, "sniper_wd": [4, 6, 1]},
     "TAK": {"origin": "RMQ", "origin_name": "台中", "dest": "TAK", "name": "高松", "region": "jp", "base_type": "fsc", "target": 9500, "market": 10800, "sniper_tier": 1, "sniper_wd": [4, 6, 1]},
     "KMJ": {"origin": "RMQ", "origin_name": "台中", "dest": "KMJ", "name": "熊本", "region": "jp", "base_type": "fsc", "target": 10500, "market": 12000, "sniper_tier": 1, "sniper_wd": [4, 6, 1]},
-    "NRT": {"origin": "RMQ", "origin_name": "台中", "dest": "NRT", "name": "東京成田", "region": "jp", "base_type": "fsc", "target": 11500, "market": 13200, "sniper_tier": 0},
+    "NRT": {"origin": "RMQ", "origin_name": "台中", "dest": "NRT", "name": "東京成田", "region": "jp", "base_type": "lcc", "target": 7800, "market": 9800, "prefer_airline": "tigerair", "exam_dream": True, "sniper_tier": 1, "sniper_wd": [6, 1, 4]},
     "CTS": {"origin": "RMQ", "origin_name": "台中", "dest": "CTS", "name": "札幌", "region": "jp", "base_type": "fsc", "target": 13500, "market": 15800, "sniper_tier": 0},
 
     # --- 台中出發・越泰韓 (RMQ) ---
@@ -405,14 +408,29 @@ def detect_dest_peak(dep_str, ret_str, region):
     return None
 
 
-def detect_school_conflict(dep_str, ret_str):
-    """檢查航段是否撞到 2027 國中會考（5/15-16）或畢業典禮候選區間（6/8-11）"""
+def _extract_dep_hour(time_slot):
+    if not time_slot:
+        return None
+    m = re.search(r"(\d{1,2}):\d{2}", str(time_slot))
+    return int(m.group(1)) if m else None
+
+
+def detect_school_conflict(dep_str, ret_str, time_slot="", airline=""):
+    """檢查航段是否撞到 2027 國中會考（5/15 全天、5/16 中午12:30結束；5/16下午起可出發！）或畢典（6/8-11）"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
-        for c_start, c_end, c_label in KEY_SCHOOL_CONFLICTS:
-            if d1 <= datetime.strptime(c_end, "%Y-%m-%d") and d2 >= datetime.strptime(c_start, "%Y-%m-%d"):
-                return c_label
+        exam1 = datetime(2027, 5, 15)
+        exam2 = datetime(2027, 5, 16)
+        if d1 <= exam1 <= d2:
+            return "卡國中會考(5/15-16)"
+        if d1 == exam2:
+            dep_h = _extract_dep_hour(time_slot)
+            is_tiger = "虎航" in (airline or "") or "tigerair" in (airline or "").lower()
+            if dep_h is not None and dep_h < 13 and not is_tiger:
+                return "5/16上午卡會考(改下午飛)"
+        if d1 <= datetime(2027, 6, 11) and d2 >= datetime(2027, 6, 8):
+            return "卡畢典區間(6/8-11)"
     except Exception:
         pass
     return None
@@ -520,8 +538,8 @@ def build_curation_teaser(route_key, dep_str, ret_str, curation_cities):
 
 
 
-def classify_travel_window(dep_str, ret_str):
-    """依 2027 精準行事曆分類出遊情景：會考 5/15-16、畢典 6/8-11、考後黃金檔 5/17-6/7、畢後 6/12-28"""
+def classify_travel_window(dep_str, ret_str, time_slot="", airline=""):
+    """依 2027 精準行事曆分類出遊情景：5/16下午考完直衝黃金檔、5/17-6/7考後檔、畢典避雷 6/8-11、畢後 6/12-28"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
@@ -535,7 +553,7 @@ def classify_travel_window(dep_str, ret_str):
             "conflict": None,
         }
 
-    conflict = detect_school_conflict(dep_str, ret_str)
+    conflict = detect_school_conflict(dep_str, ret_str, time_slot=time_slot, airline=airline)
     mid = d1 + timedelta(days=max((d2 - d1).days // 2, 0))
     md = (mid.month, mid.day)
 
@@ -545,10 +563,18 @@ def classify_travel_window(dep_str, ret_str):
             "badge": "寒假・親子全家/母女",
             "short": "寒假檔",
             "suggested_pax": 5,
-            "suggested_rooms": 2,
+            "suggested_rooms": 1,
             "conflict": conflict,
         }
-    # 2027 精準切分：會考後～畢典前（5/17~6/7）與畢典後～暑假前（6/12~6/28）
+    if d1 == datetime(2027, 5, 16) and d2 <= datetime(2027, 6, 7) and not conflict:
+        return {
+            "code": "grad_mother_daughter",
+            "badge": "考後直衝・母女黃金檔(5/16午飛)",
+            "short": "5/16考後直衝",
+            "suggested_pax": 2,
+            "suggested_rooms": 1,
+            "conflict": None,
+        }
     if d1.year == 2027 and d1 >= datetime(2027, 5, 17) and d2 <= datetime(2027, 6, 7):
         return {
             "code": "grad_mother_daughter",
@@ -1311,10 +1337,17 @@ def fetch_wide_explore(now_tw, cb, metrics):
 # 8. 第二層：台中日越＆泰國精準補狙引擎 (Google Flights + 紅眼過濾)
 # ==========================================
 def pick_sniper_dates(route, now_tw):
+    if route.get("exam_dream"):
+        exam_dep = datetime(2027, 5, 16, tzinfo=TW_TZ)
+        days_to_exam = (exam_dep - now_tw.replace(hour=0, minute=0, second=0, microsecond=0)).days
+        if 10 <= days_to_exam <= 65:
+            ret_dt = exam_dep + timedelta(days=7 if now_tw.day % 2 == 0 else 5)
+            return exam_dep.strftime("%Y-%m-%d"), ret_dt.strftime("%Y-%m-%d")
+
     lead_pool = [14, 28, 42]
     base_lead = lead_pool[now_tw.day % len(lead_pool)]
     allowed_wd = route.get("sniper_wd", [4, 6, 1])
-    nights = 4 if (now_tw.day % 2 == 1) else 5
+    nights = 5 if (route.get("prefer_airline") == "tigerair" and route["dest"] == "NRT") else (4 if (now_tw.day % 2 == 1) else 5)
 
     cand = now_tw.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=base_lead)
     for _ in range(7):
@@ -1383,6 +1416,9 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
         )
 
         best_cand = None
+        best_preferred = None
+        best_alt_carrier = None
+        prefer_kw = (route.get("prefer_airline") or "").lower()
         bench = calc_route_benchmarks(route)
 
         for opt in all_opts:
@@ -1399,38 +1435,59 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
                 continue
             if arr_h is not None and (1 <= arr_h <= 5):
                 continue
+            if dep_date == "2027-05-16" and dep_h is not None and dep_h < 13:
+                continue
 
             cost_info = calc_real_cost(route, int(price), airline)
             if route["origin"] == "TPE" and route["base_type"] == "lcc" and cost_info["is_fsc"]:
                 if cost_info["real_cost"] > bench["real_target"] + 800:
                     continue
 
+            trip_days = calc_trip_days(dep_date, ret_date)
+            lead_days = days_until_departure(dep_date)
+            m_num = int(dep_date.split("-")[1])
+            cand_obj = {
+                "label": f"{m_num}月補狙",
+                "price": int(price),
+                "dep_date": dep_date,
+                "ret_date": ret_date,
+                "trip_days": trip_days,
+                "lead_days": lead_days,
+                "airline": airline,
+                "duration": format_duration(opt.get("total_duration") or leg.get("duration")),
+                "time_slot": f"{dep_hm}➔{arr_hm}" if (dep_hm and arr_hm) else "",
+                "is_ref_time": False,
+                "hotel_price": None,
+                "leave_days": calc_leave_days(dep_date, ret_date),
+                "is_last_minute": lead_days < MIN_DAYS_AHEAD,
+                "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
+                "holiday": detect_holiday(dep_date, ret_date),
+                "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
+                "link": gf_url,
+                "source": "sniper",
+                "cost": cost_info,
+                "_sort_cost": cost_info["real_cost"],
+            }
+
             if best_cand is None or cost_info["real_cost"] < best_cand["cost"]["real_cost"]:
-                trip_days = calc_trip_days(dep_date, ret_date)
-                lead_days = days_until_departure(dep_date)
-                m_num = int(dep_date.split("-")[1])
-                best_cand = {
-                    "label": f"{m_num}月補狙",
-                    "price": int(price),
-                    "dep_date": dep_date,
-                    "ret_date": ret_date,
-                    "trip_days": trip_days,
-                    "lead_days": lead_days,
-                    "airline": airline,
-                    "duration": format_duration(opt.get("total_duration") or leg.get("duration")),
-                    "time_slot": f"{dep_hm}➔{arr_hm}" if (dep_hm and arr_hm) else "",
-                    "is_ref_time": False,
-                    "hotel_price": None,  # 由三層房價引擎自動繼承 Explore / 歷史 / 精品模型
-                    "leave_days": calc_leave_days(dep_date, ret_date),
-                    "is_last_minute": lead_days < MIN_DAYS_AHEAD,
-                    "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
-                    "holiday": detect_holiday(dep_date, ret_date),
-                    "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
-                    "link": gf_url,
-                    "source": "sniper",
-                    "cost": cost_info,
-                    "_sort_cost": cost_info["real_cost"],
-                }
+                best_cand = cand_obj
+
+            is_pref = bool(prefer_kw) and (prefer_kw in airline.lower() or ("虎航" in airline and prefer_kw == "tigerair"))
+            if is_pref:
+                if best_preferred is None or cost_info["real_cost"] < best_preferred["cost"]["real_cost"]:
+                    best_preferred = cand_obj
+            else:
+                if best_alt_carrier is None or cost_info["real_cost"] < best_alt_carrier["cost"]["real_cost"]:
+                    best_alt_carrier = cand_obj
+
+        if best_preferred and best_cand:
+            if best_preferred["cost"]["real_cost"] <= best_cand["cost"]["real_cost"] + 600:
+                best_cand = best_preferred
+            if best_alt_carrier:
+                best_cand["carrier_compare"] = (
+                    f"{best_preferred['airline']}落地${best_preferred['cost']['real_cost']:,} vs "
+                    f"{best_alt_carrier['airline']}${best_alt_carrier['cost']['real_cost']:,}"
+                )
 
         if best_cand:
             results[rk]["sniper"] = best_cand
@@ -1474,6 +1531,9 @@ def score_and_grade(route, primary, is_record_low, quant):
         score -= 8.0
     if route.get("priority"):
         score += 6.0
+    if route.get("exam_dream") and primary["travel_window"]["code"] == "grad_mother_daughter":
+        score += 6.0
+    advice_extra = f"（{primary['carrier_compare']}）" if primary.get("carrier_compare") else ""
     if primary["cost"]["is_fsc_inversion"]:
         score += 6.0
     if primary.get("is_expensive_hotel"):
@@ -1524,6 +1584,8 @@ def score_and_grade(route, primary, is_record_low, quant):
         warnings.append(primary["climate"]["label"])
     if primary.get("is_expensive_hotel"):
         warnings.append(f"住宿超 $5,000 預算(約${primary['hotel_price']:,}/晚)")
+    if advice_extra:
+        advice += advice_extra
     if warnings:
         advice += f" 提醒：{'、'.join(warnings)}。"
 
@@ -1703,9 +1765,9 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         )
 
     sup = (
-        f"TAICHUNG TRAVEL CONCIERGE v4.2 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
+        f"TAICHUNG TRAVEL CONCIERGE v4.3 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
         if use_zh
-        else f"TAICHUNG TRAVEL CONCIERGE v4.2 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
+        else f"TAICHUNG TRAVEL CONCIERGE v4.3 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
     )
     fig.suptitle(sup, color=INK_NAVY, fontsize=13.0, fontweight="bold", y=0.965)
     plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.925])
@@ -1716,7 +1778,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
 
 
 # ==========================================
-# 11. LINE 旗艦 v4.2 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
+# 11. LINE 旗艦 v4.3 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
 # ==========================================
 def make_pill(text, bg_color, text_color):
     return {
@@ -2500,6 +2562,7 @@ def build_dashboard_payload(
             "label": p["label"],
             "advice": ev["advice"],
             "climate": p.get("climate"),
+            "carrier_compare": p.get("carrier_compare", ""),
             "flight_url": p["link"],
             "hotel_url": build_hotel_search_url(r["name"], p["dep_date"], p["ret_date"]),
             "hotel_family_url": build_family_hotel_url(r["name"], p["dep_date"], p["ret_date"]),
@@ -2605,7 +2668,7 @@ def run_scan_phase(defer_notify=False):
         # 補齊晚數、旅行情景與三層精品住宿成本
         nights = max(primary.get("trip_days", 5) - 1, 1)
         primary["nights"] = nights
-        primary["travel_window"] = classify_travel_window(primary["dep_date"], primary["ret_date"])
+        primary["travel_window"] = classify_travel_window(primary["dep_date"], primary["ret_date"], primary.get("time_slot", ""), primary.get("airline", ""))
         primary["school_conflict"] = primary["travel_window"].get("conflict")
         hotel_info = resolve_boutique_hotel(key, route, primary, cands, ledger)
         primary.update(hotel_info)
@@ -2889,7 +2952,7 @@ def run_replay_phase(defer_notify=False):
             "cost": cost_info,
             "_sort_cost": cost_info["real_cost"],
         }
-        primary["travel_window"] = classify_travel_window(dep_date, ret_date)
+        primary["travel_window"] = classify_travel_window(dep_date, ret_date, primary.get("time_slot", ""), airline)
         primary["school_conflict"] = primary["travel_window"].get("conflict")
         primary["climate"] = evaluate_climate_comfort(route["region"], route["dest"], dep_date)
         hotel_info = resolve_boutique_hotel(rk, route, primary, [], ledger)
@@ -3011,7 +3074,7 @@ def run_replay_phase(defer_notify=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.2.1 Boutique Curation")
+    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.3 Boutique Curation")
     parser.add_argument("--phase", choices=["all", "scan", "notify", "replay"], default="all")
     args = parser.parse_args()
 

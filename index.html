@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v4.2 ｜ Travel Concierge</title>
+  <title>台中質感旅行機酒戰情室 v4.3 ｜ Travel Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
     /* ==========================================
@@ -585,7 +585,7 @@
     }
   
     /* ==========================================
-       v4.2 精品三層行程策展誌（Editorial Curation Atelier）
+       v4.3 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +771,7 @@
 
   
     /* ==========================================
-       v4.2 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v4.3 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -959,6 +959,310 @@
     }
     .pk-k { color: var(--muted); font-size: 0.74rem; }
 
+  
+    /* ==========================================
+       v4.3 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       ========================================== */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-tab {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .mode-tab.active {
+      background: var(--navy-header);
+      color: #F7F4EF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .studio-launch-btn {
+      width: 100%;
+      margin-top: 10px;
+      cursor: pointer;
+      border: 1.5px solid var(--teal);
+      background: linear-gradient(135deg, var(--teal-soft), var(--surface-warm));
+      color: var(--teal);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .studio-launch-btn:hover { background: var(--teal); color: #FFFFFF; }
+
+    #studioShell {
+      display: none;
+      max-width: 600px;
+      margin: 0 auto;
+      padding-bottom: 106px;
+    }
+
+    #studioShell[data-studio-theme="storybook"] {
+      --st-bg: #FFFCF6; --st-bg-warm: #F8F3E8; --st-card: #FFFFFF;
+      --st-ink: #3E3A39; --st-ink-soft: #6B6561; --st-muted: #9A938C;
+      --st-accent: #F2A497; --st-accent-deep: #D97A6B; --st-accent-soft: #FDF0ED;
+      --st-sec: #A8D3E6; --st-sec-soft: #EDF6FA;
+      --st-tri: #B9DAA5; --st-tri-soft: #F0F7EC;
+      --st-warn-soft: #FEF8E6; --st-nav-bg: #FFFBF2;
+      --st-border: 2.5px solid #3E3A39; --st-border-thin: 2px solid #3E3A39;
+      --st-radius: 24px; --st-shadow: 0 5px 0 rgba(62, 58, 57, 0.12);
+      --st-font: "Huninn", "Noto Sans TC", sans-serif;
+      --st-title-font: "Huninn", "Noto Sans TC", sans-serif;
+    }
+    #studioShell[data-studio-theme="onsen_zen"] {
+      --st-bg: #F7F4EF; --st-bg-warm: #EFEAE0; --st-card: #FFFFFF;
+      --st-ink: #1C232B; --st-ink-soft: #4F4D47; --st-muted: #827D74;
+      --st-accent: #245953; --st-accent-deep: #1A423E; --st-accent-soft: #E5F1EE;
+      --st-sec: #B85C38; --st-sec-soft: #FCECE5;
+      --st-tri: #8C6B43; --st-tri-soft: #F4EDE0;
+      --st-warn-soft: #F4EDE0; --st-nav-bg: #FAF7F2;
+      --st-border: 1.5px solid #D5CAB8; --st-border-thin: 1.2px solid #DDD4C5;
+      --st-radius: 18px; --st-shadow: 0 8px 24px rgba(28, 35, 43, 0.07);
+      --st-font: "Noto Sans TC", sans-serif;
+      --st-title-font: "Noto Serif TC", Georgia, serif;
+    }
+    #studioShell[data-studio-theme="heritage_craft"] {
+      --st-bg: #F4EFE6; --st-bg-warm: #EAE2D3; --st-card: #FFFDF9;
+      --st-ink: #1F2D3D; --st-ink-soft: #4B5563; --st-muted: #7D8590;
+      --st-accent: #B07D4F; --st-accent-deep: #8C5E35; --st-accent-soft: #F5ECE1;
+      --st-sec: #344E6B; --st-sec-soft: #E8EFF6;
+      --st-tri: #5C7A67; --st-tri-soft: #EAF2ED;
+      --st-warn-soft: #F7EFE2; --st-nav-bg: #1F2D3D;
+      --st-border: 1.8px solid #1F2D3D; --st-border-thin: 1.4px solid #344E6B;
+      --st-radius: 16px; --st-shadow: 0 6px 18px rgba(31, 45, 61, 0.11);
+      --st-font: "Noto Sans TC", sans-serif;
+      --st-title-font: "Noto Serif TC", Georgia, serif;
+    }
+    #studioShell[data-studio-theme="tropical_resort"] {
+      --st-bg: #FAF7F0; --st-bg-warm: #F1EBD9; --st-card: #FFFFFF;
+      --st-ink: #1F3438; --st-ink-soft: #4F6367; --st-muted: #7F9194;
+      --st-accent: #1E6B7B; --st-accent-deep: #144F5C; --st-accent-soft: #E3F2F5;
+      --st-sec: #D9822B; --st-sec-soft: #FDF2E4;
+      --st-tri: #4C8C64; --st-tri-soft: #EAF5EE;
+      --st-warn-soft: #FDF5E6; --st-nav-bg: #FFFDF7;
+      --st-border: 1.8px solid #1E6B7B; --st-border-thin: 1.4px solid #9AC0C7;
+      --st-radius: 22px; --st-shadow: 0 8px 24px rgba(30, 107, 123, 0.1);
+      --st-font: "Noto Sans TC", sans-serif;
+      --st-title-font: "Noto Serif TC", Georgia, serif;
+    }
+
+    #studioShell { font-family: var(--st-font); color: var(--st-ink); }
+    .st-topbar {
+      background: var(--st-card); border: var(--st-border); border-radius: 18px;
+      padding: 11px 14px; margin-bottom: 14px; box-shadow: var(--st-shadow);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .st-city-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .st-city-strip::-webkit-scrollbar { display: none; }
+    .st-city-pill {
+      flex: 0 0 auto; cursor: pointer; border: var(--st-border-thin);
+      background: var(--st-bg-warm); color: var(--st-ink);
+      border-radius: 999px; padding: 4px 11px; font-size: 0.76rem; font-weight: 700; font-family: inherit;
+    }
+    .st-city-pill.active { background: var(--st-accent); color: #FFFFFF; border-color: var(--st-ink); }
+    #studioShell[data-studio-theme="storybook"] .st-city-pill.active { color: #3E3A39; }
+
+    .st-tab-view { display: none; animation: stFade 0.2s ease; }
+    .st-tab-view.active { display: block; }
+    @keyframes stFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .st-hero-frame {
+      position: relative; background: var(--st-card); border: var(--st-border);
+      border-radius: var(--st-radius); overflow: hidden; box-shadow: var(--st-shadow); margin-bottom: 14px;
+    }
+    .st-hero-canvas { position: relative; width: 100%; aspect-ratio: 16 / 10.2; background: var(--st-bg); overflow: hidden; }
+    .st-hero-svg { width: 100%; height: 100%; display: block; }
+    .st-weather-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .st-w-sun { position: absolute; top: 12px; right: 18px; width: 64px; height: 64px; animation: stSpin 14s linear infinite; }
+    @keyframes stSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .st-w-cloud { position: absolute; top: 14px; left: -90px; width: 94px; opacity: 0.92; animation: stCloud 15s linear infinite; }
+    .st-w-cloud.c2 { top: 42px; width: 70px; animation-duration: 21s; animation-delay: -7s; }
+    @keyframes stCloud { 0% { transform: translateX(0); } 100% { transform: translateX(700px); } }
+    .st-w-plane { position: absolute; top: 26px; left: -60px; width: 44px; animation: stPlane 13s ease-in-out infinite; }
+    @keyframes stPlane {
+      0% { transform: translate(0, 14px) rotate(-6deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translate(310px, -10px) rotate(2deg); opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate(650px, 6px) rotate(-4deg); opacity: 0; }
+    }
+    .st-w-rain {
+      position: absolute; top: -20px; width: 3px; height: 16px;
+      background: #5E97B5; border-radius: 99px; border: 1px solid #3E3A39;
+      animation: stRain 0.92s linear infinite;
+    }
+    @keyframes stRain {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { transform: translateY(340px) translateX(-28px); opacity: 0; }
+    }
+
+    .st-hero-badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 5; }
+    .st-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+      border: var(--st-border-thin); background: rgba(255, 252, 246, 0.95);
+      font-size: 0.72rem; font-weight: 700; color: var(--st-ink);
+    }
+    .st-hero-meta { padding: 14px 16px 16px; border-top: var(--st-border-thin); background: var(--st-card); }
+    .st-title { margin: 2px 0 4px; font-size: 1.24rem; font-weight: 700; font-family: var(--st-title-font); }
+
+    .st-card {
+      background: var(--st-card); border: var(--st-border); border-radius: var(--st-radius);
+      padding: 14px 16px; box-shadow: var(--st-shadow); margin-bottom: 13px;
+    }
+    .st-sec-title {
+      font-size: 0.94rem; font-weight: 700; margin: 0 0 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: var(--st-title-font);
+    }
+    .st-chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .st-chip {
+      cursor: pointer; border: var(--st-border-thin); background: var(--st-bg-warm); color: var(--st-ink);
+      border-radius: 999px; padding: 4px 11px; font-size: 0.75rem; font-weight: 700; font-family: inherit;
+    }
+    .st-chip.active { background: var(--st-accent); color: #FFFFFF; }
+    #studioShell[data-studio-theme="storybook"] .st-chip.active { color: #3E3A39; }
+    .st-chip.sec.active { background: var(--st-sec); color: #FFFFFF; }
+    #studioShell[data-studio-theme="storybook"] .st-chip.sec.active { color: #3E3A39; }
+
+    .st-weather-box {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--st-sec-soft); border: var(--st-border-thin);
+      border-radius: 15px; padding: 11px 14px; margin-top: 10px;
+    }
+    .st-quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .st-stat { background: var(--st-bg-warm); border: var(--st-border-thin); border-radius: 15px; padding: 10px 12px; }
+
+    .st-date-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 10px; scrollbar-width: none; }
+    .st-date-strip::-webkit-scrollbar { display: none; }
+    .st-date-pill {
+      flex: 0 0 auto; cursor: pointer; background: var(--st-card); border: var(--st-border-thin);
+      border-radius: 15px; padding: 7px 13px; text-align: center; min-width: 74px;
+      font-family: inherit; color: var(--st-ink);
+    }
+    .st-date-pill.active { background: var(--st-accent); color: #FFFFFF; transform: translateY(-1px); }
+    #studioShell[data-studio-theme="storybook"] .st-date-pill.active { color: #3E3A39; }
+
+    .st-day-bar { background: var(--st-warn-soft); border: var(--st-border-thin); border-radius: 16px; padding: 11px 14px; margin-bottom: 13px; }
+    .st-timeline { position: relative; padding-left: 16px; }
+    .st-timeline::before {
+      content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 2px;
+      background: repeating-linear-gradient(to bottom, var(--st-ink) 0 6px, transparent 6px 11px);
+    }
+    .st-spot { position: relative; background: var(--st-card); border: var(--st-border-thin); border-radius: 15px; padding: 10px 12px; margin-bottom: 8px; }
+    .st-spot::before {
+      content: ""; position: absolute; left: -16px; top: 15px; width: 10px; height: 10px;
+      border-radius: 50%; background: var(--st-accent); border: 2px solid var(--st-ink);
+    }
+    .st-time-tag {
+      font-size: 0.73rem; font-weight: 700; color: var(--st-accent-deep);
+      background: var(--st-accent-soft); padding: 1px 7px; border-radius: 8px; border: 1.4px solid var(--st-ink);
+    }
+    .st-trans {
+      background: var(--st-sec-soft); border: 1.6px dashed var(--st-ink);
+      border-radius: 12px; padding: 7px 10px; margin: 0 0 8px 4px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .st-trans-tag {
+      font-size: 0.68rem; font-weight: 700; background: var(--st-sec); color: #FFFFFF;
+      border: 1.4px solid var(--st-ink); border-radius: 7px; padding: 1px 6px;
+    }
+    #studioShell[data-studio-theme="storybook"] .st-trans-tag { color: #3E3A39; }
+
+    .st-m-btn {
+      cursor: pointer; border: 1.4px solid var(--st-ink); background: var(--st-bg-warm); color: var(--st-ink);
+      border-radius: 7px; padding: 2px 7px; font-size: 0.68rem; font-weight: 700; font-family: inherit;
+    }
+    .st-m-btn.del { background: #FDF0ED; color: #9E3B2E; }
+    .st-m-btn.add { background: var(--st-tri-soft); }
+
+    .st-btn-main {
+      cursor: pointer; border: var(--st-border-thin); background: var(--st-accent); color: #FFFFFF;
+      border-radius: 13px; padding: 9px 12px; font-size: 0.82rem; font-weight: 700; font-family: inherit;
+    }
+    #studioShell[data-studio-theme="storybook"] .st-btn-main { color: #3E3A39; }
+    .st-btn-main.sec { background: var(--st-sec); }
+    .st-btn-main.tri { background: var(--st-tri); color: #FFFFFF; }
+    #studioShell[data-studio-theme="storybook"] .st-btn-main.tri { color: #3E3A39; }
+
+    .st-input {
+      width: 100%; padding: 8px 10px; border: var(--st-border-thin); border-radius: 11px;
+      background: var(--st-bg-warm); color: var(--st-ink); font-size: 0.82rem; font-family: inherit; outline: none;
+    }
+    .st-input:focus { background: var(--st-card); border-color: var(--st-accent); }
+
+    .st-todo { background: var(--st-card); border: var(--st-border-thin); border-radius: 15px; padding: 10px 13px; margin-bottom: 8px; }
+    .st-todo.done { opacity: 0.64; background: var(--st-bg-warm); }
+    .st-todo.done .st-todo-title { text-decoration: line-through; }
+    .st-todo-body { display: none; margin-top: 8px; padding-top: 8px; border-top: 1.4px dashed var(--st-muted); font-size: 0.78rem; color: var(--st-ink-soft); }
+    .st-todo.expanded .st-todo-body { display: block; }
+
+    .st-exp-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--st-card); border: var(--st-border-thin); border-radius: 14px;
+      padding: 9px 12px; margin-bottom: 8px;
+    }
+
+    .st-bottom-nav-wrap {
+      position: fixed; left: 0; right: 0; bottom: 12px; z-index: 1200;
+      display: none; justify-content: center; padding: 0 12px; pointer-events: none;
+    }
+    .st-bottom-nav {
+      pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--st-nav-bg); border: var(--st-border); border-radius: 999px;
+      padding: 7px 11px; box-shadow: 0 10px 26px rgba(28, 35, 43, 0.22);
+      width: 100%; max-width: 470px;
+    }
+    .st-nav-btn {
+      cursor: pointer; border: none; background: transparent; display: flex;
+      flex-direction: column; align-items: center; gap: 3px; padding: 2px 6px;
+      font-family: inherit; color: var(--st-ink);
+    }
+    #studioShell[data-studio-theme="heritage_craft"] .st-nav-btn { color: #F4EFE6; }
+    .st-nav-badge {
+      width: 38px; height: 38px; border-radius: 12px; border: 2px solid var(--st-ink);
+      display: flex; align-items: center; justify-content: center;
+      background: var(--st-bg-warm); transition: all 0.18s ease;
+    }
+    #studioShell[data-studio-theme="storybook"] .st-nav-btn[data-stab="home"] .st-nav-badge { background: #FEF8E6; }
+    #studioShell[data-studio-theme="storybook"] .st-nav-btn[data-stab="itinerary"] .st-nav-badge { background: #EDF6FA; }
+    #studioShell[data-studio-theme="storybook"] .st-nav-btn[data-stab="todo"] .st-nav-badge { background: #F0F7EC; }
+    #studioShell[data-studio-theme="storybook"] .st-nav-btn[data-stab="expense"] .st-nav-badge { background: #F6F1F9; }
+    #studioShell[data-studio-theme="storybook"] .st-nav-btn[data-stab="wishlist"] .st-nav-badge { background: #F8F3E8; }
+    .st-nav-btn.active .st-nav-badge {
+      background: var(--st-accent) !important;
+      transform: scale(1.12) translateY(-3px);
+      box-shadow: 0 4px 0 rgba(28, 35, 43, 0.2);
+    }
+    .st-nav-btn.active .st-nav-badge svg { stroke: #FFFFFF; }
+    #studioShell[data-studio-theme="storybook"] .st-nav-btn.active .st-nav-badge svg { stroke: #3E3A39; }
+    .st-nav-lbl { font-size: 0.67rem; font-weight: 700; }
+
+    .st-modal-bg {
+      position: fixed; inset: 0; z-index: 9600; background: rgba(28, 35, 43, 0.52);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .st-modal-box {
+      width: 100%; max-width: 430px; background: var(--surface); border: 2px solid var(--ink);
+      border-radius: 22px; padding: 18px; box-shadow: var(--shadow-md);
+    }
+
   </style>
 </head>
 <body>
@@ -986,15 +1290,20 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v4.2</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v4.3</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-tab active" id="modeRadarBtn" onclick="switchAppMode('radar')">機酒戰情室</button>
+          <button class="mode-tab" id="modeStudioBtn" onclick="switchAppMode('studio')">5分頁互動行程</button>
+        </div>
         <div id="fxChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         <button class="btn" id="themeBtn" onclick="toggleTheme()">夜航艙</button>
         <button class="btn" onclick="lockNow()">鎖定</button>
       </div>
     </header>
+    <div id="radarShell">
 
     <!-- Concierge Trip Configurator Bar -->
     <section class="config-bar">
@@ -1107,7 +1416,7 @@
           <select class="filter-input" id="fWindow" onchange="renderList()">
             <option value="ALL">全部檔期情景</option>
             <option value="couple">學期間・2人說走就走</option>
-            <option value="grad_mother_daughter">考後5/17-6/7・畢後6/12-28 母女檔</option>
+            <option value="grad_mother_daughter">5/16午飛考後直衝・畢後6/12-28 母女檔</option>
             <option value="winter_family">寒假・親子全家</option>
             <option value="summer_family">暑假・親子全家</option>
           </select>
@@ -1219,6 +1528,7 @@
             <a class="cta-btn cta-primary" id="bpFlightLink" href="#" target="_blank" rel="noopener">查即時航班</a>
             <a class="cta-btn cta-secondary" id="bpHotelLink" href="#" target="_blank" rel="noopener">挑質感飯店</a>
           </div>
+          <button class="studio-launch-btn" id="bpOpenStudioBtn" onclick="openCityInStudio(SELECTED_KEY)">開啟 5 分頁互動行程手冊（時間軸・待辦・記帳・願望） ➔</button>
         </div>
       </aside>
     </section>
@@ -1289,7 +1599,10 @@
                 <div class="tier-num">5-DAY BOUTIQUE FLOW</div>
                 <div class="tier-name serif" id="atItinTitle">5 日質感慢旅骨架</div>
               </div>
-              <button class="btn" id="copyItinBtn" onclick="copyItineraryText()">複製 5 日行程摘要</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn active" onclick="openCityInStudio(ACTIVE_CURATION_KEY)">開啟本城 5 分頁互動手冊 ➔</button>
+                <button class="btn" id="copyItinBtn" onclick="copyItineraryText()">複製 5 日行程摘要</button>
+              </div>
             </div>
             <div class="day-list" id="atDayList"></div>
           </div>
@@ -1321,7 +1634,208 @@
       <div id="missedList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
     </details>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v4.2 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    </div><!-- /#radarShell -->
+
+    <!-- ==================== ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ==================== -->
+    <section id="studioShell" data-studio-theme="storybook">
+      <div class="st-topbar">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:0.74rem;font-weight:700;color:var(--st-ink-soft);" id="stThemeInfo">風格：日系粉彩繪本風（自動依航點特色匹配）</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <select class="st-input" id="stStyleSelect" style="width:auto;padding:3px 8px;font-size:0.73rem;" onchange="overrideStudioTheme(this.value)">
+              <option value="storybook">日系繪本風</option>
+              <option value="onsen_zen">和風湯煙誌</option>
+              <option value="heritage_craft">昭和工藝風</option>
+              <option value="tropical_resort">南洋度假風</option>
+            </select>
+            <button class="st-m-btn add" onclick="exportStudioJson()">備份JSON</button>
+            <button class="st-m-btn" onclick="document.getElementById('stImportFile').click()">還原</button>
+            <input type="file" id="stImportFile" accept=".json" style="display:none;" onchange="importStudioJson(event)" />
+          </div>
+        </div>
+        <div class="st-city-strip" id="stCityStrip"></div>
+      </div>
+
+      <!-- TAB 1: HOME (Hero + Dynamic Weather Layer — Hidden on Tabs 2-5!) -->
+      <div class="st-tab-view active" id="stab-home">
+        <div class="st-hero-frame">
+          <div class="st-hero-canvas">
+            <div class="st-hero-badges">
+              <span class="st-pill" id="stHeroRegionLbl">舞濱・東京迪士尼</span>
+              <span class="st-pill" id="stHeroWeatherPill">晴朗 18–25°C</span>
+            </div>
+            <div id="stHeroSvgWrap" style="width:100%;height:100%;"></div>
+            <div class="st-weather-layer" id="stWeatherLayer"></div>
+          </div>
+          <div class="st-hero-meta">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--st-accent-deep);letter-spacing:0.06em;" id="stTripKicker">-</div>
+            <h2 class="st-title" id="stTripTitle">-</h2>
+            <p style="font-size:0.79rem;color:var(--st-ink-soft);margin:0;" id="stTripSub">-</p>
+          </div>
+        </div>
+
+        <div class="st-card">
+          <div class="st-sec-title">
+            <span>區域地標與動態天氣預覽</span>
+            <span style="font-size:0.71rem;color:var(--st-muted);">天氣・匯率每日自動更新</span>
+          </div>
+          <div class="st-chip-row" id="stRegionChips" style="margin-bottom:8px;"></div>
+          <div class="st-chip-row" id="stWeatherChips">
+            <button class="st-chip sec active" data-sw="sunny" onclick="setStudioWeather('sunny')">晴天・太陽光芒</button>
+            <button class="st-chip sec" data-sw="cloudy" onclick="setStudioWeather('cloudy')">陰天・雲朵飄移</button>
+            <button class="st-chip sec" data-sw="rainy" onclick="setStudioWeather('rainy')">雨天・雨滴落下</button>
+          </div>
+
+          <div class="st-weather-box">
+            <div>
+              <div style="font-size:0.71rem;color:var(--st-ink-soft);font-weight:700;" id="stLiveCityWeatherLbl">當地當日天氣</div>
+              <div style="font-size:1.02rem;font-weight:700;" id="stLiveWeatherVal">-</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.7rem;color:var(--st-ink-soft);">當日即時匯率</div>
+              <div style="font-size:0.94rem;font-weight:700;" id="stLiveFxVal">-</div>
+            </div>
+          </div>
+
+          <div class="st-quick-grid">
+            <div class="st-stat">
+              <div style="font-size:0.71rem;color:var(--st-ink-soft);">出發倒數</div>
+              <div style="font-size:1.02rem;font-weight:700;margin-top:2px;" id="stCountdown">-</div>
+            </div>
+            <div class="st-stat">
+              <div style="font-size:0.71rem;color:var(--st-ink-soft);">待辦進度 / 記帳累計</div>
+              <div style="font-size:1.02rem;font-weight:700;margin-top:2px;" id="stProgress">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DAILY ITINERARY (Starts directly from Date Strip — No Hero Art!) -->
+      <div class="st-tab-view" id="stab-itinerary">
+        <div class="st-date-strip" id="stDateStrip"></div>
+        <div class="st-day-bar" id="stDayBar"></div>
+        <div class="st-timeline" id="stTimeline"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+          <button class="st-btn-main" onclick="openStudioItemModal('spot')">＋ 新增景點卡片</button>
+          <button class="st-btn-main sec" onclick="openStudioItemModal('transport')">＋ 新增交通段</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: TO-DO (Collapsed by default + .ics reminder) -->
+      <div class="st-tab-view" id="stab-todo">
+        <div class="st-card">
+          <div class="st-sec-title">
+            <span>行前待辦事項</span>
+            <span style="font-size:0.74rem;color:var(--st-ink-soft);" id="stTodoStat">0 / 0 完成</span>
+          </div>
+          <div style="font-size:0.73rem;color:var(--st-muted);margin-bottom:10px;">預設僅顯示大標題，點擊即可展開說明、加入手機行事曆提醒或編輯</div>
+          <div id="stTodoList"></div>
+          <button class="st-btn-main tri" style="width:100%;margin-top:6px;" onclick="openStudioTodoModal()">＋ 新增待辦事項</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: EXPENSE TRACKER (Dual Currency + Payer Split + Import from Radar!) -->
+      <div class="st-tab-view" id="stab-expense">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+          <div class="st-stat" style="background:var(--st-tri-soft);">
+            <div style="font-size:0.71rem;color:var(--st-ink-soft);font-weight:700;">總花費（換算台幣）</div>
+            <div class="nums" style="font-size:1.15rem;font-weight:800;" id="stExpTwd">NT$ 0</div>
+          </div>
+          <div class="st-stat" style="background:var(--st-warn-soft);">
+            <div style="font-size:0.71rem;color:var(--st-ink-soft);font-weight:700;" id="stExpLocalLbl">總花費（當地幣別）</div>
+            <div class="nums" style="font-size:1.15rem;font-weight:800;" id="stExpLocal">0</div>
+          </div>
+        </div>
+
+        <div class="st-card">
+          <div class="st-sec-title">
+            <span>新增花費</span>
+            <button class="st-m-btn add" onclick="importRadarBudgetToExpenses()">帶入戰情室機酒預算</button>
+          </div>
+          <form onsubmit="addStudioExpense(event)">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;">
+              <input class="st-input" type="date" id="stExpDate" required />
+              <select class="st-input" id="stExpCat">
+                <option value="餐飲">餐飲</option><option value="交通">交通</option>
+                <option value="購物">購物</option><option value="住宿">住宿</option><option value="門票">門票</option>
+              </select>
+              <input class="st-input" type="text" id="stExpTitle" placeholder="項目名稱（例：無敵破壞王DPA、利木津巴士）" style="grid-column:1/-1;" required />
+              <input class="st-input" type="number" id="stExpAmt" placeholder="金額" min="1" step="any" required />
+              <select class="st-input" id="stExpCurr"></select>
+              <select class="st-input" id="stExpPayer" style="grid-column:1/-1;">
+                <option value="媽媽">付款人：媽媽</option><option value="爸爸">付款人：爸爸</option>
+                <option value="女兒">付款人：女兒</option><option value="公費">付款人：公費</option>
+              </select>
+            </div>
+            <button class="st-btn-main" type="submit" style="width:100%;">記錄這筆花費</button>
+          </form>
+          <div id="stPayerSplit" style="margin-top:10px;font-size:0.75rem;color:var(--st-ink-soft);display:flex;gap:8px;flex-wrap:wrap;"></div>
+        </div>
+
+        <div id="stExpList"></div>
+      </div>
+
+      <!-- TAB 5: WISHLIST (Category & Area Filter + Push into Itinerary) -->
+      <div class="st-tab-view" id="stab-wishlist">
+        <div class="st-card">
+          <div class="st-sec-title">
+            <span>願望清單（景點／美食／購物）</span>
+            <button class="st-m-btn add" onclick="openStudioWishModal()">＋ 新增願望</button>
+          </div>
+          <div class="st-chip-row" id="stWishCatChips" style="margin-bottom:7px;"></div>
+          <div class="st-chip-row" id="stWishAreaChips"></div>
+        </div>
+        <div id="stWishList"></div>
+      </div>
+
+      <!-- Studio Floating Bottom Capsule Navigation (Hand-Drawn Ink SVG Icons, Zero Emojis) -->
+      <div class="st-bottom-nav-wrap" id="stBottomNav">
+        <nav class="st-bottom-nav" aria-label="行程手冊導覽">
+          <button class="st-nav-btn active" data-stab="home" onclick="switchStudioTab('home')">
+            <span class="st-nav-badge">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+            </span>
+            <span class="st-nav-lbl">首頁</span>
+          </button>
+          <button class="st-nav-btn" data-stab="itinerary" onclick="switchStudioTab('itinerary')">
+            <span class="st-nav-badge">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M8 17h8"/></svg>
+            </span>
+            <span class="st-nav-lbl">行程</span>
+          </button>
+          <button class="st-nav-btn" data-stab="todo" onclick="switchStudioTab('todo')">
+            <span class="st-nav-badge">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.8-5.2"/></svg>
+            </span>
+            <span class="st-nav-lbl">待辦</span>
+          </button>
+          <button class="st-nav-btn" data-stab="expense" onclick="switchStudioTab('expense')">
+            <span class="st-nav-badge">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8.5l3 4 3-4M12 12.5V17M9 13.5h6M9 15.8h6"/></svg>
+            </span>
+            <span class="st-nav-lbl">記帳</span>
+          </button>
+          <button class="st-nav-btn" data-stab="wishlist" onclick="switchStudioTab('wishlist')">
+            <span class="st-nav-badge">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7-4.4-7-9.6A4.2 4.2 0 0 1 12 6.8a4.2 4.2 0 0 1 7 3.1c0 5.2-7 9.6-7 9.6z"/></svg>
+            </span>
+            <span class="st-nav-lbl">願望</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <div class="st-modal-bg" id="stModalBg" onclick="if(event.target===this) closeStudioModal()">
+      <div class="st-modal-box">
+        <div class="st-sec-title" style="margin-bottom:12px;">
+          <span id="stModalTitle">編輯</span>
+          <button class="st-m-btn" onclick="closeStudioModal()">關閉</button>
+        </div>
+        <div id="stModalContent"></div>
+      </div>
+    </div>
+
+    <footer>TAICHUNG TRAVEL CONCIERGE v4.3 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -1393,7 +1907,7 @@
     try { CUSTOM_NOTES = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || "{}") || {}; } catch (_) { CUSTOM_NOTES = {}; }
 
     const FALLBACK_CURATION = {
-  "schema_version": 2,
+  "schema_version": 3,
   "updated_at": "2026-12-20",
   "cities": {
     "TAK": {
@@ -1539,7 +2053,16 @@
           "plan": "早起吃一碗在地朝烏龍 ➔ 兵庫町採買和三盆與橄欖伴手禮 ➔ 前往高松機場搭午後航班直飛台中。"
         }
       ],
-      "stay_family": "全家 4–5 人推薦高松車站或栗林公園周邊的「整層公寓式民宿／町家包棟」（附 2 臥室、廚房與洗衣機），1 戶每晚落在 $3,600–$4,800，比訂兩間飯店省下近半預算又自在。"
+      "stay_family": "全家 4–5 人推薦高松車站或栗林公園周邊的「整層公寓式民宿／町家包棟」（附 2 臥室、廚房與洗衣機），1 戶每晚落在 $3,600–$4,800，比訂兩間飯店省下近半預算又自在。",
+      "studio": {
+        "theme": "onsen_zen",
+        "theme_label": "和風湯煙編輯誌",
+        "lat": 34.3428,
+        "lon": 134.0466,
+        "curr": "JPY",
+        "default_dep": "2027-05-24",
+        "flight_note": "星宇航空 RMQ ➔ TAK（約 08:50 去 / 13:20 回）"
+      }
     },
     "NGO": {
       "iata": "NGO",
@@ -1680,7 +2203,16 @@
           "title": "中部機場波音787館・免稅威士忌返台",
           "plan": "從容退房提早抵中部國際機場 ➔ 逛 Flight of Dreams 波音 787 館＆機場展望風呂 ➔ 免稅店尋寶威士忌直飛台中。"
         }
-      ]
+      ],
+      "studio": {
+        "theme": "heritage_craft",
+        "theme_label": "昭和古城工藝風",
+        "lat": 35.1815,
+        "lon": 136.9066,
+        "curr": "JPY",
+        "default_dep": "2027-05-21",
+        "flight_note": "台灣虎航 RMQ ➔ NGO（約 12:00 去 / 16:45 回）"
+      }
     },
     "KMJ": {
       "iata": "KMJ",
@@ -1816,20 +2348,29 @@
           "title": "上下通文具選物・星宇晚班滿載回台中",
           "plan": "睡到自然醒逛鶴屋百貨＆在地文具選物 ➔ 午餐清爽太平燕 ➔ 傍晚從容赴阿蘇熊本機場搭 19:15 星宇直飛台中。"
         }
-      ]
+      ],
+      "studio": {
+        "theme": "onsen_zen",
+        "theme_label": "和風湯煙編輯誌",
+        "lat": 32.8031,
+        "lon": 130.7079,
+        "curr": "JPY",
+        "default_dep": "2027-05-21",
+        "flight_note": "星宇航空 RMQ ➔ KMJ（約 15:05 去 / 19:15 回）"
+      }
     },
     "NRT": {
       "iata": "NRT",
       "origin": "RMQ",
       "city_zh": "東京",
       "prefecture": "舞濱・澀谷・銀座",
-      "subtitle": "迪士尼雙園新設施、韓流朝聖與靜奢銀座慢旅",
-      "vibe_quote": "台中星宇直飛成田，把白天留給迪士尼的童話與澀谷韓流，夜晚回到新浦安天然溫泉把雙腿泡軟。",
+      "subtitle": "5/16考完虎航午飛、平日迪士尼雙園與韓流朝聖",
+      "vibe_quote": "5/16 中午會考一結束直奔清泉崗搭虎航 15:30 飛東京，週一週二平日爽玩迪士尼雙園，回新浦安天然溫泉把雙腿泡軟。",
       "seasons": {
         "spring": {
-          "label": "春季考後圓夢黃金檔（3–5月）",
-          "line_teaser": "2027/4/15 新開幕《無敵破壞王》＋海洋美食節＋新浦安溫泉飯店",
-          "note": "5 月下旬（5/17–6/7）避開日本黃金週與暑假人潮，氣溫乾爽宜人，是母女考後圓夢東京迪士尼的最佳視窗。"
+          "label": "春季 5/16 考後直衝黃金檔（3–5月）",
+          "line_teaser": "5/16 考完搭虎航 15:30 直飛成田！週一二平日玩新開幕《無敵破壞王》＋海洋美食節",
+          "note": "5/16（日）中午會考結束剛好接台中虎航 IT790（15:30去），週一二進迪士尼避開週末人潮、週三順遊根津美術館也避開週一休館，動線滿分。"
         },
         "summer": {
           "label": "盛夏室內避暑與夜間水舞（6–8月）",
@@ -1849,7 +2390,7 @@
       },
       "scenarios": {
         "couple": "2人說走就走建議：住銀座或表參道精品飯店，白天逛美術館與伊東屋文具旗艦店，晚上預約職人壽司與隱藏版威士忌吧。",
-        "grad_mother_daughter": "母女考後／畢後建議：前 3 晚住新浦安溫泉飯店玩迪士尼雙園（Land《無敵破壞王》＋Sea 夢幻泉鄉），第 4 天衝新大久保韓流街＋澀谷 Tower Records 掃 BABYMONSTER 周邊＋銀座 HARBS 千層。",
+        "grad_mother_daughter": "母女 5/16 考後直衝建議：5/16（日）考完試直奔清泉崗搭 15:30 虎航 IT790 飛成田，連住新浦安溫泉飯店；5/17（一）與 5/18（二）趁平日人少玩遍迪士尼雙園，5/19（三）衝新大久保＋澀谷 Tower Records 掃 BABYMONSTER 周邊＋根津美術館＋銀座；回程可選 5/21（五）虎航回桃園／星宇回台中（6天），或 5/23（日）虎航 IT791 直飛回台中（8天）。",
         "winter_family": "寒假親子建議：全家 4–5 人住新浦安 1 戶家庭套房或東京灣公寓式飯店（含免費迪士尼接駁車），雙園＋台場室內樂園輕鬆玩。",
         "summer_family": "暑假避暑建議：日間主攻迪士尼室內設施、團隊實驗室 teamLab Planets（全室內冷氣）與銀座百貨，避開正午烈日。"
       },
@@ -1925,30 +2466,39 @@
       "itinerary_5d": [
         {
           "day": "Day 1",
-          "title": "台中星宇直飛成田・新浦安溫泉暖身",
-          "plan": "台中 08:40 星宇直飛成田 ➔ 利木津巴士直達新浦安溫泉飯店 ➔ 舞濱 Ikspiari 商場提早買髮箍與晚餐 ➔ 泡大浴場早睡。"
+          "title": "5/16（日）會考結束直衝！台中虎航 15:30 飛成田",
+          "plan": "12:30 會考結束直奔清泉崗 ➔ 15:30 台灣虎航 IT790 台中直飛成田（19:55抵）➔ 利木津巴士直達新浦安溫泉飯店入住泡大浴場。"
         },
         {
           "day": "Day 2",
-          "title": "東京迪士尼樂園 Land・新設施《無敵破壞王》",
-          "plan": "搭飯店免費接駁車入園 ➔ 直衝 2027 新開幕《無敵破壞王》與美女與野獸 ➔ 日間花車＆夜間電子遊行 ➔ 回飯店泡湯舒緩雙腿。"
+          "title": "5/17（一）平日東京迪士尼樂園 Land・新設施《無敵破壞王》",
+          "plan": "搭飯店免費接駁車入園（避開週末人潮！）➔ 直衝 2027/4/15 新開幕《無敵破壞王》與美女與野獸 ➔ 日間花車＆夜間電子大遊行 ➔ 回飯店泡湯。"
         },
         {
           "day": "Day 3",
-          "title": "東京迪士尼海洋 Sea・夢幻泉鄉＆美食節",
-          "plan": "上午主攻夢幻泉鄉（冰雪奇緣、魔髮奇緣）➔ 中午品嚐海洋美食節特色小食 ➔ 夜間港灣水舞秀＆採買達菲熊周邊。"
+          "title": "5/18（二）平日東京迪士尼海洋 Sea・夢幻泉鄉＆美食節",
+          "plan": "上午主攻夢幻泉鄉（冰雪奇緣、魔髮奇緣、彼得潘）➔ 中午吃海洋美食節限定料理 ➔ 夜間港灣水舞秀＆採買達菲熊周邊。"
         },
         {
           "day": "Day 4",
-          "title": "新大久保韓流街 × 澀谷 BABYMONSTER × 銀座慢旅",
-          "plan": "上午新大久保拍人生四格吃韓式炸雞 ➔ 澀谷 Tower Records 掃 BABYMONSTER 專輯手燈 ➔ 傍晚銀座伊東屋文具、HARBS 千層與職人壽司。"
+          "title": "5/19（三）新大久保韓流 × 澀谷 BABYMONSTER × 根津美術館 × 銀座",
+          "plan": "上午新大久保拍人生四格吃蜂蜜炸雞 ➔ 澀谷 Tower Records 掃 BABYMONSTER 專輯手燈 ➔ 表參道根津美術館竹林茶室（週三正常開館）➔ 銀座伊東屋＆HARBS 千層。"
         },
         {
           "day": "Day 5",
-          "title": "飯店從容早餐・成田免稅補貨直飛回台中",
-          "plan": "睡到自然醒吃早餐退房 ➔ 搭利木津巴士赴成田機場 ➔ 免稅店採買伴手禮搭 14:00 星宇直飛回台中。"
+          "title": "5/20–21（四/五）舞濱或銀座補貨・彈性返台中",
+          "plan": "上午逛舞濱 Ikspiari 或銀座最後採買 ➔ 搭利木津巴士赴成田機場免稅補貨（6天可選虎航回桃園／星宇回台中；若拉長至 5/23（日）則可搭虎航 IT791 直飛回台中）。"
         }
-      ]
+      ],
+      "studio": {
+        "theme": "storybook",
+        "theme_label": "日系粉彩繪本風",
+        "lat": 35.6329,
+        "lon": 139.8804,
+        "curr": "JPY",
+        "default_dep": "2027-05-16",
+        "flight_note": "台灣虎航 IT790（15:30 台中➔19:55 成田・二日飛）優先"
+      }
     },
     "DAD": {
       "iata": "DAD",
@@ -2077,7 +2627,16 @@
           "title": "美溪沙灘晨步・星宇輕鬆返台中",
           "plan": "早起看美溪沙灘日出吃飯店早餐 ➔ 前往峴港國際機場（距市區僅 15 分鐘）搭機直飛回台中。"
         }
-      ]
+      ],
+      "studio": {
+        "theme": "tropical_resort",
+        "theme_label": "南洋海灣度假風",
+        "lat": 16.0544,
+        "lon": 108.2022,
+        "curr": "VND",
+        "default_dep": "2027-01-24",
+        "flight_note": "星宇航空 RMQ ➔ DAD（約 07:50 去 / 10:40 回）"
+      }
     },
     "HAN": {
       "iata": "HAN",
@@ -2206,7 +2765,16 @@
           "title": "三十六古街選物採買・輕鬆返台中",
           "plan": "上午採買蓮花茶、腰果與越式咖啡豆伴手禮 ➔ 前往內排機場搭機直飛回台中。"
         }
-      ]
+      ],
+      "studio": {
+        "theme": "tropical_resort",
+        "theme_label": "南洋海灣度假風",
+        "lat": 21.0285,
+        "lon": 105.8542,
+        "curr": "VND",
+        "default_dep": "2027-02-01",
+        "flight_note": "越捷航空 RMQ ➔ HAN（約 16:00 去 / 20:30 回）"
+      }
     },
     "TPE_KKJ": {
       "iata": "KKJ",
@@ -2342,7 +2910,16 @@
           "plan": "上午逛小倉井筒屋與文具雜貨選物 ➔ 輕鬆吃碗海鮮拉麵或蕎麥麵 ➔ 搭巴士赴北九州機場返台。"
         }
       ],
-      "stay_family": "全家 4–5 人首選小倉站步行圈的公寓式飯店（如 Fav Hotel 或家庭套房）或門司港海景家庭公寓，1 戶每晚 $3,500–$4,800 就能住下全家，搭 JR 去門司港免換車。"
+      "stay_family": "全家 4–5 人首選小倉站步行圈的公寓式飯店（如 Fav Hotel 或家庭套房）或門司港海景家庭公寓，1 戶每晚 $3,500–$4,800 就能住下全家，搭 JR 去門司港免換車。",
+      "studio": {
+        "theme": "heritage_craft",
+        "theme_label": "昭和港町工藝風",
+        "lat": 33.8834,
+        "lon": 130.8752,
+        "curr": "JPY",
+        "default_dep": "2027-05-24",
+        "flight_note": "星悅航空 TPE ➔ KKJ（含託運行李直飛）"
+      }
     },
     "TPE_OIT": {
       "iata": "OIT",
@@ -2482,7 +3059,16 @@
           "plan": "大分站周邊採買大分柚子胡椒、香酸柑伴手禮與日系文具 ➔ 輕鬆前往大分機場搭機返台。"
         }
       ],
-      "stay_family": "全家 4–5 人推薦別府或由布院周邊的「獨棟溫泉民宿／貸切包棟別墅」，1 戶每晚約 $4,000–$5,000 即可獨享私人湯池與客廳，不用拆成兩間房。"
+      "stay_family": "全家 4–5 人推薦別府或由布院周邊的「獨棟溫泉民宿／貸切包棟別墅」，1 戶每晚約 $4,000–$5,000 即可獨享私人湯池與客廳，不用拆成兩間房。",
+      "studio": {
+        "theme": "onsen_zen",
+        "theme_label": "和風湯煙編輯誌",
+        "lat": 33.2795,
+        "lon": 131.4975,
+        "curr": "JPY",
+        "default_dep": "2027-05-24",
+        "flight_note": "台灣虎航 TPE ➔ OIT（別府由布院湯煙慢旅）"
+      }
     },
     "TPE_KMQ": {
       "iata": "KMQ",
@@ -2624,7 +3210,16 @@
           "plan": "退房往小松方向移動 ➔ 親子可逛免費航空廣場看戰機與客機，大人可挑九谷燒質感器皿 ➔ 小松機場搭機返台。"
         }
       ],
-      "stay_family": "全家 4–5 人大推金澤「整棟町家民宿」或公寓式酒店（如 Minn Kanazawa 家庭房型），1 戶每晚 $3,800–$4,900，空間寬敞且步行可達近江町市場買海鮮回房加菜。"
+      "stay_family": "全家 4–5 人大推金澤「整棟町家民宿」或公寓式酒店（如 Minn Kanazawa 家庭房型），1 戶每晚 $3,800–$4,900，空間寬敞且步行可達近江町市場買海鮮回房加菜。",
+      "studio": {
+        "theme": "onsen_zen",
+        "theme_label": "和風湯煙編輯誌",
+        "lat": 36.5613,
+        "lon": 136.6562,
+        "curr": "JPY",
+        "default_dep": "2027-05-24",
+        "flight_note": "台灣虎航 TPE ➔ KMQ（加賀溫泉＆金澤靜奢）"
+      }
     }
   }
 };
@@ -2657,7 +3252,7 @@
         { key: "DAD", origin: "RMQ", origin_name: "台中", dest: "DAD", name: "峴港", region: "sea", priority: false, grade: "A", score: 77.2, price: 7050, real_cost: 7050, bag_cost: 0, tpe_cost: 0, is_fsc: true, real_target: 7200, real_market: 9000, discount_pct: 22, prev_min_real: 7200, is_record_low: true, pr_pct: 8, momentum_pct: -5.4, consecutive_drops: 2, dep_date: "2027-01-24", ret_date: "2027-01-29", trip_days: 6, nights: 5, lead_days: 35, leave_days: 5, airline: "星宇航空", duration: "2h35m", time_slot: "07:50➔10:40", hotel_price: 3650, hotel_source: "live", hotel_source_label: "實測", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔" }, advice: "台中星宇直飛破史低，搭配海景精品四星每晚僅 $3,650，全家出遊極具 CP 值。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
         { key: "KMJ", origin: "RMQ", origin_name: "台中", dest: "KMJ", name: "熊本", region: "jp", priority: false, grade: "A", score: 76.0, price: 10180, real_cost: 10180, bag_cost: 0, tpe_cost: 0, is_fsc: true, real_target: 10500, real_market: 12000, discount_pct: 15, prev_min_real: 9980, is_record_low: false, pr_pct: 18, momentum_pct: -3.2, consecutive_drops: 2, dep_date: "2027-05-21", ret_date: "2027-05-26", trip_days: 6, nights: 5, lead_days: 26, leave_days: 4, airline: "星宇航空", duration: "2h15m", time_slot: "約15:05去/19:15回", hotel_price: 3800, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "考後畢典前・母女黃金檔", short: "考後母女檔" }, school_conflict: null, advice: "台中星宇直飛免託運加價，5月考後檔自駕阿蘇高原與山鹿百年溫泉極舒適。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
         { key: "HAN", origin: "RMQ", origin_name: "台中", dest: "HAN", name: "河內", region: "sea", priority: false, grade: "A", score: 73.4, price: 5280, real_cost: 7480, bag_cost: 2200, tpe_cost: 0, is_fsc: false, real_target: 7700, real_market: 9000, discount_pct: 17, prev_min_real: 7300, is_record_low: false, pr_pct: 20, momentum_pct: -2.5, consecutive_drops: 1, dep_date: "2027-02-01", ret_date: "2027-02-06", trip_days: 6, nights: 5, lead_days: 38, leave_days: 4, airline: "越捷航空", duration: "2h45m", time_slot: "約16:00去/20:30回", hotel_price: 3350, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔" }, advice: "寒假北越涼爽乾季，全家住西湖兩房公寓每晚不到 $3,500，高 CP 值避寒首選。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
-        { key: "NRT", origin: "RMQ", origin_name: "台中", dest: "NRT", name: "東京成田", region: "jp", priority: false, grade: "A", score: 78.2, price: 11200, real_cost: 11200, bag_cost: 0, tpe_cost: 0, is_fsc: true, real_target: 11500, real_market: 13200, discount_pct: 15, prev_min_real: 10980, is_record_low: false, pr_pct: 16, momentum_pct: -3.0, consecutive_drops: 2, dep_date: "2027-05-21", ret_date: "2027-05-25", trip_days: 5, nights: 4, lead_days: 28, leave_days: 3, airline: "星宇航空", duration: "3h20m", time_slot: "約08:40去/14:00回", hotel_price: 4400, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "考後畢典前・母女黃金檔", short: "考後母女檔" }, school_conflict: null, advice: "台中星宇早去午回免託運加價，5/21-25 完美圓夢迪士尼雙園新設施與澀谷韓流朝聖。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" }
+        { key: "NRT", origin: "RMQ", origin_name: "台中", dest: "NRT", name: "東京成田", region: "jp", priority: false, grade: "S", score: 86.4, price: 7480, real_cost: 9680, bag_cost: 2200, tpe_cost: 0, is_fsc: false, real_target: 10000, real_market: 12000, discount_pct: 19, prev_min_real: 9900, is_record_low: true, pr_pct: 8, momentum_pct: -4.8, consecutive_drops: 2, dep_date: "2027-05-16", ret_date: "2027-05-21", trip_days: 6, nights: 5, lead_days: 28, leave_days: 4, airline: "台灣虎航", duration: "3h25m", time_slot: "約15:30去/11:50回(二日)", hotel_price: 4300, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "考後直衝・母女黃金檔(5/16午飛)", short: "5/16考後直衝" }, school_conflict: null, carrier_compare: "台灣虎航落地$9,680 vs 星宇航空$11,200", advice: "5/16 會考中午結束直衝清泉崗搭虎航 15:30 飛成田（省 19%），週一二平日玩迪士尼免擠週末人潮！（台灣虎航落地$9,680 vs 星宇航空$11,200）", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" }
       ],
       route_meta: {}
     };
@@ -2755,16 +3350,21 @@
       ["2027-06-08", "2027-06-11", "卡畢典區間(6/8-11)"]
     ];
 
-    function detectSchoolConflictJs(depStr, retStr) {
+    function detectSchoolConflictJs(depStr, retStr, timeSlot = "", airline = "") {
       if (!depStr || !retStr || depStr.includes("彈性")) return null;
-      for (const [s, e, lbl] of SCHOOL_CONFLICTS_2027) {
-        if (depStr <= e && retStr >= s) return lbl;
+      if (depStr <= "2027-05-15" && retStr >= "2027-05-15") return "卡國中會考(5/15-16)";
+      if (depStr === "2027-05-16") {
+        const m = String(timeSlot || "").match(/(\d{1,2}):\d{2}/);
+        const depH = m ? Number(m[1]) : null;
+        const isTiger = /虎航|tigerair/i.test(airline || "");
+        if (depH !== null && depH < 13 && !isTiger) return "5/16上午卡會考(改下午飛)";
       }
+      if (depStr <= "2027-06-11" && retStr >= "2027-06-08") return "卡畢典區間(6/8-11)";
       return null;
     }
 
-    function classifyWindowClient(depStr, retStr) {
-      const conflict = detectSchoolConflictJs(depStr, retStr);
+    function classifyWindowClient(depStr, retStr, timeSlot = "", airline = "") {
+      const conflict = detectSchoolConflictJs(depStr, retStr, timeSlot, airline);
       try {
         const d1 = new Date(depStr + "T00:00:00");
         const d2 = new Date(retStr + "T00:00:00");
@@ -2773,6 +3373,9 @@
         const mm = mid.getMonth() + 1, dd = mid.getDate();
         const key = mm * 100 + dd;
         if (key >= 120 && key <= 216) return { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔", conflict };
+        if (depStr === "2027-05-16" && retStr <= "2027-06-07" && !conflict) {
+          return { code: "grad_mother_daughter", badge: "考後直衝・母女黃金檔(5/16午飛)", short: "5/16考後直衝", conflict: null };
+        }
         if (depStr >= "2027-05-17" && retStr <= "2027-06-07") {
           return { code: "grad_mother_daughter", badge: "考後畢典前・母女黃金檔", short: "考後母女檔", conflict: null };
         }
@@ -2800,8 +3403,8 @@
         const hp = hasLiveHotel ? Number(r.hotel_price) : (HOTEL_BASELINE_FALLBACK[r.key] || 3800);
         const hSrc = r.hotel_source || (hasLiveHotel ? "live" : "model");
         const hLbl = r.hotel_source_label || (hSrc === "live" ? "實測" : (hSrc === "history" ? "歷史均" : "質感估"));
-        const tw = r.travel_window || classifyWindowClient(r.dep_date, r.ret_date);
-        const sc = r.school_conflict || tw.conflict || detectSchoolConflictJs(r.dep_date, r.ret_date);
+        const tw = r.travel_window || classifyWindowClient(r.dep_date, r.ret_date, r.time_slot, r.airline);
+        const sc = r.school_conflict ?? tw.conflict ?? detectSchoolConflictJs(r.dep_date, r.ret_date, r.time_slot, r.airline);
         const cli = r.climate || evaluateClimateJs(r.region, r.dest, r.dep_date);
         const cleanCity = (r.name || "").replace(/成田|羽田|仁川|關西/g, "");
         const famUrl = r.hotel_family_url || `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${cleanCity} 家庭民宿 公寓式飯店 5人 ${r.dep_date || ""} to ${r.ret_date || ""}`)}`;
@@ -2840,6 +3443,7 @@
       if (!openJaw) {
         const map = Object.fromEntries(routes.map(x => [x.key, x]));
         const ojSpecs = [
+          ["NRT", "NGO", "關東➔中部", "台中虎航東京進・名古屋回台中", "5/16 考完下午虎航飛東京玩迪士尼，順搭新幹線去犬山名古屋回台中。"],
           ["TPE_KMQ", "NGO", "北陸➔中部", "小松進・名古屋直飛回台中", "金澤與加賀溫泉一路向南接犬山、名古屋，不走回頭路。"],
           ["KMJ", "TPE_OIT", "九州橫斷", "台中飛熊本進・大分出", "熊本城➔阿蘇火山➔長湯氣泡湯➔別府由布院順路橫貫九州。"],
           ["KMJ", "TPE_KKJ", "九州縱貫", "台中飛熊本進・北九州出", "熊本山鹿溫泉一路向北收小倉與門司港百年洋樓。"],
@@ -2979,7 +3583,7 @@
       document.getElementById("updatedMeta").textContent =
         `最後更新 ${DASH.updated_at} ｜ 窗口 ${(DASH.windows || []).join("・")}（${DASH.duration_bucket || "-"}）`;
       const gradHint = ACTIVE_PRESET === "mother_daughter"
-        ? " ｜ 2027 會考 5/15-16・畢典避雷 6/8-11・黃金窗 5/17-6/7 & 6/12-28"
+        ? " ｜ 2027 會考 5/16午起可直衝・畢典避雷 6/8-11・黃金窗 5/16午-6/7 & 6/12-28"
         : "（已含廉航行李 +$2,200、桃園接駁 +$2,200/人）";
       document.getElementById("scenarioNote").textContent =
         `目前試算：${PAX} 人・${stayUnitLabel()}・${tierText}${gradHint}`;
@@ -3827,6 +4431,872 @@
     function closeCompareModal() {
       document.getElementById("pkModalBackdrop").style.display = "none";
     }
+
+
+    // ==========================================
+    // v4.3 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // ==========================================
+    let APP_MODE = "radar";
+    let STUDIO_CITY = "NRT";
+    let STUDIO_TAB = "home";
+    let STUDIO_DAY = 0;
+    let STUDIO_HERO_REG = "maihama";
+    let STUDIO_WEATHER = "sunny";
+    let STUDIO_WISH_FILTER = { cat: "全部", area: "全部" };
+    let STUDIO_STATE = null;
+    let STUDIO_LIVE_CACHE = {};
+
+    const STUDIO_THEMES = {
+      storybook: { label: "日系粉彩繪本風" },
+      onsen_zen: { label: "和風湯煙編輯誌" },
+      heritage_craft: { label: "昭和古城工藝風" },
+      tropical_resort: { label: "南洋海灣度假風" }
+    };
+
+    const TOKYO_PRESET_516 = {
+      tripTitle: "母女兩人的考後專屬小旅行",
+      tripSub: "5/16 考完虎航 15:30 午飛直衝東京・平日迪士尼雙園 × 韓流朝聖",
+      regions: [
+        { id: "narita", label: "成田・虎航午飛" },
+        { id: "maihama", label: "舞濱・迪士尼" },
+        { id: "shibuya", label: "新大久保・澀谷" },
+        { id: "ginza", label: "銀座・表參道" }
+      ],
+      days: [
+        {
+          label: "Day 1", md: "05/16", wd: "日", region: "narita",
+          title: "會考結束直衝！台中虎航 15:30 飛成田",
+          weather: "18°C – 24°C ｜ 降雨機率 20%",
+          stay: "新浦安溫泉飯店（三井花園 PRANA 或 東京灣伊夢 Emion）",
+          items: [
+            { type: "spot", time: "12:30", name: "國中會考圓滿結束・直奔台中清泉崗", stay: "報到 1.5 小時", note: "提前打包好行李放後車廂，考完直驅機場超順暢" },
+            { type: "spot", time: "15:30", name: "台灣虎航 IT790 台中直飛成田", stay: "飛行 3h25m", note: "19:55 抵達成田機場（虎航優先・免請假不趕早！）" },
+            { type: "transport", mode: "巴士", duration: "約 65 分鐘", route: "成田機場 ➔ 新浦安溫泉飯店門口" },
+            { type: "spot", time: "21:30", name: "飯店入住・大浴場／天然溫泉泡湯暖身", stay: "停留 1 小時", note: "泡湯放鬆考完的緊繃神經，明天平日爽衝迪士尼" }
+          ]
+        },
+        {
+          label: "Day 2", md: "05/17", wd: "一", region: "maihama",
+          title: "平日東京迪士尼樂園 Land・新開幕《無敵破壞王》",
+          weather: "19°C – 25°C ｜ 降雨機率 10%",
+          stay: "新浦安溫泉飯店",
+          items: [
+            { type: "transport", mode: "接駁車", duration: "約 15 分鐘", route: "新浦安飯店 ➔ 東京迪士尼樂園" },
+            { type: "spot", time: "08:30", name: "2027 新設施《無敵破壞王》甜蜜衝刺", stay: "停留 1.5 小時", note: "週一平日排隊人潮少一半！2027/4/15 全球首座新開幕室內射擊" },
+            { type: "spot", time: "10:30", name: "美女與野獸「城堡奇緣」＋小熊維尼", stay: "停留 2.5 小時", note: "善用官方 App 買 DPA 省下體力" },
+            { type: "spot", time: "13:00", name: "午餐：園區主題餐廳吹冷氣歇腳", stay: "停留 1 小時", note: "海鮮義大利麵或米奇鬆餅輕食" },
+            { type: "spot", time: "14:30", name: "怪獸電力公司・日間花車遊行＆拍照", stay: "停留 3.5 小時", note: "午後斜陽拍母女城堡合照最美" },
+            { type: "spot", time: "18:30", name: "夜間電子大遊行＆城堡煙火", stay: "停留 2.5 小時", note: "閉園搭免費接駁車回飯店直接泡湯" },
+            { type: "transport", mode: "接駁車", duration: "約 15 分鐘", route: "東京迪士尼樂園 ➔ 新浦安飯店" }
+          ]
+        },
+        {
+          label: "Day 3", md: "05/18", wd: "二", region: "maihama",
+          title: "平日東京迪士尼海洋 Sea・夢幻泉鄉＆美食節",
+          weather: "18°C – 24°C ｜ 降雨機率 25%",
+          stay: "新浦安溫泉飯店",
+          items: [
+            { type: "transport", mode: "接駁車", duration: "約 15 分鐘", route: "新浦安飯店 ➔ 東京迪士尼海洋" },
+            { type: "spot", time: "08:30", name: "夢幻泉鄉（冰雪奇緣・魔髮奇緣・彼得潘）", stay: "停留 3.5 小時", note: "週二平日攻略夢幻泉鄉三大設施超順手" },
+            { type: "spot", time: "12:30", name: "2027 春季海洋美食節巡禮", stay: "停留 1.5 小時", note: "各國主題限定小食、海鮮濃湯與特調飲品" },
+            { type: "spot", time: "14:30", name: "翱翔：夢幻奇航・玩具總動員・貢多拉", stay: "停留 3.5 小時", note: "威尼斯運河拍照與挑選達菲熊限定周邊" },
+            { type: "spot", time: "18:30", name: "夜間港灣水舞秀「堅信！～夢想之海～」", stay: "停留 2.5 小時", note: "雙園圓夢壓軸光影秀" },
+            { type: "transport", mode: "接駁車", duration: "約 15 分鐘", route: "東京迪士尼海洋 ➔ 新浦安飯店" }
+          ]
+        },
+        {
+          label: "Day 4", md: "05/19", wd: "三", region: "shibuya",
+          title: "新大久保韓流 × 澀谷 BABYMONSTER × 根津美術館 × 銀座",
+          weather: "20°C – 26°C ｜ 降雨機率 20%",
+          stay: "新浦安溫泉飯店（或銀座精品飯店）",
+          items: [
+            { type: "transport", mode: "電車", duration: "約 45 分鐘", route: "新浦安 ➔ 新大久保站（京葉線轉山手線）" },
+            { type: "spot", time: "10:00", name: "新大久保韓流街散策", stay: "停留 2.5 小時", note: "拍韓式人生四格、逛 K-POP 偶像周邊、吃無骨蜂蜜炸雞＆起司熱狗" },
+            { type: "transport", mode: "電車", duration: "約 10 分鐘", route: "新大久保 ➔ 澀谷站（JR 山手線）" },
+            { type: "spot", time: "13:00", name: "澀谷 Tower Records 旗艦店朝聖", stay: "停留 1.5 小時", note: "專攻 BABYMONSTER 專輯、官方手燈、日版限定周邊與應援牆" },
+            { type: "transport", mode: "步行", duration: "約 15 分鐘", route: "澀谷 ➔ 表參道・根津美術館" },
+            { type: "spot", time: "15:00", name: "表參道・根津美術館（隈研吾竹林秘境）", stay: "停留 1.5 小時", note: "週三正常開館！穿過長竹廊在玻璃茶室對著綠意喝抹茶" },
+            { type: "transport", mode: "電車", duration: "約 15 分鐘", route: "表參道 ➔ 銀座站（地鐵銀座線）" },
+            { type: "spot", time: "17:00", name: "銀座伊東屋文具旗艦店＆HARBS 千層", stay: "停留 2 小時", note: "12 層樓百年文具殿堂＋必吃季節水果千層蛋糕" },
+            { type: "spot", time: "19:30", name: "晚餐：銀座職人握壽司或清爽鯛魚拉麵", stay: "停留 1.5 小時", note: "高質感收尾母女東京圓夢之夜" },
+            { type: "transport", mode: "電車", duration: "約 30 分鐘", route: "銀座 ➔ 新浦安飯店" }
+          ]
+        },
+        {
+          label: "Day 5", md: "05/21", wd: "五", region: "ginza",
+          title: "從容早餐補貨・彈性返台中（5/21六天或5/23虎航回台中）",
+          weather: "19°C – 25°C ｜ 降雨機率 15%",
+          stay: "溫暖的家（台中）",
+          items: [
+            { type: "spot", time: "09:00", name: "舞濱 Ikspiari 商場最後採買＆退房", stay: "停留 1.5 小時", note: "把迪士尼戰利品與手燈妥善收進託運行李" },
+            { type: "transport", mode: "巴士", duration: "約 65 分鐘", route: "新浦安飯店 ➔ 東京成田機場" },
+            { type: "spot", time: "12:00", name: "成田機場登機＆免稅店補貨返台", stay: "停留 2 小時", note: "6 天檔選虎航回桃園／星宇回台中；若玩滿 8 天則於 5/23(日) 搭虎航 IT791 直飛回台中" }
+          ]
+        }
+      ],
+      todos: [
+        { id: "t1", title: "鎖定 5/16（日）15:30 台中虎航 IT790 機票", desc: "確認 5/16 中午會考結束直奔清泉崗動線，並決定回程搭 5/21（五）或 5/23（日）IT791。", date: "2027-02-01", done: false },
+        { id: "t2", title: "預約東京迪士尼雙園門票（出發前 2 個月）", desc: "搶訂 5/17（一）Land 與 5/18（二）Sea 平日門票並綁定官方 App，準備入園抽 DPA。", date: "2027-03-17", done: false },
+        { id: "t3", title: "預訂新浦安溫泉飯店與利木津巴士", desc: "優先三井花園 PRANA 或東京灣伊夢 Emion，確認含大浴場／天然溫泉與免費園區接駁車。", date: "2027-02-15", done: false },
+        { id: "t4", title: "辦好 Weverse 官方會員備戰 BABYMONSTER 演唱會", desc: "提早註冊官方會員，待 2027 下半年新巡演或台灣場官宣立刻搶票。", date: "2027-03-01", done: false },
+        { id: "t5", title: "確認護照效期、Visit Japan Web 與大容量行動電源", desc: "護照須 6 個月以上效期，出發前 1 週填妥入境海關 QR Code。", date: "2027-05-09", done: false }
+      ],
+      expenses: [
+        { id: "e1", date: "2027-05-16", title: "利木津巴士（成田➔新浦安 2人）", cat: "交通", amount: 4600, curr: "JPY", payer: "媽媽" },
+        { id: "e2", date: "2027-05-17", title: "東京迪士尼雙園門票（2人預估）", cat: "門票", amount: 36000, curr: "JPY", payer: "媽媽" }
+      ],
+      wishlist: [
+        { id: "w1", title: "BABYMONSTER 官方手燈與日版專輯", cat: "購物", area: "澀谷", note: "Tower Records 澀谷店旗艦櫃位" },
+        { id: "w2", title: "伊東屋 Itoya 旗艦店日系鋼筆與紙品", cat: "購物", area: "銀座", note: "12 層樓百年文具殿堂" },
+        { id: "w3", title: "HARBS 季節水果千層蛋糕", cat: "美食", area: "銀座", note: "建議 17:00 前購買免售完" },
+        { id: "w4", title: "韓式無骨蜂蜜炸雞＆起司熱狗", cat: "美食", area: "新大久保", note: "逛韓流街必吃＋拍人生四格" },
+        { id: "w5", title: "迪士尼樂園《無敵破壞王》2027 新設施", cat: "景點", area: "舞濱", note: "2027/4/15 全球首座新開幕" },
+        { id: "w6", title: "表參道・根津美術館竹林茶室", cat: "景點", area: "銀座", note: "週三正常開館，隈研吾建築秘境" }
+      ]
+    };
+
+    function studioStoreKey(cityKey) { return `rmq_trip_studio_v43_${cityKey}`; }
+
+    function buildDefaultCityStudioState(cityKey) {
+      const city = CURATION?.cities?.[cityKey];
+      const meta = city?.studio || { theme: "onsen_zen", curr: "JPY", default_dep: "2027-05-21", flight_note: "" };
+      if (cityKey === "NRT") {
+        return JSON.parse(JSON.stringify({ ...TOKYO_PRESET_516, theme: "storybook", curr: "JPY", depDate: "2027-05-16" }));
+      }
+      const route = (DASH?.routes || []).find(r => r.key === cityKey);
+      const depStr = (route?.dep_date && /^\d{4}-\d{2}-\d{2}$/.test(route.dep_date)) ? route.dep_date : (meta.default_dep || "2027-05-21");
+      const baseD = new Date(depStr + "T00:00:00");
+      const stayText = (STAY_TYPE === "homestay" || PAX >= 4)
+        ? `${city.city_zh} 1戶家庭民宿／公寓（$3,000–$5,000/晚）`
+        : `${city.city_zh} 附大浴場質感精品飯店（$3,000–$5,000/晚）`;
+
+      const days = (city?.itinerary_5d || []).map((d, i) => {
+        const dt = new Date(baseD.getTime() + i * 86400000);
+        const md = `${String(dt.getMonth() + 1).padStart(2, "0")}/${String(dt.getDate()).padStart(2, "0")}`;
+        const wd = WEEKDAYS_ZH[dt.getDay()];
+        const steps = (d.plan || "").split("➔").map(s => s.trim()).filter(Boolean);
+        const items = [];
+        const times = ["09:00", "12:00", "15:00", "18:30", "20:30"];
+        steps.forEach((st, si) => {
+          if (si > 0) {
+            const isSelfDrive = /自駕|租車/.test(d.plan);
+            items.push({
+              type: "transport",
+              mode: isSelfDrive ? "自駕" : (city.iata === "DAD" || city.iata === "HAN" ? "計程車" : "電車"),
+              duration: isSelfDrive ? "駕車約 35 分鐘" : "約 20 分鐘",
+              route: `前往：${st.slice(0, 14)}`
+            });
+          }
+          items.push({ type: "spot", time: times[si] || "彈性", name: st, stay: "停留 1.5–2 小時", note: "" });
+        });
+        return {
+          label: d.day, md, wd, region: meta.theme,
+          title: d.title,
+          weather: meta.curr === "VND" ? "23°C – 30°C ｜ 降雨機率 20%" : "17°C – 24°C ｜ 降雨機率 15%",
+          stay: i === (city.itinerary_5d.length - 1) ? "溫暖的家（台中）" : stayText,
+          items
+        };
+      });
+
+      const l3 = city?.tiers?.L3?.[0];
+      const todos = [
+        { id: "t1", title: `鎖定${city.city_zh}直飛機票與行李額度`, desc: meta.flight_note || "確認來回航班時刻與行李件數。", date: depStr, done: false },
+        { id: "t2", title: `預訂${city.city_zh}質感旅宿／全家民宿`, desc: (STAY_TYPE === "homestay" ? city.stay_family : city.stay_vibe) || "", date: depStr, done: false },
+        ...(l3 ? [{ id: "t3", title: `確認秘境「${l3.name.split("（")[0]}」公休與預約`, desc: `${l3.hours}｜${l3.tip}`, date: depStr, done: false }] : []),
+        { id: "t4", title: "確認護照效期、海外網卡與保險", desc: "護照須有 6 個月以上效期，提前辦妥 eSIM 與旅平險。", date: depStr, done: false }
+      ];
+
+      const wishlist = [
+        ...(city?.tiers?.L1 || []).map((s, i) => ({ id: "wl1_" + i, title: s.name, cat: "景點", area: city.city_zh, note: s.tip })),
+        ...(city?.tiers?.L3 || []).map((s, i) => ({ id: "wl3_" + i, title: s.name, cat: "景點", area: "私房秘境", note: s.hours })),
+        ...(city?.gourmet || []).slice(0, 3).map((g, i) => ({ id: "wg_" + i, title: g, cat: "美食", area: city.city_zh, note: "在地嚴選風味" }))
+      ];
+
+      return {
+        theme: meta.theme || "onsen_zen",
+        curr: meta.curr || "JPY",
+        depDate: depStr,
+        tripTitle: `${city.city_zh}・${city.prefecture} 5 日質感慢旅`,
+        tripSub: city.subtitle,
+        regions: [{ id: meta.theme, label: `${city.city_zh}・${city.prefecture}` }],
+        days, todos, expenses: [], wishlist
+      };
+    }
+
+    function loadStudioCity(cityKey) {
+      STUDIO_CITY = cityKey;
+      try {
+        const raw = localStorage.getItem(studioStoreKey(cityKey));
+        STUDIO_STATE = raw ? JSON.parse(raw) : buildDefaultCityStudioState(cityKey);
+      } catch (_) {
+        STUDIO_STATE = buildDefaultCityStudioState(cityKey);
+      }
+      STUDIO_DAY = 0;
+      STUDIO_HERO_REG = STUDIO_STATE.days?.[0]?.region || STUDIO_STATE.regions?.[0]?.id || STUDIO_STATE.theme;
+      STUDIO_WISH_FILTER = { cat: "全部", area: "全部" };
+      applyStudioTheme(STUDIO_STATE.theme || CURATION?.cities?.[cityKey]?.studio?.theme || "onsen_zen");
+      renderStudioAll();
+      syncStudioCityLiveWeather(cityKey);
+    }
+
+    function saveStudioState() {
+      try { localStorage.setItem(studioStoreKey(STUDIO_CITY), JSON.stringify(STUDIO_STATE)); } catch (_) {}
+      renderStudioHomeStats();
+    }
+
+    function switchAppMode(mode) {
+      APP_MODE = mode;
+      document.getElementById("modeRadarBtn").classList.toggle("active", mode === "radar");
+      document.getElementById("modeStudioBtn").classList.toggle("active", mode === "studio");
+      document.getElementById("radarShell").style.display = mode === "radar" ? "block" : "none";
+      document.getElementById("studioShell").style.display = mode === "studio" ? "block" : "none";
+      document.getElementById("stBottomNav").style.display = mode === "studio" ? "flex" : "none";
+      if (mode === "studio") {
+        document.getElementById("compareDock").style.display = "none";
+        if (!STUDIO_STATE) loadStudioCity(CURATION?.cities?.[SELECTED_KEY] ? SELECTED_KEY : "NRT");
+        else renderStudioAll();
+      } else {
+        renderCompareDock();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openCityInStudio(cityKey) {
+      const targetKey = CURATION?.cities?.[cityKey] ? cityKey : "NRT";
+      loadStudioCity(targetKey);
+      switchAppMode("studio");
+      switchStudioTab("home");
+    }
+
+    function applyStudioTheme(themeId) {
+      const t = STUDIO_THEMES[themeId] ? themeId : "storybook";
+      document.getElementById("studioShell").setAttribute("data-studio-theme", t);
+      document.getElementById("stStyleSelect").value = t;
+      const city = CURATION?.cities?.[STUDIO_CITY];
+      const isAuto = city?.studio?.theme === t;
+      document.getElementById("stThemeInfo").textContent =
+        `互動風格：${STUDIO_THEMES[t].label}${isAuto ? "（依行程特色自動匹配）" : "（手動預覽）"}`;
+    }
+
+    function overrideStudioTheme(themeId) {
+      if (STUDIO_STATE) { STUDIO_STATE.theme = themeId; saveStudioState(); }
+      applyStudioTheme(themeId);
+      renderStudioHero();
+    }
+
+    function switchStudioTab(tab) {
+      STUDIO_TAB = tab;
+      document.querySelectorAll(".st-tab-view").forEach(v => v.classList.toggle("active", v.id === "stab-" + tab));
+      document.querySelectorAll(".st-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.stab === tab));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getStudioHeroSvg(theme, regId) {
+      if (regId === "narita") {
+        return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="306" fill="#FBF7EE"/>
+          <path d="M0 218 Q120 202 240 218 T480 218 L480 306 L0 306 Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.6"/>
+          <path d="M40 254 Q75 244 110 254 M200 272 Q240 262 280 272 M350 250 Q390 240 430 250" fill="none" stroke="#FFFCF6" stroke-width="3" stroke-linecap="round"/>
+          <rect x="64" y="134" width="26" height="84" rx="4" fill="#EFEAE0" stroke="#3E3A39" stroke-width="2.6"/>
+          <polygon points="52,134 102,134 94,112 60,112" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round"/>
+          <line x1="77" y1="112" x2="77" y2="92" stroke="#3E3A39" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="134" y="168" width="174" height="58" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.8"/>
+          <rect x="134" y="196" width="174" height="12" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/>
+          <rect x="148" y="178" width="32" height="14" rx="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/>
+          <rect x="188" y="178" width="32" height="14" rx="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/>
+          <rect x="228" y="178" width="32" height="14" rx="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/>
+          <rect x="268" y="178" width="28" height="14" rx="4" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>
+          <circle cx="174" cy="226" r="12" fill="#3E3A39"/><circle cx="174" cy="226" r="5" fill="#FFFCF6"/>
+          <circle cx="272" cy="226" r="12" fill="#3E3A39"/><circle cx="272" cy="226" r="5" fill="#FFFCF6"/>
+          <rect x="352" y="170" width="54" height="64" rx="10" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.6"/>
+          <path d="M368 170 V154 H390 V170" fill="none" stroke="#3E3A39" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="364" cy="238" r="4" fill="#3E3A39"/><circle cx="394" cy="238" r="4" fill="#3E3A39"/>
+        </svg>`;
+      }
+      if (regId === "shibuya") {
+        return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="306" fill="#FBF7EE"/>
+          <rect x="0" y="226" width="480" height="80" fill="#E8E3DA" stroke="#3E3A39" stroke-width="2.6"/>
+          <g fill="#FFFCF6" stroke="#3E3A39" stroke-width="2">
+            <rect x="38" y="242" width="52" height="14" rx="4"/><rect x="122" y="242" width="52" height="14" rx="4"/>
+            <rect x="206" y="242" width="52" height="14" rx="4"/><rect x="290" y="242" width="52" height="14" rx="4"/>
+            <rect x="374" y="242" width="52" height="14" rx="4"/>
+          </g>
+          <rect x="64" y="92" width="134" height="134" rx="14" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.8"/>
+          <rect x="78" y="108" width="106" height="30" rx="8" fill="#F2A497" stroke="#3E3A39" stroke-width="2.4"/>
+          <text x="131" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#3E3A39">MUSIC POP</text>
+          <circle cx="131" cy="182" r="24" fill="#3E3A39"/>
+          <circle cx="131" cy="182" r="8" fill="#F2A497" stroke="#FFFCF6" stroke-width="2"/>
+          <g transform="translate(268,114) rotate(-10)">
+            <rect x="14" y="54" width="16" height="58" rx="8" fill="#3E3A39"/>
+            <circle cx="22" cy="34" r="26" fill="#F2A497" stroke="#3E3A39" stroke-width="2.8"/>
+            <polygon points="22,16 27,29 40,29 29,37 33,50 22,42 11,50 15,37 4,29 17,29" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+          <polygon points="354,148 410,148 400,226 364,226" fill="#D5C3E0" stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="348" y="140" width="68" height="12" rx="6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.4"/>
+          <line x1="388" y1="112" x2="380" y2="140" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (regId === "ginza") {
+        return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="306" fill="#FBF7EE"/>
+          <rect x="0" y="230" width="480" height="76" fill="#EFEAE0" stroke="#3E3A39" stroke-width="2.6"/>
+          <rect x="166" y="110" width="124" height="120" rx="12" fill="#F6F2EB" stroke="#3E3A39" stroke-width="2.8"/>
+          <rect x="196" y="66" width="64" height="46" rx="10" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.6"/>
+          <circle cx="228" cy="89" r="15" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.4"/>
+          <path d="M228 89 V80 M228 89 L235 92" stroke="#3E3A39" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="184" y="134" width="24" height="36" rx="12" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.2"/>
+          <rect x="216" y="134" width="24" height="36" rx="12" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.2"/>
+          <rect x="248" y="134" width="24" height="36" rx="12" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.2"/>
+          <rect x="78" y="176" width="12" height="54" rx="4" fill="#C9A882" stroke="#3E3A39" stroke-width="2.4"/>
+          <circle cx="84" cy="156" r="32" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.6"/>
+          <rect x="334" y="164" width="64" height="66" rx="8" fill="#F2A497" stroke="#3E3A39" stroke-width="2.6"/>
+          <path d="M352 164 C352 140 380 140 380 164" fill="none" stroke="#3E3A39" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (regId === "maihama" || theme === "storybook") {
+        return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="306" fill="#FBF7EE"/>
+          <polygon points="300,230 392,114 470,230" fill="#D5C3E0" stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="148" y="148" width="114" height="82" rx="8" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.6"/>
+          <rect x="188" y="104" width="34" height="52" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.6"/>
+          <polygon points="182,104 205,50 228,104" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="142,148 162,106 182,148" fill="#F2A497" stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="228,148 248,106 268,148" fill="#F2A497" stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M190 230 V196 A15 15 0 0 1 220 196 V230 Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.4"/>
+          <line x1="74" y1="154" x2="86" y2="212" stroke="#3E3A39" stroke-width="2"/>
+          <circle cx="72" cy="140" r="18" fill="#F2A497" stroke="#3E3A39" stroke-width="2.4"/>
+          <line x1="102" y1="164" x2="86" y2="212" stroke="#3E3A39" stroke-width="2"/>
+          <circle cx="104" cy="150" r="15" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.4"/>
+          <rect x="0" y="230" width="480" height="76" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.6"/>
+          <line x1="0" y1="256" x2="480" y2="256" stroke="#3E3A39" stroke-width="3"/>
+          <rect x="112" y="222" width="230" height="32" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.6"/>
+          <rect x="114" y="240" width="226" height="7" fill="#F2A497" stroke="#3E3A39" stroke-width="1.6"/>
+          <circle cx="152" cy="233" r="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+          <circle cx="192" cy="233" r="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+          <circle cx="232" cy="233" r="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+          <circle cx="272" cy="233" r="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+          <circle cx="312" cy="233" r="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+        </svg>`;
+      }
+      if (theme === "onsen_zen") {
+        return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="306" fill="#F7F4EF"/>
+          <path d="M0 226 Q110 142 220 202 T480 184 L480 306 L0 306 Z" fill="#DDE6E1" stroke="#245953" stroke-width="2"/>
+          <path d="M0 238 Q160 224 320 238 T480 234 L480 306 L0 306 Z" fill="#B7D2CB" stroke="#245953" stroke-width="2.2"/>
+          <polygon points="108,162 214,116 320,162" fill="#245953" stroke="#1C232B" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="136" y="162" width="156" height="72" fill="#FFFFFF" stroke="#1C232B" stroke-width="2.2"/>
+          <rect x="164" y="178" width="44" height="56" fill="#F4EDE0" stroke="#1C232B" stroke-width="2"/>
+          <rect x="220" y="178" width="44" height="56" fill="#FCECE5" stroke="#1C232B" stroke-width="2"/>
+          <path d="M364 218 Q354 202 366 186 Q378 170 366 154" fill="none" stroke="#B85C38" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M388 222 Q378 206 390 190 Q402 174 390 158" fill="none" stroke="#B85C38" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="378" cy="236" rx="44" ry="12" fill="#E5F1EE" stroke="#245953" stroke-width="2.2"/>
+          <path d="M40 264 Q96 226 152 264" fill="none" stroke="#B85C38" stroke-width="6" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (theme === "heritage_craft") {
+        return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="306" fill="#F4EFE6"/>
+          <rect x="0" y="232" width="480" height="74" fill="#DCE4EC" stroke="#1F2D3D" stroke-width="2.4"/>
+          <polygon points="88,232 104,186 196,186 212,232" fill="#A9B4BE" stroke="#1F2D3D" stroke-width="2.4"/>
+          <rect x="114" y="144" width="72" height="42" fill="#FFFDF9" stroke="#1F2D3D" stroke-width="2.4"/>
+          <polygon points="98,144 150,114 202,144" fill="#1F2D3D"/>
+          <rect x="128" y="102" width="44" height="22" fill="#FFFDF9" stroke="#1F2D3D" stroke-width="2.2"/>
+          <polygon points="116,102 150,76 184,102" fill="#1F2D3D"/>
+          <rect x="268" y="136" width="132" height="96" rx="6" fill="#B07D4F" stroke="#1F2D3D" stroke-width="2.4"/>
+          <polygon points="262,136 334,94 406,136" fill="#344E6B" stroke="#1F2D3D" stroke-width="2.4"/>
+          <circle cx="334" cy="120" r="11" fill="#FFFDF9" stroke="#1F2D3D" stroke-width="2"/>
+          <rect x="290" y="160" width="22" height="32" rx="11" fill="#FFFDF9" stroke="#1F2D3D" stroke-width="2"/>
+          <rect x="323" y="160" width="22" height="32" rx="11" fill="#FFFDF9" stroke="#1F2D3D" stroke-width="2"/>
+          <rect x="356" y="160" width="22" height="32" rx="11" fill="#FFFDF9" stroke="#1F2D3D" stroke-width="2"/>
+        </svg>`;
+      }
+      return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="306" fill="#FAF7F0"/>
+        <path d="M0 218 Q130 202 260 218 T480 216 L480 306 L0 306 Z" fill="#89C4CE" stroke="#1E6B7B" stroke-width="2.4"/>
+        <path d="M0 256 Q160 242 320 256 T480 252 L480 306 L0 306 Z" fill="#F2DEC1" stroke="#1E6B7B" stroke-width="2.2"/>
+        <rect x="160" y="138" width="144" height="84" rx="8" fill="#F4CF7B" stroke="#1F3438" stroke-width="2.4"/>
+        <polygon points="148,138 232,96 316,138" fill="#C96D3B" stroke="#1F3438" stroke-width="2.4" stroke-linejoin="round"/>
+        <rect x="212" y="170" width="40" height="52" rx="4" fill="#1E6B7B" stroke="#1F3438" stroke-width="2"/>
+        <line x1="184" y1="138" x2="184" y2="156" stroke="#1F3438" stroke-width="2"/>
+        <ellipse cx="184" cy="166" rx="11" ry="13" fill="#D9822B" stroke="#1F3438" stroke-width="2"/>
+        <line x1="280" y1="138" x2="280" y2="156" stroke="#1F3438" stroke-width="2"/>
+        <ellipse cx="280" cy="166" rx="11" ry="13" fill="#E36E5A" stroke="#1F3438" stroke-width="2"/>
+        <path d="M88 258 Q96 196 112 146" fill="none" stroke="#8C6239" stroke-width="9" stroke-linecap="round"/>
+        <path d="M112 146 Q74 128 54 152 M112 146 Q92 108 122 98 M112 146 Q146 122 158 148" fill="none" stroke="#4C8C64" stroke-width="8" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function renderStudioHero() {
+      const st = STUDIO_STATE;
+      if (!st) return;
+      const city = CURATION?.cities?.[STUDIO_CITY];
+      const regObj = (st.regions || []).find(r => r.id === STUDIO_HERO_REG) || st.regions?.[0] || { id: st.theme, label: city?.city_zh || "東京" };
+      document.getElementById("stHeroRegionLbl").textContent = regObj.label;
+      document.getElementById("stHeroSvgWrap").innerHTML = getStudioHeroSvg(st.theme, STUDIO_HERO_REG);
+
+      document.getElementById("stRegionChips").innerHTML = (st.regions || []).map(r =>
+        `<button class="st-chip ${r.id === STUDIO_HERO_REG ? 'active' : ''}" onclick="setStudioHeroReg('${r.id}')">${r.label}</button>`
+      ).join("");
+      document.querySelectorAll("#stWeatherChips .st-chip").forEach(b => b.classList.toggle("active", b.dataset.sw === STUDIO_WEATHER));
+
+      const layer = document.getElementById("stWeatherLayer");
+      let wHtml = "";
+      if (STUDIO_WEATHER !== "rainy") {
+        wHtml += `<svg class="st-w-plane" viewBox="0 0 60 32"><path d="M6 18 L52 14 L38 22 L12 22 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 16 L32 6 L37 15" fill="#F2A497" stroke="#3E3A39" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+      }
+      if (STUDIO_WEATHER === "sunny") {
+        wHtml += `<svg class="st-w-sun" viewBox="0 0 80 80"><circle cx="40" cy="40" r="17" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.8"/><g stroke="#3E3A39" stroke-width="2.8" stroke-linecap="round"><line x1="40" y1="6" x2="40" y2="16"/><line x1="40" y1="64" x2="40" y2="74"/><line x1="6" y1="40" x2="16" y2="40"/><line x1="64" y1="40" x2="74" y2="40"/><line x1="16" y1="16" x2="23" y2="23"/><line x1="57" y1="57" x2="64" y2="64"/><line x1="64" y1="16" x2="57" y2="23"/><line x1="23" y1="57" x2="16" y2="64"/></g></svg>`;
+      } else if (STUDIO_WEATHER === "cloudy") {
+        wHtml += `<svg class="st-w-cloud" viewBox="0 0 110 54"><path d="M22 44 H88 A14 14 0 0 0 88 18 A20 20 0 0 0 50 14 A16 16 0 0 0 22 22 A12 12 0 0 0 22 44 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.6"/></svg>`;
+        wHtml += `<svg class="st-w-cloud c2" viewBox="0 0 110 54"><path d="M22 44 H88 A14 14 0 0 0 88 18 A20 20 0 0 0 50 14 A16 16 0 0 0 22 22 A12 12 0 0 0 22 44 Z" fill="#EDF6FA" stroke="#3E3A39" stroke-width="2.6"/></svg>`;
+      } else {
+        wHtml += `<svg class="st-w-cloud" viewBox="0 0 110 54"><path d="M22 44 H88 A14 14 0 0 0 88 18 A20 20 0 0 0 50 14 A16 16 0 0 0 22 22 A12 12 0 0 0 22 44 Z" fill="#D5E5EE" stroke="#3E3A39" stroke-width="2.6"/></svg>`;
+        for (let i = 0; i < 16; i++) {
+          const left = (i * 6.4 + 2).toFixed(1);
+          const delay = ((i % 5) * 0.19).toFixed(2);
+          const dur = (0.78 + (i % 3) * 0.14).toFixed(2);
+          wHtml += `<span class="st-w-rain" style="left:${left}%;animation-delay:-${delay}s;animation-duration:${dur}s;"></span>`;
+        }
+      }
+      layer.innerHTML = wHtml;
+    }
+
+    function setStudioHeroReg(reg) { STUDIO_HERO_REG = reg; renderStudioHero(); }
+    function setStudioWeather(w) { STUDIO_WEATHER = w; renderStudioHero(); }
+
+    async function syncStudioCityLiveWeather(cityKey) {
+      const meta = CURATION?.cities?.[cityKey]?.studio;
+      if (!meta) return;
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const cKey = `rmq_st_live_${cityKey}_${todayKey}`;
+      let live = STUDIO_LIVE_CACHE[cKey];
+      if (!live) {
+        try { live = JSON.parse(localStorage.getItem(cKey) || "null"); } catch (_) {}
+      }
+      if (!live) {
+        live = { tMin: 18, tMax: 25, rain: 20, cond: "sunny" };
+        try {
+          const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${meta.lat}&longitude=${meta.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode&timezone=auto&forecast_days=1`);
+          if (r.ok) {
+            const j = await r.json();
+            const d = j?.daily;
+            if (d) {
+              live.tMin = Math.round(d.temperature_2m_min[0]);
+              live.tMax = Math.round(d.temperature_2m_max[0]);
+              live.rain = Math.round(d.precipitation_probability_max[0] || 0);
+              const code = d.weathercode[0];
+              live.cond = code >= 51 ? "rainy" : (code >= 2 ? "cloudy" : "sunny");
+            }
+          }
+        } catch (_) {}
+        STUDIO_LIVE_CACHE[cKey] = live;
+        try { localStorage.setItem(cKey, JSON.stringify(live)); } catch (_) {}
+      }
+      STUDIO_WEATHER = live.cond || "sunny";
+      const wWord = STUDIO_WEATHER === "rainy" ? "陣雨" : (STUDIO_WEATHER === "cloudy" ? "多雲" : "晴朗");
+      const city = CURATION?.cities?.[cityKey];
+      document.getElementById("stHeroWeatherPill").textContent = `${wWord} ${live.tMin}–${live.tMax}°C・雨${live.rain}%`;
+      document.getElementById("stLiveCityWeatherLbl").textContent = `${city?.city_zh || ""}當日天氣`;
+      document.getElementById("stLiveWeatherVal").textContent = `${live.tMin}°C – ${live.tMax}°C ｜ 降雨機率 ${live.rain}%`;
+      renderStudioHero();
+    }
+
+    function getStudioFxToTwd(curr) {
+      if (curr === "TWD") return 1.0;
+      const fx = DASH?.fx_rates || {};
+      if (curr === "JPY") return fx.JPY || 0.212;
+      if (curr === "VND") return (fx.VND_1K || 1.28) / 1000.0;
+      if (curr === "THB") return fx.THB || 0.94;
+      return 0.212;
+    }
+
+    function renderStudioHomeStats() {
+      const st = STUDIO_STATE;
+      if (!st) return;
+      const city = CURATION?.cities?.[STUDIO_CITY];
+      const meta = city?.studio || {};
+      document.getElementById("stTripKicker").textContent = `${st.depDate || "2027-05-16"} 出發 ｜ ${meta.flight_note || "台中出發專屬行程"}`;
+      document.getElementById("stTripTitle").textContent = st.tripTitle;
+      document.getElementById("stTripSub").textContent = st.tripSub;
+
+      const fxVal = getStudioFxToTwd(st.curr);
+      document.getElementById("stLiveFxVal").textContent = st.curr === "VND"
+        ? `1,000 VND ≈ ${(fxVal * 1000).toFixed(2)} TWD`
+        : `1 ${st.curr} ≈ ${fxVal.toFixed(3)} TWD`;
+
+      const dep = new Date((st.depDate || "2027-05-16") + "T00:00:00");
+      const diff = Math.ceil((dep - new Date()) / 86400000);
+      document.getElementById("stCountdown").textContent = diff > 0 ? `還有 ${diff} 天` : "出發囉！";
+
+      const done = (st.todos || []).filter(t => t.done).length;
+      const twdSum = (st.expenses || []).reduce((acc, e) => acc + Number(e.amount) * getStudioFxToTwd(e.curr), 0);
+      document.getElementById("stProgress").textContent = `${done}/${(st.todos || []).length} ・ NT$ ${Math.round(twdSum).toLocaleString()}`;
+    }
+
+    function renderStudioAll() {
+      const cities = CURATION?.cities || {};
+      document.getElementById("stCityStrip").innerHTML = Object.keys(cities).map(k => {
+        const c = cities[k];
+        return `<button class="st-city-pill ${k === STUDIO_CITY ? 'active' : ''}" onclick="loadStudioCity('${k}')">${c.city_zh} ${c.iata}</button>`;
+      }).join("");
+      renderStudioHero();
+      renderStudioHomeStats();
+      renderStudioItinerary();
+      renderStudioTodos();
+      renderStudioExpenses();
+      renderStudioWishlist();
+    }
+
+    function selectStudioDay(idx) {
+      STUDIO_DAY = idx;
+      STUDIO_HERO_REG = STUDIO_STATE.days[idx]?.region || STUDIO_STATE.theme;
+      renderStudioHero();
+      renderStudioItinerary();
+    }
+
+    function renderStudioItinerary() {
+      const days = STUDIO_STATE?.days || [];
+      if (!days.length) return;
+      if (STUDIO_DAY >= days.length) STUDIO_DAY = 0;
+
+      document.getElementById("stDateStrip").innerHTML = days.map((d, i) => `
+        <button class="st-date-pill ${i === STUDIO_DAY ? 'active' : ''}" onclick="selectStudioDay(${i})">
+          <div style="font-size:0.69rem;font-weight:700;">${d.label} (${d.wd})</div>
+          <div style="font-size:0.86rem;font-weight:700;">${d.md}</div>
+        </button>
+      `).join("");
+
+      const day = days[STUDIO_DAY];
+      document.getElementById("stDayBar").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:0.93rem;">${day.title}</strong>
+          <span class="st-pill">${day.weather}</span>
+        </div>
+        <div style="font-size:0.75rem;color:var(--st-ink-soft);margin-top:5px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span>住宿：${day.stay}</span>
+          <button class="st-m-btn" onclick="editStudioStay()">改住宿</button>
+        </div>
+      `;
+
+      document.getElementById("stTimeline").innerHTML = (day.items || []).map((it, idx) => {
+        if (it.type === "transport") {
+          return `<div class="st-trans">
+            <span class="st-trans-tag">${it.mode}</span>
+            <span style="font-size:0.74rem;font-weight:600;flex:1;">${it.route}（${it.duration}）</span>
+            <div style="display:flex;gap:4px;">
+              <button class="st-m-btn" onclick="moveStudioItem(${idx},-1)">↑</button>
+              <button class="st-m-btn" onclick="moveStudioItem(${idx},1)">↓</button>
+              <button class="st-m-btn" onclick="openStudioItemModal('transport',${idx})">改</button>
+              <button class="st-m-btn del" onclick="delStudioItem(${idx})">刪</button>
+            </div>
+          </div>`;
+        }
+        return `<div class="st-spot">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <span class="st-time-tag">${it.time || "彈性"}</span>
+            <span style="font-size:0.7rem;color:var(--st-muted);font-weight:700;">${it.stay || ""}</span>
+          </div>
+          <div style="font-size:0.89rem;font-weight:700;margin:5px 0 3px;">${it.name}</div>
+          ${it.note ? `<div style="font-size:0.76rem;color:var(--st-ink-soft);">${it.note}</div>` : ""}
+          <div style="display:flex;gap:4px;justify-content:flex-end;margin-top:6px;">
+            <button class="st-m-btn" onclick="moveStudioItem(${idx},-1)">上移</button>
+            <button class="st-m-btn" onclick="moveStudioItem(${idx},1)">下移</button>
+            <button class="st-m-btn" onclick="openStudioItemModal('spot',${idx})">編輯</button>
+            <button class="st-m-btn del" onclick="delStudioItem(${idx})">刪除</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function moveStudioItem(idx, dir) {
+      const arr = STUDIO_STATE.days[STUDIO_DAY].items;
+      const t = idx + dir;
+      if (t < 0 || t >= arr.length) return;
+      [arr[idx], arr[t]] = [arr[t], arr[idx]];
+      saveStudioState(); renderStudioItinerary();
+    }
+    function delStudioItem(idx) {
+      STUDIO_STATE.days[STUDIO_DAY].items.splice(idx, 1);
+      saveStudioState(); renderStudioItinerary();
+    }
+    function editStudioStay() {
+      openStudioModal("編輯當日住宿", `
+        <input class="st-input" id="mStStay" value="${STUDIO_STATE.days[STUDIO_DAY].stay}" style="margin-bottom:10px;" />
+        <button class="st-btn-main" style="width:100%;" onclick="saveStudioStay()">儲存住宿</button>
+      `);
+    }
+    function saveStudioStay() {
+      STUDIO_STATE.days[STUDIO_DAY].stay = document.getElementById("mStStay").value.trim() || "未定";
+      saveStudioState(); closeStudioModal(); renderStudioItinerary();
+    }
+    function openStudioItemModal(type, editIdx = null) {
+      const ex = editIdx !== null ? STUDIO_STATE.days[STUDIO_DAY].items[editIdx] : null;
+      if (type === "transport") {
+        const modes = ["電車", "巴士", "接駁車", "步行", "計程車", "自駕"];
+        openStudioModal(ex ? "編輯交通段" : "新增交通段", `
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <select class="st-input" id="mTMode">${modes.map(m => `<option ${ex?.mode === m ? "selected" : ""}>${m}</option>`).join("")}</select>
+            <input class="st-input" id="mTRoute" placeholder="起訖地（例：新浦安 ➔ 舞濱站）" value="${ex?.route || ""}" />
+            <input class="st-input" id="mTDur" placeholder="預估時長（自駕請填駕車時間，例：約 25 分鐘）" value="${ex?.duration || ""}" />
+            <button class="st-btn-main sec" onclick="saveStudioItem('transport', ${editIdx})">儲存交通段</button>
+          </div>
+        `);
+      } else {
+        openStudioModal(ex ? "編輯景點卡片" : "新增景點卡片", `
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <input class="st-input" id="mSTime" placeholder="時間（例：10:30）" value="${ex?.time || ""}" />
+            <input class="st-input" id="mSName" placeholder="景點或餐廳名稱" value="${ex?.name || ""}" />
+            <input class="st-input" id="mSStay" placeholder="預計停留時間（例：停留 2 小時）" value="${ex?.stay || ""}" />
+            <input class="st-input" id="mSNote" placeholder="備註說明" value="${ex?.note || ""}" />
+            <button class="st-btn-main" onclick="saveStudioItem('spot', ${editIdx})">儲存景點</button>
+          </div>
+        `);
+      }
+    }
+    function saveStudioItem(type, editIdx) {
+      const arr = STUDIO_STATE.days[STUDIO_DAY].items;
+      const obj = type === "transport"
+        ? { type: "transport", mode: document.getElementById("mTMode").value, route: document.getElementById("mTRoute").value.trim() || "移動段", duration: document.getElementById("mTDur").value.trim() || "約 15 分鐘" }
+        : { type: "spot", time: document.getElementById("mSTime").value.trim() || "彈性", name: document.getElementById("mSName").value.trim() || "新景點", stay: document.getElementById("mSStay").value.trim(), note: document.getElementById("mSNote").value.trim() };
+      if (editIdx !== null && editIdx >= 0) arr[editIdx] = obj;
+      else arr.push(obj);
+      saveStudioState(); closeStudioModal(); renderStudioItinerary();
+    }
+
+    function renderStudioTodos() {
+      const list = STUDIO_STATE?.todos || [];
+      const done = list.filter(t => t.done).length;
+      document.getElementById("stTodoStat").textContent = `${done} / ${list.length} 完成`;
+      document.getElementById("stTodoList").innerHTML = list.map((t, idx) => `
+        <div class="st-todo ${t.done ? 'done' : ''}" id="st-todo-${idx}">
+          <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="document.getElementById('st-todo-${idx}').classList.toggle('expanded')">
+            <input type="checkbox" ${t.done ? "checked" : ""} style="width:19px;height:19px;cursor:pointer;" onclick="event.stopPropagation();toggleStudioTodo(${idx})" />
+            <span class="st-todo-title" style="font-size:0.88rem;font-weight:700;flex:1;">${t.title}</span>
+            <span style="font-size:0.72rem;color:var(--st-muted);">▾</span>
+          </div>
+          <div class="st-todo-body">
+            <div style="margin-bottom:8px;">${t.desc || "無額外說明"}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="st-m-btn add" onclick="downloadStudioIcs(${idx})">加入手機提醒 (${t.date || "行前"})</button>
+              <button class="st-m-btn" onclick="openStudioTodoModal(${idx})">編輯</button>
+              <button class="st-m-btn del" onclick="delStudioTodo(${idx})">刪除</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+    function toggleStudioTodo(idx) { STUDIO_STATE.todos[idx].done = !STUDIO_STATE.todos[idx].done; saveStudioState(); renderStudioTodos(); }
+    function delStudioTodo(idx) { STUDIO_STATE.todos.splice(idx, 1); saveStudioState(); renderStudioTodos(); }
+    function openStudioTodoModal(idx = null) {
+      const t = idx !== null ? STUDIO_STATE.todos[idx] : null;
+      openStudioModal(t ? "編輯待辦事項" : "新增待辦事項", `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input class="st-input" id="mStTodoT" placeholder="待辦大標題" value="${t?.title || ""}" />
+          <input class="st-input" id="mStTodoD" placeholder="說明文字" value="${t?.desc || ""}" />
+          <input class="st-input" type="date" id="mStTodoDt" value="${t?.date || STUDIO_STATE.depDate || "2027-05-01"}" />
+          <button class="st-btn-main tri" onclick="saveStudioTodo(${idx})">儲存待辦</button>
+        </div>
+      `);
+    }
+    function saveStudioTodo(idx) {
+      const obj = {
+        id: "t" + Date.now(),
+        title: document.getElementById("mStTodoT").value.trim() || "新待辦",
+        desc: document.getElementById("mStTodoD").value.trim(),
+        date: document.getElementById("mStTodoDt").value || "2027-05-01",
+        done: idx !== null ? STUDIO_STATE.todos[idx].done : false
+      };
+      if (idx !== null) STUDIO_STATE.todos[idx] = obj;
+      else STUDIO_STATE.todos.push(obj);
+      saveStudioState(); closeStudioModal(); renderStudioTodos();
+    }
+    function downloadStudioIcs(idx) {
+      const t = STUDIO_STATE.todos[idx];
+      const dt = (t.date || "2027-05-01").replace(/-/g, "");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RMQTravelStudio//ZH","BEGIN:VEVENT",`DTSTART;VALUE=DATE:${dt}`,`DTEND;VALUE=DATE:${dt}`,`SUMMARY:${t.title}`,`DESCRIPTION:${(t.desc||"").replace(/\n/g," ")}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+      a.download = `reminder_${STUDIO_CITY}_${dt}.ics`;
+      a.click();
+    }
+
+    function renderStudioExpenses() {
+      const st = STUDIO_STATE;
+      if (!st) return;
+      const locCurr = st.curr || "JPY";
+      document.getElementById("stExpDate").value = document.getElementById("stExpDate").value || st.depDate || "2027-05-16";
+      const currSel = document.getElementById("stExpCurr");
+      if (!currSel.options.length || currSel.dataset.loc !== locCurr) {
+        currSel.dataset.loc = locCurr;
+        currSel.innerHTML = `<option value="${locCurr}">${locCurr} 當地幣</option><option value="TWD">TWD 台幣</option>`;
+      }
+      let totalTwd = 0;
+      const byPayer = {};
+      const html = (st.expenses || []).map((e, idx) => {
+        const twd = Number(e.amount) * getStudioFxToTwd(e.curr);
+        totalTwd += twd;
+        byPayer[e.payer] = (byPayer[e.payer] || 0) + twd;
+        const origStr = `${e.curr === "JPY" ? "¥" : (e.curr === "TWD" ? "NT$" : e.curr)} ${Number(e.amount).toLocaleString()}`;
+        return `<div class="st-exp-row">
+          <div>
+            <div style="font-size:0.85rem;font-weight:700;">${e.title}</div>
+            <div style="font-size:0.71rem;color:var(--st-muted);">${e.date} ・ ${e.cat} ・ ${e.payer}付</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="nums" style="font-size:0.86rem;font-weight:700;">${origStr}</div>
+            <div class="nums" style="font-size:0.71rem;color:var(--st-accent-deep);">≈ NT$ ${Math.round(twd).toLocaleString()} <button class="st-m-btn del" style="margin-left:4px;" onclick="delStudioExpense(${idx})">刪</button></div>
+          </div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("stExpList").innerHTML = html || `<div class="st-card" style="text-align:center;color:var(--st-muted);">尚未新增花費，可點上方「帶入戰情室機酒預算」快速起帳</div>`;
+      document.getElementById("stExpTwd").textContent = "NT$ " + Math.round(totalTwd).toLocaleString();
+      const locTotal = totalTwd / getStudioFxToTwd(locCurr);
+      document.getElementById("stExpLocalLbl").textContent = `總花費（換算 ${locCurr}）`;
+      document.getElementById("stExpLocal").textContent = `${locCurr === "JPY" ? "¥" : locCurr} ${Math.round(locTotal).toLocaleString()}`;
+      document.getElementById("stPayerSplit").innerHTML = Object.entries(byPayer).map(([p, v]) =>
+        `<span class="st-pill">${p}已付 NT$ ${Math.round(v).toLocaleString()}</span>`
+      ).join("");
+    }
+
+    function addStudioExpense(e) {
+      e.preventDefault();
+      STUDIO_STATE.expenses.unshift({
+        id: "e" + Date.now(),
+        date: document.getElementById("stExpDate").value,
+        cat: document.getElementById("stExpCat").value,
+        title: document.getElementById("stExpTitle").value.trim(),
+        amount: Number(document.getElementById("stExpAmt").value) || 0,
+        curr: document.getElementById("stExpCurr").value,
+        payer: document.getElementById("stExpPayer").value
+      });
+      document.getElementById("stExpTitle").value = "";
+      document.getElementById("stExpAmt").value = "";
+      saveStudioState(); renderStudioExpenses();
+    }
+    function delStudioExpense(idx) { STUDIO_STATE.expenses.splice(idx, 1); saveStudioState(); renderStudioExpenses(); }
+
+    function importRadarBudgetToExpenses() {
+      const r = (DASH?.routes || []).find(x => x.key === STUDIO_CITY);
+      if (!r) { alert("戰情室目前無此城市最新報價"); return; }
+      const pkg = calcRoutePackage(r);
+      const dt = r.dep_date || STUDIO_STATE.depDate || "2027-05-16";
+      STUDIO_STATE.expenses.unshift(
+        { id: "rf_" + Date.now(), date: dt, cat: "交通", title: `${r.origin_name}➔${r.name} 機票落地 (${PAX}人・${r.airline})`, amount: pkg.flightTotal, curr: "TWD", payer: "公費" },
+        { id: "rh_" + Date.now(), date: dt, cat: "住宿", title: `${r.name} ${STAY_TYPE === "homestay" ? "1戶全家民宿" : ROOMS + "房質感旅宿"} (${r.nights}晚)`, amount: pkg.hotelTotal, curr: "TWD", payer: "公費" }
+      );
+      saveStudioState(); renderStudioExpenses();
+    }
+
+    function renderStudioWishlist() {
+      const allW = STUDIO_STATE?.wishlist || [];
+      const cats = ["全部", "景點", "美食", "購物"];
+      const areas = ["全部", ...new Set(allW.map(w => w.area).filter(Boolean))];
+      document.getElementById("stWishCatChips").innerHTML = cats.map(c =>
+        `<button class="st-chip ${STUDIO_WISH_FILTER.cat === c ? 'active' : ''}" onclick="setStudioWishFilter('cat','${c}')">${c}</button>`
+      ).join("");
+      document.getElementById("stWishAreaChips").innerHTML = areas.map(a =>
+        `<button class="st-chip sec ${STUDIO_WISH_FILTER.area === a ? 'active' : ''}" onclick="setStudioWishFilter('area','${a}')">${a}</button>`
+      ).join("");
+
+      const filtered = allW.map((w, i) => ({ ...w, _i: i })).filter(w =>
+        (STUDIO_WISH_FILTER.cat === "全部" || w.cat === STUDIO_WISH_FILTER.cat) &&
+        (STUDIO_WISH_FILTER.area === "全部" || w.area === STUDIO_WISH_FILTER.area)
+      );
+      document.getElementById("stWishList").innerHTML = filtered.map(w => `
+        <div class="st-card" style="padding:11px 13px;margin-bottom:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+            <span class="st-pill">${w.cat} ・ ${w.area}</span>
+            <div style="display:flex;gap:4px;">
+              <button class="st-m-btn add" onclick="openStudioPushWish(${w._i})">＋加入行程</button>
+              <button class="st-m-btn" onclick="openStudioWishModal(${w._i})">改</button>
+              <button class="st-m-btn del" onclick="delStudioWish(${w._i})">刪</button>
+            </div>
+          </div>
+          <div style="font-size:0.89rem;font-weight:700;">${w.title}</div>
+          ${w.note ? `<div style="font-size:0.75rem;color:var(--st-ink-soft);margin-top:2px;">${w.note}</div>` : ""}
+        </div>
+      `).join("") || `<div class="st-card" style="text-align:center;color:var(--st-muted);">此篩選條件下尚無願望項目</div>`;
+    }
+    function setStudioWishFilter(k, v) { STUDIO_WISH_FILTER[k] = v; renderStudioWishlist(); }
+    function delStudioWish(i) { STUDIO_STATE.wishlist.splice(i, 1); saveStudioState(); renderStudioWishlist(); }
+    function openStudioWishModal(idx = null) {
+      const w = idx !== null ? STUDIO_STATE.wishlist[idx] : null;
+      const city = CURATION?.cities?.[STUDIO_CITY];
+      openStudioModal(w ? "編輯願望項目" : "新增願望項目", `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input class="st-input" id="mStWT" placeholder="名稱" value="${w?.title || ""}" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select class="st-input" id="mStWC">${["景點","美食","購物"].map(c => `<option ${w?.cat === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+            <input class="st-input" id="mStWA" placeholder="地區" value="${w?.area || city?.city_zh || ""}" />
+          </div>
+          <input class="st-input" id="mStWN" placeholder="備註" value="${w?.note || ""}" />
+          <button class="st-btn-main" onclick="saveStudioWish(${idx})">儲存願望</button>
+        </div>
+      `);
+    }
+    function saveStudioWish(idx) {
+      const obj = {
+        id: "w" + Date.now(),
+        title: document.getElementById("mStWT").value.trim() || "新願望",
+        cat: document.getElementById("mStWC").value,
+        area: document.getElementById("mStWA").value.trim() || "當地",
+        note: document.getElementById("mStWN").value.trim()
+      };
+      if (idx !== null) STUDIO_STATE.wishlist[idx] = obj;
+      else STUDIO_STATE.wishlist.unshift(obj);
+      saveStudioState(); closeStudioModal(); renderStudioWishlist();
+    }
+    function openStudioPushWish(idx) {
+      const w = STUDIO_STATE.wishlist[idx];
+      openStudioModal(`將「${w.title}」加入哪一天？`, `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${STUDIO_STATE.days.map((d, di) => `<button class="st-btn-main sec" onclick="pushStudioWishToDay(${idx},${di})">${d.label} (${d.md})｜${d.title}</button>`).join("")}
+        </div>
+      `);
+    }
+    function pushStudioWishToDay(wishIdx, dayIdx) {
+      const w = STUDIO_STATE.wishlist[wishIdx];
+      STUDIO_STATE.days[dayIdx].items.push({ type: "spot", time: "彈性", name: w.title, stay: "停留 1 小時", note: `[${w.cat}・${w.area}] ${w.note || ""}` });
+      saveStudioState(); closeStudioModal();
+      STUDIO_DAY = dayIdx; renderStudioItinerary(); switchStudioTab("itinerary");
+    }
+
+    function exportStudioJson() {
+      const payload = { city: STUDIO_CITY, exported_at: new Date().toISOString(), data: STUDIO_STATE };
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      a.download = `trip_${STUDIO_CITY}_backup.json`;
+      a.click();
+    }
+    function importStudioJson(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed?.data?.days) {
+            STUDIO_CITY = parsed.city || STUDIO_CITY;
+            STUDIO_STATE = parsed.data;
+            saveStudioState();
+            applyStudioTheme(STUDIO_STATE.theme || "storybook");
+            renderStudioAll();
+            alert("行程備份還原成功！");
+          }
+        } catch (_) { alert("備份檔格式錯誤"); }
+      };
+      reader.readAsText(file);
+      ev.target.value = "";
+    }
+
+    function openStudioModal(title, html) {
+      document.getElementById("stModalTitle").textContent = title;
+      document.getElementById("stModalContent").innerHTML = html;
+      document.getElementById("stModalBg").style.display = "flex";
+    }
+    function closeStudioModal() { document.getElementById("stModalBg").style.display = "none"; }
 
     initTheme();
     checkLock();
