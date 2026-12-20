@@ -18,7 +18,7 @@ on:
         default: false
         type: boolean
       replay_cached:
-        description: '免扣 SerpApi 額度：直接用現有資料重繪圖表並測試 LINE 推播'
+        description: '免扣 SerpApi 額度：直接用現有資料重繪圖表＆主題封面並測試 LINE 推播'
         required: false
         default: false
         type: boolean
@@ -41,14 +41,19 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Python deps & CJK font for charts
+      - name: Install Python deps & CJK font for charts & themed hero cards
         run: |
-          pip install requests matplotlib
+          pip install requests matplotlib numpy
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
 
-      - name: Phase 1 - Scan flights (or Replay cached), build ledger & chart
+      - name: Phase 1 - Scan flights (Hybrid Multi-Engine or Replay cached) & render visuals
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          SERPAPI_API_KEYS: ${{ secrets.SERPAPI_API_KEYS }}
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
+          AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
+          AMADEUS_ENV: ${{ vars.AMADEUS_ENV || 'test' }}
           LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
           PUSH_MODE: ${{ inputs.push_mode || 'auto' }}
@@ -60,7 +65,7 @@ jobs:
           CHART_BASE_URL: ${{ vars.CHART_BASE_URL }}
         run: python rmq_tracker.py --phase scan
 
-      - name: Phase 2 - Commit & push ledger, dashboard data & chart
+      - name: Phase 2 - Commit & push ledger, dashboard data, chart & themed LINE hero cards
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
@@ -68,17 +73,21 @@ jobs:
           if [ -f weekly_chart.png ]; then
             git add -f weekly_chart.png
           fi
+          if [ -d cards ]; then
+            git add -f cards/*.png || true
+          fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update flight ledger, dashboard & chart [skip ci]"
+            git commit -m "chore: update flight ledger, dashboard & v5.0 themed visuals [skip ci]"
             git pull --rebase origin main
             git push
           else
             echo "資料檔案無變動，略過 commit。"
           fi
 
-      - name: Phase 3 - Push LINE Flex notifications (after chart is live)
+      - name: Phase 3 - Push themed LINE Flex notifications (after CDN images are live)
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          SERPAPI_API_KEYS: ${{ secrets.SERPAPI_API_KEYS }}
           LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
           SERPAPI_RENEWAL_DAY: ${{ vars.SERPAPI_RENEWAL_DAY || '6' }}
@@ -90,5 +99,5 @@ jobs:
             echo "::error::Missing LINE_ACCESS_TOKEN or LINE_USER_ID in Phase 3 env"
             exit 1
           fi
-          sleep 4
+          sleep 6
           python rmq_tracker.py --phase notify
