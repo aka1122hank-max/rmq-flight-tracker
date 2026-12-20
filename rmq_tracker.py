@@ -1830,12 +1830,31 @@ def strip_unavailable_heroes(messages):
 def send_line_messages(messages):
     if not messages:
         return
+    token = (os.environ.get("LINE_ACCESS_TOKEN") or LINE_ACCESS_TOKEN or "").strip()
+    user_id = (os.environ.get("LINE_USER_ID") or LINE_USER_ID or "").strip()
+    if not token:
+        raise RuntimeError(
+            f"LINE_ACCESS_TOKEN 為空（len=0），請檢查 Phase 3 env 注入；"
+            f"LINE_USER_ID len={len(user_id)}"
+        )
     strip_unavailable_heroes(messages)
     url = "https://api.line.me/v2/bot/message/push"
-    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {LINE_ACCESS_TOKEN}"}
-    resp = requests.post(url, headers=headers, json={"to": LINE_USER_ID, "messages": messages[:5]}, timeout=20)
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {token}",
+    }
+    resp = requests.post(
+        url,
+        headers=headers,
+        json={"to": user_id, "messages": messages[:5]},
+        timeout=20,
+    )
+    if not resp.ok:
+        print(
+            f"LINE Push 失敗：status={resp.status_code} | "
+            f"token_len={len(token)} | prefix={token[:6]}*** | body={resp.text}"
+        )
     resp.raise_for_status()
-
 
 def send_line_text(message):
     try:
