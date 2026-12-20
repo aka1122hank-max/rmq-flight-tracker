@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "updated_at": "2026-12-20 13:23",
+  "updated_at": "2026-12-20 14:31",
   "cost_model": {
     "lcc_baggage": 2200,
     "tpe_transfer": 1400,
@@ -22,12 +22,14 @@
   ],
   "duration_bucket": "標準5-7天",
   "circuit_breaker": {
-    "level": 0,
-    "label": "運行正常",
-    "sniper_cap": 2,
-    "windows": 2,
+    "level": 2,
+    "label": "省電巡航",
+    "sniper_cap": 0,
+    "windows": 1,
     "run_rmq_global": true,
-    "projected_end": 6
+    "projected_end": 40,
+    "next_renewal": "2027-01-06",
+    "days_left": 17
   },
   "weekly_summary": {
     "region_avg": {},
@@ -78,22 +80,52 @@
       "verdict": "北上省 $4,045/人"
     }
   ],
-  "health": {
-    "timestamp": "2026-12-20 13:23:21",
-    "mode": "overview",
-    "circuit_breaker": {
-      "level": 0,
-      "label": "運行正常",
-      "sniper_cap": 2,
-      "windows": 2,
-      "run_rmq_global": true,
-      "projected_end": 6
+  "open_jaw": [
+    {
+      "tag": "九州橫斷",
+      "title": "台中飛熊本進・大分出",
+      "desc": "熊本城➔阿蘇火山➔長湯氣泡湯➔別府由布院順路橫貫九州。",
+      "in_key": "KMJ",
+      "out_key": "TPE_OIT",
+      "in_name": "台中➔熊本",
+      "out_name": "桃園➔大分",
+      "est_real_1p": 10670,
+      "avg_hotel": 5000,
+      "dep_sample": "2027-01-02",
+      "ret_sample": "2027-01-08"
     },
-    "duration_sec": 24.8,
-    "api_calls": 8,
+    {
+      "tag": "九州縱貫",
+      "title": "台中飛熊本進・北九州出",
+      "desc": "熊本山鹿溫泉一路向北收小倉與門司港百年洋樓。",
+      "in_key": "KMJ",
+      "out_key": "TPE_KKJ",
+      "in_name": "台中➔熊本",
+      "out_name": "桃園➔北九州",
+      "est_real_1p": 10220,
+      "avg_hotel": 4500,
+      "dep_sample": "2027-01-02",
+      "ret_sample": "2027-01-08"
+    }
+  ],
+  "health": {
+    "timestamp": "2026-12-20 14:31:58",
+    "mode": "replay/overview",
+    "circuit_breaker": {
+      "level": 2,
+      "label": "省電巡航",
+      "sniper_cap": 0,
+      "windows": 1,
+      "run_rmq_global": true,
+      "projected_end": 40,
+      "next_renewal": "2027-01-06",
+      "days_left": 17
+    },
+    "duration_sec": 3.8,
+    "api_calls": 0,
     "retries": 0,
-    "serpapi_left": 83,
-    "line_quota": "55/200",
+    "serpapi_left": 82,
+    "line_quota": "59/200",
     "windows": [
       "1月規劃",
       "2月規劃"
@@ -169,15 +201,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "傳航倒掛神價（免加行李省 24%），適合【學期間・2人說走就走】直接鎖定。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KIX%20from%20TPE%20on%202027-02-18%20through%202027-02-24%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E9%98%AA%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-18%20to%202027-02-24"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E9%98%AA%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-18%20to%202027-02-24",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E9%98%AA%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-18%20to%202027-02-24"
     },
     {
       "key": "TPE_NRT",
@@ -224,15 +267,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
-      "advice": "傳航倒掛神價（免加行李省 22%），適合【學期間・2人說走就走】直接鎖定。 提醒：住宿超 $5,000 預算(約$5,150/晚)，建議先比房再開票。",
+      "advice": "傳航倒掛神價（免加行李省 22%），適合【學期間・2人說走就走】直接鎖定。 提醒：住宿超 $5,000 預算(約$5,150/晚)。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20NRT%20from%20TPE%20on%202027-02-18%20through%202027-02-26%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-18%20to%202027-02-26"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-18%20to%202027-02-26",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-18%20to%202027-02-26"
     },
     {
       "key": "KMJ",
@@ -279,15 +333,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": true,
+      "curation_teaser": "✦ 策展：山鹿櫻湯滑潤美肌泉＋八千代座百年木造劇場＋熱騰騰熊本拉麵｜秘境「山鹿八千代座」全程開放",
       "holiday": "元旦連假",
       "dest_peak": "日年末公休",
       "source": "explore",
       "label": "1月規劃",
-      "advice": "涵蓋元旦連假且達甜價（省 16%），建議提早卡位。 提醒：卡到日年末公休，建議先比房再開票。",
+      "advice": "涵蓋元旦連假且達甜價（省 16%），建議提早卡位。 提醒：卡到日年末公休。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KMJ%20from%20RMQ%20on%202027-01-02%20through%202027-01-08%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%86%8A%E6%9C%AC%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-02%20to%202027-01-08"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%86%8A%E6%9C%AC%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-02%20to%202027-01-08",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%86%8A%E6%9C%AC%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-02%20to%202027-01-08"
     },
     {
       "key": "TPE_KKJ",
@@ -334,15 +399,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": true,
+      "curation_teaser": "✦ 策展：關門海峽當季河豚刺身＋門司港冬季燈飾，雙人小酌首選｜秘境「舊松本家住宅」事前預約限定",
       "holiday": "元旦連假",
       "dest_peak": "日年末公休",
       "source": "explore",
       "label": "1月規劃",
-      "advice": "落在合理行情，距目標尚差 NT$ 669，先列入口袋觀察。 提醒：卡到日年末公休，建議先比房再開票。",
+      "advice": "落在合理行情，距目標尚差 NT$ 669，先列入口袋觀察。 提醒：卡到日年末公休。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KKJ%20from%20TPE%20on%202027-01-02%20through%202027-01-08%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%8C%97%E4%B9%9D%E5%B7%9E%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-02%20to%202027-01-08"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%8C%97%E4%B9%9D%E5%B7%9E%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-02%20to%202027-01-08",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%8C%97%E4%B9%9D%E5%B7%9E%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-02%20to%202027-01-08"
     },
     {
       "key": "TAK",
@@ -389,15 +465,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": true,
+      "curation_teaser": "✦ 策展：暖湯配熱騰騰釜揚手打烏龍與海港老倉庫手沖咖啡｜秘境「野口勇庭園美術館」可約1/2(六)/1/5(二)/1/7(四)",
       "holiday": "元旦連假",
       "dest_peak": "日年末公休",
       "source": "explore",
       "label": "1月規劃",
-      "advice": "落在合理行情，距目標尚差 NT$ 847，先列入口袋觀察。 提醒：卡到日年末公休，建議先比房再開票。",
+      "advice": "落在合理行情，距目標尚差 NT$ 847，先列入口袋觀察。 提醒：卡到日年末公休。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20TAK%20from%20RMQ%20on%202027-01-01%20through%202027-01-07%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E6%9D%BE%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-01%20to%202027-01-07"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E6%9D%BE%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-01%20to%202027-01-07",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E6%9D%BE%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-01%20to%202027-01-07"
     },
     {
       "key": "OKA",
@@ -444,15 +531,26 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2
+        "suggested_rooms": 2,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "落在合理行情，距目標尚差 NT$ 514，先列入口袋觀察。",
+      "climate": {
+        "code": "cool",
+        "short": "暖冬慢旅",
+        "label": "暖冬舒適",
+        "tip": "冬季約 18–21°C 少雨舒服，適合純放鬆逛街吃美食。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20OKA%20from%20RMQ%20on%202027-02-12%20through%202027-02-18%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%B2%96%E7%B9%A9%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-12%20to%202027-02-18"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%B2%96%E7%B9%A9%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-12%20to%202027-02-18",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%B2%96%E7%B9%A9%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-12%20to%202027-02-18"
     },
     {
       "key": "TPE_OIT",
@@ -499,15 +597,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": true,
+      "curation_teaser": "✦ 策展：別府滿城白煙＋竹瓦熱砂浴＋地獄蒸熱騰騰海鮮時蔬｜秘境「長湯溫泉」全程開放",
       "holiday": "元旦連假",
       "dest_peak": "日年末公休",
       "source": "explore",
       "label": "1月規劃",
-      "advice": "落在合理行情，距目標尚差 NT$ 862，先列入口袋觀察。 提醒：卡到日年末公休、住宿超 $5,000 預算(約$5,300/晚)，建議先比房再開票。",
+      "advice": "落在合理行情，距目標尚差 NT$ 862，先列入口袋觀察。 提醒：卡到日年末公休、住宿超 $5,000 預算(約$5,300/晚)。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20OIT%20from%20TPE%20on%202027-01-02%20through%202027-01-09%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E5%88%86%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-02%20to%202027-01-09"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E5%88%86%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-02%20to%202027-01-09",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E5%88%86%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-02%20to%202027-01-09"
     },
     {
       "key": "TPE_KMI",
@@ -554,15 +663,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "1月規劃",
       "advice": "落在合理行情，距目標尚差 NT$ 909，先列入口袋觀察。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KMI%20from%20TPE%20on%202027-01-11%20through%202027-01-18%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%AE%AE%E5%B4%8E%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-11%20to%202027-01-18"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%AE%AE%E5%B4%8E%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-11%20to%202027-01-18",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%AE%AE%E5%B4%8E%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-11%20to%202027-01-18"
     },
     {
       "key": "TPE_HSG",
@@ -609,15 +729,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "1月規劃",
       "advice": "落在合理行情，距目標尚差 NT$ 1,062，先列入口袋觀察。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20HSG%20from%20TPE%20on%202027-01-07%20through%202027-01-14%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E4%BD%90%E8%B3%80%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-07%20to%202027-01-14"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E4%BD%90%E8%B3%80%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-07%20to%202027-01-14",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E4%BD%90%E8%B3%80%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-07%20to%202027-01-14"
     },
     {
       "key": "TPE_FUK",
@@ -664,15 +795,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "1月規劃",
       "advice": "落在合理行情，距目標尚差 NT$ 1,714，先列入口袋觀察。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20FUK%20from%20TPE%20on%202027-01-04%20through%202027-01-12%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B2%A1%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-04%20to%202027-01-12"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B2%A1%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-04%20to%202027-01-12",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B2%A1%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-04%20to%202027-01-12"
     },
     {
       "key": "ICN",
@@ -719,15 +861,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": "228連假",
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "真實成本高於行情 10%，目前偏貴建議先觀望。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20ICN%20from%20RMQ%20on%202027-02-26%20through%202027-03-04%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E9%A6%96%E7%88%BE%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-26%20to%202027-03-04"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E9%A6%96%E7%88%BE%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-26%20to%202027-03-04",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E9%A6%96%E7%88%BE%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-26%20to%202027-03-04"
     },
     {
       "key": "TPE_CTS",
@@ -774,15 +927,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": "元旦連假",
       "dest_peak": "日年末公休",
       "source": "explore",
       "label": "1月規劃",
-      "advice": "落在合理行情，距目標尚差 NT$ 2,993，先列入口袋觀察。 提醒：卡到日年末公休、住宿超 $5,000 預算(約$5,600/晚)，建議先比房再開票。",
+      "advice": "落在合理行情，距目標尚差 NT$ 2,993，先列入口袋觀察。 提醒：卡到日年末公休、住宿超 $5,000 預算(約$5,600/晚)。",
+      "climate": {
+        "code": "cool",
+        "short": "雪國湯旅",
+        "label": "粉雪溫泉季",
+        "tip": "白雪配露天風呂極具氛圍，注意防滑鞋與防風外套。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20CTS%20from%20TPE%20on%202027-01-02%20through%202027-01-08%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-02%20to%202027-01-08"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-02%20to%202027-01-08",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-02%20to%202027-01-08"
     },
     {
       "key": "TPE_ISG",
@@ -829,15 +993,26 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2
+        "suggested_rooms": 2,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
-      "advice": "落在合理行情，距目標尚差 NT$ 1,562，先列入口袋觀察。 提醒：住宿超 $5,000 預算(約$5,050/晚)，建議先比房再開票。",
+      "advice": "落在合理行情，距目標尚差 NT$ 1,562，先列入口袋觀察。 提醒：住宿超 $5,000 預算(約$5,050/晚)。",
+      "climate": {
+        "code": "cool",
+        "short": "暖冬慢旅",
+        "label": "暖冬舒適",
+        "tip": "冬季約 18–21°C 少雨舒服，適合純放鬆逛街吃美食。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20ISG%20from%20TPE%20on%202027-02-12%20through%202027-02-19%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%9F%B3%E5%9E%A3%E5%B3%B6%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-12%20to%202027-02-19"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%9F%B3%E5%9E%A3%E5%B3%B6%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-12%20to%202027-02-19",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%9F%B3%E5%9E%A3%E5%B3%B6%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-12%20to%202027-02-19"
     },
     {
       "key": "TPE_OKJ",
@@ -884,15 +1059,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "落在合理行情，距目標尚差 NT$ 1,962，先列入口袋觀察。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20OKJ%20from%20TPE%20on%202027-02-18%20through%202027-02-25%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%B2%A1%E5%B1%B1%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-18%20to%202027-02-25"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%B2%A1%E5%B1%B1%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-18%20to%202027-02-25",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%B2%A1%E5%B1%B1%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-18%20to%202027-02-25"
     },
     {
       "key": "TPE_HKD",
@@ -939,15 +1125,26 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2
+        "suggested_rooms": 2,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": "春節",
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "真實成本高於行情 33%，目前偏貴建議先觀望。",
+      "climate": {
+        "code": "cool",
+        "short": "雪國湯旅",
+        "label": "粉雪溫泉季",
+        "tip": "白雪配露天風呂極具氛圍，注意防滑鞋與防風外套。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20HKD%20from%20TPE%20on%202027-02-11%20through%202027-02-17%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%87%BD%E9%A4%A8%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-11%20to%202027-02-17"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%87%BD%E9%A4%A8%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-11%20to%202027-02-17",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%87%BD%E9%A4%A8%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-11%20to%202027-02-17"
     },
     {
       "key": "HAN",
@@ -994,15 +1191,26 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2
+        "suggested_rooms": 2,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": true,
+      "curation_teaser": "✦ 策展：15–20°C 微涼如春，熱騰騰炭烤豬肉米線配蛋咖啡最對味｜秘境「巴特莊陶瓷博物館」",
       "holiday": "春節",
       "dest_peak": "越南春節",
       "source": "sniper",
       "label": "1月補狙",
-      "advice": "真實成本高於行情 132%，目前偏貴建議先觀望。 提醒：卡到越南春節，建議先比房再開票。",
+      "advice": "真實成本高於行情 132%，目前偏貴建議先觀望。 提醒：卡到越南春節。",
+      "climate": {
+        "code": "golden",
+        "short": "黃金季",
+        "label": "涼爽黃金季",
+        "tip": "北越乾爽微涼，極適合還劍湖慢步與寧平、下龍灣遊船。"
+      },
       "flight_url": "https://www.google.com/travel/flights?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAhogEgoyMDI3LTAxLTMxKABqBwgBEgNSTVFyBwgBEgNIQU4aIBIKMjAyNy0wMi0wNSgAagcIARIDSEFOcgcIARIDUk1RQAFIAXABmAEB&tfu=EgIIAQ",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%B2%B3%E5%85%A7%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-31%20to%202027-02-05"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%B2%B3%E5%85%A7%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-31%20to%202027-02-05",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%B2%B3%E5%85%A7%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-31%20to%202027-02-05"
     },
     {
       "key": "CTS",
@@ -1049,15 +1257,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": "元旦連假",
       "dest_peak": "日年末公休",
       "source": "explore",
       "label": "1月規劃",
-      "advice": "真實成本高於行情 26%，目前偏貴建議先觀望。 提醒：卡到日年末公休、住宿超 $5,000 預算(約$5,850/晚)，建議先比房再開票。",
+      "advice": "真實成本高於行情 26%，目前偏貴建議先觀望。 提醒：卡到日年末公休、住宿超 $5,000 預算(約$5,850/晚)。",
+      "climate": {
+        "code": "cool",
+        "short": "雪國湯旅",
+        "label": "粉雪溫泉季",
+        "tip": "白雪配露天風呂極具氛圍，注意防滑鞋與防風外套。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20CTS%20from%20RMQ%20on%202027-01-01%20through%202027-01-07%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-01%20to%202027-01-07"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-01%20to%202027-01-07",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-01%20to%202027-01-07"
     },
     {
       "key": "TPE_KCZ",
@@ -1104,15 +1323,26 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2
+        "suggested_rooms": 2,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "真實成本高於行情 14%，目前偏貴建議先觀望。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KCZ%20from%20TPE%20on%202027-02-13%20through%202027-02-20%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E7%9F%A5%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-13%20to%202027-02-20"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E7%9F%A5%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-13%20to%202027-02-20",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E7%9F%A5%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-13%20to%202027-02-20"
     },
     {
       "key": "TPE_AXT",
@@ -1159,15 +1389,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": "228連假",
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "真實成本高於行情 42%，目前偏貴建議先觀望。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20AXT%20from%20TPE%20on%202027-02-28%20through%202027-03-07%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%A7%8B%E7%94%B0%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-28%20to%202027-03-07"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%A7%8B%E7%94%B0%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-28%20to%202027-03-07",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%A7%8B%E7%94%B0%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-28%20to%202027-03-07"
     },
     {
       "key": "NRT",
@@ -1214,15 +1455,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "1月規劃",
-      "advice": "真實成本高於行情 52%，目前偏貴建議先觀望。 提醒：住宿超 $5,000 預算(約$5,150/晚)，建議先比房再開票。",
+      "advice": "真實成本高於行情 52%，目前偏貴建議先觀望。 提醒：住宿超 $5,000 預算(約$5,150/晚)。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20NRT%20from%20RMQ%20on%202027-01-07%20through%202027-01-13%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-07%20to%202027-01-13"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-07%20to%202027-01-13",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-07%20to%202027-01-13"
     },
     {
       "key": "NGO",
@@ -1269,15 +1521,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": true,
+      "curation_teaser": "✦ 策展：犬山白帝之湯露天風呂＋榮町精品選物與機場威士忌巡禮｜秘境「揚輝莊」避開1/4(一)休",
       "holiday": "元旦連假",
       "dest_peak": "日年末公休",
       "source": "explore",
       "label": "1月規劃",
-      "advice": "真實成本高於行情 21%，目前偏貴建議先觀望。 提醒：卡到日年末公休、住宿超 $5,000 預算(約$5,050/晚)，建議先比房再開票。",
+      "advice": "真實成本高於行情 21%，目前偏貴建議先觀望。 提醒：卡到日年末公休、住宿超 $5,000 預算(約$5,050/晚)。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20NGO%20from%20RMQ%20on%202027-01-01%20through%202027-01-08%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-01-01%20to%202027-01-08"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-01%20to%202027-01-08",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-01%20to%202027-01-08"
     },
     {
       "key": "TPE_SDJ",
@@ -1324,15 +1587,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "真實成本高於行情 41%，目前偏貴建議先觀望。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20SDJ%20from%20TPE%20on%202027-02-18%20through%202027-02-25%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E4%BB%99%E5%8F%B0%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-18%20to%202027-02-25"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E4%BB%99%E5%8F%B0%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-18%20to%202027-02-25",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E4%BB%99%E5%8F%B0%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-18%20to%202027-02-25"
     },
     {
       "key": "TPE_FKS",
@@ -1379,15 +1653,26 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2
+        "suggested_rooms": 2,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "真實成本高於行情 42%，目前偏貴建議先觀望。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20FKS%20from%20TPE%20on%202027-02-12%20through%202027-02-19%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B3%B6%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-12%20to%202027-02-19"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B3%B6%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-12%20to%202027-02-19",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B3%B6%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-12%20to%202027-02-19"
     },
     {
       "key": "TPE_KIJ",
@@ -1434,15 +1719,26 @@
         "badge": "學期間・2人說走就走",
         "short": "2人說走就走",
         "suggested_pax": 2,
-        "suggested_rooms": 1
+        "suggested_rooms": 1,
+        "conflict": null
       },
+      "school_conflict": null,
+      "has_curation": false,
+      "curation_teaser": "",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "2月規劃",
       "advice": "真實成本高於行情 33%，目前偏貴建議先觀望。",
+      "climate": {
+        "code": "cool",
+        "short": "冬日暖湯",
+        "label": "晴冷溫泉季",
+        "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
+      },
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KIJ%20from%20TPE%20on%202027-02-19%20through%202027-02-26%20nonstop",
-      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%96%B0%E6%BD%9F%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%202027-02-19%20to%202027-02-26"
+      "hotel_url": "https://www.google.com/travel/hotels?q=%E6%96%B0%E6%BD%9F%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-19%20to%202027-02-26",
+      "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%96%B0%E6%BD%9F%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-19%20to%202027-02-26"
     }
   ],
   "route_meta": {
