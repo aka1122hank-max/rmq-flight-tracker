@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20 18:24:51",
+  "timestamp": "2026-12-20 18:45:07",
   "mode": "alert",
   "circuit_breaker": {
     "level": 2,
@@ -7,40 +7,39 @@
     "sniper_cap": 0,
     "windows": 1,
     "run_rmq_global": true,
-    "projected_end": 40,
+    "projected_end": 38,
     "next_renewal": "2027-01-06",
     "days_left": 17
   },
-  "duration_sec": 14.1,
+  "duration_sec": 251.6,
   "api_calls": 1,
   "retries": 0,
   "engines_used": [
-    "Travelpayouts免費廣掃(7城)",
+    "Travelpayouts免費廣掃(9城)",
     "SerpApi精準核價(1次)"
   ],
   "serpapi_pool_size": 1,
-  "serpapi_left": 82,
-  "line_quota": "65/200",
+  "serpapi_left": 80,
+  "line_quota": "67/200",
   "windows": [
     "1月規劃",
     "2月規劃"
   ],
   "duration_bucket": "標準5-7天",
-  "coverage_hit": 8,
+  "coverage_hit": 10,
   "coverage_total": 35,
-  "coverage_pct": 22.9,
+  "coverage_pct": 28.6,
   "sniper": {
     "attempted": [
-      "台中➔熊本(2027-01-31)"
+      "台中➔東京成田(2027-01-31)"
     ],
     "hits": [
-      "台中➔熊本"
+      "台中➔東京成田"
     ]
   },
   "missed_routes": [
-    "台中➔名古屋",
     "台中➔高松",
-    "台中➔東京成田",
+    "台中➔熊本",
     "台中➔札幌",
     "台中➔峴港",
     "台中➔河內",
@@ -50,7 +49,6 @@
     "桃園➔北九州",
     "桃園➔大分",
     "桃園➔小松",
-    "桃園➔札幌",
     "桃園➔函館",
     "桃園➔旭川",
     "桃園➔仙台",
