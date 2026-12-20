@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v5.0 ｜ Travel Concierge</title>
+  <title>台中質感旅行機酒戰情室 v5.1 ｜ Travel Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -585,7 +585,7 @@
     }
   
     /* ==========================================
-       v5.0 精品三層行程策展誌（Editorial Curation Atelier）
+       v5.1 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +771,7 @@
 
   
     /* ==========================================
-       v5.0 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v5.1 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -961,7 +961,7 @@
 
   
     /* ==========================================
-       v5.0 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v5.1 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1265,7 +1265,7 @@
 
   
     /* ==========================================
-       v5.0 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v5.1 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1358,6 +1358,122 @@
       .pz-day { border: 1px solid #D5CAB8; border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; page-break-inside: avoid; }
     }
 
+
+    /* ==========================================
+       v5.1 即期清艙月曆視圖・OTA 折扣碼折疊抽屜・一鍵複製詢價公版
+       ========================================== */
+    .cal-view-wrap {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cal-view-wrap.active { display: block; }
+    .cal-view-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .cal-cell {
+      min-height: 76px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; }
+    .cal-cell.is-soon { border-color: var(--terra); background: var(--terra-soft); }
+    .cal-cell-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cal-deal {
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 3px 4px;
+      font-size: 0.66rem;
+      line-height: 1.25;
+      color: var(--ink);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .cal-deal:hover { border-color: var(--terra); transform: translateY(-1px); }
+    .cal-deal.s-grade { border-left-color: var(--terra); }
+    .promo-drawer {
+      margin-top: 10px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.77rem;
+    }
+    .promo-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--teal);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .promo-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .promo-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 0.75rem;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px dashed var(--border-strong);
+    }
+    @media (max-width: 640px) {
+      .cal-cell { min-height: 58px; padding: 3px; }
+      .cal-deal { font-size: 0.6rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -1385,7 +1501,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v5.0</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v5.1</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
@@ -1530,8 +1646,22 @@
           </select>
           <input class="filter-input" type="text" id="fSearch" placeholder="搜尋城市 / 航空..." style="width:140px;" oninput="renderList()" />
           <button class="btn" id="curatedOnlyBtn" onclick="toggleCuratedOnly()">✦ 僅看策展 9 城</button>
+          <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
         </div>
         <div class="route-list" id="routeList"></div>
+        <div class="cal-view-wrap" id="calViewWrap">
+          <div class="cal-view-head">
+            <div>
+              <strong class="serif" id="calMonthTitle" style="font-size:1.02rem;">2026年12月</strong>
+              <span class="badge b-s" style="margin-left:6px;">紅框＝14天內即期出發</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn" onclick="shiftCalMonth(-1)">‹ 上個月</button>
+              <button class="btn" onclick="shiftCalMonth(1)">下個月 ›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
       </div>
 
       <!-- Right: Sticky Boarding-Pass Concierge Inspector -->
@@ -1623,6 +1753,45 @@
             <a class="cta-btn cta-primary" id="bpFlightLink" href="#" target="_blank" rel="noopener">查即時航班</a>
             <a class="cta-btn cta-secondary" id="bpHotelLink" href="#" target="_blank" rel="noopener">挑質感飯店</a>
           </div>
+          <button class="btn" style="width:100%;margin-top:8px;" id="bpCopyQuoteBtn" onclick="copyInquiryTemplate()">複製詢價／揪團公版（自動帶入航線與機酒估算）</button>
+          <details class="promo-drawer">
+            <summary>
+              <span>OTA 折扣碼抽屜（下訂前順手複製）</span>
+              <span class="badge b-a">4 家</span>
+            </summary>
+            <div class="promo-grid">
+              <div class="promo-row">
+                <div><strong>Trip.com</strong> <span style="color:var(--muted);font-size:0.71rem;">機票2% / 訂房5% / 票券6%</span></div>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('TRAVELERTW26F', this)">TRAVELERTW26F</button>
+                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('TRAVELERTW26H', this)">TRAVELERTW26H</button>
+                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('JAYDI26T', this)">JAYDI26T</button>
+                </div>
+              </div>
+              <div class="promo-row">
+                <div><strong>易遊網</strong> <span style="color:var(--muted);font-size:0.71rem;">機票1% / 飯店3%</span></div>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('ezkolf1', this)">ezkolf1</button>
+                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('ezkolh3', this)">ezkolh3</button>
+                </div>
+              </div>
+              <div class="promo-row">
+                <div><strong>KKday</strong> <span style="color:var(--muted);font-size:0.71rem;">滿1500/2500/機票折300</span></div>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('KKJAYDI', this)">KKJAYDI</button>
+                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('KKJAYDI92', this)">KKJAYDI92</button>
+                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('KKJAYP', this)">KKJAYP</button>
+                </div>
+              </div>
+              <div class="promo-row">
+                <div><strong>Klook</strong> <span style="color:var(--muted);font-size:0.71rem;">全站 92 折</span></div>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('DECALL250', this)">DECALL250</button>
+                </div>
+              </div>
+              <div style="font-size:0.69rem;color:var(--muted);">* 折扣碼為公開活動整理，實際折抵門檻與適用航線以各平台結帳當下為準。</div>
+            </div>
+          </details>
           <button class="studio-launch-btn" id="bpOpenStudioBtn" onclick="openCityInStudio(SELECTED_KEY)">開啟 5 分頁互動行程手冊（時間軸・待辦・記帳・願望） ➔</button>
         </div>
       </aside>
@@ -1961,7 +2130,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v5.0 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v5.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -3245,7 +3414,7 @@
 
 
     // ==========================================
-    // v5.0 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v5.1 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -4111,7 +4280,7 @@
 
 
     // ==========================================
-    // v5.0 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v5.1 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -4358,7 +4527,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v5.0 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v5.1 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -4412,7 +4581,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v5.0//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v5.1//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;
@@ -4503,6 +4672,119 @@
     loadData = async function() {
       await _origLoadData();
       handleUrlDeepLink();
+    };
+
+
+    // ==========================================
+    // v5.1 即期清艙月曆視圖・OTA 折扣碼複製・詢價公版
+    // ==========================================
+    let CAL_VIEW_ON = false;
+    let CAL_YEAR = 2026;
+    let CAL_MONTH = 12;
+
+    function toggleCalView() {
+      CAL_VIEW_ON = !CAL_VIEW_ON;
+      document.getElementById("calViewBtn").classList.toggle("active", CAL_VIEW_ON);
+      document.getElementById("routeList").style.display = CAL_VIEW_ON ? "none" : "flex";
+      document.getElementById("calViewWrap").classList.toggle("active", CAL_VIEW_ON);
+      if (CAL_VIEW_ON) {
+        const list = getFilteredRoutes();
+        const firstValid = list.find(r => /^\d{4}-\d{2}-\d{2}$/.test(r.dep_date || ""));
+        if (firstValid) {
+          CAL_YEAR = Number(firstValid.dep_date.slice(0, 4));
+          CAL_MONTH = Number(firstValid.dep_date.slice(5, 7));
+        }
+        renderClearanceCalendar();
+      }
+    }
+
+    function shiftCalMonth(delta) {
+      CAL_MONTH += delta;
+      if (CAL_MONTH < 1) { CAL_MONTH = 12; CAL_YEAR -= 1; }
+      if (CAL_MONTH > 12) { CAL_MONTH = 1; CAL_YEAR += 1; }
+      renderClearanceCalendar();
+    }
+
+    function renderClearanceCalendar() {
+      const wrap = document.getElementById("calGrid");
+      if (!wrap) return;
+      document.getElementById("calMonthTitle").textContent = `${CAL_YEAR}年${CAL_MONTH}月`;
+      const list = getFilteredRoutes();
+      const byDay = {};
+      list.forEach(r => {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(r.dep_date || "")) return;
+        const y = Number(r.dep_date.slice(0, 4));
+        const m = Number(r.dep_date.slice(5, 7));
+        const d = Number(r.dep_date.slice(8, 10));
+        if (y === CAL_YEAR && m === CAL_MONTH) {
+          (byDay[d] = byDay[d] || []).push(r);
+        }
+      });
+
+      const dows = ["日", "一", "二", "三", "四", "五", "六"];
+      let out = dows.map(w => `<div class="cal-dow">${w}</div>`).join("");
+      const firstDow = new Date(CAL_YEAR, CAL_MONTH - 1, 1).getDay();
+      const daysInMonth = new Date(CAL_YEAR, CAL_MONTH, 0).getDate();
+
+      for (let i = 0; i < firstDow; i++) out += `<div class="cal-cell empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const deals = byDay[d] || [];
+        const hasSoon = deals.some(x => (x.lead_days ?? 999) <= 14);
+        const dealsHtml = deals.slice(0, 3).map(r => `
+          <div class="cal-deal ${r.grade === 'S' ? 's-grade' : ''}" onclick="selectRoute('${r.key}')">
+            <strong>${r.name}</strong> ${fmtShort(r.real_cost)}<br/>
+            <span style="color:var(--muted);">${r.airline.slice(0, 4)}・${r.trip_days}天</span>
+          </div>
+        `).join("") + (deals.length > 3 ? `<div style="font-size:0.62rem;color:var(--muted);">+${deals.length - 3} 筆</div>` : "");
+        out += `<div class="cal-cell ${hasSoon ? 'is-soon' : ''}">
+          <div class="cal-cell-num"><span>${d}</span>${hasSoon ? '<span style="color:var(--terra);font-size:0.6rem;">即期</span>' : ''}</div>
+          ${dealsHtml}
+        </div>`;
+      }
+      wrap.innerHTML = out;
+    }
+
+    async function copyPromoCode(code, btnEl) {
+      try {
+        await navigator.clipboard.writeText(code);
+        const old = btnEl.textContent;
+        btnEl.textContent = "已複製 ✓";
+        setTimeout(() => { btnEl.textContent = old; }, 1200);
+      } catch (_) {
+        prompt("請手動複製折扣碼：", code);
+      }
+    }
+
+    async function copyInquiryTemplate() {
+      const r = (DASH?.routes || []).find(x => x.key === SELECTED_KEY);
+      if (!r) return;
+      const pkg = calcRoutePackage(r, INCLUDE_LOCAL);
+      const stayWord = STAY_TYPE === "homestay" ? "1戶全家民宿" : `${ROOMS}房精品飯店`;
+      const txt = [
+        "【機票／機酒詢價與揪團公版】",
+        `航司＋航點：${r.airline}｜${r.origin_name}(${r.origin}) ➔ ${r.name}(${r.dest})`,
+        `出發～回程：${r.dep_date} ~ ${r.ret_date}（${r.trip_days}天${r.nights}夜，請${r.leave_days ?? "-"}天）`,
+        `人數與住宿：${PAX} 人・${stayWord}`,
+        `單人落地估算：NT$ ${Math.round(r.real_cost).toLocaleString()}（票面 NT$ ${Math.round(r.price).toLocaleString()}）`,
+        `整趟機＋酒估算：NT$ ${Math.round(pkg.pkgTotal).toLocaleString()}（人均約 NT$ ${Math.round(pkg.perPax).toLocaleString()}）`,
+        "姓名：",
+        "聯絡電話：",
+        "備註："
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(txt);
+        const btn = document.getElementById("bpCopyQuoteBtn");
+        btn.textContent = "已複製詢價公版 ✓";
+        setTimeout(() => { btn.textContent = "複製詢價／揪團公版（自動帶入航線與機酒估算）"; }, 1800);
+      } catch (_) {
+        alert(txt);
+      }
+    }
+
+    const _origRenderListV51 = renderList;
+    renderList = function() {
+      _origRenderListV51();
+      if (CAL_VIEW_ON) renderClearanceCalendar();
     };
 
     initTheme();
