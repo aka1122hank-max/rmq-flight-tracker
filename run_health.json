@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-20 17:44:40",
-  "mode": "replay/overview",
+  "timestamp": "2026-12-20 18:24:51",
+  "mode": "alert",
   "circuit_breaker": {
     "level": 2,
     "label": "省電巡航",
@@ -11,37 +11,59 @@
     "next_renewal": "2027-01-06",
     "days_left": 17
   },
-  "duration_sec": 3.0,
-  "api_calls": 0,
+  "duration_sec": 14.1,
+  "api_calls": 1,
   "retries": 0,
+  "engines_used": [
+    "Travelpayouts免費廣掃(7城)",
+    "SerpApi精準核價(1次)"
+  ],
+  "serpapi_pool_size": 1,
   "serpapi_left": 82,
-  "line_quota": "63/200",
+  "line_quota": "65/200",
   "windows": [
     "1月規劃",
     "2月規劃"
   ],
   "duration_bucket": "標準5-7天",
-  "coverage_hit": 24,
-  "coverage_total": 33,
-  "coverage_pct": 72.7,
+  "coverage_hit": 8,
+  "coverage_total": 35,
+  "coverage_pct": 22.9,
   "sniper": {
     "attempted": [
-      "台中➔峴港(2027-02-03)",
-      "台中➔河內(2027-01-31)"
+      "台中➔熊本(2027-01-31)"
     ],
     "hits": [
-      "台中➔河內"
+      "台中➔熊本"
     ]
   },
   "missed_routes": [
+    "台中➔名古屋",
+    "台中➔高松",
+    "台中➔東京成田",
+    "台中➔札幌",
     "台中➔峴港",
+    "台中➔河內",
     "台中➔富國島",
     "台中➔清邁",
+    "台中➔首爾仁川",
+    "桃園➔北九州",
+    "桃園➔大分",
     "桃園➔小松",
+    "桃園➔札幌",
+    "桃園➔函館",
     "桃園➔旭川",
+    "桃園➔仙台",
     "桃園➔花卷",
+    "桃園➔秋田",
+    "桃園➔福島",
+    "桃園➔新潟",
     "桃園➔茨城",
-    "桃園➔東京羽田",
-    "桃園➔米子"
+    "桃園➔岡山",
+    "桃園➔米子",
+    "桃園➔高知",
+    "桃園➔佐賀",
+    "桃園➔宮崎",
+    "桃園➔石垣島"
   ]
 }
