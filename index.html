@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v4.5 ｜ Travel Concierge</title>
+  <title>台中質感旅行機酒戰情室 v5.0 ｜ Travel Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -585,7 +585,7 @@
     }
   
     /* ==========================================
-       v4.5 精品三層行程策展誌（Editorial Curation Atelier）
+       v5.0 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +771,7 @@
 
   
     /* ==========================================
-       v4.5 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v5.0 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -961,7 +961,7 @@
 
   
     /* ==========================================
-       v4.5 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v5.0 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1265,7 +1265,7 @@
 
   
     /* ==========================================
-       v4.5 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v5.0 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1385,7 +1385,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v4.5</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v5.0</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
@@ -1961,7 +1961,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v4.5 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v5.0 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -2843,6 +2843,7 @@
         ["API 呼叫 / 重試", `${h.api_calls ?? 0} 次 / 重試 ${h.retries ?? 0}`],
         ["補狙嘗試", (h.sniper?.attempted || []).join("、") || "無"],
         ["補狙命中", (h.sniper?.hits || []).join("、") || "無"],
+        ["資料引擎", (h.engines_used || ["SerpApi"]).join(" ＋ ")],
         ["LINE 月額度", h.line_quota || "N/A"]
       ];
       document.getElementById("healthGrid").innerHTML = items.map(([k, v]) =>
@@ -3244,7 +3245,7 @@
 
 
     // ==========================================
-    // v4.5 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v5.0 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -4110,7 +4111,7 @@
 
 
     // ==========================================
-    // v4.5 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v5.0 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -4357,7 +4358,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v4.5 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v5.0 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -4411,7 +4412,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v4.5//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v5.0//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;

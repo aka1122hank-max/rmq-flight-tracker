@@ -13,6 +13,11 @@ import requests
 # 0. 環境變數與基礎憑證
 # ==========================================
 SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", "").strip()
+SERPAPI_API_KEYS_RAW = os.environ.get("SERPAPI_API_KEYS", "").strip()
+TRAVELPAYOUTS_TOKEN = os.environ.get("TRAVELPAYOUTS_TOKEN", "").strip()
+AMADEUS_CLIENT_ID = os.environ.get("AMADEUS_CLIENT_ID", "").strip()
+AMADEUS_CLIENT_SECRET = os.environ.get("AMADEUS_CLIENT_SECRET", "").strip()
+AMADEUS_ENV = os.environ.get("AMADEUS_ENV", "test").strip().lower()  # test / prod
 LINE_ACCESS_TOKEN = os.environ.get("LINE_ACCESS_TOKEN", "").strip()
 LINE_USER_ID = os.environ.get("LINE_USER_ID", "").strip()
 IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == "true"
@@ -29,13 +34,14 @@ DASHBOARD_URL_ENV = (
 CHART_BASE_URL_ENV = os.environ.get("CHART_BASE_URL", "").strip()
 
 # ==========================================
-# 1. 旗艦 v4.5 核心策略、真實落地成本與精品住宿參數
+# 1. 旗艦 v5.0 核心策略、真實落地成本與精品住宿參數
 # ==========================================
 LEDGER_FILE = "price_ledger.json"
 LEGACY_HISTORY_FILE = "sent_history.json"
 HEALTH_FILE = "run_health.json"
 DASHBOARD_DATA_FILE = "dashboard_data.json"
 CHART_FILE = "weekly_chart.png"
+CARDS_DIR = "cards"
 PENDING_PAYLOAD_FILE = ".pending_line_payload.json"
 CURATION_FILE = "travel_curation.json"
 
@@ -248,6 +254,28 @@ def resolve_public_urls(now_tw):
     if dashboard_url and not dashboard_url.endswith("/"):
         dashboard_url = dashboard_url + "/"
     return dashboard_url, chart_url
+
+
+def resolve_asset_url(rel_path, now_tw):
+    """將專案相對路徑（如 cards/hero_NRT.png）轉成 LINE 可公開讀取的 HTTPS 圖片網址"""
+    dashboard_url = (
+        os.environ.get("DASHBOARD_URL", "").strip()
+        or os.environ.get("CLOUDFLARE_PAGES_URL", "").strip()
+        or DASHBOARD_URL_ENV
+    )
+    chart_base = os.environ.get("CHART_BASE_URL", "").strip() or CHART_BASE_URL_ENV
+    ts = int(now_tw.timestamp())
+    clean = rel_path.lstrip("/")
+    if chart_base:
+        return f"{chart_base.rstrip('/')}/{clean}?v={ts}"
+    if dashboard_url and ".pages.dev" in dashboard_url:
+        return f"{dashboard_url.rstrip('/')}/{clean}?v={ts}"
+    if GITHUB_REPOSITORY and "/" in GITHUB_REPOSITORY:
+        owner, repo = GITHUB_REPOSITORY.split("/", 1)
+        return f"https://raw.githubusercontent.com/{owner}/{repo}/main/{clean}?v={ts}"
+    if dashboard_url:
+        return f"{dashboard_url.rstrip('/')}/{clean}?v={ts}"
+    return ""
 
 
 def fetch_fx_rates():
@@ -579,6 +607,7 @@ def build_curation_bundle(route_key, dep_str, ret_str, curation_cities):
     return {
         "teaser": full_teaser,
         "lines": lines,
+        "theme_id": theme_id,
         "theme_spec": theme_spec,
         "theme_label": theme_label,
     }
@@ -868,18 +897,59 @@ def parse_hour_min(time_str):
 # ==========================================
 # 4. 額度查詢與熔斷降級引擎 (Circuit Breaker)
 # ==========================================
+SERPAPI_KEY_STATE = {"keys": [], "active": "", "quotas": {}}
+
+
+def get_serpapi_key_pool():
+    """支援單組 SERPAPI_API_KEY 或逗號分隔多組 SERPAPI_API_KEYS 自動輪替池"""
+    raw_items = []
+    for src in (SERPAPI_API_KEYS_RAW, SERPAPI_API_KEY):
+        if src:
+            for part in re.split(r"[,;\s]+", src):
+                k = part.strip()
+                if k and k not in raw_items:
+                    raw_items.append(k)
+    return raw_items
+
+
+def select_active_serpapi_key():
+    pool = get_serpapi_key_pool()
+    if not pool:
+        return ""
+    if SERPAPI_KEY_STATE["quotas"]:
+        best_k = max(pool, key=lambda k: SERPAPI_KEY_STATE["quotas"].get(k, -1))
+        if SERPAPI_KEY_STATE["quotas"].get(best_k, 0) > 0:
+            SERPAPI_KEY_STATE["active"] = best_k
+            return best_k
+    SERPAPI_KEY_STATE["active"] = pool[0]
+    return pool[0]
+
+
 def get_serpapi_remaining_quota():
-    try:
-        resp = requests.get(
-            "https://serpapi.com/account.json",
-            params={"api_key": SERPAPI_API_KEY},
-            timeout=15,
-        )
-        resp.raise_for_status()
-        val = resp.json().get("plan_searches_left")
-        return int(val) if val is not None else None
-    except Exception:
+    pool = get_serpapi_key_pool()
+    if not pool:
         return None
+    total = 0
+    found_any = False
+    quotas = {}
+    for k in pool:
+        try:
+            resp = requests.get("https://serpapi.com/account.json", params={"api_key": k}, timeout=12)
+            resp.raise_for_status()
+            val = resp.json().get("plan_searches_left")
+            if val is not None:
+                q = int(val)
+                quotas[k] = q
+                total += q
+                found_any = True
+        except Exception:
+            continue
+    if found_any:
+        SERPAPI_KEY_STATE["keys"] = pool
+        SERPAPI_KEY_STATE["quotas"] = quotas
+        select_active_serpapi_key()
+        return total
+    return None
 
 
 def get_line_quota_str():
@@ -1237,11 +1307,23 @@ def should_notify(sent_records, flight_key, current_real_cost):
 # ==========================================
 def serpapi_get(params, metrics):
     url = "https://serpapi.com/search.json"
+    req_params = dict(params)
+    active_key = select_active_serpapi_key() or req_params.get("api_key", "")
+    req_params["api_key"] = active_key
     for attempt in range(3):
         try:
             metrics["api_calls"] += 1
-            resp = requests.get(url, params=params, timeout=60)
+            resp = requests.get(url, params=req_params, timeout=60)
+            if resp.status_code == 429 and active_key in SERPAPI_KEY_STATE["quotas"]:
+                SERPAPI_KEY_STATE["quotas"][active_key] = 0
+                next_k = select_active_serpapi_key()
+                if next_k and next_k != active_key:
+                    active_key = next_k
+                    req_params["api_key"] = active_key
+                    continue
             resp.raise_for_status()
+            if active_key in SERPAPI_KEY_STATE["quotas"]:
+                SERPAPI_KEY_STATE["quotas"][active_key] = max(0, SERPAPI_KEY_STATE["quotas"][active_key] - 1)
             return resp.json()
         except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
             if attempt == 2:
@@ -1250,6 +1332,216 @@ def serpapi_get(params, metrics):
             print(f"  ↳ 查詢逾時，等待 5 秒後第 {attempt + 2} 次重試：{e}")
             time.sleep(5)
     return {}
+
+
+# ==========================================
+# 6B. 零 SerpApi 消耗替代資料引擎（Travelpayouts 免費廣掃 + Amadeus 傳航核價）
+# ==========================================
+IATA_AIRLINE_ZH = {
+    "JX": "星宇航空", "IT": "台灣虎航", "BR": "長榮航空", "CI": "中華航空",
+    "7G": "星悅航空", "VJ": "越捷航空", "VN": "越南航空", "KE": "大韓航空",
+    "TW": "德威航空", "MM": "樂桃航空", "TR": "酷航", "FD": "亞洲航空",
+    "SL": "泰獅航", "VZ": "泰越捷航空", "JL": "日本航空", "NH": "全日空",
+    "CX": "國泰航空", "TG": "泰國航空", "OZ": "韓亞航空", "GK": "捷星日本",
+}
+
+
+def fetch_travelpayouts_wide(now_tw, window_count, metrics):
+    """免費高配額 Travelpayouts (Aviasales v3) 直飛廣掃：0 次 SerpApi 消耗，涵蓋廉航與傳航"""
+    windows = get_rolling_windows(now_tw, max(window_count, 2))
+    dur_label = "標準5-7天"
+    results = {rk: {} for rk in ROUTES}
+    active_keys = set(ROUTES.keys())
+    headers = {"X-Access-Token": TRAVELPAYOUTS_TOKEN}
+    year_base = now_tw.year
+
+    for rk, route in ROUTES.items():
+        origin = route["origin"]
+        dest = route["dest"]
+        for w_cfg in windows:
+            m = w_cfg["month"]
+            y = year_base + 1 if m < now_tw.month else year_base
+            ym = f"{y}-{m:02d}"
+            try:
+                resp = requests.get(
+                    "https://api.travelpayouts.com/aviasales/v3/prices_for_dates",
+                    params={
+                        "origin": origin, "destination": dest,
+                        "departure_at": ym, "return_at": ym,
+                        "unique": "false", "sorting": "price",
+                        "direct": "true", "currency": "twd", "limit": "15",
+                        "one_way": "false", "token": TRAVELPAYOUTS_TOKEN,
+                    },
+                    headers=headers,
+                    timeout=18,
+                )
+                if not resp.ok:
+                    continue
+                items = resp.json().get("data") or []
+            except Exception:
+                continue
+
+            best = None
+            bench = calc_route_benchmarks(route)
+            for it in items:
+                price = it.get("price")
+                dep_raw = str(it.get("departure_at") or "")
+                ret_raw = str(it.get("return_at") or "")
+                if not price or len(dep_raw) < 10 or len(ret_raw) < 10:
+                    continue
+                dep_date, ret_date = dep_raw[:10], ret_raw[:10]
+                trip_days = calc_trip_days(dep_date, ret_date)
+                if trip_days < 4 or trip_days > MAX_PREFERRED_DAYS + 2:
+                    continue
+                al_code = str(it.get("airline") or "").upper()
+                airline = IATA_AIRLINE_ZH.get(al_code, al_code or "直飛航空")
+                cost_info = calc_real_cost(route, int(price), airline)
+                if origin == "TPE" and route["base_type"] == "lcc" and cost_info["is_fsc"]:
+                    if cost_info["real_cost"] > bench["real_target"] + 800:
+                        continue
+                dep_hm = dep_raw[11:16] if len(dep_raw) >= 16 else ""
+                dep_h = int(dep_hm[:2]) if dep_hm and dep_hm[:2].isdigit() else None
+                if dep_h is not None and (dep_h < 6 or dep_h >= 23):
+                    continue
+                if dep_date == "2027-05-16" and dep_h is not None and dep_h < 13:
+                    continue
+                sort_cost = cost_info["real_cost"] + (2500 if trip_days > MAX_PREFERRED_DAYS + 1 else 0)
+                if best is None or sort_cost < best["_sort_cost"]:
+                    ref_slot = lookup_ref_timetable(origin, dest, airline)
+                    lead_days = days_until_departure(dep_date)
+                    best = {
+                        "label": w_cfg["label"],
+                        "price": int(price),
+                        "dep_date": dep_date,
+                        "ret_date": ret_date,
+                        "trip_days": trip_days,
+                        "lead_days": lead_days,
+                        "airline": airline,
+                        "duration": format_duration(it.get("duration_to")),
+                        "time_slot": (f"{dep_hm}去" if dep_hm else ref_slot),
+                        "is_ref_time": not bool(dep_hm) and bool(ref_slot),
+                        "hotel_price": None,
+                        "leave_days": calc_leave_days(dep_date, ret_date),
+                        "is_last_minute": lead_days < MIN_DAYS_AHEAD,
+                        "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
+                        "holiday": detect_holiday(dep_date, ret_date),
+                        "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
+                        "link": f"https://www.google.com/travel/flights?q=Flights%20to%20{dest}%20from%20{origin}%20on%20{dep_date}%20through%20{ret_date}%20nonstop",
+                        "source": "travelpayouts",
+                        "cost": cost_info,
+                        "_sort_cost": sort_cost,
+                    }
+            if best:
+                results[rk][w_cfg["key"]] = best
+
+    metrics["tp_hits"] = sum(1 for v in results.values() if v)
+    return results, windows, dur_label, active_keys
+
+
+def get_amadeus_token():
+    if not AMADEUS_CLIENT_ID or not AMADEUS_CLIENT_SECRET:
+        return None
+    base = "https://api.amadeus.com" if AMADEUS_ENV == "prod" else "https://test.api.amadeus.com"
+    try:
+        resp = requests.post(
+            f"{base}/v1/security/oauth2/token",
+            data={
+                "grant_type": "client_credentials",
+                "client_id": AMADEUS_CLIENT_ID,
+                "client_secret": AMADEUS_CLIENT_SECRET,
+            },
+            timeout=15,
+        )
+        resp.raise_for_status()
+        return base, resp.json().get("access_token")
+    except Exception as e:
+        print(f"  ↳ Amadeus OAuth 略過：{e}")
+        return None
+
+
+def run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4):
+    """Amadeus 免費 2,000 次/月 GDS 即時傳航核價（星宇 RMQ→TAK/KMJ/DAD/PQC、星悅 TPE→KKJ）：0 次 SerpApi 消耗"""
+    auth = get_amadeus_token()
+    if not auth:
+        return []
+    base_url, token = auth
+    fsc_targets = [k for k, r in ROUTES.items() if r.get("base_type") == "fsc" and r.get("sniper_tier", 0) > 0]
+    fsc_targets.sort(key=lambda k: (0 if not results.get(k) else 1, stats.get(k, {}).get("last_amadeus", "2000-01-01")))
+    hits = []
+    today_str = now_tw.strftime("%Y-%m-%d")
+
+    for rk in fsc_targets[:max_calls]:
+        route = ROUTES[rk]
+        dep_date, ret_date = pick_sniper_dates(route, now_tw)
+        stats.setdefault(rk, {})["last_amadeus"] = today_str
+        active_keys.add(rk)
+        try:
+            resp = requests.get(
+                f"{base_url}/v2/shopping/flight-offers",
+                headers={"Authorization": f"Bearer {token}"},
+                params={
+                    "originLocationCode": route["origin"],
+                    "destinationLocationCode": route["dest"],
+                    "departureDate": dep_date,
+                    "returnDate": ret_date,
+                    "adults": "1",
+                    "nonStop": "true",
+                    "currencyCode": "TWD",
+                    "max": "5",
+                },
+                timeout=20,
+            )
+            if not resp.ok:
+                continue
+            offers = resp.json().get("data") or []
+        except Exception:
+            continue
+
+        best = None
+        for off in offers:
+            try:
+                price = int(round(float(off["price"]["grandTotal"])))
+                itin_out = off["itineraries"][0]["segments"][0]
+                al_code = itin_out.get("carrierCode", "")
+                airline = IATA_AIRLINE_ZH.get(al_code, al_code or "直飛傳航")
+                dep_hm = str(itin_out["departure"]["at"])[11:16]
+                arr_hm = str(itin_out["arrival"]["at"])[11:16]
+                dep_h = int(dep_hm[:2])
+                if dep_h < 6 or dep_h >= 23:
+                    continue
+                cost_info = calc_real_cost(route, price, airline)
+                if best is None or cost_info["real_cost"] < best["cost"]["real_cost"]:
+                    trip_days = calc_trip_days(dep_date, ret_date)
+                    lead_days = days_until_departure(dep_date)
+                    best = {
+                        "label": f"{int(dep_date[5:7])}月GDS",
+                        "price": price,
+                        "dep_date": dep_date,
+                        "ret_date": ret_date,
+                        "trip_days": trip_days,
+                        "lead_days": lead_days,
+                        "airline": airline,
+                        "duration": "",
+                        "time_slot": f"{dep_hm}➔{arr_hm}",
+                        "is_ref_time": False,
+                        "hotel_price": None,
+                        "leave_days": calc_leave_days(dep_date, ret_date),
+                        "is_last_minute": lead_days < MIN_DAYS_AHEAD,
+                        "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
+                        "holiday": detect_holiday(dep_date, ret_date),
+                        "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
+                        "link": f"https://www.google.com/travel/flights?q=Flights%20to%20{route['dest']}%20from%20{route['origin']}%20on%20{dep_date}%20through%20{ret_date}%20nonstop",
+                        "source": "amadeus",
+                        "cost": cost_info,
+                        "_sort_cost": cost_info["real_cost"],
+                    }
+            except Exception:
+                continue
+        if best:
+            results[rk]["amadeus"] = best
+            hits.append(f"{route['origin_name']}➔{route['name']}")
+    metrics["amadeus_hits"] = len(hits)
+    return hits
 
 
 # ==========================================
@@ -1816,9 +2108,9 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         )
 
     sup = (
-        f"TAICHUNG TRAVEL CONCIERGE v4.5 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
+        f"TAICHUNG TRAVEL CONCIERGE v5.0 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
         if use_zh
-        else f"TAICHUNG TRAVEL CONCIERGE v4.5 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
+        else f"TAICHUNG TRAVEL CONCIERGE v5.0 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
     )
     fig.suptitle(sup, color=INK_NAVY, fontsize=13.0, fontweight="bold", y=0.965)
     plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.925])
@@ -1828,8 +2120,191 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
     return True
 
 
+
 # ==========================================
-# 11. LINE 旗艦 v4.5 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
+# 10B. 旗艦 v5.0：4 大主題專屬「插畫封面圖」生成器（cards/hero_<KEY>.png）
+# ==========================================
+def generate_theme_hero_cards(notify_items, curation_cities, now_tw):
+    """為本次推播的深度策展城即時繪製專屬風格封面圖（繪本／湯煙／工藝／南洋），供 LINE Flex Hero 呈現"""
+    generated = {}
+    curated_items = [x for x in notify_items if x["key"] in curation_cities]
+    if not curated_items:
+        return generated
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        from matplotlib import font_manager
+        from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Polygon, Rectangle, Wedge
+        import numpy as np
+    except Exception as e:
+        print(f"略過主題封面圖生成：{e}")
+        return generated
+
+    os.makedirs(CARDS_DIR, exist_ok=True)
+    preferred_fonts = [
+        "Noto Sans CJK TC", "Noto Sans TC", "Noto Sans CJK JP",
+        "Microsoft JhengHei", "PingFang TC", "WenQuanYi Zen Hei", "SimHei",
+    ]
+    available = {f.name for f in font_manager.fontManager.ttflist}
+    chosen_font = next((f for f in preferred_fonts if f in available), None)
+    if chosen_font:
+        plt.rcParams["font.sans-serif"] = [chosen_font, "DejaVu Sans"]
+    plt.rcParams["axes.unicode_minus"] = False
+
+    seen = set()
+    for item in curated_items[:12]:
+        rk = item["key"]
+        if rk in seen:
+            continue
+        seen.add(rk)
+        city = curation_cities[rk]
+        route = item["route"]
+        p = item["primary"]
+        ev = item["eval"]
+        theme = (city.get("studio") or {}).get("theme", "onsen_zen")
+        rel_path = f"{CARDS_DIR}/hero_{rk}.png"
+
+        pref = city.get("prefecture", "")
+        c_title = pref if pref.startswith(city["city_zh"]) else f"{city['city_zh']}・{pref}"
+        if len(c_title) > 13:
+            c_title = f"{city['city_zh']}・{pref.split('・')[0]}"
+        raw_sub = city.get("subtitle", "")
+        c_sub = raw_sub if len(raw_sub) <= 19 else (raw_sub.split("、")[0] + "・私房慢旅")
+
+        fig, ax = plt.subplots(figsize=(6.0, 2.55), dpi=150)
+        ax.set_xlim(0, 600)
+        ax.set_ylim(0, 255)
+        ax.axis("off")
+        plt.subplots_adjust(left=0, right=1, top=1, bottom=0)
+
+        if theme == "storybook":
+            # === THEME 1: 日系粉彩繪本風（東京迪士尼 × 韓流圓夢）===
+            fig.patch.set_facecolor("#FFFCF6")
+            ax.set_facecolor("#FFFCF6")
+            for gx in range(20, 600, 28):
+                for gy in range(20, 255, 28):
+                    ax.add_patch(Circle((gx, gy), 1.0, color="#EAE2D3", zorder=1))
+            ax.add_patch(Rectangle((0, 0), 600, 66, facecolor="#B9DAA5", edgecolor="#3E3A39", linewidth=2.2, zorder=2))
+            ax.add_patch(Circle((530, 206), 24, facecolor="#F6D27A", edgecolor="#3E3A39", linewidth=2.2, zorder=3))
+            # Fairytale Castle Silhouette
+            ax.add_patch(Polygon([[412, 66], [468, 175], [524, 66]], facecolor="#D5C3E0", edgecolor="#3E3A39", linewidth=2.0, zorder=3))
+            ax.add_patch(Rectangle((382, 66), 88, 66, facecolor="#FFFFFF", edgecolor="#3E3A39", linewidth=2.2, zorder=4))
+            ax.add_patch(Rectangle((412, 132), 28, 38, facecolor="#FFFFFF", edgecolor="#3E3A39", linewidth=2.2, zorder=4))
+            ax.add_patch(Polygon([[406, 170], [426, 218], [446, 170]], facecolor="#A8D3E6", edgecolor="#3E3A39", linewidth=2.2, zorder=5))
+            ax.add_patch(Polygon([[376, 132], [392, 168], [408, 132]], facecolor="#F2A497", edgecolor="#3E3A39", linewidth=2.0, zorder=5))
+            ax.add_patch(Polygon([[444, 132], [460, 168], [476, 132]], facecolor="#F2A497", edgecolor="#3E3A39", linewidth=2.0, zorder=5))
+            ax.add_patch(Wedge((426, 66), 15, 0, 180, facecolor="#F6D27A", edgecolor="#3E3A39", linewidth=2.0, zorder=5))
+            ax.plot([344, 354], [142, 82], color="#3E3A39", linewidth=1.6, zorder=4)
+            ax.add_patch(Circle((342, 152), 14, facecolor="#F2A497", edgecolor="#3E3A39", linewidth=2.0, zorder=5))
+            ax.plot([366, 354], [130, 82], color="#3E3A39", linewidth=1.6, zorder=4)
+            ax.add_patch(Circle((368, 140), 11, facecolor="#F6D27A", edgecolor="#3E3A39", linewidth=2.0, zorder=5))
+            ax.add_patch(FancyBboxPatch((340, 46), 196, 22, boxstyle="round,pad=2,rounding_size=9", facecolor="#FFFFFF", edgecolor="#3E3A39", linewidth=2.0, zorder=6))
+            ax.add_patch(Rectangle((342, 52), 192, 5, facecolor="#F2A497", zorder=7))
+            ax.add_patch(FancyBboxPatch((10, 10), 580, 235, boxstyle="round,pad=0,rounding_size=16", facecolor="none", edgecolor="#3E3A39", linewidth=2.4, zorder=10))
+            ax.add_patch(FancyBboxPatch((28, 198), 168, 26, boxstyle="round,pad=2,rounding_size=12", facecolor="#F2A497", edgecolor="#3E3A39", linewidth=1.8, zorder=8))
+            ax.text(112, 211, f"{route['origin']} → {route['dest']}  繪本圓夢", color="#3E3A39", fontsize=9.8, fontweight="bold", ha="center", va="center", zorder=9)
+            ax.text(30, 162, c_title, color="#3E3A39", fontsize=17.5, fontweight="bold", va="center", zorder=9)
+            ax.text(30, 130, f"{p['travel_window']['short']} ｜ {p['airline']}", color="#C46A5B", fontsize=10.5, fontweight="bold", va="center", zorder=9)
+            ax.add_patch(FancyBboxPatch((28, 76), 198, 36, boxstyle="round,pad=2,rounding_size=11", facecolor="#FEF8E6", edgecolor="#3E3A39", linewidth=1.8, zorder=8))
+            ax.text(127, 94, f"2人機酒 ${p['pkg_2p_total']:,} ({ev['grade']}級)", color="#3E3A39", fontsize=11.0, fontweight="bold", ha="center", va="center", zorder=9)
+
+        elif theme == "onsen_zen":
+            # === THEME 2: 和風湯煙編輯誌（高松・熊本・大分・小松）===
+            fig.patch.set_facecolor("#F7F4EF")
+            ax.set_facecolor("#F7F4EF")
+            xs = np.linspace(0, 600, 120)
+            m1 = 92 + 44 * np.sin((xs - 160) / 110.0) + 18 * np.cos(xs / 55.0)
+            ax.fill_between(xs, 0, np.clip(m1, 20, 180), color="#DCE7E3", zorder=1)
+            m2 = 62 + 30 * np.sin((xs - 260) / 95.0)
+            ax.fill_between(xs, 0, np.clip(m2, 15, 130), color="#B8CFC8", zorder=2)
+            ax.add_patch(Polygon([[356, 126], [446, 168], [536, 126]], facecolor="#245953", edgecolor="#1C232B", linewidth=1.6, zorder=4))
+            ax.add_patch(Rectangle((378, 66), 136, 60, facecolor="#FFFFFF", edgecolor="#245953", linewidth=1.6, zorder=4))
+            ax.add_patch(Rectangle((402, 66), 34, 42, facecolor="#F4EDE0", edgecolor="#245953", linewidth=1.2, zorder=5))
+            ax.add_patch(Rectangle((456, 66), 34, 42, facecolor="#FCECE5", edgecolor="#245953", linewidth=1.2, zorder=5))
+            ax.add_patch(Ellipse((536, 56), 72, 20, facecolor="#E5F1EE", edgecolor="#245953", linewidth=1.5, zorder=5))
+            ys_s = np.linspace(68, 136, 40)
+            ax.plot(526 + 5 * np.sin(ys_s / 8.0), ys_s, color="#B85C38", linewidth=2.2, alpha=0.85, zorder=6)
+            ax.plot(546 + 5 * np.sin(ys_s / 8.0 + 1.2), ys_s + 6, color="#B85C38", linewidth=2.2, alpha=0.85, zorder=6)
+            ax.add_patch(FancyBboxPatch((542, 198), 32, 32, boxstyle="round,pad=1,rounding_size=5", facecolor="#B85C38", edgecolor="#8C3B1E", linewidth=1.4, zorder=8))
+            ax.text(558, 214, "湯", color="#FFFFFF", fontsize=14, fontweight="bold", ha="center", va="center", zorder=9)
+            ax.add_patch(Rectangle((12, 12), 576, 231, facecolor="none", edgecolor="#D5CAB8", linewidth=1.6, zorder=10))
+            ax.add_patch(Rectangle((24, 52), 4.5, 166, facecolor="#245953", zorder=8))
+            ax.text(42, 208, f"ONSEN ZEN ｜ {route['origin']} → {route['dest']} ・ 和風湯煙", color="#245953", fontsize=9.6, fontweight="bold", va="center", zorder=9)
+            ax.text(42, 166, c_title, color="#1C232B", fontsize=17.5, fontweight="bold", va="center", zorder=9)
+            ax.text(42, 132, c_sub, color="#5F5B54", fontsize=9.6, va="center", zorder=9)
+            ax.add_patch(FancyBboxPatch((42, 74), 214, 34, boxstyle="round,pad=2,rounding_size=8", facecolor="#245953", edgecolor="none", zorder=8))
+            ax.text(149, 91, f"2人機酒 ${p['pkg_2p_total']:,}  ｜  {ev['grade']}級", color="#FFFFFF", fontsize=10.8, fontweight="bold", ha="center", va="center", zorder=9)
+
+        elif theme == "heritage_craft":
+            # === THEME 3: 昭和古城工藝風（名古屋・北九州）===
+            fig.patch.set_facecolor("#F4EFE6")
+            ax.set_facecolor("#F4EFE6")
+            ax.add_patch(Rectangle((0, 206), 600, 49, facecolor="#1F2D3D", zorder=2))
+            ax.add_patch(Rectangle((12, 12), 576, 231, facecolor="none", edgecolor="#B07D4F", linewidth=2.0, zorder=10))
+            ax.plot([332, 332], [20, 198], color="#B07D4F", linestyle="--", linewidth=1.5, zorder=6)
+            ax.add_patch(Polygon([[356, 36], [368, 86], [434, 86], [446, 36]], facecolor="#A9B4BE", edgecolor="#1F2D3D", linewidth=1.6, zorder=4))
+            ax.add_patch(Rectangle((374, 86), 54, 34, facecolor="#FFFDF9", edgecolor="#1F2D3D", linewidth=1.6, zorder=4))
+            ax.add_patch(Polygon([[360, 120], [401, 146], [442, 120]], facecolor="#1F2D3D", zorder=5))
+            ax.add_patch(Rectangle((384, 140), 34, 22, facecolor="#FFFDF9", edgecolor="#1F2D3D", linewidth=1.4, zorder=4))
+            ax.add_patch(Polygon([[374, 162], [401, 184], [428, 162]], facecolor="#1F2D3D", zorder=5))
+            ax.add_patch(Rectangle((464, 36), 108, 82, facecolor="#B07D4F", edgecolor="#1F2D3D", linewidth=1.6, zorder=4))
+            ax.add_patch(Polygon([[456, 118], [518, 156], [580, 118]], facecolor="#344E6B", edgecolor="#1F2D3D", linewidth=1.6, zorder=5))
+            ax.add_patch(Circle((518, 134), 10, facecolor="#FFFDF9", edgecolor="#1F2D3D", linewidth=1.4, zorder=6))
+            for wx in (480, 510, 540):
+                ax.add_patch(Rectangle((wx, 62), 16, 28, facecolor="#FFFDF9", edgecolor="#1F2D3D", linewidth=1.2, zorder=5))
+            ax.text(28, 229, f"EXPRESS PASS  ｜  {route['origin']} → {route['dest']}  ・  昭和工藝巡禮", color="#E6CFA8", fontsize=9.8, fontweight="bold", va="center", zorder=9)
+            ax.text(28, 166, c_title, color="#1F2D3D", fontsize=17.2, fontweight="bold", va="center", zorder=9)
+            ax.text(28, 132, f"{p['airline']}  ｜  {format_short_date(p['dep_date'], p['ret_date'])}", color="#6B4926", fontsize=10.4, fontweight="bold", va="center", zorder=9)
+            ax.add_patch(FancyBboxPatch((28, 66), 218, 38, boxstyle="round,pad=2,rounding_size=6", facecolor="#1F2D3D", edgecolor="#B07D4F", linewidth=1.6, zorder=8))
+            ax.text(137, 85, f"2人機酒 ${p['pkg_2p_total']:,} ({ev['grade']}級)", color="#F4EFE6", fontsize=11.0, fontweight="bold", ha="center", va="center", zorder=9)
+
+        else:
+            # === THEME 4: 南洋海灣度假風（峴港・河內）===
+            fig.patch.set_facecolor("#FAF7F0")
+            ax.set_facecolor("#FAF7F0")
+            xs = np.linspace(0, 600, 120)
+            w1 = 96 + 10 * np.sin(xs / 42.0)
+            ax.fill_between(xs, 0, w1, color="#8BC5CF", zorder=1)
+            w2 = 52 + 8 * np.cos(xs / 38.0)
+            ax.fill_between(xs, 0, w2, color="#F2DEC1", zorder=2)
+            ax.add_patch(Circle((534, 206), 26, facecolor="#F4CF7B", edgecolor="none", zorder=2))
+            ax.add_patch(Rectangle((402, 54), 124, 72, facecolor="#F4CF7B", edgecolor="#1F3438", linewidth=1.8, zorder=4))
+            ax.add_patch(Polygon([[390, 126], [464, 166], [538, 126]], facecolor="#C96D3B", edgecolor="#1F3438", linewidth=1.8, zorder=5))
+            ax.add_patch(Rectangle((446, 54), 36, 46, facecolor="#1E6B7B", edgecolor="#1F3438", linewidth=1.5, zorder=5))
+            for lx, lcol in [(420, "#D9822B"), (508, "#E36E5A")]:
+                ax.plot([lx, lx], [126, 108], color="#1F3438", linewidth=1.5, zorder=5)
+                ax.add_patch(Ellipse((lx, 96), 18, 22, facecolor=lcol, edgecolor="#1F3438", linewidth=1.5, zorder=6))
+            # Graceful Curved Coastal Palm Silhouette
+            t_p = np.linspace(0, 1, 24)
+            tx = 356 + 18 * t_p - 4 * (t_p ** 2)
+            ty = 46 + 110 * t_p
+            ax.plot(tx, ty, color="#8C6239", linewidth=5.2, solid_capstyle="round", zorder=4)
+            top_x, top_y = tx[-1], ty[-1]
+            for dx, dy, arch in [(-38, -10, 16), (-26, 16, 12), (24, 18, 12), (40, -6, 16), (-14, -22, 10)]:
+                fx = top_x + dx * t_p
+                fy = top_y + dy * t_p + arch * np.sin(np.pi * t_p)
+                ax.plot(fx, fy, color="#3E7C59", linewidth=3.8, solid_capstyle="round", zorder=5)
+            ax.add_patch(FancyBboxPatch((10, 10), 580, 235, boxstyle="round,pad=0,rounding_size=16", facecolor="none", edgecolor="#1E6B7B", linewidth=2.0, zorder=10))
+            ax.add_patch(FancyBboxPatch((28, 198), 182, 25, boxstyle="round,pad=2,rounding_size=12", facecolor="#1E6B7B", edgecolor="none", zorder=8))
+            ax.text(119, 210.5, f"{route['origin']} → {route['dest']}  海灣慢活", color="#FFFFFF", fontsize=9.8, fontweight="bold", ha="center", va="center", zorder=9)
+            ax.text(30, 162, c_title, color="#1F3438", fontsize=17.5, fontweight="bold", va="center", zorder=9)
+            cli_lbl = (p.get("climate") or {}).get("label", "乾爽度假季")
+            ax.text(30, 130, f"{cli_lbl} ｜ {p['airline']}", color="#B8621B", fontsize=10.4, fontweight="bold", va="center", zorder=9)
+            ax.add_patch(FancyBboxPatch((28, 76), 206, 36, boxstyle="round,pad=2,rounding_size=11", facecolor="#FFFFFF", edgecolor="#1E6B7B", linewidth=1.8, zorder=8))
+            ax.text(131, 94, f"2人機酒 ${p['pkg_2p_total']:,} ({ev['grade']}級)", color="#1E6B7B", fontsize=11.0, fontweight="bold", ha="center", va="center", zorder=9)
+
+        fig.savefig(rel_path, dpi=150)
+        plt.close(fig)
+        url = resolve_asset_url(rel_path, now_tw)
+        generated[rk] = {"path": rel_path, "url": url}
+
+    print(f"已產出 {len(generated)} 張主題式插畫 LINE 封面圖：{list(generated.keys())}")
+    return generated
+
+
+# ==========================================
+# 11. LINE 旗艦 v5.0 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
 # ==========================================
 def make_pill(text, bg_color, text_color):
     return {
@@ -2220,7 +2695,7 @@ def build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dash
     }
 
 
-def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_url=""):
+def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_url="", hero_url=""):
     """登機證風格精品旅訊卡：100% 呈現單人落地機票 + 精品住宿 + 2人機酒全包"""
     route = item["route"]
     primary = item["primary"]
@@ -2379,6 +2854,36 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_
 
     hotel_url = build_hotel_search_url(route["name"], primary["dep_date"], primary["ret_date"])
     t_spec = primary.get("theme_spec")
+    theme_id = primary.get("theme_id", "")
+
+    theme_layouts = {
+        "storybook": {
+            "body_bg": "#FFFCF6", "footer_bg": "#FDF5ED", "sep": "#EAD8CE",
+            "banner_bg": "#FBE3DC", "banner_fg": "#9A4235",
+            "banner_txt": "★ 繪本圓夢節奏｜5/16午飛虎航優先・平日雙園 DPA 避人潮",
+            "curation_title": "東京風物筆記（壽司・明治神宮・選物）",
+        },
+        "onsen_zen": {
+            "body_bg": "#FAF7F2", "footer_bg": "#F2EDE3", "sep": "#DED5C6",
+            "banner_bg": "#E2F0EC", "banner_fg": "#1B4641",
+            "banner_txt": "♨ 和風湯煙慢旅｜一日兩景留白・大浴場＆秘境公休自動防雷",
+            "curation_title": "在地風物策展（餐桌・神社御守・秘境）",
+        },
+        "heritage_craft": {
+            "body_bg": "#FFFDF9", "footer_bg": "#F2ECE1", "sep": "#D9CCB8",
+            "banner_bg": "#EFE5D6", "banner_fg": "#6B4926",
+            "banner_txt": "◆ 昭和工藝票券｜名城建築・文具殿堂・地酒微醺路線",
+            "curation_title": "職人工藝選單（老舖・神宮・地酒文具）",
+        },
+        "tropical_resort": {
+            "body_bg": "#FFFDF8", "footer_bg": "#F4EFE2", "sep": "#E2D7C3",
+            "banner_bg": "#FDEBD2", "banner_fg": "#9A5513",
+            "banner_txt": f"☀ 海灣三段慢活｜晨光看海・正午SPA避暑・黃昏海鮮（{(primary.get('climate') or {}).get('short', '度假季')}）",
+            "curation_title": "南洋度假策展（海味・古剎・咖啡精釀）",
+        },
+    }
+    t_lay = theme_layouts.get(theme_id)
+
     if t_spec:
         header_bg = t_spec.get("header_bg", "#1C232B")
         kicker_line = f"{route['origin']} ✈ {route['dest']} ｜ {t_spec.get('kicker', '').split('・')[-1]}"
@@ -2390,31 +2895,29 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_
         curation_bg = "#F7F4EF"
         curation_accent = "#245953"
 
+    body_bg = t_lay["body_bg"] if t_lay else "#FFFFFF"
+    footer_bg = t_lay["footer_bg"] if t_lay else "#FAF8F5"
+    sep_col = t_lay["sep"] if t_lay else "#E5DDD0"
+
     curation_lines = primary.get("curation_lines") or []
-    advice_contents = [
-        {"type": "text", "text": ev["advice"], "size": "xxs", "color": "#44403C", "wrap": True},
-    ]
-    if curation_lines:
-        advice_contents.append({"type": "separator", "margin": "xs", "color": "#E5DDD0"})
+    advice_contents = []
+    if t_lay and curation_lines:
+        advice_contents.append({"type": "text", "text": t_lay["curation_title"], "size": "xxs", "color": curation_accent, "weight": "bold"})
         for cl in curation_lines[:4]:
             advice_contents.append({
                 "type": "text",
                 "text": cl,
                 "size": "xxs",
-                "color": curation_accent if cl.startswith(("食｜", "秘｜")) else "#3F3B36",
+                "color": curation_accent if cl.startswith("秘｜") else "#3F3B36",
                 "weight": "bold" if cl.startswith(("食｜", "秘｜")) else "regular",
                 "wrap": True,
             })
-    elif primary.get("curation_teaser"):
-        advice_contents.append({
-            "type": "text",
-            "text": primary["curation_teaser"],
-            "size": "xxs",
-            "color": curation_accent,
-            "weight": "bold",
-            "wrap": True,
-        })
+        advice_contents.append({"type": "separator", "margin": "xs", "color": sep_col})
+    advice_contents.append({"type": "text", "text": ev["advice"], "size": "xxs", "color": "#57534E", "wrap": True})
+    if not curation_lines and primary.get("curation_teaser"):
+        advice_contents.append({"type": "text", "text": primary["curation_teaser"], "size": "xxs", "color": curation_accent, "weight": "bold", "wrap": True})
 
+    studio_uri = f"{dashboard_url.rstrip('/')}/?city={item['key']}&mode=studio" if (primary.get("has_curation") and dashboard_url and dashboard_url.startswith("http")) else ""
     footer_btns = [
         {
             "type": "box",
@@ -2439,8 +2942,7 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_
             ],
         }
     ]
-    if primary.get("has_curation") and dashboard_url and dashboard_url.startswith("http"):
-        studio_uri = f"{dashboard_url.rstrip('/')}/?city={item['key']}&mode=studio"
+    if studio_uri:
         footer_btns.append({
             "type": "button",
             "style": "secondary",
@@ -2448,7 +2950,39 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_
             "action": {"type": "uri", "label": f"開啟{route['name']}互動手冊", "uri": studio_uri},
         })
 
-    return {
+    body_items = []
+    if t_lay:
+        body_items.append({
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": t_lay["banner_bg"],
+            "cornerRadius": "8px",
+            "paddingStart": "8px",
+            "paddingEnd": "8px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "margin": "none",
+            "contents": [
+                {"type": "text", "text": t_lay["banner_txt"], "size": "xxs", "weight": "bold", "color": t_lay["banner_fg"], "wrap": True}
+            ],
+        })
+    body_items.extend([
+        *price_block,
+        {"type": "separator", "margin": "sm", "color": sep_col},
+        {"type": "box", "layout": "vertical", "margin": "sm", "spacing": "xs", "contents": detail_contents},
+        {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": curation_bg,
+            "cornerRadius": "8px",
+            "paddingAll": "8px",
+            "margin": "sm",
+            "spacing": "xs",
+            "contents": advice_contents,
+        },
+    ])
+
+    bubble = {
         "type": "bubble",
         "size": "kilo",
         "header": {
@@ -2475,29 +3009,15 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_
             "layout": "vertical",
             "spacing": "xs",
             "paddingAll": "12px",
-            "backgroundColor": "#FFFFFF",
-            "contents": [
-                *price_block,
-                {"type": "separator", "margin": "sm", "color": "#E5DDD0"},
-                {"type": "box", "layout": "vertical", "margin": "sm", "spacing": "xs", "contents": detail_contents},
-                {
-                    "type": "box",
-                    "layout": "vertical",
-                    "backgroundColor": curation_bg,
-                    "cornerRadius": "8px",
-                    "paddingAll": "8px",
-                    "margin": "sm",
-                    "spacing": "xs",
-                    "contents": advice_contents,
-                },
-            ],
+            "backgroundColor": body_bg,
+            "contents": body_items,
         },
         "footer": {
             "type": "box",
             "layout": "vertical",
             "spacing": "xs",
             "paddingAll": "10px",
-            "backgroundColor": "#FAF8F5",
+            "backgroundColor": footer_bg,
             "contents": [
                 *footer_btns,
                 {
@@ -2511,6 +3031,19 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_
             ],
         },
     }
+
+    if hero_url and hero_url.startswith("https://"):
+        bubble["hero"] = {
+            "type": "image",
+            "url": hero_url,
+            "size": "full",
+            "aspectRatio": "600:255",
+            "aspectMode": "cover",
+        }
+        if studio_uri:
+            bubble["hero"]["action"] = {"type": "uri", "uri": studio_uri}
+
+    return bubble
 
 
 def verify_hero_image_accessible(url):
@@ -2530,6 +3063,8 @@ def verify_hero_image_accessible(url):
 
 
 def strip_unavailable_heroes(messages):
+    """快速批次驗證 hero 圖片可讀性：首張等待 CDN 同步，後續單次輕量檢查避免拖慢推播"""
+    cdn_warmed = False
     for msg in messages:
         if msg.get("type") != "flex":
             continue
@@ -2537,8 +3072,19 @@ def strip_unavailable_heroes(messages):
         for b in bubbles:
             hero = b.get("hero")
             if hero and hero.get("type") == "image":
-                if not verify_hero_image_accessible(hero.get("url", "")):
-                    print("  ↳ 圖表網址暫無法公開存取（可能為私有倉或 CDN 延遲），已自動移除 hero 避免破圖。")
+                url = hero.get("url", "")
+                ok = False
+                if cdn_warmed:
+                    try:
+                        ok = requests.head(url, timeout=6, allow_redirects=True).status_code == 200
+                    except Exception:
+                        ok = False
+                else:
+                    ok = verify_hero_image_accessible(url)
+                    if ok:
+                        cdn_warmed = True
+                if not ok:
+                    print(f"  ↳ 圖片網址暫無法公開存取（{url.split('/')[-1]}），已自動移除 hero 避免破圖。")
                     b.pop("hero", None)
 
 
@@ -2768,10 +3314,26 @@ def run_scan_phase(defer_notify=False):
             send_line_text(msg)
         return
 
-    metrics = {"api_calls": 0, "retries": 0}
+    metrics = {"api_calls": 0, "retries": 0, "engines_used": []}
     try:
-        results, windows, dur_label, active_keys = fetch_wide_explore(now_tw, cb, metrics)
-        sniper_report = run_precision_sniper(results, stats, now_tw, cb["sniper_cap"], metrics, active_keys)
+        if TRAVELPAYOUTS_TOKEN:
+            results, windows, dur_label, active_keys = fetch_travelpayouts_wide(now_tw, cb["windows"], metrics)
+            metrics["engines_used"].append(f"Travelpayouts免費廣掃({metrics.get('tp_hits', 0)}城)")
+            print(f"🌐 已啟用 Travelpayouts 免費廣掃：命中 {metrics.get('tp_hits', 0)} 城（消耗 0 次 SerpApi！）")
+            if AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET:
+                am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4)
+                metrics["engines_used"].append(f"Amadeus傳航({len(am_hits)}命中)")
+            hybrid_cap = min(cb["sniper_cap"] or (1 if (quota_before or 0) > 8 else 0), 2)
+            sniper_report = run_precision_sniper(results, stats, now_tw, hybrid_cap, metrics, active_keys)
+            if hybrid_cap > 0:
+                metrics["engines_used"].append(f"SerpApi精準核價({metrics['api_calls']}次)")
+        else:
+            results, windows, dur_label, active_keys = fetch_wide_explore(now_tw, cb, metrics)
+            metrics["engines_used"].append(f"SerpApi廣掃({len(get_serpapi_key_pool())}組池)")
+            if AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET:
+                am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4)
+                metrics["engines_used"].append(f"Amadeus傳航({len(am_hits)}命中)")
+            sniper_report = run_precision_sniper(results, stats, now_tw, cb["sniper_cap"], metrics, active_keys)
     except Exception as e:
         err_msg = f"⚠️ 機票雷達查詢異常（已重試 3 次）：{e}\n請檢查 GitHub Actions Log 或 SerpApi 狀態。"
         print(err_msg)
@@ -2807,6 +3369,7 @@ def run_scan_phase(defer_notify=False):
         _cbund = build_curation_bundle(key, primary["dep_date"], primary["ret_date"], curation_cities)
         primary["curation_teaser"] = _cbund["teaser"]
         primary["curation_lines"] = _cbund["lines"]
+        primary["theme_id"] = _cbund.get("theme_id", "")
         primary["theme_spec"] = _cbund["theme_spec"]
         primary["has_curation"] = key in curation_cities
 
@@ -2882,6 +3445,7 @@ def run_scan_phase(defer_notify=False):
     weekly_summary = compute_weekly_market_summary(all_evaluated, ledger)
     chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw)
     active_chart_url = chart_url if chart_ok else ""
+    hero_cards_map = generate_theme_hero_cards(all_evaluated, curation_cities, now_tw)
 
     quota_after = get_serpapi_remaining_quota()
     line_quota_str = get_line_quota_str()
@@ -2916,7 +3480,7 @@ def run_scan_phase(defer_notify=False):
         head_cards = [card0] + ([card1] if card1 else [])
 
         if main_items:
-            main_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str, dashboard_url) for x in main_items[:10]]
+            main_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str, dashboard_url, (hero_cards_map.get(x["key"]) or {}).get("url", "")) for x in main_items[:10]]
             all_main_bubbles = head_cards + main_bubbles
             for idx in range(0, len(all_main_bubbles), 6):
                 line_messages.append({
@@ -2925,7 +3489,7 @@ def run_scan_phase(defer_notify=False):
                     "contents": {"type": "carousel", "contents": all_main_bubbles[idx:idx + 6]},
                 })
         elif tpe_jp_selected:
-            jp_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str, dashboard_url) for x in tpe_jp_selected[:10]]
+            jp_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str, dashboard_url, (hero_cards_map.get(x["key"]) or {}).get("url", "")) for x in tpe_jp_selected[:10]]
             all_jp_bubbles = head_cards + jp_bubbles
             for idx in range(0, len(all_jp_bubbles), 6):
                 line_messages.append({
@@ -2936,7 +3500,7 @@ def run_scan_phase(defer_notify=False):
             tpe_jp_selected = []
 
         if tpe_jp_selected:
-            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str, dashboard_url) for x in tpe_jp_selected[:12]]
+            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str, dashboard_url, (hero_cards_map.get(x["key"]) or {}).get("url", "")) for x in tpe_jp_selected[:12]]
             for idx in range(0, len(tpe_bubbles), 6):
                 line_messages.append({
                     "type": "flex",
@@ -2969,6 +3533,8 @@ def run_scan_phase(defer_notify=False):
         "duration_sec": round(time.time() - t0, 1),
         "api_calls": metrics["api_calls"],
         "retries": metrics["retries"],
+        "engines_used": metrics.get("engines_used", ["SerpApi"]),
+        "serpapi_pool_size": len(get_serpapi_key_pool()),
         "serpapi_left": quota_after,
         "line_quota": line_quota_str,
         "windows": [w["label"] for w in windows],
@@ -3094,6 +3660,7 @@ def run_replay_phase(defer_notify=False):
         _cbund = build_curation_bundle(rk, dep_date, ret_date, curation_cities)
         primary["curation_teaser"] = _cbund["teaser"]
         primary["curation_lines"] = _cbund["lines"]
+        primary["theme_id"] = _cbund.get("theme_id", "")
         primary["theme_spec"] = _cbund["theme_spec"]
         primary["has_curation"] = rk in curation_cities
 
@@ -3122,6 +3689,7 @@ def run_replay_phase(defer_notify=False):
     weekly_summary = compute_weekly_market_summary(all_evaluated, ledger)
     chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw)
     active_chart_url = chart_url if chart_ok else ""
+    hero_cards_map = generate_theme_hero_cards(all_evaluated, curation_cities, now_tw)
 
     coverage_hit = prev_health.get("coverage_hit", len(all_evaluated))
     coverage_total = prev_health.get("coverage_total", len(all_evaluated))
@@ -3158,7 +3726,7 @@ def run_replay_phase(defer_notify=False):
 
         head_cards = [card0] + ([card1] if card1 else [])
         if main_items:
-            main_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str, dashboard_url) for x in main_items[:10]]
+            main_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str, dashboard_url, (hero_cards_map.get(x["key"]) or {}).get("url", "")) for x in main_items[:10]]
             all_main_bubbles = head_cards + main_bubbles
             for idx in range(0, len(all_main_bubbles), 6):
                 line_messages.append({
@@ -3167,7 +3735,7 @@ def run_replay_phase(defer_notify=False):
                     "contents": {"type": "carousel", "contents": all_main_bubbles[idx:idx + 6]},
                 })
         elif tpe_jp_selected:
-            jp_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str, dashboard_url) for x in tpe_jp_selected[:10]]
+            jp_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str, dashboard_url, (hero_cards_map.get(x["key"]) or {}).get("url", "")) for x in tpe_jp_selected[:10]]
             all_jp_bubbles = head_cards + jp_bubbles
             for idx in range(0, len(all_jp_bubbles), 6):
                 line_messages.append({
@@ -3178,7 +3746,7 @@ def run_replay_phase(defer_notify=False):
             tpe_jp_selected = []
 
         if tpe_jp_selected:
-            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str, dashboard_url) for x in tpe_jp_selected[:12]]
+            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str, dashboard_url, (hero_cards_map.get(x["key"]) or {}).get("url", "")) for x in tpe_jp_selected[:12]]
             for idx in range(0, len(tpe_bubbles), 6):
                 line_messages.append({
                     "type": "flex",
@@ -3210,7 +3778,7 @@ def run_replay_phase(defer_notify=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.5 Boutique Curation")
+    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v5.0 Boutique Curation")
     parser.add_argument("--phase", choices=["all", "scan", "notify", "replay"], default="all")
     args = parser.parse_args()
 
