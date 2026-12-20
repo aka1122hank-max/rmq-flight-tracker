@@ -1347,96 +1347,163 @@ IATA_AIRLINE_ZH = {
 
 
 def fetch_travelpayouts_wide(now_tw, window_count, metrics):
-    """免費高配額 Travelpayouts (Aviasales v3) 直飛廣掃：0 次 SerpApi 消耗，涵蓋廉航與傳航"""
+    """
+    旗艦雙層免費 Travelpayouts (Aviasales v3) 直飛廣掃：
+    1) 第一層 prices_for_dates：移除 return_at 同月鎖定、limit=30、支援 alt_dests（如 BKK+DMK）
+    2) 第二層 grouped_prices fallback：第一層沒命中的冷門航點自動改抓月曆最低直飛快取
+    全程消耗 0 次 SerpApi 額度。
+    """
     windows = get_rolling_windows(now_tw, max(window_count, 2))
     dur_label = "標準5-7天"
     results = {rk: {} for rk in ROUTES}
     active_keys = set(ROUTES.keys())
     headers = {"X-Access-Token": TRAVELPAYOUTS_TOKEN}
     year_base = now_tw.year
+    fb_hits = 0
+
+    def _build_cand(route, w_cfg, it, src_tag="travelpayouts"):
+        price = it.get("price")
+        dep_raw = str(it.get("departure_at") or "")
+        ret_raw = str(it.get("return_at") or "")
+        if not price or len(dep_raw) < 10 or len(ret_raw) < 10:
+            return None
+        dep_date, ret_date = dep_raw[:10], ret_raw[:10]
+        trip_days = calc_trip_days(dep_date, ret_date)
+        # 放寬至 3~10 天（超過 MAX_PREFERRED_DAYS 仍會標記偏長並扣評分，不會直接漏接）
+        if trip_days < 3 or trip_days > MAX_PREFERRED_DAYS + 3:
+            return None
+
+        al_code = str(it.get("airline") or "").upper()
+        airline = IATA_AIRLINE_ZH.get(al_code, al_code or "直飛航空")
+        cost_info = calc_real_cost(route, int(price), airline)
+        bench = calc_route_benchmarks(route)
+        if route["origin"] == "TPE" and route["base_type"] == "lcc" and cost_info["is_fsc"]:
+            if cost_info["real_cost"] > bench["real_target"] + 1200:
+                return None
+
+        dep_hm = dep_raw[11:16] if len(dep_raw) >= 16 else ""
+        dep_h = int(dep_hm[:2]) if dep_hm and dep_hm[:2].isdigit() else None
+        if dep_h is not None and (dep_h < 5 or dep_h >= 23):
+            return None
+        if dep_date == "2027-05-16" and dep_h is not None and dep_h < 13:
+            return None
+
+        dest_code = it.get("destination") or route["dest"]
+        ref_slot = lookup_ref_timetable(route["origin"], dest_code, airline)
+        lead_days = days_until_departure(dep_date)
+        # 偏好 5-7 天：若偏長或太短酌加排序懲罰
+        dur_penalty = 0
+        if trip_days > MAX_PREFERRED_DAYS + 1:
+            dur_penalty = 2000
+        elif trip_days < 4:
+            dur_penalty = 1200
+
+        return {
+            "label": w_cfg["label"],
+            "price": int(price),
+            "dep_date": dep_date,
+            "ret_date": ret_date,
+            "trip_days": trip_days,
+            "lead_days": lead_days,
+            "airline": airline,
+            "duration": format_duration(it.get("duration_to")),
+            "time_slot": (f"{dep_hm}去" if dep_hm else ref_slot),
+            "is_ref_time": not bool(dep_hm) and bool(ref_slot),
+            "hotel_price": None,
+            "leave_days": calc_leave_days(dep_date, ret_date),
+            "is_last_minute": lead_days < MIN_DAYS_AHEAD,
+            "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
+            "holiday": detect_holiday(dep_date, ret_date),
+            "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
+            "link": (
+                f"https://www.google.com/travel/flights?q=Flights%20to%20{dest_code}"
+                f"%20from%20{route['origin']}%20on%20{dep_date}%20through%20{ret_date}%20nonstop"
+            ),
+            "source": src_tag,
+            "cost": cost_info,
+            "_sort_cost": cost_info["real_cost"] + dur_penalty,
+        }
 
     for rk, route in ROUTES.items():
         origin = route["origin"]
-        dest = route["dest"]
+        dest_list = [route["dest"]] + list(route.get("alt_dests") or [])
+
         for w_cfg in windows:
             m = w_cfg["month"]
             y = year_base + 1 if m < now_tw.month else year_base
             ym = f"{y}-{m:02d}"
-            try:
-                resp = requests.get(
-                    "https://api.travelpayouts.com/aviasales/v3/prices_for_dates",
-                    params={
-                        "origin": origin, "destination": dest,
-                        "departure_at": ym, "return_at": ym,
-                        "unique": "false", "sorting": "price",
-                        "direct": "true", "currency": "twd", "limit": "15",
-                        "one_way": "false", "token": TRAVELPAYOUTS_TOKEN,
-                    },
-                    headers=headers,
-                    timeout=18,
-                )
-                if not resp.ok:
-                    continue
-                items = resp.json().get("data") or []
-            except Exception:
-                continue
-
             best = None
-            bench = calc_route_benchmarks(route)
-            for it in items:
-                price = it.get("price")
-                dep_raw = str(it.get("departure_at") or "")
-                ret_raw = str(it.get("return_at") or "")
-                if not price or len(dep_raw) < 10 or len(ret_raw) < 10:
-                    continue
-                dep_date, ret_date = dep_raw[:10], ret_raw[:10]
-                trip_days = calc_trip_days(dep_date, ret_date)
-                if trip_days < 4 or trip_days > MAX_PREFERRED_DAYS + 2:
-                    continue
-                al_code = str(it.get("airline") or "").upper()
-                airline = IATA_AIRLINE_ZH.get(al_code, al_code or "直飛航空")
-                cost_info = calc_real_cost(route, int(price), airline)
-                if origin == "TPE" and route["base_type"] == "lcc" and cost_info["is_fsc"]:
-                    if cost_info["real_cost"] > bench["real_target"] + 800:
+
+            # --- 第一層：prices_for_dates（不鎖定 return_at 同月 + limit=30 + 掃 alt_dests）---
+            for dest in dest_list:
+                try:
+                    resp = requests.get(
+                        "https://api.travelpayouts.com/aviasales/v3/prices_for_dates",
+                        params={
+                            "origin": origin,
+                            "destination": dest,
+                            "departure_at": ym,
+                            # 移除 return_at，允許跨月 5–7 天行程命中
+                            "unique": "false",
+                            "sorting": "price",
+                            "direct": "true",
+                            "currency": "twd",
+                            "limit": "30",
+                            "one_way": "false",
+                            "token": TRAVELPAYOUTS_TOKEN,
+                        },
+                        headers=headers,
+                        timeout=18,
+                    )
+                    if not resp.ok:
                         continue
-                dep_hm = dep_raw[11:16] if len(dep_raw) >= 16 else ""
-                dep_h = int(dep_hm[:2]) if dep_hm and dep_hm[:2].isdigit() else None
-                if dep_h is not None and (dep_h < 6 or dep_h >= 23):
+                    items = resp.json().get("data") or []
+                except Exception:
                     continue
-                if dep_date == "2027-05-16" and dep_h is not None and dep_h < 13:
-                    continue
-                sort_cost = cost_info["real_cost"] + (2500 if trip_days > MAX_PREFERRED_DAYS + 1 else 0)
-                if best is None or sort_cost < best["_sort_cost"]:
-                    ref_slot = lookup_ref_timetable(origin, dest, airline)
-                    lead_days = days_until_departure(dep_date)
-                    best = {
-                        "label": w_cfg["label"],
-                        "price": int(price),
-                        "dep_date": dep_date,
-                        "ret_date": ret_date,
-                        "trip_days": trip_days,
-                        "lead_days": lead_days,
-                        "airline": airline,
-                        "duration": format_duration(it.get("duration_to")),
-                        "time_slot": (f"{dep_hm}去" if dep_hm else ref_slot),
-                        "is_ref_time": not bool(dep_hm) and bool(ref_slot),
-                        "hotel_price": None,
-                        "leave_days": calc_leave_days(dep_date, ret_date),
-                        "is_last_minute": lead_days < MIN_DAYS_AHEAD,
-                        "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
-                        "holiday": detect_holiday(dep_date, ret_date),
-                        "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
-                        "link": f"https://www.google.com/travel/flights?q=Flights%20to%20{dest}%20from%20{origin}%20on%20{dep_date}%20through%20{ret_date}%20nonstop",
-                        "source": "travelpayouts",
-                        "cost": cost_info,
-                        "_sort_cost": sort_cost,
-                    }
+
+                for it in items:
+                    cand = _build_cand(route, w_cfg, it, "travelpayouts")
+                    if cand and (best is None or cand["_sort_cost"] < best["_sort_cost"]):
+                        best = cand
+
+            # --- 第二層 Fallback：grouped_prices（專救第一層回空值的冷門航點）---
+            if best is None:
+                for dest in dest_list:
+                    try:
+                        resp = requests.get(
+                            "https://api.travelpayouts.com/aviasales/v3/grouped_prices",
+                            params={
+                                "origin": origin,
+                                "destination": dest,
+                                "departure_at": ym,
+                                "group_by": "departure_at",
+                                "direct": "true",
+                                "currency": "twd",
+                                "token": TRAVELPAYOUTS_TOKEN,
+                            },
+                            headers=headers,
+                            timeout=18,
+                        )
+                        if not resp.ok:
+                            continue
+                        data_map = resp.json().get("data") or {}
+                        items = list(data_map.values()) if isinstance(data_map, dict) else []
+                    except Exception:
+                        continue
+
+                    for it in items:
+                        cand = _build_cand(route, w_cfg, it, "travelpayouts_grp")
+                        if cand and (best is None or cand["_sort_cost"] < best["_sort_cost"]):
+                            best = cand
+                if best is not None:
+                    fb_hits += 1
+
             if best:
                 results[rk][w_cfg["key"]] = best
 
     metrics["tp_hits"] = sum(1 for v in results.values() if v)
+    metrics["tp_grp_hits"] = fb_hits
     return results, windows, dur_label, active_keys
-
 
 def get_amadeus_token():
     if not AMADEUS_CLIENT_ID or not AMADEUS_CLIENT_SECRET:
@@ -3317,9 +3384,13 @@ def run_scan_phase(defer_notify=False):
     metrics = {"api_calls": 0, "retries": 0, "engines_used": []}
     try:
         if TRAVELPAYOUTS_TOKEN:
-            results, windows, dur_label, active_keys = fetch_travelpayouts_wide(now_tw, cb["windows"], metrics)
-            metrics["engines_used"].append(f"Travelpayouts免費廣掃({metrics.get('tp_hits', 0)}城)")
-            print(f"🌐 已啟用 Travelpayouts 免費廣掃：命中 {metrics.get('tp_hits', 0)} 城（消耗 0 次 SerpApi！）")
+             results, windows, dur_label, active_keys = fetch_travelpayouts_wide(now_tw, cb["windows"], metrics)
+             metrics["engines_used"].append(f"Travelpayouts免費廣掃({metrics.get('tp_hits', 0)}城)")
+             print(
+                 f"🌐 已啟用 Travelpayouts 免費雙層廣掃：命中 {metrics.get('tp_hits', 0)} 城"
+                 f"（含 grouped_prices 救援 {metrics.get('tp_grp_hits', 0)} 城，消耗 0 次 SerpApi！）"
+             )
+
             if AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET:
                 am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4)
                 metrics["engines_used"].append(f"Amadeus傳航({len(am_hits)}命中)")
