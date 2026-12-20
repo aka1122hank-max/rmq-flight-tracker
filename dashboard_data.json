@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "updated_at": "2026-12-20 14:31",
+  "updated_at": "2026-12-20 17:12",
   "cost_model": {
     "lcc_baggage": 2200,
     "tpe_transfer": 1400,
@@ -82,6 +82,19 @@
   ],
   "open_jaw": [
     {
+      "tag": "關東➔中部",
+      "title": "台中虎航東京進・名古屋回台中",
+      "desc": "5/16 考完下午虎航飛東京玩迪士尼，順搭新幹線去犬山名古屋回台中。",
+      "in_key": "NRT",
+      "out_key": "NGO",
+      "in_name": "台中➔東京成田",
+      "out_name": "台中➔名古屋",
+      "est_real_1p": 16460,
+      "avg_hotel": 5100,
+      "dep_sample": "2027-01-07",
+      "ret_sample": "2027-01-13"
+    },
+    {
       "tag": "九州橫斷",
       "title": "台中飛熊本進・大分出",
       "desc": "熊本城➔阿蘇火山➔長湯氣泡湯➔別府由布院順路橫貫九州。",
@@ -109,7 +122,7 @@
     }
   ],
   "health": {
-    "timestamp": "2026-12-20 14:31:58",
+    "timestamp": "2026-12-20 17:12:16",
     "mode": "replay/overview",
     "circuit_breaker": {
       "level": 2,
@@ -121,11 +134,11 @@
       "next_renewal": "2027-01-06",
       "days_left": 17
     },
-    "duration_sec": 3.8,
+    "duration_sec": 2.2,
     "api_calls": 0,
     "retries": 0,
     "serpapi_left": 82,
-    "line_quota": "59/200",
+    "line_quota": "61/200",
     "windows": [
       "1月規劃",
       "2月規劃"
@@ -218,6 +231,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KIX%20from%20TPE%20on%202027-02-18%20through%202027-02-24%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E9%98%AA%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-18%20to%202027-02-24",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E9%98%AA%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-18%20to%202027-02-24"
@@ -284,6 +298,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20NRT%20from%20TPE%20on%202027-02-18%20through%202027-02-26%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-18%20to%202027-02-26",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-18%20to%202027-02-26"
@@ -350,6 +365,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KMJ%20from%20RMQ%20on%202027-01-02%20through%202027-01-08%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E7%86%8A%E6%9C%AC%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-02%20to%202027-01-08",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%86%8A%E6%9C%AC%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-02%20to%202027-01-08"
@@ -416,6 +432,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KKJ%20from%20TPE%20on%202027-01-02%20through%202027-01-08%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E5%8C%97%E4%B9%9D%E5%B7%9E%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-02%20to%202027-01-08",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%8C%97%E4%B9%9D%E5%B7%9E%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-02%20to%202027-01-08"
@@ -482,6 +499,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20TAK%20from%20RMQ%20on%202027-01-01%20through%202027-01-07%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E6%9D%BE%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-01%20to%202027-01-07",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E6%9D%BE%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-01%20to%202027-01-07"
@@ -531,7 +549,7 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2,
+        "suggested_rooms": 1,
         "conflict": null
       },
       "school_conflict": null,
@@ -548,6 +566,7 @@
         "label": "暖冬舒適",
         "tip": "冬季約 18–21°C 少雨舒服，適合純放鬆逛街吃美食。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20OKA%20from%20RMQ%20on%202027-02-12%20through%202027-02-18%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E6%B2%96%E7%B9%A9%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-12%20to%202027-02-18",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%B2%96%E7%B9%A9%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-12%20to%202027-02-18"
@@ -614,6 +633,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20OIT%20from%20TPE%20on%202027-01-02%20through%202027-01-09%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E5%88%86%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-02%20to%202027-01-09",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%A4%A7%E5%88%86%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-02%20to%202027-01-09"
@@ -680,6 +700,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KMI%20from%20TPE%20on%202027-01-11%20through%202027-01-18%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E5%AE%AE%E5%B4%8E%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-11%20to%202027-01-18",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%AE%AE%E5%B4%8E%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-11%20to%202027-01-18"
@@ -746,6 +767,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20HSG%20from%20TPE%20on%202027-01-07%20through%202027-01-14%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E4%BD%90%E8%B3%80%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-07%20to%202027-01-14",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E4%BD%90%E8%B3%80%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-07%20to%202027-01-14"
@@ -812,6 +834,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20FUK%20from%20TPE%20on%202027-01-04%20through%202027-01-12%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B2%A1%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-04%20to%202027-01-12",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B2%A1%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-04%20to%202027-01-12"
@@ -878,6 +901,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20ICN%20from%20RMQ%20on%202027-02-26%20through%202027-03-04%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E9%A6%96%E7%88%BE%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-26%20to%202027-03-04",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E9%A6%96%E7%88%BE%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-26%20to%202027-03-04"
@@ -944,6 +968,7 @@
         "label": "粉雪溫泉季",
         "tip": "白雪配露天風呂極具氛圍，注意防滑鞋與防風外套。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20CTS%20from%20TPE%20on%202027-01-02%20through%202027-01-08%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-02%20to%202027-01-08",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-02%20to%202027-01-08"
@@ -993,7 +1018,7 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2,
+        "suggested_rooms": 1,
         "conflict": null
       },
       "school_conflict": null,
@@ -1010,6 +1035,7 @@
         "label": "暖冬舒適",
         "tip": "冬季約 18–21°C 少雨舒服，適合純放鬆逛街吃美食。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20ISG%20from%20TPE%20on%202027-02-12%20through%202027-02-19%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E7%9F%B3%E5%9E%A3%E5%B3%B6%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-12%20to%202027-02-19",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%9F%B3%E5%9E%A3%E5%B3%B6%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-12%20to%202027-02-19"
@@ -1076,6 +1102,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20OKJ%20from%20TPE%20on%202027-02-18%20through%202027-02-25%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E5%B2%A1%E5%B1%B1%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-18%20to%202027-02-25",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%B2%A1%E5%B1%B1%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-18%20to%202027-02-25"
@@ -1125,7 +1152,7 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2,
+        "suggested_rooms": 1,
         "conflict": null
       },
       "school_conflict": null,
@@ -1142,6 +1169,7 @@
         "label": "粉雪溫泉季",
         "tip": "白雪配露天風呂極具氛圍，注意防滑鞋與防風外套。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20HKD%20from%20TPE%20on%202027-02-11%20through%202027-02-17%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E5%87%BD%E9%A4%A8%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-11%20to%202027-02-17",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%87%BD%E9%A4%A8%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-11%20to%202027-02-17"
@@ -1191,7 +1219,7 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2,
+        "suggested_rooms": 1,
         "conflict": null
       },
       "school_conflict": null,
@@ -1208,6 +1236,7 @@
         "label": "涼爽黃金季",
         "tip": "北越乾爽微涼，極適合還劍湖慢步與寧平、下龍灣遊船。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAhogEgoyMDI3LTAxLTMxKABqBwgBEgNSTVFyBwgBEgNIQU4aIBIKMjAyNy0wMi0wNSgAagcIARIDSEFOcgcIARIDUk1RQAFIAXABmAEB&tfu=EgIIAQ",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E6%B2%B3%E5%85%A7%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-31%20to%202027-02-05",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%B2%B3%E5%85%A7%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-31%20to%202027-02-05"
@@ -1274,6 +1303,7 @@
         "label": "粉雪溫泉季",
         "tip": "白雪配露天風呂極具氛圍，注意防滑鞋與防風外套。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20CTS%20from%20RMQ%20on%202027-01-01%20through%202027-01-07%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-01%20to%202027-01-07",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%9C%AD%E5%B9%8C%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-01%20to%202027-01-07"
@@ -1323,7 +1353,7 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2,
+        "suggested_rooms": 1,
         "conflict": null
       },
       "school_conflict": null,
@@ -1340,6 +1370,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KCZ%20from%20TPE%20on%202027-02-13%20through%202027-02-20%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E7%9F%A5%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-13%20to%202027-02-20",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E9%AB%98%E7%9F%A5%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-13%20to%202027-02-20"
@@ -1406,6 +1437,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20AXT%20from%20TPE%20on%202027-02-28%20through%202027-03-07%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E7%A7%8B%E7%94%B0%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-28%20to%202027-03-07",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%A7%8B%E7%94%B0%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-28%20to%202027-03-07"
@@ -1426,9 +1458,9 @@
       "tpe_cost": 0,
       "is_fsc": true,
       "is_fsc_inversion": false,
-      "real_target": 11500,
-      "real_market": 13200,
-      "discount_pct": -52,
+      "real_target": 10000,
+      "real_market": 12000,
+      "discount_pct": -67,
       "prev_min_real": 16434,
       "is_record_low": false,
       "pr_pct": null,
@@ -1459,19 +1491,20 @@
         "conflict": null
       },
       "school_conflict": null,
-      "has_curation": false,
-      "curation_teaser": "",
+      "has_curation": true,
+      "curation_teaser": "✦ 策展：迪士尼冬季燈飾＋晴冷能見度遠眺富士山＋新浦安天然溫泉｜秘境「表參道」避開1/11(一)休",
       "holiday": null,
       "dest_peak": null,
       "source": "explore",
       "label": "1月規劃",
-      "advice": "真實成本高於行情 52%，目前偏貴建議先觀望。 提醒：住宿超 $5,000 預算(約$5,150/晚)。",
+      "advice": "真實成本高於行情 67%，目前偏貴建議先觀望。 提醒：住宿超 $5,000 預算(約$5,150/晚)。",
       "climate": {
         "code": "cool",
         "short": "冬日暖湯",
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20NRT%20from%20RMQ%20on%202027-01-07%20through%202027-01-13%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-07%20to%202027-01-13",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%9D%B1%E4%BA%AC%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-07%20to%202027-01-13"
@@ -1538,6 +1571,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20NGO%20from%20RMQ%20on%202027-01-01%20through%202027-01-08%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-01-01%20to%202027-01-08",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-01-01%20to%202027-01-08"
@@ -1604,6 +1638,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20SDJ%20from%20TPE%20on%202027-02-18%20through%202027-02-25%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E4%BB%99%E5%8F%B0%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-18%20to%202027-02-25",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E4%BB%99%E5%8F%B0%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-18%20to%202027-02-25"
@@ -1653,7 +1688,7 @@
         "badge": "寒假・親子全家/母女",
         "short": "寒假檔",
         "suggested_pax": 5,
-        "suggested_rooms": 2,
+        "suggested_rooms": 1,
         "conflict": null
       },
       "school_conflict": null,
@@ -1670,6 +1705,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20FKS%20from%20TPE%20on%202027-02-12%20through%202027-02-19%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B3%B6%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-12%20to%202027-02-19",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E7%A6%8F%E5%B3%B6%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-12%20to%202027-02-19"
@@ -1736,6 +1772,7 @@
         "label": "晴冷溫泉季",
         "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"
       },
+      "carrier_compare": "",
       "flight_url": "https://www.google.com/travel/flights?q=Flights%20to%20KIJ%20from%20TPE%20on%202027-02-19%20through%202027-02-26%20nonstop",
       "hotel_url": "https://www.google.com/travel/hotels?q=%E6%96%B0%E6%BD%9F%20%E7%B2%BE%E5%93%81%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E6%B5%B4%E5%A0%B4%202027-02-19%20to%202027-02-26",
       "hotel_family_url": "https://www.google.com/travel/hotels?q=%E6%96%B0%E6%BD%9F%20%E5%AE%B6%E5%BA%AD%E6%B0%91%E5%AE%BF%20%E5%85%AC%E5%AF%93%E5%BC%8F%E9%A3%AF%E5%BA%97%205%E4%BA%BA%202027-02-19%20to%202027-02-26"
@@ -1784,8 +1821,8 @@
       "region": "jp",
       "priority": false,
       "hotel_baseline": 4600,
-      "real_target": 11500,
-      "real_market": 13200
+      "real_target": 10000,
+      "real_market": 12000
     },
     "CTS": {
       "origin_name": "台中",
