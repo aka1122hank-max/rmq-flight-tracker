@@ -3384,13 +3384,12 @@ def run_scan_phase(defer_notify=False):
     metrics = {"api_calls": 0, "retries": 0, "engines_used": []}
     try:
         if TRAVELPAYOUTS_TOKEN:
-             results, windows, dur_label, active_keys = fetch_travelpayouts_wide(now_tw, cb["windows"], metrics)
-             metrics["engines_used"].append(f"Travelpayouts免費廣掃({metrics.get('tp_hits', 0)}城)")
-             print(
-                 f"🌐 已啟用 Travelpayouts 免費雙層廣掃：命中 {metrics.get('tp_hits', 0)} 城"
-                 f"（含 grouped_prices 救援 {metrics.get('tp_grp_hits', 0)} 城，消耗 0 次 SerpApi！）"
-             )
-
+            results, windows, dur_label, active_keys = fetch_travelpayouts_wide(now_tw, cb["windows"], metrics)
+            metrics["engines_used"].append(f"Travelpayouts免費廣掃({metrics.get('tp_hits', 0)}城)")
+            print(
+                f"🌐 已啟用 Travelpayouts 免費雙層廣掃：命中 {metrics.get('tp_hits', 0)} 城"
+                f"（含 grouped_prices 救援 {metrics.get('tp_grp_hits', 0)} 城，消耗 0 次 SerpApi！）"
+            )
             if AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET:
                 am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4)
                 metrics["engines_used"].append(f"Amadeus傳航({len(am_hits)}命中)")
@@ -3398,6 +3397,7 @@ def run_scan_phase(defer_notify=False):
             sniper_report = run_precision_sniper(results, stats, now_tw, hybrid_cap, metrics, active_keys)
             if hybrid_cap > 0:
                 metrics["engines_used"].append(f"SerpApi精準核價({metrics['api_calls']}次)")
+
         else:
             results, windows, dur_label, active_keys = fetch_wide_explore(now_tw, cb, metrics)
             metrics["engines_used"].append(f"SerpApi廣掃({len(get_serpapi_key_pool())}組池)")
