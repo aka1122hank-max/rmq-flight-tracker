@@ -16,9 +16,8 @@ LINE_ACCESS_TOKEN = os.environ.get("LINE_ACCESS_TOKEN", "").strip()
 LINE_USER_ID = os.environ.get("LINE_USER_ID", "").strip()
 IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == "true"
 PUSH_MODE = os.environ.get("PUSH_MODE", "auto").strip().lower()  # auto / overview / alert
-TRAVELERS = max(1, int(os.environ.get("TRAVELERS", "2") or "2"))  # 預設雙人快閃總計參考
+TRAVELERS = max(1, int(os.environ.get("TRAVELERS", "2") or "2"))  # 預設雙人快閃參考
 
-# 自動偵測 GitHub Repo 與戰情室 / 圖表網址（相容 Cloudflare Pages 與 GitHub Pages）
 GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "").strip()
 DASHBOARD_URL_ENV = (
     os.environ.get("DASHBOARD_URL", "").strip()
@@ -27,7 +26,7 @@ DASHBOARD_URL_ENV = (
 CHART_BASE_URL_ENV = os.environ.get("CHART_BASE_URL", "").strip()
 
 # ==========================================
-# 1. 旗艦 v3.1 核心策略與真實落地成本參數
+# 1. 旗艦 v4.0 核心策略、真實落地成本與精品住宿參數
 # ==========================================
 LEDGER_FILE = "price_ledger.json"
 LEGACY_HISTORY_FILE = "sent_history.json"
@@ -42,7 +41,7 @@ LOW_QUOTA_THRESHOLD = 15           # SerpApi 剩餘低於此值發警告
 HEALTH_COVERAGE_FLOOR = 55         # 主動掃描覆蓋率低於 55% 發出健康異常警報
 MAX_SNIPER_CALLS_PER_RUN = 2       # 每日精準補狙上限（~60 次/月）
 HISTORY_RETENTION_DAYS = 60        # 每條航線保留 60 天報價時序
-MAX_FLEX_CAROUSEL_BYTES = 46000    # LINE 單組 Carousel 上限 50 KB，留 4 KB 緩衝
+MAX_FLEX_CAROUSEL_BYTES = 46000    # LINE 單組 Carousel 上限 50 KB，留 4 KB 安全緩衝
 
 # 真實落地成本加權基準（台中人視角）
 LCC_BAGGAGE_COST = 2200            # 廉航來回 20kg 託運行李還原費
@@ -50,8 +49,28 @@ TPE_TRANSFER_COST = 1400           # 台中↔桃園高鐵/停車/油資接駁�
 TPE_TIME_PENALTY = 800             # 台中↔桃園往返 ~4 小時時間與體力成本
 TPE_TOTAL_PENALTY = TPE_TRANSFER_COST + TPE_TIME_PENALTY  # 合計 +$2,200
 
-# 住宿偏高警示門檻（每晚/雙人房 TWD）
-HOTEL_HIGH_THRESHOLD = {"jp": 4800, "sea": 3600, "kr": 4200}
+# 精品質感住宿預算帶（每晚/雙人房 TWD）：預設 $3,000 ~ $5,000
+HOTEL_BUDGET_MIN = 3000
+HOTEL_BUDGET_MAX = 5000
+HOTEL_HIGH_THRESHOLD = {"jp": 5000, "sea": 5000, "kr": 5000}
+
+# 35 城「質感旅宿（3,000–5,000 區間）」平日基準雙人房價（零 API 額度保底模型）
+BOUTIQUE_HOTEL_BASELINE = {
+    # 台中出發・日本
+    "OKA": 4100, "NGO": 3700, "TAK": 3500, "KMJ": 3600, "NRT": 4600, "CTS": 4300,
+    # 台中出發・越泰韓
+    "DAD": 3600, "HAN": 3200, "PQC": 4200, "CNX": 3300, "ICN": 3900,
+    # 桃園出發・VIP
+    "TPE_KKJ": 3300, "TPE_OIT": 3900, "TPE_KMQ": 3800,
+    # 桃園出發・泰國主力
+    "TPE_BKK": 3600, "TPE_CNX": 3300,
+    # 桃園出發・日本全線
+    "TPE_CTS": 4300, "TPE_HKD": 3800, "TPE_AKJ": 3600, "TPE_SDJ": 3600,
+    "TPE_HNA": 3500, "TPE_AXT": 3300, "TPE_FKS": 3200, "TPE_KIJ": 3400,
+    "TPE_IBR": 3200, "TPE_NRT": 4600, "TPE_HND": 4800, "TPE_KIX": 4200,
+    "TPE_OKJ": 3400, "TPE_YGJ": 3500, "TPE_KCZ": 3400, "TPE_FUK": 4100,
+    "TPE_HSG": 3300, "TPE_KMI": 3400, "TPE_ISG": 4500,
+}
 
 # 檔期與紅眼規則
 MONTH_ROLLOVER_DAY = 19            # 每月 19 號起自動滾動掃 [下月, 下下月]
@@ -110,6 +129,13 @@ DEST_PEAK_CALENDAR = [
     ((2, 5), (2, 12), "越南春節", {"sea"}),
     ((2, 5), (2, 9), "韓春節", {"kr"}),
     ((9, 14), (9, 17), "韓秋夕", {"kr"}),
+]
+
+# 台中 vs 桃園同航點套利對照表
+ARBITRAGE_PAIRS = [
+    ("NRT", "TPE_NRT", "東京成田"),
+    ("CTS", "TPE_CTS", "札幌"),
+    ("CNX", "TPE_CNX", "清邁"),
 ]
 
 # ==========================================
@@ -230,11 +256,11 @@ def format_fx_banner(fx):
     parts = []
     if "JPY" in fx:
         tag = "低檔" if fx["JPY"] <= 0.215 else ("偏高" if fx["JPY"] >= 0.230 else "")
-        parts.append(f"💴JPY {fx['JPY']:.3f}{f'({tag})' if tag else ''}")
+        parts.append(f"JPY {fx['JPY']:.3f}{f'({tag})' if tag else ''}")
     if "THB" in fx:
-        parts.append(f"🇹🇭THB {fx['THB']:.2f}")
+        parts.append(f"THB {fx['THB']:.2f}")
     if "VND_1K" in fx:
-        parts.append(f"🇻🇳千盾 {fx['VND_1K']:.2f}")
+        parts.append(f"千盾 {fx['VND_1K']:.2f}")
     return " ｜ ".join(parts)
 
 
@@ -290,8 +316,8 @@ def format_duration(minutes):
             return ""
         h, rem = divmod(m, 60)
         if h and rem:
-            return f"{h}小時{rem}分"
-        return f"{h}小時" if h else f"{rem}分"
+            return f"{h}h{rem}m"
+        return f"{h}h" if h else f"{rem}m"
     except Exception:
         return ""
 
@@ -340,7 +366,6 @@ def detect_holiday(dep_str, ret_str):
 
 
 def detect_dest_peak(dep_str, ret_str, region):
-    """檢查出發～回程是否重疊當地旺季或連假公休"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
@@ -363,6 +388,131 @@ def detect_dest_peak(dep_str, ret_str, region):
     return None
 
 
+def classify_travel_window(dep_str, ret_str):
+    """依據學期／寒暑假／考後畢業季自動分類出遊情景"""
+    try:
+        d1 = datetime.strptime(dep_str, "%Y-%m-%d")
+        d2 = datetime.strptime(ret_str, "%Y-%m-%d")
+    except Exception:
+        return {
+            "code": "couple",
+            "badge": "2人說走就走",
+            "short": "雙人快閃",
+            "suggested_pax": 2,
+            "suggested_rooms": 1,
+        }
+
+    # 檢查整段旅程是否落在寒假、大考結束／畢業前夕、或暑假
+    mid = d1 + timedelta(days=max((d2 - d1).days // 2, 0))
+    md = (mid.month, mid.day)
+
+    if (1, 20) <= md <= (2, 16):
+        return {
+            "code": "winter_family",
+            "badge": "寒假・親子全家/母女",
+            "short": "寒假檔",
+            "suggested_pax": 5,
+            "suggested_rooms": 2,
+        }
+    if (5, 18) <= md <= (6, 28):
+        return {
+            "code": "grad_mother_daughter",
+            "badge": "考後畢業季・母女出發",
+            "short": "母女畢業檔",
+            "suggested_pax": 2,
+            "suggested_rooms": 1,
+        }
+    if (6, 29) <= md <= (8, 30):
+        return {
+            "code": "summer_family",
+            "badge": "暑假・全家2-5人/母女",
+            "short": "暑假檔",
+            "suggested_pax": 5,
+            "suggested_rooms": 2,
+        }
+    return {
+        "code": "couple",
+        "badge": "學期間・2人說走就走",
+        "short": "2人說走就走",
+        "suggested_pax": 2,
+        "suggested_rooms": 1,
+    }
+
+
+def resolve_boutique_hotel(route_key, route, primary, all_cands, ledger):
+    """
+    零 API 額度三層精品房價補全引擎（對齊 NT$ 3,000–5,000 質感旅宿基準）：
+    1. 第一層（實測）：primary 或同航線其他 explore 候選抓到的 hotel_price
+    2. 第二層（歷史均）：price_ledger.json 近 30 日實測房價中位數
+    3. 第三層（質感估）：35 城精品基準 × 週末／當地旺季動態係數
+    """
+    # Layer 1: Live Explore price (including inheritance when Sniper wins)
+    live_price = primary.get("hotel_price")
+    if not live_price:
+        for c in all_cands:
+            if c.get("hotel_price"):
+                live_price = c["hotel_price"]
+                break
+
+    if live_price and int(live_price) > 0:
+        hp = int(live_price)
+        return {
+            "hotel_price": hp,
+            "hotel_source": "live",
+            "hotel_source_label": "實測",
+            "is_expensive_hotel": hp > HOTEL_BUDGET_MAX,
+            "in_sweet_spot": HOTEL_BUDGET_MIN <= hp <= HOTEL_BUDGET_MAX,
+        }
+
+    # Layer 2: Ledger recent 30-day real hotel price history
+    hist_vals = [
+        int(p["h"])
+        for p in (ledger.get("series", {}).get(route_key) or [])[-30:]
+        if p.get("h") and p.get("hs", "live") == "live" and int(p["h"]) > 0
+    ]
+    if hist_vals:
+        hp = int(round(statistics.median(hist_vals), -1))
+        return {
+            "hotel_price": hp,
+            "hotel_source": "history",
+            "hotel_source_label": "歷史均",
+            "is_expensive_hotel": hp > HOTEL_BUDGET_MAX,
+            "in_sweet_spot": HOTEL_BUDGET_MIN <= hp <= HOTEL_BUDGET_MAX,
+        }
+
+    # Layer 3: Calibrated 35-city boutique 4-star baseline ($3,000-$5,000) + seasonal/weekend factor
+    base = BOUTIQUE_HOTEL_BASELINE.get(route_key, 3800)
+    mult = 1.0
+    dep_str, ret_str = primary.get("dep_date", ""), primary.get("ret_date", "")
+    try:
+        d1 = datetime.strptime(dep_str, "%Y-%m-%d")
+        d2 = datetime.strptime(ret_str, "%Y-%m-%d")
+        nights = max((d2 - d1).days, 1)
+        wknd_nights = sum(
+            1 for i in range(nights) if (d1 + timedelta(days=i)).weekday() in (4, 5)
+        )
+        if wknd_nights >= 2:
+            mult += 0.12
+        elif wknd_nights == 1:
+            mult += 0.06
+    except Exception:
+        pass
+
+    if primary.get("dest_peak"):
+        mult += 0.24
+    elif primary.get("holiday"):
+        mult += 0.16
+
+    hp = int(round((base * mult) / 50.0) * 50)
+    return {
+        "hotel_price": hp,
+        "hotel_source": "model",
+        "hotel_source_label": "質感估",
+        "is_expensive_hotel": hp > HOTEL_BUDGET_MAX,
+        "in_sweet_spot": HOTEL_BUDGET_MIN <= hp <= HOTEL_BUDGET_MAX,
+    }
+
+
 def days_until_departure(dep_str):
     try:
         dep = datetime.strptime(dep_str, "%Y-%m-%d").replace(tzinfo=TW_TZ)
@@ -378,7 +528,7 @@ def format_date_range(dep_str, ret_str):
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
         nights = (d2 - d1).days
         days = nights + 1
-        return f"{d1.strftime('%m/%d')}({WEEKDAYS_ZH[d1.weekday()]})~{d2.strftime('%m/%d')}({WEEKDAYS_ZH[d2.weekday()]})（{days}天{nights}夜）"
+        return f"{d1.strftime('%m/%d')}({WEEKDAYS_ZH[d1.weekday()]})~{d2.strftime('%m/%d')}({WEEKDAYS_ZH[d2.weekday()]})・{days}天{nights}夜"
     except Exception:
         return f"{dep_str} ~ {ret_str}"
 
@@ -395,9 +545,9 @@ def format_short_date(dep_str, ret_str):
 def build_hotel_search_url(city_name, dep_str, ret_str):
     clean = city_name.replace("成田", "").replace("羽田", "").replace("仁川", "").replace("關西", "")
     if dep_str and ret_str and "彈性" not in dep_str:
-        q = quote(f"{clean} 飯店 {dep_str} to {ret_str}")
+        q = quote(f"{clean} 精品飯店 {dep_str} to {ret_str}")
     else:
-        q = quote(f"{clean} 飯店")
+        q = quote(f"{clean} 精品飯店")
     return f"https://www.google.com/travel/hotels?q={q}"
 
 
@@ -451,7 +601,7 @@ def evaluate_circuit_breaker(quota_left, now_tw):
 
     if quota_left is None:
         return {
-            "level": 0, "label": "🟢 健康", "sniper_cap": MAX_SNIPER_CALLS_PER_RUN,
+            "level": 0, "label": "運行正常", "sniper_cap": MAX_SNIPER_CALLS_PER_RUN,
             "windows": 2, "run_rmq_global": (now_tw.day % 2 == 0), "projected_end": "N/A",
         }
 
@@ -459,19 +609,19 @@ def evaluate_circuit_breaker(quota_left, now_tw):
     projected_end = round(quota_left - days_left * avg_daily_burn)
 
     if quota_left <= 5:
-        return {"level": 3, "label": "🔴 熔斷停機", "sniper_cap": 0, "windows": 0, "run_rmq_global": False, "projected_end": projected_end}
+        return {"level": 3, "label": "額度熔斷", "sniper_cap": 0, "windows": 0, "run_rmq_global": False, "projected_end": projected_end}
     if quota_left < days_left * 4.5 + 5:
-        return {"level": 2, "label": "🟠 省電模式", "sniper_cap": 0, "windows": 1, "run_rmq_global": False, "projected_end": projected_end}
+        return {"level": 2, "label": "省電巡航", "sniper_cap": 0, "windows": 1, "run_rmq_global": False, "projected_end": projected_end}
     if quota_left < days_left * 6.5 + 8:
-        return {"level": 1, "label": "🟡 節流降級", "sniper_cap": 0, "windows": 2, "run_rmq_global": (now_tw.day % 2 == 0), "projected_end": projected_end}
-    return {"level": 0, "label": "🟢 健康", "sniper_cap": MAX_SNIPER_CALLS_PER_RUN, "windows": 2, "run_rmq_global": (now_tw.day % 2 == 0), "projected_end": projected_end}
+        return {"level": 1, "label": "節流巡航", "sniper_cap": 0, "windows": 2, "run_rmq_global": (now_tw.day % 2 == 0), "projected_end": projected_end}
+    return {"level": 0, "label": "運行正常", "sniper_cap": MAX_SNIPER_CALLS_PER_RUN, "windows": 2, "run_rmq_global": (now_tw.day % 2 == 0), "projected_end": projected_end}
 
 
 # ==========================================
 # 5. 量化時序資料庫（原子寫入 + 連跌追蹤 + 進場視窗統計）
 # ==========================================
 def load_ledger():
-    default = {"schema_version": 3, "sent": {}, "stats": {}, "series": {}}
+    default = {"schema_version": 4, "sent": {}, "stats": {}, "series": {}}
     src_file = LEDGER_FILE if os.path.exists(LEDGER_FILE) else (LEGACY_HISTORY_FILE if os.path.exists(LEGACY_HISTORY_FILE) else None)
     if not src_file:
         return default
@@ -479,8 +629,8 @@ def load_ledger():
         with open(src_file, "r", encoding="utf-8") as f:
             data = json.load(f)
         if "sent" not in data and "stats" not in data:
-            return {"schema_version": 3, "sent": data, "stats": {}, "series": {}}
-        data.setdefault("schema_version", 3)
+            return {"schema_version": 4, "sent": data, "stats": {}, "series": {}}
+        data.setdefault("schema_version", 4)
         data.setdefault("sent", {})
         data.setdefault("stats", {})
         data.setdefault("series", {})
@@ -515,7 +665,7 @@ def save_ledger(ledger, now_tw):
             cleaned_series[rk] = kept[-HISTORY_RETENTION_DAYS:]
 
     payload = {
-        "schema_version": 3,
+        "schema_version": 4,
         "last_run": now_tw.strftime("%Y-%m-%d %H:%M"),
         "sent": cleaned_sent,
         "stats": ledger.get("stats", {}),
@@ -524,7 +674,7 @@ def save_ledger(ledger, now_tw):
     atomic_write_json(LEDGER_FILE, payload)
 
 
-def update_series_and_quant(ledger, route_key, today_str, price, real_cost, source, lead_days, hotel_price):
+def update_series_and_quant(ledger, route_key, today_str, price, real_cost, source, lead_days, hotel_price, hotel_source):
     pts = ledger["series"].setdefault(route_key, [])
     past_pts = [p for p in pts if p.get("d") != today_str]
     pr_pct = None
@@ -555,6 +705,7 @@ def update_series_and_quant(ledger, route_key, today_str, price, real_cost, sour
         entry["ld"] = lead_days
     if hotel_price:
         entry["h"] = hotel_price
+        entry["hs"] = hotel_source
 
     today_existing = next((p for p in pts if p.get("d") == today_str), None)
     if today_existing:
@@ -571,18 +722,51 @@ def update_series_and_quant(ledger, route_key, today_str, price, real_cost, sour
     }
 
 
+def compute_arbitrage_summary(all_evaluated):
+    """計算台中直飛 vs 桃園北上同航點真實落地價差"""
+    ev_map = {x["key"]: x for x in all_evaluated}
+    pairs = []
+    for rmq_k, tpe_k, city_name in ARBITRAGE_PAIRS:
+        rmq_it = ev_map.get(rmq_k)
+        tpe_it = ev_map.get(tpe_k)
+        if not rmq_it or not tpe_it:
+            continue
+        rmq_real = rmq_it["primary"]["cost"]["real_cost"]
+        tpe_real = tpe_it["primary"]["cost"]["real_cost"]
+        diff = rmq_real - tpe_real  # > 0 代表北上桃園更便宜
+        if diff >= 1500:
+            verdict = f"北上省 ${diff:,}/人"
+            winner = "TPE"
+        elif diff > 0:
+            verdict = f"價差僅 ${diff:,}・留台中更省心"
+            winner = "RMQ"
+        else:
+            verdict = f"台中直飛反省 ${abs(diff):,}/人"
+            winner = "RMQ"
+        pairs.append({
+            "city": city_name,
+            "rmq_key": rmq_k,
+            "tpe_key": tpe_k,
+            "rmq_real": rmq_real,
+            "tpe_real": tpe_real,
+            "rmq_ticket": rmq_it["primary"]["price"],
+            "tpe_ticket": tpe_it["primary"]["price"],
+            "diff": diff,
+            "winner": winner,
+            "verdict": verdict,
+        })
+    return pairs
+
+
 def compute_weekly_market_summary(all_evaluated, ledger):
-    """計算週六大盤量化總結：區域均價漲跌、跳水 Top 3、最佳提前購票視窗"""
+    """計算週六大盤量化總結：區域均價、跳水 Top 3、請假 CP 王、機+酒地板王"""
     region_moms = {"jp": [], "sea": [], "kr": []}
     for item in all_evaluated:
         mp = item["quant"].get("momentum_pct")
         if mp is not None:
             region_moms.setdefault(item["route"]["region"], []).append(mp)
 
-    region_avg = {}
-    for reg, vals in region_moms.items():
-        if vals:
-            region_avg[reg] = round(statistics.mean(vals), 1)
+    region_avg = {reg: round(statistics.mean(vals), 1) for reg, vals in region_moms.items() if vals}
 
     movers = [x for x in all_evaluated if x["quant"].get("momentum_pct") is not None]
     movers.sort(key=lambda x: (x["quant"]["momentum_pct"], -x["quant"]["consecutive_drops"]))
@@ -599,6 +783,42 @@ def compute_weekly_market_summary(all_evaluated, ledger):
         if x["quant"]["momentum_pct"] < 0
     ]
 
+    # 請假 CP 王（旅遊天數 / 請假天數最高，且非超長天數）
+    leave_king = None
+    leave_cands = [
+        x for x in all_evaluated
+        if x["primary"].get("leave_days") is not None
+        and x["primary"].get("trip_days", 0) >= 4
+        and not x["primary"].get("is_long_trip")
+    ]
+    if leave_cands:
+        lk = max(
+            leave_cands,
+            key=lambda x: (x["primary"]["trip_days"] / max(x["primary"]["leave_days"], 0.5), x["eval"]["score"]),
+        )
+        leave_king = {
+            "key": lk["key"],
+            "label": f"{lk['route']['origin_name']}➔{lk['route']['name']}",
+            "leave_days": lk["primary"]["leave_days"],
+            "trip_days": lk["primary"]["trip_days"],
+            "real_cost": lk["primary"]["cost"]["real_cost"],
+            "date": format_short_date(lk["primary"]["dep_date"], lk["primary"]["ret_date"]),
+        }
+
+    # 雙人機+酒地板王（含精品住宿全包最低）
+    pkg_king = None
+    if all_evaluated:
+        pk = min(all_evaluated, key=lambda x: x["primary"]["pkg_2p_total"])
+        pkg_king = {
+            "key": pk["key"],
+            "label": f"{pk['route']['origin_name']}➔{pk['route']['name']}",
+            "pkg_2p_total": pk["primary"]["pkg_2p_total"],
+            "hotel_price": pk["primary"]["hotel_price"],
+            "nights": pk["primary"]["nights"],
+            "date": format_short_date(pk["primary"]["dep_date"], pk["primary"]["ret_date"]),
+        }
+
+    # 歷史最佳進場視窗
     buckets = {"14天內": [], "15-30天": [], "31-60天": []}
     total_pts = 0
     for rk, pts in ledger.get("series", {}).items():
@@ -623,11 +843,13 @@ def compute_weekly_market_summary(all_evaluated, ledger):
     valid_b = {k: round(statistics.mean(v), 1) for k, v in buckets.items() if len(v) >= 5}
     if valid_b and total_pts >= 30:
         best_k = max(valid_b, key=lambda k: valid_b[k])
-        best_window_text = f"【{best_k}】最易撿便宜（均低於行情 {valid_b[best_k]:+.1f}%）"
+        best_window_text = f"【{best_k}】最易撿便宜（低於行情 {valid_b[best_k]:+.1f}%）"
 
     return {
         "region_avg": region_avg,
         "top_drops": top_drops,
+        "leave_king": leave_king,
+        "pkg_king": pkg_king,
         "best_window_text": best_window_text,
         "s_count": sum(1 for x in all_evaluated if x["eval"]["grade"] == "S"),
         "a_count": sum(1 for x in all_evaluated if x["eval"]["grade"] == "A"),
@@ -675,7 +897,7 @@ def serpapi_get(params, metrics):
 
 
 # ==========================================
-# 7. 第一層：動態滾動雙月廣掃引擎 (Explore + 免費榨取 hotel_price)
+# 7. 第一層：動態滾動雙月廣掃引擎 (Explore + 飯店實測擷取)
 # ==========================================
 def get_rolling_windows(now_tw, window_count):
     start_offset = 1 if now_tw.day >= MONTH_ROLLOVER_DAY else 0
@@ -762,13 +984,13 @@ def fetch_wide_explore(now_tw, cb, metrics):
                     except Exception:
                         hotel_price = None
 
-                    hotel_thresh = HOTEL_HIGH_THRESHOLD.get(route["region"], 4500)
-                    is_expensive_hotel = bool(hotel_price and hotel_price >= hotel_thresh)
-
                     sort_cost = cost_info["real_cost"] + (2500 if trip_days > MAX_PREFERRED_DAYS + 1 else 0)
                     w_key = w_cfg["key"]
                     existing = results[rk].get(w_key)
                     if existing and sort_cost >= existing["_sort_cost"]:
+                        # 若新候選沒更便宜但有抓到房價、原候選缺房價，順手補上
+                        if hotel_price and not existing.get("hotel_price"):
+                            existing["hotel_price"] = hotel_price
                         continue
 
                     direct_link = (
@@ -792,7 +1014,6 @@ def fetch_wide_explore(now_tw, cb, metrics):
                         "time_slot": ref_slot,
                         "is_ref_time": bool(ref_slot),
                         "hotel_price": hotel_price,
-                        "is_expensive_hotel": is_expensive_hotel,
                         "leave_days": calc_leave_days(dep_date, ret_date),
                         "is_last_minute": lead_days < MIN_DAYS_AHEAD,
                         "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
@@ -920,8 +1141,7 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
                     "duration": format_duration(opt.get("total_duration") or leg.get("duration")),
                     "time_slot": f"{dep_hm}➔{arr_hm}" if (dep_hm and arr_hm) else "",
                     "is_ref_time": False,
-                    "hotel_price": None,
-                    "is_expensive_hotel": False,
+                    "hotel_price": None,  # 由三層房價引擎自動繼承 Explore / 歷史 / 精品模型
                     "leave_days": calc_leave_days(dep_date, ret_date),
                     "is_last_minute": lead_days < MIN_DAYS_AHEAD,
                     "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
@@ -985,43 +1205,44 @@ def score_and_grade(route, primary, is_record_low, quant):
 
     if (is_record_low and real_cost <= real_target * 1.05) or real_cost <= real_target * 0.92 or score >= 82:
         grade = "S"
-        badge_text, badge_bg, badge_color = "🔥 S級神價", "#FCE8E6", "#C5221F"
+        badge_text, badge_bg, badge_color = "S 臻選神價", "#FDECE6", "#A94424"
     elif real_cost <= real_target or score >= 68:
         grade = "A"
-        badge_text, badge_bg, badge_color = "🟢 A級甜價", "#E6F4EA", "#137333"
+        badge_text, badge_bg, badge_color = "A 質感甜價", "#E4F1EE", "#1E5650"
     elif real_cost <= real_market * 1.05:
         grade = "B"
-        badge_text, badge_bg, badge_color = "🟡 B級合理", "#FEF7E0", "#B06000"
+        badge_text, badge_bg, badge_color = "B 合理行情", "#F5EFE1", "#8C6526"
     else:
         grade = "C"
-        badge_text, badge_bg, badge_color = "🔴 C級觀望", "#F1F3F4", "#5F6368"
+        badge_text, badge_bg, badge_color = "C 偏高觀望", "#ECEAE6", "#64615B"
 
+    tw_badge = primary["travel_window"]["badge"]
     if grade == "S":
         if primary["cost"]["is_fsc_inversion"]:
-            advice = f"👑 傳航倒掛神價！免加行李真實成本省 {max(discount_pct, 0)}%，直接鎖定！"
+            advice = f"傳航倒掛神價（免加行李省 {max(discount_pct, 0)}%），適合【{tw_badge}】直接鎖定。"
         elif is_record_low:
-            advice = f"🔥 創監控以來真實成本新低！低於行情 {max(discount_pct, 0)}%，優先入手！"
+            advice = f"創監控以來真實成本新低（低於行情 {max(discount_pct, 0)}%），【{tw_badge}】優先出發。"
         else:
-            advice = f"🔥 真實成本大幅擊穿目標價（省 {max(discount_pct, 0)}%），強烈建議搶票！"
+            advice = f"真實落地大幅擊穿目標價（省 {max(discount_pct, 0)}%），【{tw_badge}】強烈推薦。"
     elif grade == "A":
         if primary.get("holiday"):
-            advice = f"🎉 涵蓋{primary['holiday']}且達真實甜價（省 {max(discount_pct, 0)}%），連假可提早卡位。"
+            advice = f"涵蓋{primary['holiday']}且達甜價（省 {max(discount_pct, 0)}%），建議提早卡位。"
         elif primary["is_last_minute"]:
-            advice = f"⚡ 即期清艙達標！真實成本低於行情 {max(discount_pct, 0)}%，說走就走。"
+            advice = f"即期清艙達標（省 {max(discount_pct, 0)}%），符合【{tw_badge}】說走就走節奏。"
         else:
-            advice = f"💡 真實落地成本達標（省 {max(discount_pct, 0)}%），檔期合適可直接下手。"
+            advice = f"真實成本達標（省 {max(discount_pct, 0)}%），【{tw_badge}】檔期合適即可下手。"
     elif grade == "B":
-        advice = f"📊 落在合理行情，真實成本距目標尚差 NT$ {abs(target_diff):,}，列入觀察。"
+        advice = f"落在合理行情，距目標尚差 NT$ {abs(target_diff):,}，先列入口袋觀察。"
     else:
-        advice = f"⏳ 真實成本高於行情 {abs(discount_pct)}%，目前偏貴建議觀望。"
+        advice = f"真實成本高於行情 {abs(discount_pct)}%，目前偏貴建議先觀望。"
 
     warnings = []
     if primary.get("dest_peak"):
         warnings.append(f"卡到{primary['dest_peak']}")
     if primary.get("is_expensive_hotel"):
-        warnings.append(f"當地飯店偏高(約${primary['hotel_price']:,}/晚)")
+        warnings.append(f"住宿超 $5,000 預算(約${primary['hotel_price']:,}/晚)")
     if warnings:
-        advice += f" ⚠️注意：{'、'.join(warnings)}，建議先查房再開票。"
+        advice += f" 提醒：{'、'.join(warnings)}，建議先比房再開票。"
 
     return {
         "grade": grade,
@@ -1038,10 +1259,10 @@ def score_and_grade(route, primary, is_record_low, quant):
 
 
 # ==========================================
-# 10. Matplotlib 旗艦戰情圖表生成（weekly_chart.png）
+# 10. Matplotlib 精緻旅行誌風格戰情圖表（和紙暖白 × 航空深藍 × 陶土橘）
 # ==========================================
 def generate_weekly_chart(all_evaluated, ledger, now_tw):
-    """產出 1200x630 高質感深色戰情圖，自動偵測中文字型防豆腐字"""
+    """產出 1200x630 精品旅行誌風格戰情圖（嚴格隔離股市黑金風）：左＝Top 8 雙人機+酒全包堆疊、右＝區域均價走勢"""
     if not all_evaluated:
         return False
     try:
@@ -1064,59 +1285,82 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         plt.rcParams["font.sans-serif"] = [chosen_font, "DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
 
-    top10 = sorted(all_evaluated, key=lambda x: x["eval"]["score"], reverse=True)[:10]
-    top10.reverse()
+    # 和紙晨光旅行色票
+    BG_IVORY = "#F7F4EF"
+    PANEL_WHITE = "#FFFFFF"
+    INK_NAVY = "#1C232B"
+    MUTED_STONE = "#6E6A63"
+    GRID_SAND = "#E6DFD3"
+    TEAL_FLIGHT = "#245953"
+    TERRA_HOTEL = "#C87D55"
+    GOLD_S = "#B85C38"
+
+    top8 = sorted(all_evaluated, key=lambda x: x["eval"]["score"], reverse=True)[:8]
+    top8.reverse()
 
     fig, (ax1, ax2) = plt.subplots(
         1, 2, figsize=(12, 6.3), dpi=120,
-        gridspec_kw={"width_ratios": [1.35, 1.0]},
-        facecolor="#0F172A",
+        gridspec_kw={"width_ratios": [1.38, 1.0]},
+        facecolor=BG_IVORY,
     )
     for ax in (ax1, ax2):
-        ax.set_facecolor("#1E293B")
-        for spine in ax.spines.values():
-            spine.set_color("#334155")
-        ax.tick_params(colors="#CBD5E1", labelsize=9.5)
+        ax.set_facecolor(PANEL_WHITE)
+        for side, spine in ax.spines.items():
+            if side in ("top", "right"):
+                spine.set_visible(False)
+            else:
+                spine.set_color("#D8CFC2")
+        ax.tick_params(colors=MUTED_STONE, labelsize=9.2)
 
-    labels, reals, targets, colors = [], [], [], []
-    grade_color = {"S": "#F43F5E", "A": "#10B981", "B": "#F59E0B", "C": "#64748B"}
-
-    for x in top10:
+    # 左圖：Top 8 雙人機+酒全包成本堆疊條（2人機票真實落地 + 1房精品住宿）
+    labels, flight_2p, hotel_totals, total_pkgs = [], [], [], []
+    for x in top8:
         r = x["route"]
+        p = x["primary"]
         lbl = f"{r['origin_name']}→{r['name']}" if use_zh else f"{r['origin']}->{r['dest']}"
         if r.get("priority"):
             lbl = ("★ " if use_zh else "* ") + lbl
         labels.append(lbl)
-        reals.append(x["primary"]["cost"]["real_cost"])
-        targets.append(x["eval"]["real_target"])
-        colors.append(grade_color.get(x["eval"]["grade"], "#64748B"))
+        f2 = p["cost"]["real_cost"] * 2
+        ht = p["hotel_price"] * p["nights"]
+        flight_2p.append(f2)
+        hotel_totals.append(ht)
+        total_pkgs.append(f2 + ht)
 
     y_pos = list(range(len(labels)))
-    bars = ax1.barh(y_pos, reals, height=0.62, color=colors, alpha=0.92, edgecolor="#0F172A")
-    ax1.scatter(targets, y_pos, color="#FACC15", marker="D", s=46, zorder=5,
-                label=("真實目標價" if use_zh else "Real Target"))
+    ax1.barh(
+        y_pos, flight_2p, height=0.58, color=TEAL_FLIGHT, alpha=0.92,
+        label=("2人機票落地" if use_zh else "2P Landed Flight"),
+    )
+    ax1.barh(
+        y_pos, hotel_totals, left=flight_2p, height=0.58, color=TERRA_HOTEL, alpha=0.88,
+        label=("精品住宿 (1房)" if use_zh else "Boutique Hotel (1 Rm)"),
+    )
 
-    max_x = max(reals + targets) * 1.22
+    max_x = max(total_pkgs) * 1.28 if total_pkgs else 50000
     ax1.set_xlim(0, max_x)
     ax1.set_yticks(y_pos)
-    ax1.set_yticklabels(labels, fontweight="bold", color="#F8FAFC")
-    ax1.grid(axis="x", color="#334155", linestyle="--", alpha=0.5)
+    ax1.set_yticklabels(labels, fontweight="bold", color=INK_NAVY, fontsize=9.8)
+    ax1.grid(axis="x", color=GRID_SAND, linestyle="--", alpha=0.85)
+    ax1.set_axisbelow(True)
     ax1.set_title(
-        "Top 10 真實落地成本排行 (TWD)" if use_zh else "Top 10 Real Landed Cost (TWD)",
-        color="#F8FAFC", fontsize=12, fontweight="bold", pad=10,
+        "Top 8 雙人機＋酒全包預算 (TWD)" if use_zh else "Top 8 2-Pax Flight + Hotel Budget",
+        color=INK_NAVY, fontsize=11.8, fontweight="bold", pad=12,
     )
-    ax1.legend(loc="lower right", facecolor="#0F172A", edgecolor="#334155", labelcolor="#F8FAFC", fontsize=8.5)
+    ax1.legend(loc="lower right", facecolor=PANEL_WHITE, edgecolor="#D8CFC2", labelcolor=INK_NAVY, fontsize=8.4)
 
-    for bar, x_item in zip(bars, top10):
-        rc = x_item["primary"]["cost"]["real_cost"]
+    for idx, (tot, x_item) in enumerate(zip(total_pkgs, top8)):
         g = x_item["eval"]["grade"]
+        n = x_item["primary"]["nights"]
+        txt_col = GOLD_S if g == "S" else INK_NAVY
         ax1.text(
-            bar.get_width() + max_x * 0.015,
-            bar.get_y() + bar.get_height() / 2,
-            f"${rc:,} ({g})",
-            va="center", ha="left", color="#F8FAFC", fontsize=8.5, fontweight="bold",
+            tot + max_x * 0.015,
+            idx,
+            f"${tot:,} ({g}・{n}晚)" if use_zh else f"${tot:,} ({g})",
+            va="center", ha="left", color=txt_col, fontsize=8.4, fontweight="bold",
         )
 
+    # 右圖：近 21 日區域真實落地均價走勢（或首日全包 CP 價值分佈）
     date_reg = {}
     for rk, pts in ledger.get("series", {}).items():
         r = ROUTES.get(rk)
@@ -1137,58 +1381,59 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         jp_xy = [(i, v) for i, v in zip(x_idx, jp_vals) if v is not None]
         sea_xy = [(i, v) for i, v in zip(x_idx, sea_vals) if v is not None]
         if jp_xy:
-            ax2.plot([p[0] for p in jp_xy], [p[1] for p in jp_xy], color="#38BDF8", marker="o",
-                     linewidth=2.2, markersize=4, label=("日本線均價" if use_zh else "Japan Avg"))
+            ax2.plot([p[0] for p in jp_xy], [p[1] for p in jp_xy], color=TEAL_FLIGHT, marker="o",
+                     linewidth=2.3, markersize=4.5, label=("日本線均價" if use_zh else "Japan Avg"))
         if sea_xy:
-            ax2.plot([p[0] for p in sea_xy], [p[1] for p in sea_xy], color="#C084FC", marker="s",
-                     linewidth=2.2, markersize=4, label=("越泰線均價" if use_zh else "SEA Avg"))
+            ax2.plot([p[0] for p in sea_xy], [p[1] for p in sea_xy], color=TERRA_HOTEL, marker="s",
+                     linewidth=2.3, markersize=4.5, label=("越泰線均價" if use_zh else "SEA Avg"))
 
         step = max(1, len(sorted_dates) // 5)
         ax2.set_xticks(x_idx[::step])
-        ax2.set_xticklabels(short_d[::step], rotation=20, color="#CBD5E1")
-        ax2.grid(True, color="#334155", linestyle="--", alpha=0.5)
+        ax2.set_xticklabels(short_d[::step], rotation=20, color=MUTED_STONE)
+        ax2.grid(True, color=GRID_SAND, linestyle="--", alpha=0.85)
         ax2.set_title(
-            "區域真實落地均價走勢" if use_zh else "Regional Real Cost Trend",
-            color="#F8FAFC", fontsize=12, fontweight="bold", pad=10,
+            "區域單人落地均價走勢" if use_zh else "Regional Landed Cost Trend",
+            color=INK_NAVY, fontsize=11.8, fontweight="bold", pad=12,
         )
-        ax2.legend(loc="best", facecolor="#0F172A", edgecolor="#334155", labelcolor="#F8FAFC", fontsize=8.5)
+        ax2.legend(loc="best", facecolor=PANEL_WHITE, edgecolor="#D8CFC2", labelcolor=INK_NAVY, fontsize=8.4)
     else:
-        xs = [x["primary"]["cost"]["real_cost"] for x in all_evaluated]
+        xs = [x["primary"]["pkg_2p_total"] for x in all_evaluated]
         ys = [x["eval"]["discount_pct"] for x in all_evaluated]
-        cs = [grade_color.get(x["eval"]["grade"], "#64748B") for x in all_evaluated]
-        ax2.scatter(xs, ys, c=cs, s=68, alpha=0.9, edgecolors="#F8FAFC", linewidths=0.6)
-        ax2.axhline(0, color="#94A3B8", linestyle="--", linewidth=1)
+        g_col = {"S": "#B85C38", "A": "#245953", "B": "#C29B61", "C": "#9CA3AF"}
+        cs = [g_col.get(x["eval"]["grade"], "#9CA3AF") for x in all_evaluated]
+        ax2.scatter(xs, ys, c=cs, s=74, alpha=0.92, edgecolors=PANEL_WHITE, linewidths=1.0)
+        ax2.axhline(0, color="#C9BFB0", linestyle="--", linewidth=1)
         for x_item in sorted(all_evaluated, key=lambda z: z["eval"]["score"], reverse=True)[:5]:
             r = x_item["route"]
             tag = r["name"] if use_zh else r["dest"]
             ax2.annotate(
                 tag,
-                (x_item["primary"]["cost"]["real_cost"], x_item["eval"]["discount_pct"]),
-                xytext=(5, 4), textcoords="offset points", color="#F8FAFC", fontsize=8.5, fontweight="bold",
+                (x_item["primary"]["pkg_2p_total"], x_item["eval"]["discount_pct"]),
+                xytext=(5, 4), textcoords="offset points", color=INK_NAVY, fontsize=8.6, fontweight="bold",
             )
-        ax2.grid(True, color="#334155", linestyle="--", alpha=0.5)
-        ax2.set_xlabel("真實落地成本 (TWD)" if use_zh else "Real Cost (TWD)", color="#CBD5E1", fontsize=9)
-        ax2.set_ylabel("低於行情 %" if use_zh else "Discount vs Market %", color="#CBD5E1", fontsize=9)
+        ax2.grid(True, color=GRID_SAND, linestyle="--", alpha=0.85)
+        ax2.set_xlabel("雙人機+酒全包 (TWD)" if use_zh else "2P Package (TWD)", color=MUTED_STONE, fontsize=9)
+        ax2.set_ylabel("機票低於行情 %" if use_zh else "Flight Discount %", color=MUTED_STONE, fontsize=9)
         ax2.set_title(
-            "全線 CP 價值散佈圖 (左上最超值)" if use_zh else "CP Value Map (Top-Left Best)",
-            color="#F8FAFC", fontsize=12, fontweight="bold", pad=10,
+            "全線機＋酒價值分布 (左上最超值)" if use_zh else "Flight+Hotel Value Map",
+            color=INK_NAVY, fontsize=11.8, fontweight="bold", pad=12,
         )
 
     sup = (
-        f"台中機票戰情室 v3.1 ｜ {now_tw.strftime('%Y-%m-%d %H:%M')} CST"
+        f"TAICHUNG TRAVEL CONCIERGE v4.0 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
         if use_zh
-        else f"RMQ Flight Radar v3.1 | {now_tw.strftime('%Y-%m-%d %H:%M')} CST"
+        else f"TAICHUNG TRAVEL CONCIERGE v4.0 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
     )
-    fig.suptitle(sup, color="#38BDF8", fontsize=13.5, fontweight="bold", y=0.97)
-    plt.tight_layout(rect=[0, 0.02, 1, 0.93])
-    fig.savefig(CHART_FILE, facecolor=fig.get_facecolor(), dpi=120)
+    fig.suptitle(sup, color=INK_NAVY, fontsize=13.0, fontweight="bold", y=0.965)
+    plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.925])
+    fig.savefig(CHART_FILE, facecolor=BG_IVORY, dpi=120)
     plt.close(fig)
-    print(f"已產出戰情圖表：{CHART_FILE}（中文字型：{chosen_font or 'Fallback IATA'}）")
+    print(f"已產出精緻旅行戰情圖表：{CHART_FILE}（字型：{chosen_font or 'Fallback IATA'}）")
     return True
 
 
 # ==========================================
-# 11. LINE 旗艦 v3.1 圖卡（水位條 + 雙欄KPI + 微日曆 + 機酒 + 自動拆包防 50KB）
+# 11. LINE 旗艦 v4.0 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
 # ==========================================
 def make_pill(text, bg_color, text_color):
     return {
@@ -1196,8 +1441,8 @@ def make_pill(text, bg_color, text_color):
         "layout": "vertical",
         "backgroundColor": bg_color,
         "cornerRadius": "10px",
-        "paddingStart": "6px",
-        "paddingEnd": "6px",
+        "paddingStart": "7px",
+        "paddingEnd": "7px",
         "paddingTop": "2px",
         "paddingBottom": "2px",
         "flex": 0,
@@ -1208,22 +1453,13 @@ def make_pill(text, bg_color, text_color):
 
 
 def build_price_gauge(real_cost, prev_min_real, real_target, real_market, grade):
-    """原生 Flex 價格水位視覺條：史低 ──●──── 目標 ── 行情"""
-    low_ref = min(
-        [v for v in (prev_min_real, real_cost, int(real_target * 0.85)) if v is not None]
-    )
+    low_ref = min([v for v in (prev_min_real, real_cost, int(real_target * 0.85)) if v is not None])
     high_ref = max(int(real_market * 1.12), real_cost + 500, low_ref + 1000)
     ratio = (real_cost - low_ref) / (high_ref - low_ref)
     left_flex = max(5, min(95, int(round(ratio * 100))))
     right_flex = max(5, 100 - left_flex)
 
-    bar_color = {
-        "S": "#E11D48",
-        "A": "#16A34A",
-        "B": "#D97706",
-        "C": "#6B7280",
-    }.get(grade, "#2563EB")
-
+    bar_color = {"S": "#B85C38", "A": "#245953", "B": "#B68D40", "C": "#8B8680"}.get(grade, "#245953")
     low_lbl = f"史低${prev_min_real:,}" if prev_min_real else f"低標${low_ref:,}"
 
     return {
@@ -1235,46 +1471,23 @@ def build_price_gauge(real_cost, prev_min_real, real_target, real_market, grade)
             {
                 "type": "box",
                 "layout": "horizontal",
-                "height": "7px",
-                "cornerRadius": "4px",
-                "backgroundColor": "#E5E7EB",
+                "height": "6px",
+                "cornerRadius": "3px",
+                "backgroundColor": "#E8E2D8",
                 "alignItems": "center",
                 "contents": [
-                    {
-                        "type": "box",
-                        "layout": "vertical",
-                        "flex": left_flex,
-                        "height": "7px",
-                        "backgroundColor": bar_color,
-                        "contents": [{"type": "filler"}],
-                    },
-                    {
-                        "type": "box",
-                        "layout": "vertical",
-                        "width": "7px",
-                        "height": "7px",
-                        "cornerRadius": "4px",
-                        "backgroundColor": "#111827",
-                        "flex": 0,
-                        "contents": [{"type": "filler"}],
-                    },
-                    {
-                        "type": "box",
-                        "layout": "vertical",
-                        "flex": right_flex,
-                        "height": "7px",
-                        "backgroundColor": "#E5E7EB",
-                        "contents": [{"type": "filler"}],
-                    },
+                    {"type": "box", "layout": "vertical", "flex": left_flex, "height": "6px", "backgroundColor": bar_color, "contents": [{"type": "filler"}]},
+                    {"type": "box", "layout": "vertical", "width": "6px", "height": "6px", "cornerRadius": "3px", "backgroundColor": "#1C232B", "flex": 0, "contents": [{"type": "filler"}]},
+                    {"type": "box", "layout": "vertical", "flex": right_flex, "height": "6px", "backgroundColor": "#E8E2D8", "contents": [{"type": "filler"}]},
                 ],
             },
             {
                 "type": "box",
                 "layout": "horizontal",
                 "contents": [
-                    {"type": "text", "text": low_lbl, "size": "xxs", "color": "#6B7280", "flex": 1, "adjustMode": "shrink-to-fit"},
-                    {"type": "text", "text": f"目標${real_target:,}", "size": "xxs", "color": "#111827", "weight": "bold", "align": "center", "flex": 1, "adjustMode": "shrink-to-fit"},
-                    {"type": "text", "text": f"行情${real_market:,}", "size": "xxs", "color": "#6B7280", "align": "end", "flex": 1, "adjustMode": "shrink-to-fit"},
+                    {"type": "text", "text": low_lbl, "size": "xxs", "color": "#78716C", "flex": 1, "adjustMode": "shrink-to-fit"},
+                    {"type": "text", "text": f"目標${real_target:,}", "size": "xxs", "color": "#1C232B", "weight": "bold", "align": "center", "flex": 1, "adjustMode": "shrink-to-fit"},
+                    {"type": "text", "text": f"行情${real_market:,}", "size": "xxs", "color": "#78716C", "align": "end", "flex": 1, "adjustMode": "shrink-to-fit"},
                 ],
             },
         ],
@@ -1282,7 +1495,6 @@ def build_price_gauge(real_cost, prev_min_real, real_target, real_market, grade)
 
 
 def build_leave_calendar_strip(dep_str, ret_str):
-    """視覺化請假微日曆條：紅=週末/國定假日，灰=需請假工作日"""
     try:
         d1 = datetime.strptime(dep_str, "%Y-%m-%d")
         d2 = datetime.strptime(ret_str, "%Y-%m-%d")
@@ -1301,7 +1513,7 @@ def build_leave_calendar_strip(dep_str, ret_str):
         cells.append({
             "type": "box",
             "layout": "vertical",
-            "backgroundColor": "#FEE2E2" if is_off else "#E5E7EB",
+            "backgroundColor": "#FDECE6" if is_off else "#EFECE6",
             "cornerRadius": "4px",
             "paddingStart": "4px",
             "paddingEnd": "4px",
@@ -1314,27 +1526,14 @@ def build_leave_calendar_strip(dep_str, ret_str):
                     "text": wd if is_off else f"{wd}假",
                     "size": "xxs",
                     "weight": "bold",
-                    "color": "#B91C1C" if is_off else "#374151",
+                    "color": "#A94424" if is_off else "#4A4843",
                 }
             ],
         })
     if days > limit:
-        cells.append({
-            "type": "text",
-            "text": f"+{days - limit}",
-            "size": "xxs",
-            "color": "#6B7280",
-            "flex": 0,
-            "gravity": "center",
-        })
+        cells.append({"type": "text", "text": f"+{days - limit}", "size": "xxs", "color": "#78716C", "flex": 0, "gravity": "center"})
 
-    return {
-        "type": "box",
-        "layout": "horizontal",
-        "spacing": "xs",
-        "margin": "xs",
-        "contents": cells,
-    }
+    return {"type": "box", "layout": "horizontal", "spacing": "xs", "margin": "xs", "contents": cells}
 
 
 def build_card0_overview(
@@ -1352,8 +1551,8 @@ def build_card0_overview(
         champ = max(all_evaluated, key=lambda x: x["eval"]["score"])
         r, p = champ["route"], champ["primary"]
         champ_text = (
-            f"{r['origin_name']}➔{r['name']}（{champ['eval']['grade']}級 {champ['eval']['score']}分）\n"
-            f"票面 ${p['price']:,}｜落地 ${p['cost']['real_cost']:,}"
+            f"{r['origin_name']} ✈ {r['name']}（{champ['eval']['grade']}級・{p['travel_window']['short']}）\n"
+            f"單人落地 ${p['cost']['real_cost']:,} ｜ 2人機+酒 ${p['pkg_2p_total']:,}"
         )
 
     eval_map = {x["key"]: x for x in all_evaluated}
@@ -1363,7 +1562,7 @@ def build_card0_overview(
         item = eval_map.get(vk)
         if item:
             p, ev = item["primary"], item["eval"]
-            vip_lines.append(f"• {r['name']}：${p['price']:,}（落地${p['cost']['real_cost']:,}｜{ev['grade']}）")
+            vip_lines.append(f"• {r['name']}：機${p['cost']['real_cost']:,}｜2人機酒${p['pkg_2p_total']:,} ({ev['grade']})")
         else:
             vip_lines.append(f"• {r['name']}：本日無直飛報價")
 
@@ -1375,35 +1574,35 @@ def build_card0_overview(
         gap = item["primary"]["cost"]["real_cost"] - item["eval"]["real_target"]
         watch_lines.append(f"• {r['origin_name']}➔{r['name']}：${item['primary']['price']:,}（{'差 $' + format(gap, ',') if gap > 0 else '達標'}）")
     if not watch_lines:
-        watch_lines.append("• 所有掃描航線皆已進入甜價區！")
+        watch_lines.append("• 所有掃描航線皆已進入質感甜價區")
 
     sniper_stat = f"補狙 {len(sniper_report['hits'])}/{len(sniper_report['attempted'])}" if sniper_report["attempted"] else "補狙待命"
 
     body_contents = [
-        {"type": "text", "text": f"🗓️ {win_str}（{dur_label}）｜覆蓋 {coverage_hit}/{coverage_total} ({cov_pct}%)", "size": "xxs", "color": "#374151", "weight": "bold", "wrap": True},
-        {"type": "text", "text": f"⚡ Serp 剩 {quota_left if quota_left is not None else 'N/A'}（月底估 {proj_str}）｜{sniper_stat}", "size": "xxs", "color": "#6B7280", "wrap": True},
+        {"type": "text", "text": f"{win_str}（{dur_label}）｜覆蓋 {coverage_hit}/{coverage_total} ({cov_pct}%)", "size": "xxs", "color": "#1C232B", "weight": "bold", "wrap": True},
+        {"type": "text", "text": f"Serp 剩 {quota_left if quota_left is not None else 'N/A'}（月底估 {proj_str}）｜{sniper_stat}", "size": "xxs", "color": "#78716C", "wrap": True},
     ]
     if fx_line:
-        body_contents.append({"type": "text", "text": fx_line, "size": "xxs", "color": "#0369A1", "weight": "bold", "wrap": True})
+        body_contents.append({"type": "text", "text": f"匯率參考｜{fx_line}", "size": "xxs", "color": "#245953", "weight": "bold", "wrap": True})
 
     body_contents.extend([
-        {"type": "separator", "margin": "xs"},
+        {"type": "separator", "margin": "xs", "color": "#E5DDD0"},
         {
             "type": "box",
             "layout": "vertical",
-            "backgroundColor": "#FEF3C7",
+            "backgroundColor": "#F7F4EF",
             "cornerRadius": "8px",
-            "paddingAll": "8px",
+            "paddingAll": "9px",
             "contents": [
-                {"type": "text", "text": "🏆 本日真實 CP 冠軍", "size": "xxs", "weight": "bold", "color": "#92400E"},
-                {"type": "text", "text": champ_text, "size": "xs", "weight": "bold", "color": "#111827", "wrap": True, "margin": "xs"},
+                {"type": "text", "text": "TODAY'S PICK・本日質感首選", "size": "xxs", "weight": "bold", "color": "#B85C38"},
+                {"type": "text", "text": champ_text, "size": "xs", "weight": "bold", "color": "#1C232B", "wrap": True, "margin": "xs"},
             ],
         },
-        {"type": "text", "text": "⭐ VIP 優先快覽（北九州/大分/小松）", "size": "xxs", "weight": "bold", "color": "#0F766E", "margin": "xs"},
-        {"type": "text", "text": "\n".join(vip_lines), "size": "xxs", "color": "#374151", "wrap": True},
-        {"type": "separator", "margin": "xs"},
-        {"type": "text", "text": "👀 準達標觀察（距目標最近）", "size": "xxs", "weight": "bold", "color": "#1D4ED8"},
-        {"type": "text", "text": "\n".join(watch_lines), "size": "xxs", "color": "#4B5563", "wrap": True},
+        {"type": "text", "text": "VIP 航點快覽（北九州・大分・小松）", "size": "xxs", "weight": "bold", "color": "#245953", "margin": "xs"},
+        {"type": "text", "text": "\n".join(vip_lines), "size": "xxs", "color": "#44403C", "wrap": True},
+        {"type": "separator", "margin": "xs", "color": "#E5DDD0"},
+        {"type": "text", "text": "準達標觀察（距目標最近）", "size": "xxs", "weight": "bold", "color": "#78716C"},
+        {"type": "text", "text": "\n".join(watch_lines), "size": "xxs", "color": "#57534E", "wrap": True},
     ])
 
     footer_contents = []
@@ -1411,15 +1610,15 @@ def build_card0_overview(
         footer_contents.append({
             "type": "button",
             "style": "primary",
-            "color": "#111827",
+            "color": "#245953",
             "height": "sm",
-            "action": {"type": "uri", "label": "📊 開啟 60 天戰情室", "uri": dashboard_url},
+            "action": {"type": "uri", "label": "開啟質感旅行戰情室 (2-5人試算)", "uri": dashboard_url},
         })
     footer_contents.append({
         "type": "text",
-        "text": f"{updated_at} ｜ 行李+{LCC_BAGGAGE_COST} 桃園+{TPE_TOTAL_PENALTY} ｜ LINE {line_quota_str}",
+        "text": f"{updated_at} ｜ 住宿基準 $3-5K ｜ LINE {line_quota_str}",
         "size": "xxs",
-        "color": "#9CA3AF",
+        "color": "#A8A29E",
         "align": "center",
         "adjustMode": "shrink-to-fit",
     })
@@ -1430,12 +1629,20 @@ def build_card0_overview(
         "header": {
             "type": "box",
             "layout": "horizontal",
-            "backgroundColor": "#111827",
+            "backgroundColor": "#1C232B",
             "paddingAll": "12px",
             "alignItems": "center",
             "contents": [
-                {"type": "text", "text": "📡 機票戰情總覽 v3", "color": "#FFFFFF", "weight": "bold", "size": "md", "flex": 1, "adjustMode": "shrink-to-fit"},
-                make_pill(cb["label"], "#1F2937", "#F9FAFB"),
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "flex": 1,
+                    "contents": [
+                        {"type": "text", "text": "TRAVEL CONCIERGE", "color": "#C8A97E", "size": "xxs", "weight": "bold"},
+                        {"type": "text", "text": "台中出發・質感機酒總覽", "color": "#FFFFFF", "weight": "bold", "size": "sm", "adjustMode": "shrink-to-fit"},
+                    ],
+                },
+                make_pill(cb["label"], "#2C3744", "#F7F4EF"),
             ],
         },
         "body": {
@@ -1443,6 +1650,7 @@ def build_card0_overview(
             "layout": "vertical",
             "spacing": "xs",
             "paddingAll": "12px",
+            "backgroundColor": "#FFFFFF",
             "contents": body_contents,
         },
         "footer": {
@@ -1450,6 +1658,7 @@ def build_card0_overview(
             "layout": "vertical",
             "spacing": "xs",
             "paddingAll": "10px",
+            "backgroundColor": "#FAF8F5",
             "contents": footer_contents,
         },
     }
@@ -1468,28 +1677,39 @@ def build_card0_overview(
     return bubble
 
 
-def build_card1_weekly_summary(weekly_summary, updated_at, dashboard_url):
-    """Card 1：大盤量化週報總結卡（區域溫濕度 + 跳水 Top 3 + 最佳出手視窗）"""
+def build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dashboard_url):
+    """Card 1：大盤量化與精品行程週報卡（溫濕度 + 跳水 Top 3 + 請假CP王 + 機酒地板王）"""
     ra = weekly_summary["region_avg"]
 
     def fmt_temp(val, name):
         if val is None:
-            return f"{name}：樣本累積中"
+            return f"{name}：累積中"
         arrow = "↘" if val < 0 else ("↗" if val > 0 else "→")
-        mood = "偏冷可撿" if val <= -3 else ("升溫觀望" if val >= 3 else "盤整")
+        mood = "可撿便宜" if val <= -3 else ("升溫觀望" if val >= 3 else "盤整")
         return f"{name}：{arrow} {val:+.1f}%（{mood}）"
 
     temp_lines = [
-        fmt_temp(ra.get("jp"), "🇯🇵 日本線 7日均價"),
-        fmt_temp(ra.get("sea"), "🌴 越泰線 7日均價"),
+        fmt_temp(ra.get("jp"), "日本線 7日均價"),
+        fmt_temp(ra.get("sea"), "越泰線 7日均價"),
     ]
 
     drop_lines = []
     for idx, d in enumerate(weekly_summary["top_drops"], 1):
-        streak = f"｜連跌{d['consecutive_drops']}天" if d["consecutive_drops"] >= 2 else ""
-        drop_lines.append(f"{idx}. {d['label']} {d['momentum_pct']:+.1f}%（落地${d['real_cost']:,}{streak}）")
+        streak = f"・連跌{d['consecutive_drops']}天" if d["consecutive_drops"] >= 2 else ""
+        drop_lines.append(f"{idx}. {d['label']} {d['momentum_pct']:+.1f}%（${d['real_cost']:,}{streak}）")
     if not drop_lines:
         drop_lines.append("• 本週暫無顯著跳水航線，持續監測中")
+
+    highlights = []
+    lk = weekly_summary.get("leave_king")
+    if lk:
+        highlights.append(f"• 請假 CP 王：{lk['label']}（請{lk['leave_days']}玩{lk['trip_days']}・{lk['date']}）")
+    pk = weekly_summary.get("pkg_king")
+    if pk:
+        highlights.append(f"• 2人機酒地板：{pk['label']} ${pk['pkg_2p_total']:,}（含{pk['nights']}晚質感宿）")
+    if arbitrage_pairs:
+        p0 = arbitrage_pairs[0]
+        highlights.append(f"• 台中vs桃園({p0['city']})：{p0['verdict']}")
 
     footer_contents = []
     if dashboard_url and dashboard_url.startswith("http"):
@@ -1497,15 +1717,14 @@ def build_card1_weekly_summary(weekly_summary, updated_at, dashboard_url):
             "type": "button",
             "style": "secondary",
             "height": "sm",
-            "action": {"type": "uri", "label": "📈 看 60 天完整折線", "uri": dashboard_url},
+            "action": {"type": "uri", "label": "檢視 60 天走勢與 2-5人全家預算", "uri": dashboard_url},
         })
     footer_contents.append({
         "type": "text",
-        "text": f"量化週報 ｜ S級 {weekly_summary['s_count']} 條 ・ A級 {weekly_summary['a_count']} 條 ｜ {updated_at}",
+        "text": f"S級 {weekly_summary['s_count']} ・ A級 {weekly_summary['a_count']} ｜ {updated_at}",
         "size": "xxs",
-        "color": "#9CA3AF",
+        "color": "#A8A29E",
         "align": "center",
-        "adjustMode": "shrink-to-fit",
     })
 
     return {
@@ -1514,12 +1733,20 @@ def build_card1_weekly_summary(weekly_summary, updated_at, dashboard_url):
         "header": {
             "type": "box",
             "layout": "horizontal",
-            "backgroundColor": "#1E3A8A",
+            "backgroundColor": "#245953",
             "paddingAll": "12px",
             "alignItems": "center",
             "contents": [
-                {"type": "text", "text": "📊 市場量化總結分析", "color": "#FFFFFF", "weight": "bold", "size": "md", "flex": 1, "adjustMode": "shrink-to-fit"},
-                make_pill("週報洞察", "#DBEAFE", "#1E40AF"),
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "flex": 1,
+                    "contents": [
+                        {"type": "text", "text": "WEEKLY BRIEFING", "color": "#CBE3DF", "size": "xxs", "weight": "bold"},
+                        {"type": "text", "text": "市場行情與行程亮點", "color": "#FFFFFF", "weight": "bold", "size": "sm"},
+                    ],
+                },
+                make_pill("週報洞察", "#E4F1EE", "#1E5650"),
             ],
         },
         "body": {
@@ -1527,23 +1754,24 @@ def build_card1_weekly_summary(weekly_summary, updated_at, dashboard_url):
             "layout": "vertical",
             "spacing": "sm",
             "paddingAll": "13px",
+            "backgroundColor": "#FFFFFF",
             "contents": [
                 {
                     "type": "box",
                     "layout": "vertical",
-                    "backgroundColor": "#EFF6FF",
+                    "backgroundColor": "#F7F4EF",
                     "cornerRadius": "8px",
                     "paddingAll": "9px",
                     "contents": [
-                        {"type": "text", "text": "🌡️ 大盤溫濕度（近 7 日動能）", "size": "xxs", "weight": "bold", "color": "#1E40AF"},
-                        {"type": "text", "text": "\n".join(temp_lines), "size": "xs", "color": "#1F2937", "wrap": True, "margin": "xs"},
+                        {"type": "text", "text": "區域均價動能（近 7 日）", "size": "xxs", "weight": "bold", "color": "#245953"},
+                        {"type": "text", "text": "\n".join(temp_lines), "size": "xs", "color": "#1C232B", "wrap": True, "margin": "xs"},
                     ],
                 },
-                {"type": "text", "text": "📉 本週跳水黑馬 Top 3", "size": "xs", "weight": "bold", "color": "#DC2626"},
-                {"type": "text", "text": "\n".join(drop_lines), "size": "xs", "color": "#374151", "wrap": True},
-                {"type": "separator", "margin": "xs"},
-                {"type": "text", "text": "🎯 歷史最佳進場視窗", "size": "xs", "weight": "bold", "color": "#0F766E"},
-                {"type": "text", "text": weekly_summary["best_window_text"], "size": "xs", "color": "#374151", "wrap": True},
+                {"type": "text", "text": "本週跳水焦點 Top 3", "size": "xs", "weight": "bold", "color": "#B85C38"},
+                {"type": "text", "text": "\n".join(drop_lines), "size": "xs", "color": "#44403C", "wrap": True},
+                {"type": "separator", "margin": "xs", "color": "#E5DDD0"},
+                {"type": "text", "text": "質感行程精選榜", "size": "xs", "weight": "bold", "color": "#1C232B"},
+                {"type": "text", "text": "\n".join(highlights) if highlights else weekly_summary["best_window_text"], "size": "xxs", "color": "#44403C", "wrap": True},
             ],
         },
         "footer": {
@@ -1551,12 +1779,14 @@ def build_card1_weekly_summary(weekly_summary, updated_at, dashboard_url):
             "layout": "vertical",
             "spacing": "xs",
             "paddingAll": "10px",
+            "backgroundColor": "#FAF8F5",
             "contents": footer_contents,
         },
     }
 
 
 def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
+    """登機證風格精品旅訊卡：100% 呈現單人落地機票 + 精品住宿 + 2人機酒全包"""
     route = item["route"]
     primary = item["primary"]
     secondary = item["secondary"]
@@ -1569,58 +1799,46 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
     cost = primary["cost"]
     real_cost = cost["real_cost"]
     trip_days = primary.get("trip_days", 0)
-    nights = max(trip_days - 1, 1) if trip_days > 1 else 0
+    nights = primary["nights"]
+    hp = primary["hotel_price"]
+    hs_lbl = primary["hotel_source_label"]
+    pkg_2p = primary["pkg_2p_total"]
+    tw = primary["travel_window"]
     is_tpe = route["origin"] == "TPE"
 
-    ticket_sub = "含託運" if cost["is_fsc"] else f"不含託運(+{cost['bag_cost']:,})"
     landed_parts = []
     if cost["bag_cost"] > 0:
-        landed_parts.append("行李")
+        landed_parts.append(f"含行李+{cost['bag_cost']:,}")
     if cost["tpe_cost"] > 0:
-        landed_parts.append("桃園")
-    landed_sub = ("含" + "+".join(landed_parts)) if landed_parts else "台中直飛全含"
+        landed_parts.append(f"含桃園+{cost['tpe_cost']:,}")
+    ticket_note = f"票面 ${price:,}（{'・'.join(landed_parts) if landed_parts else '台中直飛含託運'}）"
 
     is_hot = ev["grade"] in ("S", "A")
-    right_bg = "#FEF2F2" if is_hot else "#EFF6FF"
-    right_fg = "#DC2626" if is_hot else "#1D4ED8"
+    pkg_bg = "#FDECE6" if ev["grade"] == "S" else ("#E4F1EE" if ev["grade"] == "A" else "#F5EFE1")
+    pkg_fg = "#A94424" if ev["grade"] == "S" else ("#1E5650" if ev["grade"] == "A" else "#8C6526")
 
-    per_day_str = f"均${round(real_cost / trip_days):,}/人天" if trip_days > 0 else ""
-    multi_line = (
-        f"👥 {TRAVELERS}人落地 NT$ {real_cost * TRAVELERS:,}（{per_day_str}）"
-        if TRAVELERS > 1
-        else f"📌 單人日均 {per_day_str}"
-    )
-
-    q_parts = [f"行情{'省' if ev['discount_pct'] >= 0 else '高'}{abs(ev['discount_pct'])}%"]
+    # 量化指標條
+    q_parts = [f"低於行情 {ev['discount_pct']}%" if ev["discount_pct"] >= 0 else f"高於行情 {abs(ev['discount_pct'])}%"]
     if quant["pr_pct"] is not None:
-        q_parts.append(f"PR{quant['pr_pct']}(勝{100 - quant['pr_pct']}%)")
+        q_parts.append(f"PR{quant['pr_pct']}")
     elif prev_min_real is not None and not is_record_low:
         diff_min = real_cost - prev_min_real
         q_parts.append("平史低" if diff_min <= 0 else f"距史低+${diff_min:,}")
-    else:
-        q_parts.append(f"累計{quant['sample_days'] + 1}日")
-
     if quant["momentum_pct"] is not None:
         mp = quant["momentum_pct"]
         if mp <= -1.5:
             q_parts.append(f"7日↘{abs(mp):.0f}%")
         elif mp >= 1.5:
             q_parts.append(f"7日↗{mp:.0f}%")
-        else:
-            q_parts.append("7日持平")
     if quant.get("consecutive_drops", 0) >= 2:
         q_parts.append(f"連跌{quant['consecutive_drops']}天")
     quant_line = " ｜ ".join(q_parts)
 
     price_block = []
     if is_record_low and prev_min_real is not None:
-        price_block.append(
-            {"type": "text", "text": f"🔥 破歷史真實新低（原紀錄 ${prev_min_real:,}）", "size": "xs", "color": "#DC2626", "weight": "bold"}
-        )
+        price_block.append({"type": "text", "text": f"NEW LOW・破歷史真實新低（原 ${prev_min_real:,}）", "size": "xxs", "color": "#A94424", "weight": "bold"})
     elif cost["is_fsc_inversion"]:
-        price_block.append(
-            {"type": "text", "text": "👑 傳航倒掛（免加行李比廉航更香）", "size": "xs", "color": "#7C3AED", "weight": "bold"}
-        )
+        price_block.append({"type": "text", "text": "FSC DEAL・傳航倒掛（含託運比廉航划算）", "size": "xxs", "color": "#245953", "weight": "bold"})
 
     price_block.extend([
         {
@@ -1632,104 +1850,96 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
                     "type": "box",
                     "layout": "vertical",
                     "flex": 1,
-                    "backgroundColor": "#F3F4F6",
+                    "backgroundColor": "#F7F4EF",
                     "cornerRadius": "8px",
-                    "paddingAll": "7px",
+                    "paddingAll": "8px",
                     "contents": [
-                        {"type": "text", "text": "票面單人", "size": "xxs", "color": "#6B7280"},
-                        {"type": "text", "text": f"${price:,}", "size": "lg", "weight": "bold", "color": "#111827", "adjustMode": "shrink-to-fit"},
-                        {"type": "text", "text": ticket_sub, "size": "xxs", "color": "#6B7280", "adjustMode": "shrink-to-fit"},
+                        {"type": "text", "text": "單人真實落地", "size": "xxs", "color": "#78716C"},
+                        {"type": "text", "text": f"${real_cost:,}", "size": "lg", "weight": "bold", "color": "#1C232B", "adjustMode": "shrink-to-fit"},
+                        {"type": "text", "text": f"票面 ${price:,}", "size": "xxs", "color": "#78716C", "adjustMode": "shrink-to-fit"},
                     ],
                 },
                 {
                     "type": "box",
                     "layout": "vertical",
                     "flex": 1,
-                    "backgroundColor": right_bg,
+                    "backgroundColor": pkg_bg,
                     "cornerRadius": "8px",
-                    "paddingAll": "7px",
+                    "paddingAll": "8px",
                     "contents": [
-                        {"type": "text", "text": "台中真實落地", "size": "xxs", "color": right_fg, "weight": "bold"},
-                        {"type": "text", "text": f"${real_cost:,}", "size": "lg", "weight": "bold", "color": right_fg, "adjustMode": "shrink-to-fit"},
-                        {"type": "text", "text": landed_sub, "size": "xxs", "color": right_fg, "adjustMode": "shrink-to-fit"},
+                        {"type": "text", "text": "2人機＋酒全包", "size": "xxs", "color": pkg_fg, "weight": "bold"},
+                        {"type": "text", "text": f"${pkg_2p:,}", "size": "lg", "weight": "bold", "color": pkg_fg, "adjustMode": "shrink-to-fit"},
+                        {"type": "text", "text": f"宿${hp:,}/晚({hs_lbl})", "size": "xxs", "color": pkg_fg, "adjustMode": "shrink-to-fit"},
                     ],
                 },
             ],
         },
         build_price_gauge(real_cost, prev_min_real, ev["real_target"], ev["real_market"], ev["grade"]),
-        {"type": "text", "text": multi_line, "size": "xxs", "color": "#374151", "weight": "bold", "adjustMode": "shrink-to-fit"},
-        {"type": "text", "text": quant_line, "size": "xxs", "color": "#6B7280", "adjustMode": "shrink-to-fit"},
+        {"type": "text", "text": ticket_note, "size": "xxs", "color": "#57534E", "adjustMode": "shrink-to-fit"},
+        {"type": "text", "text": quant_line, "size": "xxs", "color": "#78716C", "adjustMode": "shrink-to-fit"},
     ])
 
-    pills = []
+    # 精選膠囊標籤（最多 3 個保持留白質感）
+    pills = [make_pill(tw["short"], "#EFECE6", "#1C232B")]
     if route.get("priority"):
-        pills.append(make_pill("⭐VIP", "#CCFBF1", "#0F766E"))
+        pills.append(make_pill("VIP 精選", "#E4F1EE", "#1E5650"))
     leave = primary.get("leave_days")
     if leave is not None:
         if leave == 0:
-            pills.append(make_pill("🏖️免請假", "#E6F4EA", "#137333"))
-        elif leave <= 3:
-            pills.append(make_pill(f"🏖️請{leave}玩{trip_days}" if trip_days > 0 else f"🏖️請{leave}天", "#E6F4EA", "#137333"))
+            pills.append(make_pill("免請假", "#E4F1EE", "#1E5650"))
         else:
-            pills.append(make_pill(f"📅請{leave}玩{trip_days}" if trip_days > 0 else f"📅請{leave}天", "#F1F3F4", "#3C4043"))
+            pills.append(make_pill(f"請{leave}玩{trip_days}", "#F5EFE1", "#8C6526"))
     if primary.get("dest_peak"):
-        pills.append(make_pill(f"⚠️{primary['dest_peak']}", "#FEF3C7", "#92400E"))
+        pills.append(make_pill(primary["dest_peak"], "#FDECE6", "#A94424"))
     elif primary.get("is_expensive_hotel"):
-        pills.append(make_pill("⚠️房價偏高", "#FEF3C7", "#92400E"))
+        pills.append(make_pill("住宿>$5K", "#FDECE6", "#A94424"))
     elif primary.get("holiday"):
-        pills.append(make_pill(f"🎉{primary['holiday']}", "#FCE8E6", "#C5221F"))
+        pills.append(make_pill(primary["holiday"], "#FDECE6", "#A94424"))
     elif primary["source"] == "sniper":
-        pills.append(make_pill("🎯精準補狙", "#E0E7FF", "#3730A3"))
-    elif primary["is_last_minute"]:
-        pills.append(make_pill("⚡即期", "#FEF7E0", "#B06000"))
+        pills.append(make_pill("精準補狙", "#E4F1EE", "#1E5650"))
 
     lead_d = primary.get("lead_days", 999)
-    cd_str = f" ⏳倒數{lead_d}天" if 0 <= lead_d <= 90 else ""
-    date_text = f"📅【{primary['label']}】{format_date_range(primary['dep_date'], primary['ret_date'])}{cd_str}"
+    cd_str = f"（倒數{lead_d}天）" if 0 <= lead_d <= 90 else ""
+    date_text = f"{format_date_range(primary['dep_date'], primary['ret_date'])}{cd_str}"
 
-    time_part = f" {primary['time_slot']}" if primary.get("time_slot") else ""
-    dur_part = f"（{primary['duration']}）" if primary.get("duration") else ""
-    airline_line = f"✈️ {primary['airline']}｜直飛{time_part}{dur_part}"
+    time_part = f"・{primary['time_slot']}" if primary.get("time_slot") else ""
+    dur_part = f" ({primary['duration']})" if primary.get("duration") else ""
+    airline_line = f"{primary['airline']} 直飛{time_part}{dur_part}"
 
     detail_contents = [
-        {"type": "text", "text": date_text, "size": "xs", "color": "#1F2937", "weight": "bold", "wrap": True},
+        {"type": "text", "text": date_text, "size": "xs", "color": "#1C232B", "weight": "bold", "wrap": True},
     ]
     leave_strip = build_leave_calendar_strip(primary["dep_date"], primary["ret_date"])
     if leave_strip:
         detail_contents.append(leave_strip)
-    if pills:
-        detail_contents.append({"type": "box", "layout": "horizontal", "spacing": "xs", "margin": "xs", "contents": pills[:3]})
-    detail_contents.append({"type": "text", "text": airline_line, "size": "xs", "color": "#4B5563", "margin": "xs", "wrap": True})
+    detail_contents.append({"type": "box", "layout": "horizontal", "spacing": "xs", "margin": "xs", "contents": pills[:3]})
+    detail_contents.append({"type": "text", "text": airline_line, "size": "xs", "color": "#57534E", "margin": "xs", "wrap": True})
 
-    if primary.get("hotel_price") and nights > 0:
-        hp = primary["hotel_price"]
-        pkg_total = real_cost * TRAVELERS + hp * nights
-        hotel_flag = " ⚠️" if primary.get("is_expensive_hotel") else ""
-        detail_contents.append({
-            "type": "text",
-            "text": f"🏨 當地房均 ${hp:,}/晚｜{TRAVELERS}人機+1房約 ${pkg_total:,}{hotel_flag}",
-            "size": "xxs",
-            "color": "#B45309" if primary.get("is_expensive_hotel") else "#0F766E",
-            "weight": "bold",
-            "margin": "xs",
-            "wrap": True,
-        })
+    # 明確呈現飯店明細與 $3,000-$5,000 預算檢核
+    hotel_status = "高於$5K預算" if primary.get("is_expensive_hotel") else "符合$3-5K質感帶"
+    detail_contents.append({
+        "type": "text",
+        "text": f"質感旅宿 ${hp:,}/晚（{hs_lbl}・{nights}晚合計 ${hp * nights:,}・{hotel_status}）",
+        "size": "xxs",
+        "color": "#A94424" if primary.get("is_expensive_hotel") else "#245953",
+        "weight": "bold",
+        "margin": "xs",
+        "wrap": True,
+    })
 
     if secondary:
         sec_date = format_short_date(secondary["dep_date"], secondary["ret_date"])
-        sec_hol = f" 🎉{secondary['holiday']}" if secondary.get("holiday") else ""
         detail_contents.append({
             "type": "text",
-            "text": f"🗓️ {secondary['label']}：${secondary['price']:,}（落地${secondary['cost']['real_cost']:,}｜{sec_date}{sec_hol}）",
+            "text": f"備選 {secondary['label']}：機${secondary['cost']['real_cost']:,}（{sec_date}）",
             "size": "xxs",
-            "color": "#1D4ED8",
+            "color": "#78716C",
             "margin": "xs",
             "wrap": True,
         })
 
     hotel_url = build_hotel_search_url(route["name"], primary["dep_date"], primary["ret_date"])
-    header_bg = "#0F766E" if is_tpe else ("#4C1D95" if route["region"] == "sea" else "#1A365D")
-    title_icon = "🚄" if is_tpe else "✈️"
+    header_bg = "#245953" if is_tpe else ("#4A3B5C" if route["region"] == "sea" else "#1C232B")
 
     return {
         "type": "bubble",
@@ -1741,7 +1951,15 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
             "paddingAll": "11px",
             "alignItems": "center",
             "contents": [
-                {"type": "text", "text": f"{title_icon} {route['origin_name']} ➔ {route['name']}", "color": "#FFFFFF", "weight": "bold", "size": "md", "flex": 1, "adjustMode": "shrink-to-fit"},
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "flex": 1,
+                    "contents": [
+                        {"type": "text", "text": f"{route['origin']} ✈ {route['dest']}", "color": "#E2D5C0", "size": "xxs", "weight": "bold"},
+                        {"type": "text", "text": f"{route['origin_name']} ➔ {route['name']}", "color": "#FFFFFF", "weight": "bold", "size": "md", "adjustMode": "shrink-to-fit"},
+                    ],
+                },
                 make_pill(ev["badge_text"], ev["badge_bg"], ev["badge_color"]),
             ],
         },
@@ -1750,19 +1968,20 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
             "layout": "vertical",
             "spacing": "xs",
             "paddingAll": "12px",
+            "backgroundColor": "#FFFFFF",
             "contents": [
                 *price_block,
-                {"type": "separator", "margin": "sm"},
+                {"type": "separator", "margin": "sm", "color": "#E5DDD0"},
                 {"type": "box", "layout": "vertical", "margin": "sm", "spacing": "xs", "contents": detail_contents},
                 {
                     "type": "box",
                     "layout": "vertical",
-                    "backgroundColor": "#FFF8E1",
+                    "backgroundColor": "#F7F4EF",
                     "cornerRadius": "8px",
                     "paddingAll": "8px",
                     "margin": "sm",
                     "contents": [
-                        {"type": "text", "text": ev["advice"], "size": "xs", "color": "#7A4F01", "wrap": True}
+                        {"type": "text", "text": ev["advice"], "size": "xxs", "color": "#44403C", "wrap": True}
                     ],
                 },
             ],
@@ -1771,7 +1990,8 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
             "type": "box",
             "layout": "vertical",
             "spacing": "xs",
-            "paddingTop": "0px",
+            "paddingAll": "10px",
+            "backgroundColor": "#FAF8F5",
             "contents": [
                 {
                     "type": "box",
@@ -1781,17 +2001,17 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
                         {
                             "type": "button",
                             "style": "primary",
-                            "color": "#1A73E8",
+                            "color": "#1C232B",
                             "height": "sm",
                             "flex": 1,
-                            "action": {"type": "uri", "label": "🔍 查時刻", "uri": primary["link"]},
+                            "action": {"type": "uri", "label": "查航班時刻", "uri": primary["link"]},
                         },
                         {
                             "type": "button",
                             "style": "secondary",
                             "height": "sm",
                             "flex": 1,
-                            "action": {"type": "uri", "label": "🏨 查飯店", "uri": hotel_url},
+                            "action": {"type": "uri", "label": "查精品飯店", "uri": hotel_url},
                         },
                     ],
                 },
@@ -1799,7 +2019,7 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
                     "type": "text",
                     "text": f"{updated_at} ｜ Serp 剩 {quota_left if quota_left is not None else 'N/A'} ｜ LINE {line_quota_str}",
                     "size": "xxs",
-                    "color": "#9AA0A6",
+                    "color": "#A8A29E",
                     "align": "center",
                     "adjustMode": "shrink-to-fit",
                 },
@@ -1809,7 +2029,6 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
 
 
 def verify_hero_image_accessible(url):
-    """確認戰情圖表可公開存取；若走 Cloudflare Pages 允許短暫輪詢等待建置上線"""
     if not url or not url.startswith("https://"):
         return False
     attempts = 5 if ".pages.dev" in url else 2
@@ -1826,7 +2045,6 @@ def verify_hero_image_accessible(url):
 
 
 def strip_unavailable_heroes(messages):
-    """若圖表無法公開讀取（例如私有倉或建置延遲），優雅移除 hero 確保卡片正常送達"""
     for msg in messages:
         if msg.get("type") != "flex":
             continue
@@ -1845,7 +2063,6 @@ def _encode_compact_json(obj):
 
 
 def _split_carousel_message(msg, max_bytes=MAX_FLEX_CAROUSEL_BYTES):
-    """確保每組 LINE Carousel 嚴格低於 50 KB 上限（超過 46 KB 自動對半拆分）"""
     contents = msg.get("contents") or {}
     if contents.get("type") != "carousel":
         return [msg]
@@ -1857,7 +2074,7 @@ def _split_carousel_message(msg, max_bytes=MAX_FLEX_CAROUSEL_BYTES):
     def build_msg(chunk):
         return {
             "type": "flex",
-            "altText": msg.get("altText", "機票戰情室"),
+            "altText": msg.get("altText", "台中機票質感戰情室"),
             "contents": {"type": "carousel", "contents": chunk},
         }
 
@@ -1931,7 +2148,7 @@ def send_line_text(message):
 # 12. 匯出前端戰情室資料 (dashboard_data.json)
 # ==========================================
 def build_dashboard_payload(
-    all_evaluated, weekly_summary, fx_rates, windows, dur_label,
+    all_evaluated, weekly_summary, arbitrage_pairs, fx_rates, windows, dur_label,
     cb, health_payload, now_tw
 ):
     routes_data = []
@@ -1967,14 +2184,20 @@ def build_dashboard_payload(
             "dep_date": p["dep_date"],
             "ret_date": p["ret_date"],
             "trip_days": p["trip_days"],
+            "nights": p["nights"],
             "lead_days": p.get("lead_days"),
             "leave_days": p.get("leave_days"),
             "airline": p["airline"],
             "duration": p.get("duration", ""),
             "time_slot": p.get("time_slot", ""),
             "is_ref_time": p.get("is_ref_time", False),
-            "hotel_price": p.get("hotel_price"),
-            "is_expensive_hotel": p.get("is_expensive_hotel", False),
+            "hotel_price": p["hotel_price"],
+            "hotel_source": p["hotel_source"],
+            "hotel_source_label": p["hotel_source_label"],
+            "is_expensive_hotel": p["is_expensive_hotel"],
+            "in_sweet_spot": p["in_sweet_spot"],
+            "pkg_2p_total": p["pkg_2p_total"],
+            "travel_window": p["travel_window"],
             "holiday": p.get("holiday"),
             "dest_peak": p.get("dest_peak"),
             "source": p["source"],
@@ -1985,13 +2208,15 @@ def build_dashboard_payload(
         })
 
     return {
-        "schema_version": 3,
+        "schema_version": 4,
         "updated_at": now_tw.strftime("%Y-%m-%d %H:%M"),
         "cost_model": {
             "lcc_baggage": LCC_BAGGAGE_COST,
             "tpe_transfer": TPE_TRANSFER_COST,
             "tpe_time_penalty": TPE_TIME_PENALTY,
             "tpe_total": TPE_TOTAL_PENALTY,
+            "hotel_budget_min": HOTEL_BUDGET_MIN,
+            "hotel_budget_max": HOTEL_BUDGET_MAX,
             "default_travelers": TRAVELERS,
         },
         "fx_rates": fx_rates,
@@ -1999,6 +2224,7 @@ def build_dashboard_payload(
         "duration_bucket": dur_label,
         "circuit_breaker": cb,
         "weekly_summary": weekly_summary,
+        "arbitrage": arbitrage_pairs,
         "health": health_payload,
         "routes": routes_data,
         "route_meta": {
@@ -2007,6 +2233,7 @@ def build_dashboard_payload(
                 "name": r["name"],
                 "region": r["region"],
                 "priority": bool(r.get("priority")),
+                "hotel_baseline": BOUTIQUE_HOTEL_BASELINE.get(k, 3800),
                 **calc_route_benchmarks(r),
             }
             for k, r in ROUTES.items()
@@ -2037,7 +2264,7 @@ def run_scan_phase(defer_notify=False):
 
     quota_before = get_serpapi_remaining_quota()
     cb = evaluate_circuit_breaker(quota_before, now_tw)
-    print(f"模式：{effective_mode}（週{WEEKDAYS_ZH[now_tw.weekday()]}）｜熔斷：{cb['label']}（Serp 剩 {quota_before}）")
+    print(f"模式：{effective_mode}（週{WEEKDAYS_ZH[now_tw.weekday()]}）｜狀態：{cb['label']}（Serp 剩 {quota_before}）")
 
     if cb["level"] >= 3:
         msg = f"🔴 機票雷達啟動額度熔斷：SerpApi 僅剩 {quota_before} 次，今日暫停掃描以保留緊急額度。"
@@ -2075,6 +2302,14 @@ def run_scan_phase(defer_notify=False):
         primary = cands[0]
         secondary = cands[1] if len(cands) > 1 else None
 
+        # 補齊晚數、旅行情景與三層精品住宿成本
+        nights = max(primary.get("trip_days", 5) - 1, 1)
+        primary["nights"] = nights
+        primary["travel_window"] = classify_travel_window(primary["dep_date"], primary["ret_date"])
+        hotel_info = resolve_boutique_hotel(key, route, primary, cands, ledger)
+        primary.update(hotel_info)
+        primary["pkg_2p_total"] = primary["cost"]["real_cost"] * 2 + primary["hotel_price"] * nights
+
         price = primary["price"]
         real_cost = primary["cost"]["real_cost"]
 
@@ -2086,7 +2321,8 @@ def run_scan_phase(defer_notify=False):
         is_record_low = prev_min_real is not None and real_cost < prev_min_real
         quant = update_series_and_quant(
             ledger, key, today_str, price, real_cost,
-            primary["source"], primary.get("lead_days", 999), primary.get("hotel_price")
+            primary["source"], primary.get("lead_days", 999),
+            primary["hotel_price"], primary["hotel_source"],
         )
         ev = score_and_grade(route, primary, is_record_low, quant)
 
@@ -2099,11 +2335,12 @@ def run_scan_phase(defer_notify=False):
                 "recorded_at": today_str,
             })
 
-        tag = " [🔥史低]" if is_record_low else ""
-        src_tag = " [🎯補狙]" if primary["source"] == "sniper" else ""
+        tag = " [史低]" if is_record_low else ""
+        src_tag = " [補狙]" if primary["source"] == "sniper" else ""
         print(
-            f"[{route['origin_name']}➔{route['name']}] {ev['grade']}級({ev['score']}) "
-            f"票面 ${price:,}｜落地 ${real_cost:,} ({primary['airline']} {primary['dep_date']}~{primary['ret_date']}){src_tag}{tag}"
+            f"[{route['origin_name']}➔{route['name']}] {ev['grade']}({ev['score']}) "
+            f"落地 ${real_cost:,}｜宿 ${primary['hotel_price']:,}({primary['hotel_source_label']})｜"
+            f"2人機酒 ${primary['pkg_2p_total']:,} [{primary['travel_window']['short']}]{src_tag}{tag}"
         )
 
         item = {
@@ -2140,6 +2377,7 @@ def run_scan_phase(defer_notify=False):
             else:
                 print(f"  ↳ 48h 冷卻中略過 ({flight_key})")
 
+    arbitrage_pairs = compute_arbitrage_summary(all_evaluated)
     weekly_summary = compute_weekly_market_summary(all_evaluated, ledger)
     chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw)
     active_chart_url = chart_url if chart_ok else ""
@@ -2150,7 +2388,7 @@ def run_scan_phase(defer_notify=False):
     coverage_hit = len([x for x in all_evaluated if x["key"] in active_keys])
     coverage_pct = round(coverage_hit / coverage_total * 100, 1) if coverage_total else 0.0
 
-    # 組裝推播訊息（每組上限 6 張搭配 _split_carousel_message 雙保險防 50KB 限制）
+    # 組裝推播訊息（每組 6 張搭配 _split_carousel_message 確保低於 50 KB）
     line_messages = []
     if notify_items:
         card0 = build_card0_overview(
@@ -2158,7 +2396,11 @@ def run_scan_phase(defer_notify=False):
             sniper_report, cb, quota_after, line_quota_str, updated_at,
             fx_rates, dashboard_url, active_chart_url
         )
-        card1 = build_card1_weekly_summary(weekly_summary, updated_at, dashboard_url) if effective_mode == "overview" else None
+        card1 = (
+            build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dashboard_url)
+            if effective_mode == "overview"
+            else None
+        )
 
         main_items = sorted(
             [x for x in notify_items if x["route"]["origin"] == "RMQ" or x["route"]["region"] == "sea"],
@@ -2178,7 +2420,7 @@ def run_scan_phase(defer_notify=False):
             for idx in range(0, len(all_main_bubbles), 6):
                 line_messages.append({
                     "type": "flex",
-                    "altText": "✈️ 機票戰情室 v3：台中直飛＆越泰真實成本排行！",
+                    "altText": "✈️ 台中精緻旅行戰情室：直飛＆越泰機酒全包排行",
                     "contents": {"type": "carousel", "contents": all_main_bubbles[idx:idx + 6]},
                 })
         elif tpe_jp_selected:
@@ -2187,7 +2429,7 @@ def run_scan_phase(defer_notify=False):
             for idx in range(0, len(all_jp_bubbles), 6):
                 line_messages.append({
                     "type": "flex",
-                    "altText": "🚄 機票戰情室 v3：桃園日本甜價警報！",
+                    "altText": "🚄 台中精緻旅行戰情室：桃園日本機酒甜價警報",
                     "contents": {"type": "carousel", "contents": all_jp_bubbles[idx:idx + 6]},
                 })
             tpe_jp_selected = []
@@ -2197,7 +2439,7 @@ def run_scan_phase(defer_notify=False):
             for idx in range(0, len(tpe_bubbles), 6):
                 line_messages.append({
                     "type": "flex",
-                    "altText": "🚄 桃園日本廉航＆VIP 關注（北九州/大分/小松）！",
+                    "altText": "🚄 桃園日本精選＆VIP 航點（北九州・大分・小松）",
                     "contents": {"type": "carousel", "contents": tpe_bubbles[idx:idx + 6]},
                 })
 
@@ -2237,7 +2479,7 @@ def run_scan_phase(defer_notify=False):
         "missed_routes": missed_routes,
     }
     dashboard_payload = build_dashboard_payload(
-        all_evaluated, weekly_summary, fx_rates, windows, dur_label, cb, health_payload, now_tw
+        all_evaluated, weekly_summary, arbitrage_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw
     )
 
     atomic_write_json(HEALTH_FILE, health_payload)
@@ -2272,7 +2514,7 @@ def run_notify_phase():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v3.1")
+    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.0 Boutique Travel")
     parser.add_argument("--phase", choices=["all", "scan", "notify"], default="all")
     args = parser.parse_args()
 
