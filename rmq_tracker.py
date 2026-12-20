@@ -17,6 +17,8 @@ LINE_USER_ID = os.environ.get("LINE_USER_ID", "").strip()
 IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == "true"
 PUSH_MODE = os.environ.get("PUSH_MODE", "auto").strip().lower()  # auto / overview / alert
 TRAVELERS = max(1, int(os.environ.get("TRAVELERS", "2") or "2"))  # 預設雙人快閃參考
+SERPAPI_RENEWAL_DAY = max(1, min(28, int(os.environ.get("SERPAPI_RENEWAL_DAY", "6") or "6")))  # SerpApi 每月重置日（預設每月 6 號）
+REPLAY_CACHED = os.environ.get("REPLAY_CACHED", "false").strip().lower() == "true"  # 免扣額度：讀現有快取重繪圖表與 LINE 推播
 
 GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "").strip()
 DASHBOARD_URL_ENV = (
@@ -821,26 +823,50 @@ def get_line_quota_str():
         return "N/A"
 
 
-def evaluate_circuit_breaker(quota_left, now_tw):
-    days_in_month = calendar.monthrange(now_tw.year, now_tw.month)[1]
-    days_left = max(days_in_month - now_tw.day + 1, 1)
+def calc_next_renewal(now_tw, renewal_day=SERPAPI_RENEWAL_DAY):
+    """精準計算距離下次 SerpApi 免費額度重置日（例如每月 6 號）的剩餘天數"""
+    today = now_tw.date()
+    if today.day < renewal_day:
+        next_dt = today.replace(day=renewal_day)
+    else:
+        if today.month == 12:
+            next_dt = today.replace(year=today.year + 1, month=1, day=renewal_day)
+        else:
+            next_dt = today.replace(month=today.month + 1, day=renewal_day)
+    days_left = max((next_dt - today).days, 1)
+    return next_dt.strftime("%Y-%m-%d"), days_left
+
+
+def evaluate_circuit_breaker(quota_left, now_tw, renewal_day=SERPAPI_RENEWAL_DAY):
+    next_renewal, days_left = calc_next_renewal(now_tw, renewal_day)
+    is_even_day = (now_tw.day % 2 == 0)
 
     if quota_left is None:
         return {
             "level": 0, "label": "運行正常", "sniper_cap": MAX_SNIPER_CALLS_PER_RUN,
-            "windows": 2, "run_rmq_global": (now_tw.day % 2 == 0), "projected_end": "N/A",
+            "windows": 2, "run_rmq_global": is_even_day,
+            "projected_end": "N/A", "next_renewal": next_renewal, "days_left": days_left,
         }
 
-    avg_daily_burn = 7.0
-    projected_end = round(quota_left - days_left * avg_daily_burn)
-
     if quota_left <= 5:
-        return {"level": 3, "label": "額度熔斷", "sniper_cap": 0, "windows": 0, "run_rmq_global": False, "projected_end": projected_end}
-    if quota_left < days_left * 4.5 + 5:
-        return {"level": 2, "label": "省電巡航", "sniper_cap": 0, "windows": 1, "run_rmq_global": False, "projected_end": projected_end}
-    if quota_left < days_left * 6.5 + 8:
-        return {"level": 1, "label": "節流巡航", "sniper_cap": 0, "windows": 2, "run_rmq_global": (now_tw.day % 2 == 0), "projected_end": projected_end}
-    return {"level": 0, "label": "運行正常", "sniper_cap": MAX_SNIPER_CALLS_PER_RUN, "windows": 2, "run_rmq_global": (now_tw.day % 2 == 0), "projected_end": projected_end}
+        est_burn = 0.0
+        level, label, sniper_cap, windows, run_global = 3, "額度熔斷", 0, 0, False
+    elif quota_left < days_left * 5.0 + 4:
+        est_burn = 2.5
+        level, label, sniper_cap, windows, run_global = 2, "省電巡航", 0, 1, is_even_day
+    elif quota_left < days_left * 7.0 + 6:
+        est_burn = 5.0
+        level, label, sniper_cap, windows, run_global = 1, "節流巡航", 0, 2, is_even_day
+    else:
+        est_burn = 7.0
+        level, label, sniper_cap, windows, run_global = 0, "運行正常", MAX_SNIPER_CALLS_PER_RUN, 2, is_even_day
+
+    projected_end = round(quota_left - days_left * est_burn)
+    return {
+        "level": level, "label": label, "sniper_cap": sniper_cap,
+        "windows": windows, "run_rmq_global": run_global,
+        "projected_end": projected_end, "next_renewal": next_renewal, "days_left": days_left,
+    }
 
 
 # ==========================================
@@ -1837,7 +1863,7 @@ def build_card0_overview(
 
     body_contents = [
         {"type": "text", "text": f"{win_str}（{dur_label}）｜覆蓋 {coverage_hit}/{coverage_total} ({cov_pct}%)", "size": "xxs", "color": "#1C232B", "weight": "bold", "wrap": True},
-        {"type": "text", "text": f"Serp 剩 {quota_left if quota_left is not None else 'N/A'}（月底估 {proj_str}）｜{sniper_stat}", "size": "xxs", "color": "#78716C", "wrap": True},
+        {"type": "text", "text": f"Serp 剩 {quota_left if quota_left is not None else 'N/A'}（至{cb.get('next_renewal', '重置')[5:]}估 {proj_str}）｜{sniper_stat}", "size": "xxs", "color": "#78716C", "wrap": True},
     ]
     if fx_line:
         body_contents.append({"type": "text", "text": f"匯率參考｜{fx_line}", "size": "xxs", "color": "#245953", "weight": "bold", "wrap": True})
@@ -2792,17 +2818,217 @@ def run_notify_phase():
         pass
 
 
+
+
+def run_replay_phase(defer_notify=False):
+    """免扣 SerpApi 搜尋額度：直接讀取現有 dashboard_data.json + price_ledger.json + travel_curation.json，重繪圖表並測試 LINE 推播"""
+    t0 = time.time()
+    now_tw = datetime.now(TW_TZ)
+    updated_at = now_tw.strftime("%m/%d %H:%M")
+    if not os.path.exists(DASHBOARD_DATA_FILE):
+        raise RuntimeError(f"找不到 {DASHBOARD_DATA_FILE}，請先執行過至少一次正常掃描。")
+
+    with open(DASHBOARD_DATA_FILE, "r", encoding="utf-8") as f:
+        cached = json.load(f)
+
+    saved_routes = cached.get("routes") or []
+    if not saved_routes:
+        raise RuntimeError(f"{DASHBOARD_DATA_FILE} 內無航線資料可供重播測試。")
+
+    dashboard_url, chart_url = resolve_public_urls(now_tw)
+    fx_rates = fetch_fx_rates() or cached.get("fx_rates") or {}
+    ledger = load_ledger()
+    curation_cities = load_travel_curation()
+    quota_now = get_serpapi_remaining_quota()
+    cb = evaluate_circuit_breaker(quota_now, now_tw)
+    line_quota_str = get_line_quota_str()
+
+    # 還原既有窗口標籤與天數分桶
+    win_labels = cached.get("windows") or ["快取檔期"]
+    windows = [{"key": f"w{i}", "month": int(lbl.split("月")[0]) if "月" in lbl and lbl.split("月")[0].isdigit() else now_tw.month, "label": lbl} for i, lbl in enumerate(win_labels)]
+    dur_label = cached.get("duration_bucket") or "標準5-7天"
+    prev_health = cached.get("health") or {}
+    sniper_report = prev_health.get("sniper") or {"attempted": [], "hits": []}
+    missed_routes = prev_health.get("missed_routes") or []
+
+    all_evaluated = []
+    for row in saved_routes:
+        rk = row.get("key")
+        route = ROUTES.get(rk)
+        if not route:
+            continue
+        price = int(row.get("price") or 0)
+        airline = row.get("airline") or "直飛航空"
+        cost_info = calc_real_cost(route, price, airline)
+        dep_date = row.get("dep_date") or "彈性日期"
+        ret_date = row.get("ret_date") or "彈性日期"
+        trip_days = row.get("trip_days") or calc_trip_days(dep_date, ret_date) or 6
+        nights = max(trip_days - 1, 1)
+        lead_days = days_until_departure(dep_date)
+
+        primary = {
+            "label": row.get("label") or (win_labels[0] if win_labels else "規劃"),
+            "price": price,
+            "dep_date": dep_date,
+            "ret_date": ret_date,
+            "trip_days": trip_days,
+            "nights": nights,
+            "lead_days": lead_days,
+            "airline": airline,
+            "duration": row.get("duration") or "",
+            "time_slot": row.get("time_slot") or lookup_ref_timetable(route["origin"], route["dest"], airline),
+            "is_ref_time": bool(row.get("is_ref_time")),
+            "hotel_price": row.get("hotel_price") if row.get("hotel_source", "live") == "live" else None,
+            "leave_days": calc_leave_days(dep_date, ret_date),
+            "is_last_minute": lead_days < MIN_DAYS_AHEAD,
+            "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
+            "holiday": detect_holiday(dep_date, ret_date),
+            "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
+            "link": row.get("flight_url") or "https://www.google.com/travel/flights",
+            "source": row.get("source") or "explore",
+            "cost": cost_info,
+            "_sort_cost": cost_info["real_cost"],
+        }
+        primary["travel_window"] = classify_travel_window(dep_date, ret_date)
+        primary["school_conflict"] = primary["travel_window"].get("conflict")
+        primary["climate"] = evaluate_climate_comfort(route["region"], route["dest"], dep_date)
+        hotel_info = resolve_boutique_hotel(rk, route, primary, [], ledger)
+        primary.update(hotel_info)
+        primary["pkg_2p_total"] = primary["cost"]["real_cost"] * 2 + primary["hotel_price"] * nights
+        primary["curation_teaser"] = build_curation_teaser(rk, dep_date, ret_date, curation_cities)
+        primary["has_curation"] = rk in curation_cities
+
+        prev_min_real = row.get("prev_min_real")
+        is_record_low = bool(row.get("is_record_low"))
+        quant = {
+            "pr_pct": row.get("pr_pct"),
+            "sample_days": len(ledger.get("series", {}).get(rk, [])),
+            "momentum_pct": row.get("momentum_pct"),
+            "consecutive_drops": row.get("consecutive_drops", 0),
+        }
+        ev = score_and_grade(route, primary, is_record_low, quant)
+        all_evaluated.append({
+            "key": rk,
+            "route": route,
+            "primary": primary,
+            "secondary": None,
+            "eval": ev,
+            "quant": quant,
+            "is_record_low": is_record_low,
+            "prev_min_real": prev_min_real,
+        })
+
+    arbitrage_pairs = compute_arbitrage_summary(all_evaluated)
+    open_jaw_pairs = compute_open_jaw_pairs(all_evaluated)
+    weekly_summary = compute_weekly_market_summary(all_evaluated, ledger)
+    chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw)
+    active_chart_url = chart_url if chart_ok else ""
+
+    coverage_hit = prev_health.get("coverage_hit", len(all_evaluated))
+    coverage_total = prev_health.get("coverage_total", len(all_evaluated))
+    coverage_pct = prev_health.get("coverage_pct", 100.0)
+
+    effective_mode = "overview" if PUSH_MODE in ("auto", "overview") else PUSH_MODE
+    notify_items = (
+        all_evaluated
+        if effective_mode == "overview"
+        else [x for x in all_evaluated if x["eval"]["grade"] in ("S", "A") or x["is_record_low"]]
+    )
+
+    line_messages = []
+    if notify_items:
+        card0 = build_card0_overview(
+            all_evaluated, windows, dur_label, coverage_hit, coverage_total,
+            sniper_report, cb, quota_now, line_quota_str, f"{updated_at} 重播",
+            fx_rates, dashboard_url, active_chart_url
+        )
+        card1 = (
+            build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dashboard_url)
+            if effective_mode == "overview"
+            else None
+        )
+        main_items = sorted(
+            [x for x in notify_items if x["route"]["origin"] == "RMQ" or x["route"]["region"] == "sea"],
+            key=lambda x: x["eval"]["score"],
+            reverse=True,
+        )
+        tpe_jp_all = [x for x in notify_items if x["route"]["origin"] == "TPE" and x["route"]["region"] == "jp"]
+        tpe_vip = sorted([x for x in tpe_jp_all if x["route"].get("priority")], key=lambda x: x["eval"]["score"], reverse=True)
+        tpe_rest = sorted([x for x in tpe_jp_all if not x["route"].get("priority")], key=lambda x: x["eval"]["score"], reverse=True)
+        tpe_jp_selected = (tpe_vip + tpe_rest)[:12]
+
+        head_cards = [card0] + ([card1] if card1 else [])
+        if main_items:
+            main_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str) for x in main_items[:10]]
+            all_main_bubbles = head_cards + main_bubbles
+            for idx in range(0, len(all_main_bubbles), 6):
+                line_messages.append({
+                    "type": "flex",
+                    "altText": "✈️ 台中精緻旅行戰情室：快取重播測試（0 SerpApi 額度）",
+                    "contents": {"type": "carousel", "contents": all_main_bubbles[idx:idx + 6]},
+                })
+        elif tpe_jp_selected:
+            jp_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str) for x in tpe_jp_selected[:10]]
+            all_jp_bubbles = head_cards + jp_bubbles
+            for idx in range(0, len(all_jp_bubbles), 6):
+                line_messages.append({
+                    "type": "flex",
+                    "altText": "🚄 台中精緻旅行戰情室：快取重播測試（0 SerpApi 額度）",
+                    "contents": {"type": "carousel", "contents": all_jp_bubbles[idx:idx + 6]},
+                })
+            tpe_jp_selected = []
+
+        if tpe_jp_selected:
+            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str) for x in tpe_jp_selected[:12]]
+            for idx in range(0, len(tpe_bubbles), 6):
+                line_messages.append({
+                    "type": "flex",
+                    "altText": "🚄 桃園日本精選＆VIP 航點（北九州・大分・小松）",
+                    "contents": {"type": "carousel", "contents": tpe_bubbles[idx:idx + 6]},
+                })
+
+    health_payload = {
+        **prev_health,
+        "timestamp": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
+        "mode": f"replay/{effective_mode}",
+        "circuit_breaker": cb,
+        "duration_sec": round(time.time() - t0, 1),
+        "api_calls": 0,
+        "serpapi_left": quota_now,
+        "line_quota": line_quota_str,
+    }
+    dashboard_payload = build_dashboard_payload(
+        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw
+    )
+    atomic_write_json(HEALTH_FILE, health_payload)
+    atomic_write_json(DASHBOARD_DATA_FILE, dashboard_payload)
+    print(f"♻️ 快取重播完成（SerpApi 消耗 0 次｜剩餘 {quota_now}｜暫存 {len(line_messages)} 則 LINE 訊息）")
+
+    if defer_notify:
+        atomic_write_json(PENDING_PAYLOAD_FILE, {"messages": line_messages})
+    elif line_messages:
+        send_line_messages(line_messages)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.2 Boutique Curation")
-    parser.add_argument("--phase", choices=["all", "scan", "notify"], default="all")
+    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.2.1 Boutique Curation")
+    parser.add_argument("--phase", choices=["all", "scan", "notify", "replay"], default="all")
     args = parser.parse_args()
 
-    if args.phase == "scan":
-        run_scan_phase(defer_notify=True)
+    if args.phase == "replay":
+        run_replay_phase(defer_notify=False)
+    elif args.phase == "scan":
+        if REPLAY_CACHED:
+            run_replay_phase(defer_notify=True)
+        else:
+            run_scan_phase(defer_notify=True)
     elif args.phase == "notify":
         run_notify_phase()
     else:
-        run_scan_phase(defer_notify=False)
+        if REPLAY_CACHED:
+            run_replay_phase(defer_notify=False)
+        else:
+            run_scan_phase(defer_notify=False)
 
 
 if __name__ == "__main__":
