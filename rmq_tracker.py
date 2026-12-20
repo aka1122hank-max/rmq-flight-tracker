@@ -181,6 +181,8 @@ def fetch_fx_rates():
     """免費免金鑰抓取即時匯率（TWD 兌 JPY / THB / VND / KRW）"""
     try:
         resp = requests.get("https://open.er-api.com/v6/latest/TWD", timeout=10)
+        if not resp.ok:
+            print("LINE 400 detail:", resp.status_code, resp.text)
         resp.raise_for_status()
         rates = resp.json().get("rates", {})
         out = {}
