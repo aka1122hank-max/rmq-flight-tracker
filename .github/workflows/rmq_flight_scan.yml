@@ -49,6 +49,8 @@ jobs:
           PUSH_MODE: ${{ inputs.push_mode || 'auto' }}
           IGNORE_COOLDOWN: ${{ inputs.ignore_cooldown || 'false' }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+          CHART_BASE_URL: ${{ vars.CHART_BASE_URL || vars.DASHBOARD_URL }}
         run: python rmq_tracker.py --phase scan
 
       - name: Phase 2 - Commit & push ledger, dashboard data & chart
@@ -73,6 +75,12 @@ jobs:
           LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+          CHART_BASE_URL: ${{ vars.CHART_BASE_URL || vars.DASHBOARD_URL }}
         run: |
+          if [ -z "$LINE_ACCESS_TOKEN" ] || [ -z "$LINE_USER_ID" ]; then
+            echo "::error::Missing LINE_ACCESS_TOKEN or LINE_USER_ID in Phase 3 env"
+            exit 1
+          fi
           sleep 4
           python rmq_tracker.py --phase notify
