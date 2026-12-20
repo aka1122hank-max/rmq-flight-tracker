@@ -1827,34 +1827,74 @@ def strip_unavailable_heroes(messages):
                     b.pop("hero", None)
 
 
+MAX_FLEX_CAROUSEL_BYTES = 46000
+def _encode_compact_json(obj):
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return raw, len(raw)
+
+
+def _split_carousel_message(msg, max_bytes=MAX_FLEX_CAROUSEL_BYTES):
+    contents = msg.get("contents") or {}
+    if contents.get("type") != "carousel":
+        return [msg]
+
+    bubbles = list(contents.get("contents") or [])
+    if not bubbles:
+        return []
+
+    def build_msg(chunk):
+        return {
+            "type": "flex",
+            "altText": msg.get("altText", "機票戰情室"),
+            "contents": {"type": "carousel", "contents": chunk},
+        }
+
+    _, size = _encode_compact_json(build_msg(bubbles))
+    if size <= max_bytes:
+        return [build_msg(bubbles)]
+
+    mid = max(1, len(bubbles) // 2)
+    return (
+        _split_carousel_message(build_msg(bubbles[:mid]), max_bytes)
+        + _split_carousel_message(build_msg(bubbles[mid:]), max_bytes)
+    )
+
+
 def send_line_messages(messages):
     if not messages:
         return
     token = (os.environ.get("LINE_ACCESS_TOKEN") or LINE_ACCESS_TOKEN or "").strip()
     user_id = (os.environ.get("LINE_USER_ID") or LINE_USER_ID or "").strip()
     if not token:
-        raise RuntimeError(
-            f"LINE_ACCESS_TOKEN 為空（len=0），請檢查 Phase 3 env 注入；"
-            f"LINE_USER_ID len={len(user_id)}"
-        )
+        raise RuntimeError(f"LINE_ACCESS_TOKEN 為空；LINE_USER_ID len={len(user_id)}")
+
     strip_unavailable_heroes(messages)
+
+    expanded = []
+    for m in messages:
+        if m.get("type") == "flex":
+            expanded.extend(_split_carousel_message(m))
+        else:
+            expanded.append(m)
+
     url = "https://api.line.me/v2/bot/message/push"
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {token}",
     }
-    resp = requests.post(
-        url,
-        headers=headers,
-        json={"to": user_id, "messages": messages[:5]},
-        timeout=20,
-    )
-    if not resp.ok:
-        print(
-            f"LINE Push 失敗：status={resp.status_code} | "
-            f"token_len={len(token)} | prefix={token[:6]}*** | body={resp.text}"
-        )
-    resp.raise_for_status()
+
+    for i in range(0, len(expanded), 5):
+        batch = expanded[i:i + 5]
+        payload = {"to": user_id, "messages": batch}
+        raw_bytes, size = _encode_compact_json(payload)
+        resp = requests.post(url, headers=headers, data=raw_bytes, timeout=20)
+        if not resp.ok:
+            print(
+                f"LINE Push 失敗：batch={i // 5 + 1} size={size}B "
+                f"status={resp.status_code} body={resp.text}"
+            )
+        resp.raise_for_status()
+
 
 def send_line_text(message):
     try:
