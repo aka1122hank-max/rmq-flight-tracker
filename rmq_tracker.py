@@ -26,7 +26,7 @@ DASHBOARD_URL_ENV = (
 CHART_BASE_URL_ENV = os.environ.get("CHART_BASE_URL", "").strip()
 
 # ==========================================
-# 1. 旗艦 v4.0 核心策略、真實落地成本與精品住宿參數
+# 1. 旗艦 v4.2 核心策略、真實落地成本與精品住宿參數
 # ==========================================
 LEDGER_FILE = "price_ledger.json"
 LEGACY_HISTORY_FILE = "sent_history.json"
@@ -34,6 +34,7 @@ HEALTH_FILE = "run_health.json"
 DASHBOARD_DATA_FILE = "dashboard_data.json"
 CHART_FILE = "weekly_chart.png"
 PENDING_PAYLOAD_FILE = ".pending_line_payload.json"
+CURATION_FILE = "travel_curation.json"
 
 COOLDOWN_HOURS = 48
 PRICE_DROP_OVERRIDE = 500          # 冷卻期內真實成本再降 >= $500 破例重推
@@ -142,6 +143,14 @@ ARBITRAGE_PAIRS = [
     ("NRT", "TPE_NRT", "東京成田"),
     ("CTS", "TPE_CTS", "札幌"),
     ("CNX", "TPE_CNX", "清邁"),
+]
+
+# 跨航點「不同點進出（Open-Jaw）」靈感配對（零額外 API 額度，以單程半價估算）
+OPEN_JAW_PAIRS = [
+    ("TPE_KMQ", "NGO", "北陸➔中部", "小松進・名古屋直飛回台中", "金澤與加賀溫泉一路向南接犬山、名古屋，不走回頭路。"),
+    ("KMJ", "TPE_OIT", "九州橫斷", "台中飛熊本進・大分出", "熊本城➔阿蘇火山➔長湯氣泡湯➔別府由布院順路橫貫九州。"),
+    ("KMJ", "TPE_KKJ", "九州縱貫", "台中飛熊本進・北九州出", "熊本山鹿溫泉一路向北收小倉與門司港百年洋樓。"),
+    ("DAD", "HAN", "越南雙城", "台中飛峴港進・河內直飛回台中", "中越海灘會安接北越千年古都與巴特莊，雙點都從台中直飛。"),
 ]
 
 # ==========================================
@@ -406,6 +415,108 @@ def detect_school_conflict(dep_str, ret_str):
         pass
     return None
 
+def load_travel_curation():
+    if not os.path.exists(CURATION_FILE):
+        return {}
+    try:
+        with open(CURATION_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data.get("cities", {}) if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def get_season_key(dep_str):
+    try:
+        m = int(dep_str.split("-")[1])
+    except Exception:
+        m = datetime.now(TW_TZ).month
+    if m in (3, 4, 5):
+        return "spring"
+    if m in (6, 7, 8):
+        return "summer"
+    if m in (9, 10, 11):
+        return "autumn"
+    return "winter"
+
+
+def _nth_weekday_in_month(year, month, nth, iso_wd):
+    """回傳該月份第 nth 個 iso_wd (1=週一..7=週日) 的日期物件"""
+    first = datetime(year, month, 1)
+    first_iso = first.isoweekday()
+    offset = (iso_wd - first_iso) % 7
+    day = 1 + offset + (nth - 1) * 7
+    days_in_m = calendar.monthrange(year, month)[1]
+    if day > days_in_m:
+        return None
+    return datetime(year, month, day)
+
+
+def evaluate_spot_schedule(rule, dep_str, ret_str):
+    """依據實際出發～回程日期比對公休日／限定開館日"""
+    if not rule:
+        return None
+    try:
+        d1 = datetime.strptime(dep_str, "%Y-%m-%d")
+        d2 = datetime.strptime(ret_str, "%Y-%m-%d")
+    except Exception:
+        return "須事前預約" if rule.get("reservation") else None
+
+    days = []
+    cur = d1
+    while cur <= d2 and len(days) <= 14:
+        days.append(cur)
+        cur += timedelta(days=1)
+
+    rtype = rule.get("type")
+    if rtype == "open_weekdays":
+        allowed = set(rule.get("weekdays", []))
+        hits = [f"{d.month}/{d.day}({WEEKDAYS_ZH[d.weekday()]})" for d in days if d.isoweekday() in allowed]
+        if hits:
+            return f"可約{'/'.join(hits[:3])}"
+        return "本檔期無開館日"
+    if rtype == "closed_weekdays":
+        closed = set(rule.get("weekdays", []))
+        hits = [f"{d.month}/{d.day}({WEEKDAYS_ZH[d.weekday()]})" for d in days if d.isoweekday() in closed]
+        if hits:
+            return f"避開{'/'.join(hits[:2])}休"
+        return "全程開放"
+    if rtype == "closed_nth_weekday":
+        iso_wd = rule.get("weekday", 3)
+        alt_months = set(rule.get("alt_months", []))
+        hits = []
+        for d in days:
+            nth = rule.get("alt_nth", rule.get("nth", 1)) if d.month in alt_months else rule.get("nth", 1)
+            target_dt = _nth_weekday_in_month(d.year, d.month, nth, iso_wd)
+            if target_dt and target_dt.date() == d.date():
+                hits.append(f"{d.month}/{d.day}({WEEKDAYS_ZH[d.weekday()]})")
+        if hits:
+            part = rule.get("partial", "休")
+            return f"避開{hits[0]}{part}"
+        return "全程開放"
+    if rtype == "reservation_only":
+        return "事前預約限定"
+    return None
+
+
+def build_curation_teaser(route_key, dep_str, ret_str, curation_cities):
+    """為 4 座深度策展核心城產出 1 行 LINE 精品策展引語（不撐爆 50KB）"""
+    city = curation_cities.get(route_key)
+    if not city:
+        return ""
+    season_key = get_season_key(dep_str)
+    s_info = city.get("seasons", {}).get(season_key, {})
+    l3_list = city.get("tiers", {}).get("L3", [])
+    l3_part = ""
+    if l3_list:
+        l3 = l3_list[0]
+        sched = evaluate_spot_schedule(l3.get("rule"), dep_str, ret_str)
+        l3_name = l3["name"].split("（")[0].split("・")[0]
+        l3_part = f"｜秘境「{l3_name}」{sched}" if sched else f"｜秘境「{l3_name}」"
+    teaser = s_info.get("line_teaser", city.get("subtitle", ""))
+    return f"✦ 策展：{teaser}{l3_part}"
+
+
 
 def classify_travel_window(dep_str, ret_str):
     """依 2027 精準行事曆分類出遊情景：會考 5/15-16、畢典 6/8-11、考後黃金檔 5/17-6/7、畢後 6/12-28"""
@@ -590,10 +701,80 @@ def format_short_date(dep_str, ret_str):
 def build_hotel_search_url(city_name, dep_str, ret_str):
     clean = city_name.replace("成田", "").replace("羽田", "").replace("仁川", "").replace("關西", "")
     if dep_str and ret_str and "彈性" not in dep_str:
-        q = quote(f"{clean} 精品飯店 {dep_str} to {ret_str}")
+        q = quote(f"{clean} 精品飯店 大浴場 {dep_str} to {ret_str}")
     else:
-        q = quote(f"{clean} 精品飯店")
+        q = quote(f"{clean} 精品飯店 大浴場")
     return f"https://www.google.com/travel/hotels?q={q}"
+
+
+def build_family_hotel_url(city_name, dep_str, ret_str):
+    """全家 4–5 人 1 戶民宿／公寓式旅宿專屬檢索連結"""
+    clean = city_name.replace("成田", "").replace("羽田", "").replace("仁川", "").replace("關西", "")
+    if dep_str and ret_str and "彈性" not in dep_str:
+        q = quote(f"{clean} 家庭民宿 公寓式飯店 5人 {dep_str} to {ret_str}")
+    else:
+        q = quote(f"{clean} 家庭民宿 公寓式飯店 5人")
+    return f"https://www.google.com/travel/hotels?q={q}"
+
+
+def evaluate_climate_comfort(region, dest_code, dep_str):
+    """零額度氣候體感舒適度燈號（黃金季 / 盛夏避暑型 / 雨季提醒 / 微涼好行）"""
+    try:
+        m = int(dep_str.split("-")[1])
+    except Exception:
+        m = datetime.now(TW_TZ).month
+
+    if dest_code == "DAD":
+        if m in (2, 3, 4, 5):
+            return {"code": "golden", "short": "黃金季", "label": "乾爽黃金季", "tip": "中越晴朗少雨、海色最藍，沙灘與古鎮皆宜。"}
+        if m in (6, 7, 8):
+            return {"code": "indoor", "short": "避暑型", "label": "藍海避暑型", "tip": "晴朗少雨但正午日照強，建議清晨玩海、中午巴拿山或室內 SPA。"}
+        return {"code": "rainy", "short": "雨季提醒", "label": "中越雨季提醒", "tip": "9–12 月中越易降雨（10–11 月豪雨高峰），建議排好室內咖啡與飯店設施備案。"}
+
+    if dest_code == "HAN":
+        if m in (10, 11, 12, 1, 2, 3, 4):
+            return {"code": "golden", "short": "黃金季", "label": "涼爽黃金季", "tip": "北越乾爽微涼，極適合還劍湖慢步與寧平、下龍灣遊船。"}
+        if m in (5, 6, 7, 8):
+            return {"code": "indoor", "short": "避暑型", "label": "盛夏避暑型", "tip": "北越夏季炎熱偶有陣雨，白天鎖定巴特莊陶瓷館、美術館與西湖咖啡館。"}
+        return {"code": "cool", "short": "換季微雨", "label": "換季舒爽", "tip": "夏末轉秋漸涼，備妥輕便摺疊傘即可輕鬆出遊。"}
+
+    if dest_code == "PQC":
+        if m in (11, 12, 1, 2, 3, 4):
+            return {"code": "golden", "short": "黃金季", "label": "乾季黃金期", "tip": "富國島全年最晴朗無風浪時段，極適合海島度假。"}
+        if m in (6, 7, 8, 9, 10):
+            return {"code": "rainy", "short": "雨季提醒", "label": "季風雨季提醒", "tip": "西南季風易有短時強陣雨，建議挑選設施豐富的度假村。"}
+        return {"code": "indoor", "short": "換季暖熱", "label": "暖熱換季", "tip": "氣溫偏高偶有陣雨，正午適合泳池與飯店 SPA。"}
+
+    if region == "sea":
+        if m in (11, 12, 1, 2):
+            return {"code": "golden", "short": "黃金季", "label": "乾爽涼季", "tip": "泰國全年最舒爽少雨時節，白日戶外與夜市都輕鬆。"}
+        if m in (3, 4, 5):
+            return {"code": "indoor", "short": "避暑型", "label": "熱季避暑型", "tip": "日間高溫，優先安排冷氣設計商場、精品咖啡與傍晚活動。"}
+        return {"code": "rainy", "short": "午後雷雨", "label": "雨季午後陣雨", "tip": "多為午後短時雷陣雨，彈性安排室內按摩與咖啡館即可。"}
+
+    if dest_code in ("CTS", "HKD", "AKJ"):
+        if m in (6, 7, 8, 9):
+            return {"code": "golden", "short": "避暑黃金", "label": "盛夏避暑黃金", "tip": "北海道夏季乾爽不悶熱，是日本最理想的暑假避暑勝地。"}
+        if m in (12, 1, 2):
+            return {"code": "cool", "short": "雪國湯旅", "label": "粉雪溫泉季", "tip": "白雪配露天風呂極具氛圍，注意防滑鞋與防風外套。"}
+        return {"code": "golden", "short": "舒爽好行", "label": "春秋舒爽季", "tip": "氣溫涼爽遊客較少，適合自駕慢遊。"}
+
+    if dest_code in ("OKA", "ISG"):
+        if m in (3, 4, 5, 10, 11):
+            return {"code": "golden", "short": "黃金季", "label": "海島黃金季", "tip": "海風宜人不酷熱，避開颱風高峰期最輕鬆。"}
+        if m == 6:
+            return {"code": "rainy", "short": "梅雨留意", "label": "沖繩梅雨季", "tip": "6 月中上旬較易降雨，預留水族館與咖啡館備案。"}
+        if m in (7, 8, 9):
+            return {"code": "indoor", "short": "海泳防曬", "label": "盛夏海泳型", "tip": "海水最藍但須防曬並留意夏季颱風動態。"}
+        return {"code": "cool", "short": "暖冬慢旅", "label": "暖冬舒適", "tip": "冬季約 18–21°C 少雨舒服，適合純放鬆逛街吃美食。"}
+
+    if m in (3, 4, 5, 10, 11):
+        return {"code": "golden", "short": "黃金季", "label": "春秋黃金季", "tip": "氣溫乾爽舒適，庭園散策、溫泉與戶外體驗皆在巔峰。"}
+    if m == 6:
+        return {"code": "rainy", "short": "梅雨微雨", "label": "初夏梅雨季", "tip": "6 月偶有細雨但氣溫溫和且繡球花盛開，排幾個室內美術館超詩意。"}
+    if m in (7, 8, 9):
+        return {"code": "indoor", "short": "避暑型", "label": "盛夏室內避暑", "tip": "正午偏熱，建議清晨逛戶外名園、中午轉進冷氣美術館與設計湯屋。"}
+    return {"code": "cool", "short": "冬日暖湯", "label": "晴冷溫泉季", "tip": "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。"}
 
 
 def parse_hour_min(time_str):
@@ -801,6 +982,33 @@ def compute_arbitrage_summary(all_evaluated):
             "verdict": verdict,
         })
     return pairs
+
+
+def compute_open_jaw_pairs(all_evaluated):
+    """依據既有單點報價估算經典不同點進出（Open-Jaw）組合，零額外 API 消耗"""
+    ev_map = {x["key"]: x for x in all_evaluated}
+    combos = []
+    for k_in, k_out, tag, title, desc in OPEN_JAW_PAIRS:
+        it_in = ev_map.get(k_in)
+        it_out = ev_map.get(k_out)
+        if not it_in or not it_out:
+            continue
+        est_flight_1p = int(round((it_in["primary"]["cost"]["real_cost"] + it_out["primary"]["cost"]["real_cost"]) / 2.0, -1))
+        avg_hotel = int(round((it_in["primary"]["hotel_price"] + it_out["primary"]["hotel_price"]) / 2.0 / 50.0) * 50)
+        combos.append({
+            "tag": tag,
+            "title": title,
+            "desc": desc,
+            "in_key": k_in,
+            "out_key": k_out,
+            "in_name": f"{it_in['route']['origin_name']}➔{it_in['route']['name']}",
+            "out_name": f"{it_out['route']['origin_name']}➔{it_out['route']['name']}",
+            "est_real_1p": est_flight_1p,
+            "avg_hotel": avg_hotel,
+            "dep_sample": it_in["primary"]["dep_date"],
+            "ret_sample": it_in["primary"]["ret_date"],
+        })
+    return combos
 
 
 def compute_weekly_market_summary(all_evaluated, ledger):
@@ -1286,6 +1494,8 @@ def score_and_grade(route, primary, is_record_low, quant):
         warnings.append(f"{primary['school_conflict']}（母女出遊請避開）")
     if primary.get("dest_peak"):
         warnings.append(f"卡到{primary['dest_peak']}")
+    if primary.get("climate", {}).get("code") == "rainy":
+        warnings.append(primary["climate"]["label"])
     if primary.get("is_expensive_hotel"):
         warnings.append(f"住宿超 $5,000 預算(約${primary['hotel_price']:,}/晚)")
     if warnings:
@@ -1467,9 +1677,9 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         )
 
     sup = (
-        f"TAICHUNG TRAVEL CONCIERGE v4.0 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
+        f"TAICHUNG TRAVEL CONCIERGE v4.2 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
         if use_zh
-        else f"TAICHUNG TRAVEL CONCIERGE v4.0 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
+        else f"TAICHUNG TRAVEL CONCIERGE v4.2 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
     )
     fig.suptitle(sup, color=INK_NAVY, fontsize=13.0, fontweight="bold", y=0.965)
     plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.925])
@@ -1480,7 +1690,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
 
 
 # ==========================================
-# 11. LINE 旗艦 v4.0 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
+# 11. LINE 旗艦 v4.2 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
 # ==========================================
 def make_pill(text, bg_color, text_color):
     return {
@@ -2031,8 +2241,14 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
                     "cornerRadius": "8px",
                     "paddingAll": "8px",
                     "margin": "sm",
+                    "spacing": "xs",
                     "contents": [
-                        {"type": "text", "text": ev["advice"], "size": "xxs", "color": "#44403C", "wrap": True}
+                        {"type": "text", "text": ev["advice"], "size": "xxs", "color": "#44403C", "wrap": True},
+                        *(
+                            [{"type": "text", "text": primary["curation_teaser"], "size": "xxs", "color": "#245953", "weight": "bold", "wrap": True}]
+                            if primary.get("curation_teaser")
+                            else []
+                        ),
                     ],
                 },
             ],
@@ -2199,7 +2415,7 @@ def send_line_text(message):
 # 12. 匯出前端戰情室資料 (dashboard_data.json)
 # ==========================================
 def build_dashboard_payload(
-    all_evaluated, weekly_summary, arbitrage_pairs, fx_rates, windows, dur_label,
+    all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label,
     cb, health_payload, now_tw
 ):
     routes_data = []
@@ -2250,13 +2466,17 @@ def build_dashboard_payload(
             "pkg_2p_total": p["pkg_2p_total"],
             "travel_window": p["travel_window"],
             "school_conflict": p.get("school_conflict"),
+            "has_curation": bool(p.get("has_curation")),
+            "curation_teaser": p.get("curation_teaser", ""),
             "holiday": p.get("holiday"),
             "dest_peak": p.get("dest_peak"),
             "source": p["source"],
             "label": p["label"],
             "advice": ev["advice"],
+            "climate": p.get("climate"),
             "flight_url": p["link"],
             "hotel_url": build_hotel_search_url(r["name"], p["dep_date"], p["ret_date"]),
+            "hotel_family_url": build_family_hotel_url(r["name"], p["dep_date"], p["ret_date"]),
         })
 
     return {
@@ -2277,6 +2497,7 @@ def build_dashboard_payload(
         "circuit_breaker": cb,
         "weekly_summary": weekly_summary,
         "arbitrage": arbitrage_pairs,
+        "open_jaw": open_jaw_pairs,
         "health": health_payload,
         "routes": routes_data,
         "route_meta": {
@@ -2305,6 +2526,7 @@ def run_scan_phase(defer_notify=False):
     dashboard_url, chart_url = resolve_public_urls(now_tw)
     fx_rates = fetch_fx_rates()
     ledger = load_ledger()
+    curation_cities = load_travel_curation()
     sent_records = ledger["sent"]
     stats = ledger["stats"]
 
@@ -2362,6 +2584,9 @@ def run_scan_phase(defer_notify=False):
         hotel_info = resolve_boutique_hotel(key, route, primary, cands, ledger)
         primary.update(hotel_info)
         primary["pkg_2p_total"] = primary["cost"]["real_cost"] * 2 + primary["hotel_price"] * nights
+        primary["climate"] = evaluate_climate_comfort(route["region"], route["dest"], primary["dep_date"])
+        primary["curation_teaser"] = build_curation_teaser(key, primary["dep_date"], primary["ret_date"], curation_cities)
+        primary["has_curation"] = key in curation_cities
 
         price = primary["price"]
         real_cost = primary["cost"]["real_cost"]
@@ -2431,6 +2656,7 @@ def run_scan_phase(defer_notify=False):
                 print(f"  ↳ 48h 冷卻中略過 ({flight_key})")
 
     arbitrage_pairs = compute_arbitrage_summary(all_evaluated)
+    open_jaw_pairs = compute_open_jaw_pairs(all_evaluated)
     weekly_summary = compute_weekly_market_summary(all_evaluated, ledger)
     chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw)
     active_chart_url = chart_url if chart_ok else ""
@@ -2532,7 +2758,7 @@ def run_scan_phase(defer_notify=False):
         "missed_routes": missed_routes,
     }
     dashboard_payload = build_dashboard_payload(
-        all_evaluated, weekly_summary, arbitrage_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw
+        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw
     )
 
     atomic_write_json(HEALTH_FILE, health_payload)
@@ -2567,7 +2793,7 @@ def run_notify_phase():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.0 Boutique Travel")
+    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.2 Boutique Curation")
     parser.add_argument("--phase", choices=["all", "scan", "notify"], default="all")
     args = parser.parse_args()
 

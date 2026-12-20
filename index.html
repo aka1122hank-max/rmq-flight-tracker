@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v4.0 ｜ Travel Concierge</title>
+  <title>台中質感旅行機酒戰情室 v4.2 ｜ Travel Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -583,6 +583,382 @@
       .route-head-cell { grid-column: 1 / -1; }
       .spark-wrap { display: none; }
     }
+  
+    /* ==========================================
+       v4.2 精品三層行程策展誌（Editorial Curation Atelier）
+       ========================================== */
+    .curation-preview {
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal-soft), var(--surface-warm));
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .curation-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .curation-jump {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+    .curation-atelier {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .atelier-banner {
+      background: var(--navy-header);
+      color: #F7F4EF;
+      padding: 20px 24px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .atelier-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      color: #D2B892;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .atelier-title { margin: 4px 0 4px; font-size: 1.38rem; line-height: 1.25; }
+    .atelier-quote { margin: 0; font-size: 0.82rem; color: #CFC9BE; max-width: 640px; }
+    .atelier-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .city-tab {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E7E2D8;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .city-tab:hover { border-color: #D2B892; color: #FFFFFF; }
+    .city-tab.active {
+      background: #F6F2EB;
+      color: #1C232B;
+      border-color: #F6F2EB;
+    }
+    .atelier-context {
+      background: var(--surface-warm);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
+      font-size: 0.81rem;
+    }
+    .ctx-block-k {
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .atelier-body { padding: 20px 24px 24px; }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .tier-col {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tier-col.l3 {
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, var(--surface-warm) 0%, var(--bg-subtle) 100%);
+    }
+    .tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .tier-num { font-size: 0.68rem; letter-spacing: 0.14em; font-weight: 800; color: var(--muted); }
+    .tier-name { font-size: 1.02rem; font-weight: 700; margin: 2px 0 0; }
+    .spot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      box-shadow: var(--shadow-sm);
+    }
+    .spot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+    .spot-name { font-weight: 700; font-size: 0.93rem; color: var(--ink); }
+    .spot-hours { font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; }
+    .spot-desc { font-size: 0.8rem; color: var(--ink-soft); margin: 0 0 7px; }
+    .spot-tip {
+      font-size: 0.76rem;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .sched-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sp-ok { background: var(--teal-soft); color: var(--teal); }
+    .sp-warn { background: var(--terra-soft); color: var(--terra); }
+    .sp-note { background: var(--sand-soft); color: var(--sand); }
+    .sp-rsv { background: var(--plum-soft); color: var(--plum); }
+    .atelier-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+      gap: 16px;
+    }
+    .itin-card { background: var(--surface-warm); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+    .itin-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .day-list { display: flex; flex-direction: column; gap: 9px; }
+    .day-row {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 9px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+    .day-badge { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; color: var(--teal); background: var(--teal-soft); text-align: center; padding: 3px 6px; border-radius: 7px; }
+    .day-title { font-size: 0.85rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .day-plan { font-size: 0.78rem; color: var(--ink-soft); }
+    .side-stack { display: flex; flex-direction: column; gap: 12px; }
+    .gourmet-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.8rem; color: var(--ink-soft); }
+    .gourmet-list li { margin-bottom: 6px; }
+    .b-curated { background: var(--sand-soft); color: var(--sand); }
+    @media (max-width: 1040px) {
+      .tier-grid { grid-template-columns: 1fr; }
+      .atelier-context { grid-template-columns: 1fr; padding: 12px 16px; }
+      .atelier-bottom { grid-template-columns: 1fr; }
+      .atelier-banner { padding: 16px; }
+      .atelier-body { padding: 14px 16px 18px; }
+    }
+
+  
+    /* ==========================================
+       v4.2 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       ========================================== */
+    .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
+    .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
+    .b-cli-rainy { background: var(--terra-soft); color: var(--terra); }
+    .b-cli-cool { background: var(--bg-subtle); color: var(--ink-soft); }
+    .b-custom-hit { background: var(--terra); color: #FFFFFF; }
+
+    .pin-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pin-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .pin-btn.pinned { background: var(--navy-header); color: #F7F4EF; border-color: var(--navy-header); }
+
+    .climate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+    }
+
+    .seg-local { background: var(--plum); }
+    .local-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 6px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--surface-warm);
+      border: 1px dashed var(--border-strong);
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+    }
+    .local-toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .personal-box {
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+    }
+    .personal-row {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .personal-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.77rem;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .personal-input:focus { border-color: var(--teal); outline: none; }
+
+    .oj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .oj-card {
+      border-left: 3px solid var(--plum);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .oj-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .compare-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 900;
+      background: var(--navy-header);
+      color: #F7F4EF;
+      border: 1px solid rgba(210, 184, 146, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px 8px 18px;
+      box-shadow: 0 14px 36px rgba(13, 19, 29, 0.42);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 24px);
+      flex-wrap: wrap;
+    }
+    .dock-chip {
+      background: rgba(255, 255, 255, 0.12);
+      color: #F7F4EF;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dock-chip button { background: none; border: none; color: #D2B892; cursor: pointer; font-weight: 800; padding: 0; font-size: 0.78rem; }
+    .dock-pk-btn { border: none; background: var(--teal); color: #FFFFFF; padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .dock-clear-btn { border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #CFC9BE; padding: 5px 10px; border-radius: 999px; font-size: 0.74rem; cursor: pointer; }
+
+    .pk-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(16, 23, 34, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pk-modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .pk-head {
+      background: var(--navy-header);
+      color: #F7F4EF;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+    }
+    .pk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      padding: 18px 20px 22px;
+    }
+    .pk-col {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pk-kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .pk-k { color: var(--muted); font-size: 0.74rem; }
+
   </style>
 </head>
 <body>
@@ -610,7 +986,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v4.0</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v4.2</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
@@ -623,10 +999,10 @@
     <!-- Concierge Trip Configurator Bar -->
     <section class="config-bar">
       <div class="preset-group">
-        <button class="preset-pill active" data-preset="couple" onclick="applyPreset('couple')">2人說走就走 (1房)</button>
+        <button class="preset-pill active" data-preset="couple" onclick="applyPreset('couple')">2人說走就走 (1房精品)</button>
         <button class="preset-pill" data-preset="mother_daughter" onclick="applyPreset('mother_daughter')">母女考後／畢後 (2人1房)</button>
-        <button class="preset-pill" data-preset="family4" onclick="applyPreset('family4')">親子4人行 (2房)</button>
-        <button class="preset-pill" data-preset="family5" onclick="applyPreset('family5')">全家5人出動 (2房)</button>
+        <button class="preset-pill" data-preset="family4" onclick="applyPreset('family4')">親子4人行 (1戶全家民宿)</button>
+        <button class="preset-pill" data-preset="family5" onclick="applyPreset('family5')">全家5人出動 (1戶全家民宿)</button>
       </div>
       <div class="custom-controls">
         <label class="ctrl-box">人數
@@ -637,17 +1013,18 @@
             <option value="5">5 人</option>
           </select>
         </label>
-        <label class="ctrl-box">房數
-          <select id="selRooms" onchange="onCustomConfig()">
-            <option value="1" selected>1 房</option>
-            <option value="2">2 房</option>
+        <label class="ctrl-box">住宿型態
+          <select id="selStayMode" onchange="onCustomConfig()">
+            <option value="1_hotel" selected>1 房精品飯店</option>
+            <option value="1_homestay">1 戶全家民宿 ($3-5K)</option>
+            <option value="2_hotel">2 房雙人飯店</option>
           </select>
         </label>
-        <label class="ctrl-box">旅宿標準
+        <label class="ctrl-box">預算檔次
           <select id="selHotelTier" onchange="onCustomConfig()">
-            <option value="0.82">精選輕旅 ($2.5-3.8K)</option>
-            <option value="1.0" selected>質感旅宿 ($3-5K 預設)</option>
-            <option value="1.45">奢華渡假 ($5-7.5K)</option>
+            <option value="0.82">輕旅 ($2.5-3.8K)</option>
+            <option value="1.0" selected>質感 ($3-5K 預設)</option>
+            <option value="1.45">奢華 ($5-7.5K)</option>
           </select>
         </label>
       </div>
@@ -688,6 +1065,15 @@
         <span class="sec-hint">已含廉航行李 +$2,200 與桃園高鐵接駁時間 +$2,200/人</span>
       </div>
       <div class="strip-grid" id="arbGrid"></div>
+    </div>
+
+    <!-- Open-Jaw Multi-City Inspiration Strip -->
+    <div id="openJawSection" style="display:none;">
+      <div class="sec-head">
+        <h2 class="serif">不同點進出（Open-Jaw）雙城聯遊靈感</h2>
+        <span class="sec-hint">不走回頭路・以現有單點票價估算單程相加輪廓（零額外 API 消耗）</span>
+      </div>
+      <div class="oj-grid" id="openJawGrid"></div>
     </div>
 
     <!-- VIP Watchlist -->
@@ -739,6 +1125,7 @@
             <option value="leave_days">排序：請假天數最少</option>
           </select>
           <input class="filter-input" type="text" id="fSearch" placeholder="搜尋城市 / 航空..." style="width:140px;" oninput="renderList()" />
+          <button class="btn" id="curatedOnlyBtn" onclick="toggleCuratedOnly()">✦ 僅看策展 8 城</button>
         </div>
         <div class="route-list" id="routeList"></div>
       </div>
@@ -774,6 +1161,19 @@
             </div>
           </div>
 
+          <div class="climate-bar" id="bpClimateBar">
+            <span id="bpClimateBadge" class="badge b-cli-golden">黃金季</span>
+            <span id="bpClimateTip" style="flex:1;color:var(--ink-soft);">-</span>
+          </div>
+
+          <div class="local-toggle-row">
+            <label>
+              <input type="checkbox" id="chkLocalExp" onchange="toggleLocalExpenses()" />
+              ＋ 含當地預估花費（機場停車・交通・餐飲）
+            </label>
+            <span class="nums" id="bpLocalSum" style="color:var(--plum);font-weight:700;">未計入</span>
+          </div>
+
           <div style="font-size:0.75rem;font-weight:700;color:var(--ink-soft);display:flex;justify-content:space-between;">
             <span>旅費結構拆解</span>
             <span class="nums" id="bpHotelNote" style="color:var(--teal);">-</span>
@@ -785,6 +1185,24 @@
           <div class="cal-strip" id="bpCalStrip"></div>
 
           <div class="advice-box" id="bpAdvice">-</div>
+          <div class="curation-preview" id="bpCurationPreview">
+            <div class="curation-preview-head">
+              <span style="font-size:0.72rem;font-weight:700;color:var(--teal);" id="bpCurSeason">✦ 當季私房策展</span>
+              <button class="curation-jump" onclick="scrollToAtelier()">展開完整三層行程 ↓</button>
+            </div>
+            <div style="font-size:0.78rem;color:var(--ink-soft);" id="bpCurText">-</div>
+          </div>
+
+          <div class="personal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-weight:700;color:var(--ink-soft);">私人目標底價 ＆ 航線備忘錄（自動存於本機）</span>
+              <span id="personalSavedTag" style="font-size:0.68rem;color:var(--teal);opacity:0;transition:opacity 0.2s;">已儲存 ✓</span>
+            </div>
+            <div class="personal-row">
+              <input class="personal-input nums" type="number" id="inpCustomTarget" placeholder="自訂落地目標$" oninput="savePersonalNote()" />
+              <input class="personal-input" type="text" id="inpCustomNote" placeholder="例：這班下午飛不用請全天、母女首選..." oninput="savePersonalNote()" />
+            </div>
+          </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
             <div style="display:flex;gap:6px;">
@@ -805,6 +1223,93 @@
       </aside>
     </section>
 
+
+    <!-- Editorial 3-Tier Travel Curation Atelier -->
+    <section class="curation-atelier" id="curationAtelier">
+      <div class="atelier-banner">
+        <div>
+          <div class="atelier-kicker">Curated 3-Tier Itinerary Atelier・核心 8 城深度策展（台中 5 城＋桃園 VIP 3 城）</div>
+          <h2 class="atelier-title serif" id="atCityTitle">高松・香川瀨戶內</h2>
+          <p class="atelier-quote" id="atQuote">把行程減到一天兩個點，留給清晨的栗林公園與午後的佛生山湯煙。</p>
+        </div>
+        <div class="atelier-tabs" id="atCityTabs"></div>
+      </div>
+
+      <div class="atelier-context">
+        <div>
+          <div class="ctx-block-k" id="atSeasonLabel">季節策展・春季新綠</div>
+          <div id="atSeasonNote">-</div>
+        </div>
+        <div>
+          <div class="ctx-block-k" id="atScenarioLabel">同行情景節奏</div>
+          <div id="atScenarioNote">-</div>
+        </div>
+      </div>
+
+      <div class="atelier-body">
+        <div class="tier-grid">
+          <div class="tier-col">
+            <div class="tier-head">
+              <div>
+                <div class="tier-num">TIER 01・CLASSIC</div>
+                <div class="tier-name serif">經典必收</div>
+              </div>
+              <span class="badge b-a">初訪定調</span>
+            </div>
+            <div id="tierL1" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <div class="tier-col">
+            <div class="tier-head">
+              <div>
+                <div class="tier-num">TIER 02・INSIDER</div>
+                <div class="tier-name serif">當地人日常</div>
+              </div>
+              <span class="badge b-b">避開團客</span>
+            </div>
+            <div id="tierL2" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <div class="tier-col l3">
+            <div class="tier-head">
+              <div>
+                <div class="tier-num">TIER 03・RARE GEM</div>
+                <div class="tier-name serif">連當地人都少去的秘境</div>
+              </div>
+              <span class="badge b-grad">稀缺體驗</span>
+            </div>
+            <div id="tierL3" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </div>
+
+        <div class="atelier-bottom">
+          <div class="itin-card">
+            <div class="itin-head">
+              <div>
+                <div class="tier-num">5-DAY BOUTIQUE FLOW</div>
+                <div class="tier-name serif" id="atItinTitle">5 日質感慢旅骨架</div>
+              </div>
+              <button class="btn" id="copyItinBtn" onclick="copyItineraryText()">複製 5 日行程摘要</button>
+            </div>
+            <div class="day-list" id="atDayList"></div>
+          </div>
+
+          <div class="side-stack">
+            <div class="itin-card">
+              <div class="tier-num">LOCAL GOURMET・在地嚴選餐酒</div>
+              <div class="tier-name serif" style="margin-top:2px;">必吃風味清單</div>
+              <ul class="gourmet-list" id="atGourmetList"></ul>
+            </div>
+            <div class="itin-card">
+              <div class="tier-num" id="atStayKicker">BOUTIQUE STAY・$3,000–$5,000 旅宿指南</div>
+              <div class="tier-name serif" id="atStayTitle" style="margin-top:2px;">選房與泡湯心法</div>
+              <div id="atStayVibe" style="font-size:0.8rem;color:var(--ink-soft);margin-top:8px;">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Collapsible Telemetry Drawer (keeps travel editorial aesthetic uncluttered) -->
     <details class="health-drawer">
       <summary>
@@ -816,7 +1321,30 @@
       <div id="missedList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
     </details>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v4.0 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v4.2 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+  </div>
+
+
+  <!-- Floating Pin & Compare Dock -->
+  <div class="compare-dock" id="compareDock">
+    <span style="font-size:0.74rem;color:#D2B892;font-weight:700;">PK 候選</span>
+    <div id="dockChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <button class="dock-pk-btn" onclick="openCompareModal()">並排比較 (<span id="dockCount">0</span>/3)</button>
+    <button class="dock-clear-btn" onclick="clearPins()">清空</button>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div class="pk-modal-backdrop" id="pkModalBackdrop" onclick="if(event.target===this) closeCompareModal()">
+    <div class="pk-modal">
+      <div class="pk-head">
+        <div>
+          <div style="font-size:0.68rem;letter-spacing:0.18em;color:#D2B892;font-weight:700;">CANDIDATE COMPARISON</div>
+          <div class="serif" style="font-size:1.12rem;font-weight:700;" id="pkModalTitle">候選行程並排 PK</div>
+        </div>
+        <button class="btn" style="background:rgba(255,255,255,0.12);color:#FFF;border-color:rgba(255,255,255,0.2);" onclick="closeCompareModal()">關閉 ✕</button>
+      </div>
+      <div class="pk-grid" id="pkGrid"></div>
+    </div>
   </div>
 
   <script>
@@ -854,6 +1382,1120 @@
     let CHART = null;
     let CHART_MODE = "route";
     let DATA_LOADED = false;
+    let CURATION = null;
+    let ACTIVE_CURATION_KEY = "TAK";
+    let CURATED_ONLY = false;
+    let STAY_TYPE = "hotel";
+    let INCLUDE_LOCAL = false;
+    let PINNED_KEYS = [];
+    const NOTES_STORAGE_KEY = "rmq_custom_notes_v1";
+    let CUSTOM_NOTES = {};
+    try { CUSTOM_NOTES = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || "{}") || {}; } catch (_) { CUSTOM_NOTES = {}; }
+
+    const FALLBACK_CURATION = {
+  "schema_version": 2,
+  "updated_at": "2026-12-20",
+  "cities": {
+    "TAK": {
+      "iata": "TAK",
+      "origin": "RMQ",
+      "city_zh": "高松",
+      "prefecture": "香川・瀨戶內",
+      "subtitle": "庭園建築、設計湯屋與瀨戶內海的緩慢節奏",
+      "vibe_quote": "把行程減到一天兩個點，留給清晨的栗林公園與午後的佛生山湯煙。",
+      "seasons": {
+        "spring": {
+          "label": "春季新綠（3–5月）",
+          "line_teaser": "栗林公園新綠＋瀨戶內海微風最舒爽，考後檔完美避開黃金週",
+          "note": "氣溫宜人最適合跳島直島與清晨逛園；5 月下旬起梅雨前海風清透，拍照光線最佳。"
+        },
+        "summer": {
+          "label": "盛夏避暑（6–8月）",
+          "line_teaser": "早晨逛園＋正午躲進佛生山設計湯屋與室內美術館吹冷氣",
+          "note": "中午日照強，建議 07:30 晨遊栗林公園，11:30 後轉進冷氣展館、北濱倉庫咖啡與佛生山溫泉吃刨冰。"
+        },
+        "autumn": {
+          "label": "秋楓藝術（9–11月）",
+          "line_teaser": "栗林公園楓紅倒影＋微涼海風最適合跳島看建築",
+          "note": "11 月中下旬栗林公園紅葉倒映南湖極美，傍晚氣溫偏涼，正好銜接設計溫泉。"
+        },
+        "winter": {
+          "label": "暖冬湯旅（12–2月）",
+          "line_teaser": "暖湯配熱騰騰釜揚手打烏龍與海港老倉庫手沖咖啡",
+          "note": "瀨戶內海冬季少雪晴朗，適合泡完佛生山露天風呂後，去老店吃剛起鍋的讚岐烏龍與烤骨付鳥。"
+        }
+      },
+      "scenarios": {
+        "couple": "2人說走就走建議：住高松港海景或佛生山周邊附大浴場質感旅宿，每天只排 2 個核心點，傍晚在北濱倉庫區小酌放空。",
+        "grad_mother_daughter": "母女考後／畢後建議：安排栗林公園和船與掬月亭抹茶、北濱 Alley 質感選物店，再挑一天輕裝跳島直島看草間彌生與地中美術館。",
+        "winter_family": "寒假親子建議：高松步調平緩不趕車，排入栗林公園遊船、讚岐烏龍麵手打教室與高松港水族館，全家老小都輕鬆。",
+        "summer_family": "暑假避暑建議：日間優先安排四國水族館、高松市美術館與琴平室內體驗，黃昏再移動到海港或溫泉湯屋。"
+      },
+      "stay_vibe": "首選高松車站／兵庫町商店街附天然大浴場的精品飯店（如 JR Clement Inn 或 Dormy Inn 質感房型），$3,200–$4,500 區間就能享有海景浴場與便利交通。",
+      "gourmet": [
+        "手打讚岐烏龍麵（冷掛或釜揚原味，配現炸竹輪天婦羅）",
+        "香川名物「骨付鳥」（帶骨烤雞腿，選嫩雞わかどり皮酥多汁配生啤）",
+        "瀨戶內海當季鯛魚釜飯與橄欖鰤魚刺身",
+        "北濱 Alley 老倉庫手沖單品咖啡與和三盆糖手作甜點"
+      ],
+      "tiers": {
+        "L1": [
+          {
+            "name": "栗林公園・掬月亭晨間遊船",
+            "tag": "經典必收",
+            "hours": "07:00–17:00（依季節微調，全年無休）",
+            "desc": "建於 1700 年代的池泉迴遊式大名庭園，六池十三山以紫雲山為借景，是香川最具代表性的慢旅起點。",
+            "tip": "建議 07:30 入園避開團客，先搭南湖和船，再去掬月亭喝一碗配和三盆糖的抹茶。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "直島跳島・地中美術館建築巡禮",
+            "tag": "瀨戶內經典",
+            "hours": "10:00–17:00（多數展館週一公休，須事前預約）",
+            "desc": "從高松港搭高速船或渡輪即可抵達，安藤忠雄清水模建築把自然光引入地下，讓莫內《睡蓮》隨天色變化。",
+            "tip": "地中美術館採完全時間預約制，確認機票日期後就先上官網卡位。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                1
+              ],
+              "reservation": true
+            }
+          }
+        ],
+        "L2": [
+          {
+            "name": "佛生山溫泉・天平湯",
+            "tag": "在地日常",
+            "hours": "平日 11:00–24:00／週末 09:00–24:00（週二公休）",
+            "desc": "建築師岡昇平操刀的極簡木構溫泉，高濃度重曹泉讓肌膚滑潤，館內擺滿精選書籍與文青雜貨。",
+            "tip": "搭琴電琴平線到佛生山站散步 10 分鐘，泡完湯在休憩區吃季節刨冰，夏天特別消暑。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                2
+              ]
+            }
+          },
+          {
+            "name": "北濱 Alley 海港倉庫聚落",
+            "tag": "在地質感",
+            "hours": "11:00–19:00（各店異，多數週二或週三公休）",
+            "desc": "由昭和時代海運倉庫改造的選物店、古書店與獨立咖啡聚落，海風配紅磚鐵皮極具港町生活感。",
+            "tip": "傍晚散步順道看瀨戶內海夕陽，接著步行去瓦町吃熱騰騰骨付鳥。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                2
+              ]
+            }
+          }
+        ],
+        "L3": [
+          {
+            "name": "野口勇庭園美術館",
+            "tag": "私房秘境・極稀缺",
+            "hours": "僅週二、四、六開放（10:00 / 13:00 / 15:00 三場，須預約）",
+            "desc": "日裔美籍雕塑大師野口勇生前最後 20 年的牟禮町工作室與戶外石雕庭園，因門檻極高，連多數當地居民都未曾造訪。",
+            "tip": "每場限時 1 小時且至少須提前 2 週預約，只要機票涵蓋二／四／六就值得優先搶約。",
+            "rule": {
+              "type": "open_weekdays",
+              "weekdays": [
+                2,
+                4,
+                6
+              ],
+              "reservation": true
+            }
+          }
+        ]
+      },
+      "itinerary_5d": [
+        {
+          "day": "Day 1",
+          "title": "抵達高松・海港倉庫夕陽與骨付鳥",
+          "plan": "星宇早去午抵寄放行李 ➔ 北濱 Alley 倉庫喝手沖咖啡 ➔ 晚餐老店品嚐香川骨付鳥與在地生啤 ➔ 回飯店泡大浴場。"
+        },
+        {
+          "day": "Day 2",
+          "title": "栗林公園晨遊・佛生山極簡溫泉",
+          "plan": "07:30 栗林公園和船與掬月亭抹茶 ➔ 午餐手打讚岐烏龍 ➔ 搭琴電赴佛生山町散步 ➔ 佛生山溫泉泡湯放空。"
+        },
+        {
+          "day": "Day 3",
+          "title": "直島建築跳島（避開週一休館）",
+          "plan": "高松港搭渡輪往直島 ➔ 地中美術館＆李禹煥美術館 ➔ 本村家計畫散策 ➔ 傍晚返高松品嚐瀨戶內鯛魚釜飯。"
+        },
+        {
+          "day": "Day 4",
+          "title": "秘境野口勇庭園・屋島眺望內海",
+          "plan": "預約場次造訪牟禮町野口勇庭園美術館（二/四/六）➔ 午後登屋島展望台俯瞰瀨戶內群島 ➔ 丸龜町商店街選物。"
+        },
+        {
+          "day": "Day 5",
+          "title": "琴平參道或市區慢食・從容返台",
+          "plan": "早起吃一碗在地朝烏龍 ➔ 兵庫町採買和三盆與橄欖伴手禮 ➔ 前往高松機場搭午後航班直飛台中。"
+        }
+      ],
+      "stay_family": "全家 4–5 人推薦高松車站或栗林公園周邊的「整層公寓式民宿／町家包棟」（附 2 臥室、廚房與洗衣機），1 戶每晚落在 $3,600–$4,800，比訂兩間飯店省下近半預算又自在。"
+    },
+    "NGO": {
+      "iata": "NGO",
+      "origin": "RMQ",
+      "city_zh": "名古屋",
+      "prefecture": "愛知・犬山・有松",
+      "subtitle": "古城河畔溫泉、工業設計殿堂與靜奢老街",
+      "vibe_quote": "不必趕去東京京都人擠人，從台中直飛降落中部，把時間留給犬山城晨光與覺王山百年秘境別墅。",
+      "seasons": {
+        "spring": {
+          "label": "春季古城花見（3–5月）",
+          "line_teaser": "犬山城櫻吹雪＋德川園新綠＋覺王山揚輝莊百年秘境別墅",
+          "note": "5 月下旬考後母女檔氣溫舒爽、避開黃金週人潮，散步有松老街與犬山城下町極為愜意。"
+        },
+        "summer": {
+          "label": "盛夏室內美學避暑（6–8月）",
+          "line_teaser": "豐田產業技術紀念館＋名古屋科學館全冷氣大空間，傍晚榮町逛文具小酌",
+          "note": "名古屋盛夏偏熱，白天專攻高質感全冷氣展館（豐田紀念館、科學館、美術館），傍晚再移往大須或飯店大浴場。"
+        },
+        "autumn": {
+          "label": "秋楓庭園與城下町（9–11月）",
+          "line_teaser": "德川園紅葉水鏡＋犬山寂光院楓葉階梯＋鰻魚飯三吃",
+          "note": "11 月中下旬德川園與犬山寂光院楓紅絕美，搭配微涼夜風泡頂樓大浴場最對味。"
+        },
+        "winter": {
+          "label": "冬日暖湯與微醺（12–2月）",
+          "line_teaser": "犬山白帝之湯露天風呂＋榮町精品選物與機場威士忌巡禮",
+          "note": "中部冬季晴朗少雨，很適合排兩晚質感溫泉旅宿，順遊丸善文具旗艦店與中部國際機場免稅巡禮。"
+        }
+      },
+      "scenarios": {
+        "couple": "2人說走就走建議：台中虎航午去下午回不累人，1 晚住犬山享受白帝之湯、2 晚回名古屋榮町住附大浴場飯店，慢逛丸善文具、精品街與鰻魚釜飯。",
+        "grad_mother_daughter": "母女考後／畢後建議：犬山城下町和服漫步＋中日大樓 Blue Bottle 咖啡＆HARBS 千層蛋糕＋有松藍染手作，質感與好拍兼顧。",
+        "winter_family": "寒假親子建議：豐田產業技術紀念館、名古屋港水族館與樂高樂園／磁浮鐵道館，全程室內或平地好走，住 1 戶家庭公寓超省心。",
+        "summer_family": "暑假避暑建議：主打名古屋市科學館巨蛋天文館、豐田產業技術紀念館與機場波音 787 飛行主題館，全程冷氣吹滿不中暑。"
+      },
+      "stay_vibe": "2 人首選榮町／伏見附大浴場精品飯店（如西鐵 Croom 頂樓風呂）或犬山英迪格風格溫泉旅宿，平日精挑可控制在 $3,600–$4,900。",
+      "stay_family": "全家 4–5 人推薦鶴舞、金山或大須周邊「2LDK 公寓式旅宿／包棟町家」（含客廳、廚房與洗衣機），1 戶每晚 $3,600–$4,900 即可舒適入住全家。",
+      "gourmet": [
+        "名古屋炭烤「鰻魚飯三吃（ひつまぶし）」與現炊鯛魚釜飯",
+        "酥脆胡椒香「手羽先」炸雞翅配冰涼生啤",
+        "愛知頂級「名古屋交趾雞（名古屋コーチン）」炭火親子丼與串燒",
+        "榮町丸善散策後的 Blue Bottle 手沖單品與 HARBS 季節水果千層"
+      ],
+      "tiers": {
+        "L1": [
+          {
+            "name": "國寶犬山城・城下町＆有樂苑",
+            "tag": "經典必收",
+            "hours": "09:00–17:00（12/29–12/31 休）",
+            "desc": "日本現存最古老木造天守，登頂可 360 度俯瞰木曾川河谷；鄰近國寶茶室「如庵」坐落有樂苑內，禪意十足。",
+            "tip": "從名鐵名古屋搭特急僅 25 分鐘，建議早上 09:00 首批登城免排隊。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "名古屋市科學館＆德川園",
+            "tag": "經典避暑・庭園",
+            "hours": "09:30–17:00（週一公休，遇假日順延）",
+            "desc": "擁有金氏紀錄超大型球幕天文館與極寒實驗室，夏天進館涼爽度滿分；鄰近的德川園則呈現大名池泉庭園四季風貌。",
+            "tip": "兩館皆為週一休館，安排行程時自動避開週一即可順暢串聯。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                1
+              ]
+            }
+          }
+        ],
+        "L2": [
+          {
+            "name": "豐田產業技術紀念館",
+            "tag": "在地日常・全冷氣",
+            "hours": "09:30–17:00（週一公休）",
+            "desc": "由百年前紅磚紡織工廠改建，從自動化織布機到現代汽車工藝實機運轉展示，規模震撼且全館冷氣舒適，大人小孩都著迷。",
+            "tip": "離名古屋站僅一站車程，館內咖啡館空間開闊，非常適合作為午後避暑主場。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                1
+              ]
+            }
+          },
+          {
+            "name": "有松絞染百年老街散策",
+            "tag": "在地工藝",
+            "hours": "老街全日／有松絞染會館 09:30–17:00（週三公休）",
+            "desc": "江戶時代東海道宿場町保留至今的百年町家群，幾乎沒有外國團客，可靜賞 400 年歷史的藍染工藝與改建咖啡屋。",
+            "tip": "搭名鐵名古屋本線 20 分鐘直達有松站，步行 3 分鐘即入老街。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                3
+              ]
+            }
+          }
+        ],
+        "L3": [
+          {
+            "name": "揚輝莊・聽松閣（覺王山百年秘境別墅）",
+            "tag": "私房秘境・建築瑰寶",
+            "hours": "09:30–16:30（週一公休，遇假日順延次日）",
+            "desc": "松坂屋百貨創辦人於大正至昭和初期打造的山丘別莊，地下室竟藏著融合印度泰姬瑪哈陵壁畫與西式舞廳的奇幻空間，連多數名古屋市民都未曾走入。",
+            "tip": "建議先逛覺王山日泰寺參道咖啡店，再購票入聽松閣細看彩繪玻璃與地下秘道（避開週一）。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "itinerary_5d": [
+        {
+          "day": "Day 1",
+          "title": "台中直飛名古屋・榮町選物與鰻魚釜飯",
+          "plan": "台中搭虎航午去抵中部機場 ➔ 名鐵 μ-SKY 直奔市區放行李 ➔ 晚餐炭烤鰻魚飯三吃 ➔ 飯店頂樓大浴場洗塵。"
+        },
+        {
+          "day": "Day 2",
+          "title": "國寶犬山城・木曾川畔慢旅",
+          "plan": "名鐵直達犬山 ➔ 09:00 首批登國寶天守俯瞰木曾川 ➔ 有樂苑品抹茶與城下町輕食 ➔ 午後泡犬山名湯或返市區逛丸善文具。"
+        },
+        {
+          "day": "Day 3",
+          "title": "覺王山秘境揚輝莊・有松百年藍染街",
+          "plan": "上午造訪秘境「揚輝莊・聽松閣」（避開週一）看地下印度風宴會廳 ➔ 午後搭名鐵漫步有松絞染老街 ➔ 晚餐手羽先配生啤。"
+        },
+        {
+          "day": "Day 4",
+          "title": "豐田紅磚工業殿堂・大須與榮町午茶",
+          "plan": "上午吹冷氣逛豐田產業技術紀念館 ➔ 午後中日大樓 Blue Bottle 咖啡與 HARBS 千層 ➔ 榮町精品街與大須商店街散步。"
+        },
+        {
+          "day": "Day 5",
+          "title": "中部機場波音787館・免稅威士忌返台",
+          "plan": "從容退房提早抵中部國際機場 ➔ 逛 Flight of Dreams 波音 787 館＆機場展望風呂 ➔ 免稅店尋寶威士忌直飛台中。"
+        }
+      ]
+    },
+    "KMJ": {
+      "iata": "KMJ",
+      "origin": "RMQ",
+      "city_zh": "熊本",
+      "prefecture": "熊本・阿蘇・山鹿溫泉",
+      "subtitle": "星宇直飛火之國、百年劇場名湯與榻榻米美術館",
+      "vibe_quote": "台中直飛熊本只要兩小時出頭，離開市電喧囂，走進百年山鹿溫泉與滿室藺草香的榻榻米美術館。",
+      "seasons": {
+        "spring": {
+          "label": "春季名城與新綠草原（3–5月）",
+          "line_teaser": "熊本城櫻花＋阿蘇草千里翠綠高原＋山鹿百年櫻湯",
+          "note": "5 月下旬考後母女檔正值阿蘇高原轉為嫩綠，氣溫涼爽且無梅雨困擾，自駕視野無敵。"
+        },
+        "summer": {
+          "label": "盛夏阿蘇高原避暑（6–8月）",
+          "line_teaser": "阿蘇高原均溫涼爽＋CAMK 免費冷氣光影館＋小國町榻榻米美術館",
+          "note": "阿蘇與南小國海拔高、比平地涼 5–6°C，市區則排入 CAMK 現代美術館與櫻町商場吹冷氣。"
+        },
+        "autumn": {
+          "label": "秋芒草原與銀杏名城（9–11月）",
+          "line_teaser": "熊本城金黃銀杏＋阿蘇滿山芒草與山鹿溫泉慢旅",
+          "note": "11 月熊本城天守旁巨大銀杏轉黃，搭配山鹿微涼溫泉與新鮮天草海鮮最對時節。"
+        },
+        "winter": {
+          "label": "冬日暖泉與劇場美學（12–2月）",
+          "line_teaser": "山鹿櫻湯滑潤美肌泉＋八千代座百年木造劇場＋熱騰騰熊本拉麵",
+          "note": "冬季阿蘇山偶有薄雪遠景，最適合泡完山鹿滑潤溫泉後回市區吃熱呼呼太平燕與阿蘇赤豚。"
+        }
+      },
+      "scenarios": {
+        "couple": "2人說走就走建議：台中星宇下午直飛不趕早，前兩晚自駕住阿蘇／山鹿質感溫泉宿，後兩晚回熊本市電沿線享受微醺居酒屋。",
+        "grad_mother_daughter": "母女考後／畢後建議：水前寺成趣園抹茶＋CAMK 現代美術館光影拍照＋山鹿復古燈籠工藝與百年櫻湯，步調優雅好拍。",
+        "winter_family": "寒假親子建議：熊本城天守登高、阿蘇卡德利動物樂園或草原散步，住 1 戶熊本市區家庭公寓飯店（附上下舖與廚房）超輕鬆。",
+        "summer_family": "暑假避暑建議：上山往阿蘇高原與小國町避暑、探訪清涼的白川水源，市區則安排 CAMK 美術館與櫻町室內用餐。"
+      },
+      "stay_vibe": "2 人首選熊本下通／櫻町附天然大浴場精品飯店（如 Dormy Inn 熊本或三井花園），平日雙人房約 $3,300–$4,400，步行即可吃遍宵夜。",
+      "stay_family": "全家 4–5 人推薦熊本市區公寓式飯店（如 Fav Hotel Kumamoto 5 人家庭房含小廚房）或阿蘇獨棟木屋民宿，1 戶每晚 $3,800–$4,900 即可住下全家。",
+      "gourmet": [
+        "熊本「阿蘇赤豚／火之國豚」炭火鹽烤厚切豬排（不沾厚重醬汁吃原味鮮甜）",
+        "天草直送鮮甜海膽、真鯛與車蝦刺身料理",
+        "熊本名物「太平燕」（滿滿鮮蝦、高麗菜與冬粉的清爽鮮湯）",
+        "蒜香黑麻油豚骨「熊本拉麵」與阿蘇小國町濃醇鮮乳霜淇淋"
+      ],
+      "tiers": {
+        "L1": [
+          {
+            "name": "熊本城修復天守・水前寺成趣園",
+            "tag": "經典必收",
+            "hours": "熊本城 09:00–17:00（全年無休）／水前寺 08:30–17:00",
+            "desc": "沿著凌空特別參觀步道仰望武者返石垣與全新開放的天守閣；再轉往阿蘇湧泉匯聚的水前寺成趣園，於古今傳授之間品茶。",
+            "tip": "傍晚退去旅遊團後，從城彩苑遠望點燈的熊本城天守最有氣勢。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "阿蘇草千里・白川水源清泉",
+            "tag": "九州自然經典",
+            "hours": "全日開放（阿蘇火山博物館 09:00–17:00）",
+            "desc": "百萬平方公尺遼闊草原與冒煙的中岳火口同框，鄰近的白川水源每分鐘湧出 60 噸 14°C 冰涼泉水，夏天消暑極佳。",
+            "tip": "建議自駕順遊大觀峰展望台，視野開闊且停車免費。",
+            "rule": {
+              "type": "always_open"
+            }
+          }
+        ],
+        "L2": [
+          {
+            "name": "熊本市現代美術館（CAMK）",
+            "tag": "在地日常・免費冷氣",
+            "hours": "10:00–20:00（週二公休，常設區免費）",
+            "desc": "隱身市區百貨三樓的驚喜美學空間，永久典藏草間彌生與 James Turrell 光影穹頂，開到晚上 8 點且冷氣超涼。",
+            "tip": "就位於上通／下通商店街入口旁，逛街累了隨時進去吹冷氣看藝術。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                2
+              ]
+            }
+          },
+          {
+            "name": "山鹿豐前街道＆百年「櫻湯」名湯",
+            "tag": "在地名湯",
+            "hours": "櫻湯 06:00–24:00（每月第3週三公休）",
+            "desc": "熊本在地人最愛的古老溫泉宿場町，江戶風格木造「櫻湯」泉質滑順如化妝水，泡完順步老街買手工山鹿羊羹。",
+            "tip": "避開每月第 3 個星期三公休；自駕距熊本市區僅 50 分鐘。",
+            "rule": {
+              "type": "closed_nth_weekday",
+              "nth": 3,
+              "weekday": 3
+            }
+          }
+        ],
+        "L3": [
+          {
+            "name": "山鹿八千代座・小國町坂本善三美術館",
+            "tag": "私房秘境・雙建築國寶",
+            "hours": "八千代座 09:00–18:00（第2週三休）／坂本善三 09:00–17:00（週一休）",
+            "desc": "1910 年建成的國指定重要文化財「八千代座」保留完整木造旋轉舞台與地下機關「奈落」；往阿蘇小國町更藏有罕見「全館鋪設榻榻米」的坂本善三美術館，脫鞋赤腳看畫靜謐無比。",
+            "tip": "八千代座遇公演日改外部參觀，建議先查官網並避開第 2 週三休館。",
+            "rule": {
+              "type": "closed_nth_weekday",
+              "nth": 2,
+              "weekday": 3
+            }
+          }
+        ]
+      },
+      "itinerary_5d": [
+        {
+          "day": "Day 1",
+          "title": "台中星宇直飛熊本・下通夜色開吃",
+          "plan": "台中 15:05 星宇直飛熊本 ➔ 搭機場巴士直抵櫻町／下通入住 ➔ 晚餐熱騰騰熊本拉麵或阿蘇赤豚鹽烤料理。"
+        },
+        {
+          "day": "Day 2",
+          "title": "百年山鹿溫泉・秘境八千代座木造劇場",
+          "plan": "取車自駕北上山鹿豐前街道 ➔ 參訪 1910 年國寶劇場「八千代座」（避開第2週三）➔ 泡江戶木造「櫻湯」美肌名泉。"
+        },
+        {
+          "day": "Day 3",
+          "title": "阿蘇草千里・秘境榻榻米坂本善三美術館",
+          "plan": "自駕穿越阿蘇草千里與大觀峰 ➔ 探訪南小國「坂本善三美術館」（避開週一）脫鞋踏榻榻米賞畫 ➔ 順遊白川水源。"
+        },
+        {
+          "day": "Day 4",
+          "title": "熊本城登天守・水前寺茶道＆CAMK光影",
+          "plan": "上午熊本城特別步道登天守 ➔ 水前寺成趣園喝抹茶 ➔ 午後進 CAMK 現代美術館吹冷氣看光影裝置（避開週二）➔ 晚餐天草鮮魚刺身。"
+        },
+        {
+          "day": "Day 5",
+          "title": "上下通文具選物・星宇晚班滿載回台中",
+          "plan": "睡到自然醒逛鶴屋百貨＆在地文具選物 ➔ 午餐清爽太平燕 ➔ 傍晚從容赴阿蘇熊本機場搭 19:15 星宇直飛台中。"
+        }
+      ]
+    },
+    "DAD": {
+      "iata": "DAD",
+      "origin": "RMQ",
+      "city_zh": "峴港",
+      "prefecture": "中越・會安・陵姑灣",
+      "subtitle": "星宇早飛度假海灣、會安燈火與海岸景觀火車",
+      "vibe_quote": "台中星宇早去午抵，花不到日本一半的旅宿預算，在美溪白沙與會安古鎮過五天慢度假生活。",
+      "seasons": {
+        "spring": {
+          "label": "乾爽黃金季（3–5月）",
+          "line_teaser": "中越最乾爽藍海季！美溪海景＋會安古鎮夜燈＋海雲關海岸火車",
+          "note": "3–5 月是峴港一年中氣候最完美時段，晴朗少雨且不悶熱，5 月考後母女檔直接滿分。"
+        },
+        "summer": {
+          "label": "盛夏海灣戲水（6–8月）",
+          "line_teaser": "藍天白沙＋高海拔涼爽巴拿山避暑＋免費冷氣攝影美術館",
+          "note": "海天極藍但正午日照強，建議清晨玩海、正午去高海拔巴拿山或冷氣美術館＆咖啡館 SPA，黃昏再逛會安。"
+        },
+        "autumn": {
+          "label": "中越雨季提醒（9–11月）",
+          "line_teaser": "淡季房價超甜但屬中越雨季，排室內 SPA、烘焙咖啡與藝廊備案",
+          "note": "10–11 月為中越豪雨高峰期，若撿到破盤神價出發，建議挑選設施豐富的度假飯店與室內會安藝廊行程。"
+        },
+        "winter": {
+          "label": "涼爽轉乾季（12–2月）",
+          "line_teaser": "22–26°C 舒爽氣溫最適合會安慢步、現撈海鮮與越式滴漏咖啡",
+          "note": "1–2 月寒假雨勢漸歇、氣溫宛如台灣暖秋，非常適合全家不流汗輕鬆走古鎮與吃海鮮。"
+        }
+      },
+      "scenarios": {
+        "couple": "2人說走就走建議：台中星宇早班直飛，2 晚美溪無邊際泳池海景房＋2 晚會安靜謐精品 Villa，每天享受沙灘咖啡、越式按摩與現撈海鮮。",
+        "grad_mother_daughter": "母女考後／畢後建議：5 月乾季剛剛好！會安古鎮訂製奧黛拍照、Precious Heritage 美術館靜賞攝影、手作燈籠與質感下午茶。",
+        "winter_family": "寒假親子建議：租 1 戶美溪沙灘兩房一廳海景公寓或會安雙臥泳池 Villa（$3,600–$4,800/晚），排巴拿山纜車與迦南島竹籃船。",
+        "summer_family": "暑假避暑建議：清晨沙灘戲水、正午上海拔 1,400 公尺的巴拿山避暑吹涼風，傍晚全家去美溪海鮮街大啖現撈蝦蟹。"
+      },
+      "stay_vibe": "2 人在美溪沙灘或會安河畔花 $3,000–$4,600 就能住進頂樓無邊際泳池精品飯店或設計度假 Villa，CP 值碾壓亞洲多數海島。",
+      "stay_family": "全家 4–5 人大推美溪海景「兩房兩衛公寓酒店（Condotel）」或會安「整棟雙臥私人泳池 Villa」，1 戶每晚僅 $3,500–$4,900，空間極度寬敞。",
+      "gourmet": [
+        "美溪沙灘現點現撈炭烤大龍蝦、奶油胡椒蟹與烤鮮魷（海鮮天堂）",
+        "中越靈魂「廣南麵（Mì Quảng）」（鮮蝦嫩雞佐香草花生脆餅）",
+        "會安脆皮「越式法包（Bánh Mì）」配炭烤嫩豬或香茅雞（可請店家去豬肝醬）",
+        "山茶半島與漢江畔獨立烘豆屋「鹽味咖啡（Cà Phê Muối）」與椰子冰沙咖啡"
+      ],
+      "tiers": {
+        "L1": [
+          {
+            "name": "美溪沙灘晨光・會安世界遺產古鎮",
+            "tag": "經典必收",
+            "hours": "全日開放（會安燈籠點燈約 17:30 起）",
+            "desc": "曾被富比士評為世界六大最美沙灘之一，搭配 40 分鐘車程外的會安黃牆百年古鎮，白日海灣、入夜萬盞燈籠截然不同。",
+            "tip": "會安建議 16:00 抵達看金黃斜陽照在黃牆上，入夜後再搭手搖燈籠船。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "巴拿山黃金佛手橋・高海拔雲霧避暑",
+            "tag": "高空避暑經典",
+            "hours": "08:00–20:00（全年無休）",
+            "desc": "搭乘世界最長單線高空纜車直上 1,487 公尺山頂，氣溫比市區低 6–8°C，穿梭巨手石橋與歐風城堡。",
+            "tip": "搭 08:00 首班纜車上山，能在雲霧散開、團客未到前拍到空靈佛手橋。",
+            "rule": {
+              "type": "always_open"
+            }
+          }
+        ],
+        "L2": [
+          {
+            "name": "山茶半島海景公路＆美溪在地海鮮街",
+            "tag": "在地日常",
+            "hours": "全日開放（海鮮熱炒多於 16:00–23:00 營業）",
+            "desc": "沿著壯麗海岸線探訪靈應寺白玉觀音，傍晚到當地人聚集的海鮮大排檔在水族箱前現挑現稱，價格透明鮮度滿分。",
+            "tip": "叫 Grab 包車繞山茶半島安全又便宜，傍晚順路看漢江龍橋日落。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "漢江畔獨立烘豆咖啡＆質感越式 SPA",
+            "tag": "在地慢活",
+            "hours": "咖啡館多 07:30–22:00／SPA 09:00–22:00",
+            "desc": "避開正午烈日，鑽進峴港建築設計系咖啡館喝一杯招牌鹽味咖啡，接著做 90 分鐘高質感精油熱石按摩。",
+            "tip": "中越高品質 SPA 預約含免費飯店接送，雙人或母女午後最享受。",
+            "rule": {
+              "type": "always_open"
+            }
+          }
+        ],
+        "L3": [
+          {
+            "name": "海雲關景觀火車往陵姑灣・會安 Precious Heritage 美術館",
+            "tag": "私房秘境・絕景與藝廊",
+            "hours": "火車每日上午對開／美術館 08:00–20:00（全年免費開放）",
+            "desc": "搭上中越最新「遺產觀光列車」沿懸崖鐵道貼海駛過海雲關直抵如畫的陵姑灣（Lăng Cô），沿途幾乎無觀光團；會安老屋內的 Precious Heritage 則是法國攝影師 Réhahn 耗時十年紀錄越南 54 民族服飾的冷氣免費藝廊，質感堪比歐洲當代館。",
+            "tip": "景觀火車去程務必選右側靠海座位，抵達陵姑灣吃現蒸牡蠣海鮮再包車回峴港。",
+            "rule": {
+              "type": "always_open"
+            }
+          }
+        ]
+      },
+      "itinerary_5d": [
+        {
+          "day": "Day 1",
+          "title": "台中星宇早飛峴港・美溪海風與現撈海鮮",
+          "plan": "台中 07:50 星宇直飛峴港 ➔ 中午前抵達入住海景旅宿／公寓 ➔ 午後漢江獨立咖啡屋喝鹽味咖啡 ➔ 晚餐美溪現撈炭烤龍蝦海鮮。"
+        },
+        {
+          "day": "Day 2",
+          "title": "秘境海雲關海岸火車・陵姑灣絕景慢食",
+          "plan": "上午搭海雲關景觀火車貼海行駛往陵姑灣 ➔ 潟湖旁品嚐現撈鮮蚵與蒸魚 ➔ 午後返峴港享受 90 分鐘精油熱石 SPA。"
+        },
+        {
+          "day": "Day 3",
+          "title": "巴拿山高空避暑・夜訪會安古鎮",
+          "plan": "08:00 首班纜車登巴拿山拍佛手橋吹涼風 ➔ 傍晚轉往會安入住精品 Villa ➔ 漫步秋盆河燈籠夜景。"
+        },
+        {
+          "day": "Day 4",
+          "title": "秘境 Precious Heritage 藝廊・會安慢活手作",
+          "plan": "上午走進免費冷氣名館 Precious Heritage 攝影美術館 ➔ 體驗手繪燈籠或品嚐會安越式法包＆廣南麵 ➔ 泳池畔放空。"
+        },
+        {
+          "day": "Day 5",
+          "title": "美溪沙灘晨步・星宇輕鬆返台中",
+          "plan": "早起看美溪沙灘日出吃飯店早餐 ➔ 前往峴港國際機場（距市區僅 15 分鐘）搭機直飛回台中。"
+        }
+      ]
+    },
+    "HAN": {
+      "iata": "HAN",
+      "origin": "RMQ",
+      "city_zh": "河內",
+      "prefecture": "北越・西湖・寧平下龍灣",
+      "subtitle": "法式梧桐林蔭、千年古都咖啡與紅磚陶藝殿堂",
+      "vibe_quote": "在河內法式黃牆與西湖落日之間，聽著老城樹影風聲，走進紅磚旋渦般的巴特莊陶瓷博物館。",
+      "seasons": {
+        "spring": {
+          "label": "春季微涼舒適（3–4月）",
+          "line_teaser": "20–26°C 涼爽微風！還劍湖散步＋西湖咖啡＋巴特莊紅磚陶瓷館",
+          "note": "3–4 月與 10–12 月是北越最舒爽季節，不悶不熱，最適合步行逛法式街區與搭船遊陸龍灣。"
+        },
+        "summer": {
+          "label": "盛夏室內美學避暑（5–8月）",
+          "line_teaser": "日間進巴特莊陶瓷館＆越南美術館吹冷氣，黃昏轉西湖看落日",
+          "note": "5–8 月北越偏熱偶有午後雷陣雨，白天鎖定巴特莊博物館、文廟陰涼長廊與法式冷氣咖啡館。"
+        },
+        "autumn": {
+          "label": "河內最美金秋（9–11月）",
+          "line_teaser": "北越年度最美乾爽秋色！西湖夕陽＋下龍灣過夜遊船＋炙烤鱧魚",
+          "note": "10–11 月河內秋高氣爽、花香滿街，是當地人公認一年最迷人的黃金季節。"
+        },
+        "winter": {
+          "label": "暖冬法式漫遊（12–2月）",
+          "line_teaser": "15–20°C 微涼如春，熱騰騰炭烤豬肉米線配蛋咖啡最對味",
+          "note": "寒假 1–2 月氣溫涼爽完全不流汗，全家搭船遊下龍灣或寧平長安生態區非常舒服。"
+        }
+      },
+      "scenarios": {
+        "couple": "2人說走就走建議：住還劍湖法式精品飯店或西湖湖景房，白日看紅磚陶瓷建築與藝廊，夜晚小酌河內隱藏版 Speakeasy 酒吧。",
+        "grad_mother_daughter": "母女考後／畢後建議：巴特莊陶瓷博物館拍紅磚建築大片＆手作拉坯、法式大教堂周邊質感咖啡巡禮與越式洗頭 SPA。",
+        "winter_family": "寒假親子建議：住 1 戶西湖區兩房公寓式酒店（$3,200–$4,500/晚），包車一日遊寧平陸龍灣划船穿洞與看水上木偶戲。",
+        "summer_family": "暑假避暑建議：選擇下龍灣冷氣豪華日遊船／過夜郵輪＋巴特莊陶瓷博物館室內體驗＋昇龍水上木偶劇院，免曝曬。"
+      },
+      "stay_vibe": "2 人在還劍湖法式區或西湖畔，$3,000–$4,400 就能住進具法式殖民美學與頂樓泳池的精品旅宿（如 Peridot Grand / La Siesta 系列）。",
+      "stay_family": "全家 4–5 人推薦西湖區高樓層「兩房兩衛公寓式酒店（Serviced Apartment）」或老城法式露台整層民宿，1 戶每晚僅 $3,200–$4,600。",
+      "gourmet": [
+        "河內靈魂「炙烤鱧魚鍋（Chả Cá Lã Vọng）」（薑黃鮮魚配大量蒔蘿香蔥，米其林必比登常客）",
+        "炭火烤豬肉米線「Bún Chả」（鮮甜炭烤五花肉沾酸甜魚露配清爽米線）",
+        "老字號清甜「河內雞肉河粉（Phở Gà）」配現炸油條",
+        "百年老宅「越式蛋咖啡（Cà Phê Trứng）」與西湖手沖精品豆"
+      ],
+      "tiers": {
+        "L1": [
+          {
+            "name": "還劍湖・聖若瑟大教堂＆三十六古街",
+            "tag": "經典必收",
+            "hours": "街區全日開放（週五晚至週日還劍湖周邊為步行街）",
+            "desc": "千年古都心臟地帶，哥德式灰牆教堂配法式黃屋與濃蔭梧桐，週末夜晚湖畔化為無車步行區極具風情。",
+            "tip": "清晨 07:00 環湖散步空氣最清涼，順道喝一杯老店蛋咖啡展開一天。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "寧平陸龍灣（長安生態船）或下龍灣遊船",
+            "tag": "世界遺產經典",
+            "hours": "建議安排 1 日包車或 2 天 1 夜遊船（全年開放）",
+            "desc": "喀斯特石灰岩峰林倒映碧綠水道，寧平長安手搖船穿越天然水洞靜謐清幽，車程比下龍灣更短。",
+            "tip": "2–5 人直接預約河內出發私人包車，彈性控制出發時間免跟團趕行程。",
+            "rule": {
+              "type": "always_open"
+            }
+          }
+        ],
+        "L2": [
+          {
+            "name": "西湖落日設計咖啡聚落＆文廟國子監",
+            "tag": "在地日常",
+            "hours": "文廟 08:00–17:00 無休／西湖咖啡多 08:00–22:00",
+            "desc": "避開老城區喇叭聲，河內年輕設計師與外派族週末最愛聚集在西湖東岸喝手沖、看夕陽染紅湖面。",
+            "tip": "文廟是越南千年第一座大學，古木參天蔭涼好走，對剛考完試的孩子別具祝福意義。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "昇龍水上木偶劇院＆越南美術館",
+            "tag": "在地藝文・全冷氣",
+            "hours": "美術館 08:30–17:00 無休／木偶戲每日多場次",
+            "desc": "世界獨有的水面木偶傳統藝術配現場民樂演奏，全場 50 分鐘無語言門檻；鄰近的法式黃樓越南美術館收藏極佳漆畫。",
+            "tip": "水上木偶戲熱門場次易售罄，建議提前 2–3 天線上訂票選前排座位。",
+            "rule": {
+              "type": "always_open"
+            }
+          }
+        ],
+        "L3": [
+          {
+            "name": "巴特莊陶瓷博物館（Bát Tràng Pottery Museum）",
+            "tag": "私房秘境・當代建築地標",
+            "hours": "平日 08:00–17:30／週末 08:00–18:00（全年開放）",
+            "desc": "越南建築大師黃淑豪以「7 座旋轉陶藝拉坯」為靈感打造的不規則紅磚雕塑建築，坐落於七百年歷史的紅河畔陶藝古村，光影層次絕美，連許多河內在地人都尚未造訪。",
+            "tip": "從還劍湖搭 Grab 僅 30 分鐘；地下室可直接體驗拉坯彩繪，頂樓咖啡座遠眺紅河視野極佳。",
+            "rule": {
+              "type": "always_open"
+            }
+          }
+        ]
+      },
+      "itinerary_5d": [
+        {
+          "day": "Day 1",
+          "title": "台中直飛河內・還劍湖夜色與炭烤米線",
+          "plan": "台中搭越捷下午直飛河內 ➔ 專車接送入住還劍湖精品旅宿／西湖公寓 ➔ 晚餐米其林推薦炭烤豬肉米線 Bún Chả。"
+        },
+        {
+          "day": "Day 2",
+          "title": "秘境巴特莊紅磚陶瓷館・西湖落日咖啡",
+          "plan": "上午搭 Grab 造訪「巴特莊陶瓷博物館」拍紅磚旋渦建築＆體驗手作陶藝 ➔ 傍晚轉西湖畔設計咖啡館賞夕陽 ➔ 晚餐炙烤鱧魚鍋。"
+        },
+        {
+          "day": "Day 3",
+          "title": "寧平陸龍灣（長安生態手搖船）一日慢遊",
+          "plan": "包車 90 分鐘赴寧平 ➔ 搭手搖船穿越長安石灰岩水洞 ➔ 午後返河內享越式洗頭與精油按摩放鬆。"
+        },
+        {
+          "day": "Day 4",
+          "title": "文廟國子監・法式大教堂＆水上木偶戲",
+          "plan": "上午逛千年文廟祈福與越南美術館吹冷氣 ➔ 午餐清甜雞肉河粉＋百年蛋咖啡 ➔ 傍晚欣賞昇龍水上木偶劇院。"
+        },
+        {
+          "day": "Day 5",
+          "title": "三十六古街選物採買・輕鬆返台中",
+          "plan": "上午採買蓮花茶、腰果與越式咖啡豆伴手禮 ➔ 前往內排機場搭機直飛回台中。"
+        }
+      ]
+    },
+    "TPE_KKJ": {
+      "iata": "KKJ",
+      "origin": "TPE",
+      "city_zh": "北九州",
+      "prefecture": "福岡・門司港小倉",
+      "subtitle": "明治港町洋館、工業美學與跨海峽慢食",
+      "vibe_quote": "避開博多商圈的擁擠，在小倉與門司港之間，收藏一座百年海峽城市的靜奢洋樓。",
+      "seasons": {
+        "spring": {
+          "label": "春季紫藤與海峽（3–5月）",
+          "line_teaser": "小倉城櫻花＋河內藤園紫藤隧道，5月下旬考後檔海風最宜人",
+          "note": "4 月底至 5 月初為河內藤園紫藤盛季（須搶票）；5 月下旬考後檔人潮退去，漫步門司港洋樓最舒服。"
+        },
+        "summer": {
+          "label": "盛夏海風與室內名館（6–8月）",
+          "line_teaser": "TOTO 博物館＋生命之旅博物館全冷氣吹涼，傍晚登皿倉山看夜景",
+          "note": "白天躲進 TOTO 博物館與生命之旅博物館完全不怕酷暑，黃昏再搭關門連絡船吹海風。"
+        },
+        "autumn": {
+          "label": "秋爽洋館散策（9–11月）",
+          "line_teaser": "小倉城庭園紅葉與門司港清爽海風，最適合洋館建築慢旅",
+          "note": "能見度高，皿倉山夜景清澈銳利，白天走訪若松南海岸與小倉城下町剛剛好。"
+        },
+        "winter": {
+          "label": "冬味河豚與港町點燈（12–2月）",
+          "line_teaser": "關門海峽當季河豚刺身＋門司港冬季燈飾，雙人小酌首選",
+          "note": "冬季正是下關與門司港河豚最肥美的季節，搭配星悅航空含託運直飛超從容。"
+        }
+      },
+      "scenarios": {
+        "couple": "2人說走就走建議：住小倉站旁或門司港 Premier 質感飯店，早起搭船去唐戶市場吃現握壽司，晚上找間小倉靜謐威士忌吧小酌。",
+        "grad_mother_daughter": "母女考後／畢後建議：門司港復古洋樓街拍＋小倉城庭園品抹茶＋預約制洋館午茶，動線全靠 JR 串聯免拉車。",
+        "winter_family": "寒假親子建議：九州鐵道紀念館＋生命之旅恐龍博物館＋關門海底人行隧道步行跨縣，小孩絕對印象深刻。",
+        "summer_family": "暑假避暑建議：主力排入全室內冷氣的 TOTO 博物館、生命之旅博物館與門司港室內展館，傍晚再看夜景。"
+      },
+      "stay_vibe": "推薦小倉站直結商旅或門司港海景飯店（Premier Hotel Mojiko），平日雙人房落在 $3,100–$4,200，清晨開窗就能看到關門海峽船影。",
+      "gourmet": [
+        "下關唐戶市場現握河豚＆季節海鮮壽司（週五六日最熱鬧）",
+        "門司港名物「燒咖哩」（推薦海鮮或嫩雞焗烤風味）",
+        "小倉旦過市場百年鮮魚熟食＆炭火烤地雞",
+        "小倉魚町復古喫茶店手沖咖啡與精選日威小酒館"
+      ],
+      "tiers": {
+        "L1": [
+          {
+            "name": "門司港懷舊建築群・跨海唐戶市場",
+            "tag": "經典必收",
+            "hours": "街區全日開放（連絡船約每 20 分鐘一班）",
+            "desc": "明治與大正時期的國際貿易港，保留舊門司三井俱樂部、紅磚海關與藍翼吊橋，搭船 5 分鐘即達本州下關。",
+            "tip": "建議上午先搭船去下關吃唐戶市場海鮮壽司，午後回門司港喝咖啡看夕陽。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "小倉城天守＆江戶書院庭園",
+            "tag": "城下町經典",
+            "hours": "09:00–19:00（全年無休）",
+            "desc": "罕見的唐造式天守閣與池泉迴遊式大名庭園，走進木造書院可端坐榻榻米體驗正統抹茶禮儀。",
+            "tip": "庭園人潮比福岡市區少一半以上，非常適合母女靜靜拍照品茶。",
+            "rule": {
+              "type": "always_open"
+            }
+          }
+        ],
+        "L2": [
+          {
+            "name": "TOTO 博物館（工業設計名館）",
+            "tag": "在地日常・冷氣首選",
+            "hours": "10:00–17:00（週一公休，免費入場）",
+            "desc": "全球衛浴龍頭發源地的建築級博物館，從百年陶瓷工藝到極簡現代設計，策展水準驚艷且全館冷氣舒適。",
+            "tip": "從小倉站搭計程車 10 分鐘即達，提供中文導覽，夏天與親子都超推。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                1
+              ]
+            }
+          },
+          {
+            "name": "旦過市場散策＆皿倉山夜景",
+            "tag": "在地生活",
+            "hours": "市場 10:00–17:00（多數店週日休）／纜車至 22:00（週二休）",
+            "desc": "北九州人的百年廚房，傍晚轉往八幡搭登山纜車與坡道車，將百億美元等級的新日本三大夜景收入眼底。",
+            "tip": "皿倉山纜車每週二公休，安排夜景時請自動錯開星期二。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                2
+              ]
+            }
+          }
+        ],
+        "L3": [
+          {
+            "name": "舊松本家住宅（西日本工業俱樂部）",
+            "tag": "私房秘境・預約限定",
+            "hours": "原則僅限事前預約餐飲利用（另每年僅一次特別公開日）",
+            "desc": "東京車站建築師辰野金吾於 1909 年操刀的國家重要文化財，完整保存新藝術運動彩色玻璃洋館與正統和館，連在地人都難得入內。",
+            "tip": "透過西日本工業俱樂部事前預約法式或和食午餐，即可在百年國寶洋館內用餐並專人導覽（備餐可提前註明忌口）。",
+            "rule": {
+              "type": "reservation_only",
+              "reservation": true
+            }
+          }
+        ]
+      },
+      "itinerary_5d": [
+        {
+          "day": "Day 1",
+          "title": "星悅直飛北九州・小倉夜色小酌",
+          "plan": "桃園搭星悅含託運直飛北九州機場 ➔ 利木津巴士直達小倉站入住 ➔ 魚町銀天街晚餐吃炭火地雞與關東煮。"
+        },
+        {
+          "day": "Day 2",
+          "title": "門司港洋館・關門海峽雙城慢遊",
+          "plan": "搭 JR 抵門司港 ➔ 搭連絡船跨海唐戶市場吃現握壽司 ➔ 步行關門海底隧道回九州 ➔ 門司港咖啡館看海峽夕陽。"
+        },
+        {
+          "day": "Day 3",
+          "title": "TOTO 設計館・國寶洋館預約午宴",
+          "plan": "上午逛 TOTO 博物館（避開週一）➔ 預約制造訪「舊松本家住宅」百年洋館午宴與導覽 ➔ 傍晚登皿倉山看百萬夜景。"
+        },
+        {
+          "day": "Day 4",
+          "title": "小倉城庭園品茶・生命之旅或若松老街",
+          "plan": "小倉城書院庭園喝抹茶 ➔ 親子可轉生命之旅恐龍博物館，雙人／母女推薦去若松南海岸看紅磚老建築與海風喫茶。"
+        },
+        {
+          "day": "Day 5",
+          "title": "旦過市場補貨・從容搭機返台",
+          "plan": "上午逛小倉井筒屋與文具雜貨選物 ➔ 輕鬆吃碗海鮮拉麵或蕎麥麵 ➔ 搭巴士赴北九州機場返台。"
+        }
+      ],
+      "stay_family": "全家 4–5 人首選小倉站步行圈的公寓式飯店（如 Fav Hotel 或家庭套房）或門司港海景家庭公寓，1 戶每晚 $3,500–$4,800 就能住下全家，搭 JR 去門司港免換車。"
+    },
+    "TPE_OIT": {
+      "iata": "OIT",
+      "origin": "TPE",
+      "city_zh": "大分",
+      "prefecture": "別府・由布院・竹田長湯",
+      "subtitle": "建築大師美術館、湯煙溫泉與天然氣泡碳酸泉",
+      "vibe_quote": "在湧泉量日本第一的大分，從坂茂的玻璃光影一路泡進藤森照信的童話氣泡湯屋。",
+      "seasons": {
+        "spring": {
+          "label": "春季高原新綠（3–5月）",
+          "line_teaser": "由布岳翠綠山嵐＋OPAM 美術館＋長湯天然氣泡泉",
+          "note": "5 月下旬考後母女檔氣溫最迷人，由布院山谷清爽無酷暑，田園散步拍照零負擔。"
+        },
+        "summer": {
+          "label": "盛夏冷泡氣泡泉（6–8月）",
+          "line_teaser": "長湯 32°C 天然氣泡溫泉夏天泡超消暑＋OPAM 全館冷氣看展",
+          "note": "拉姆內溫泉館露天池為 32°C 微溫碳酸泉，炎夏泡完全不燥熱，配由布院高原避暑絕佳。"
+        },
+        "autumn": {
+          "label": "金鱗湖秋楓（9–11月）",
+          "line_teaser": "金鱗湖晨霧紅葉＋九重高原芒草，溫泉旅宿最美季節",
+          "note": "清晨 06:30 的金鱗湖水霧搭楓紅宛如水墨畫，建議至少在由布院或別府鐵輪住一晚質感旅宿。"
+        },
+        "winter": {
+          "label": "冬日湯煙慢旅（12–2月）",
+          "line_teaser": "別府滿城白煙＋竹瓦熱砂浴＋地獄蒸熱騰騰海鮮時蔬",
+          "note": "寒流時泡進別府與長湯的熱泉最療癒，再吃盤外酥內嫩的大分名物雞天婦羅。"
+        }
+      },
+      "scenarios": {
+        "couple": "2人說走就走建議：租車自駕串聯別府、由布院與長湯溫泉，訂間附露天湯池的精品旅宿，享受不被打擾的溫泉慢旅。",
+        "grad_mother_daughter": "母女考後／畢後建議：住一晚別府質感溫泉飯店＋一晚由布院，安排 OPAM 美術館、金鱗湖早茶與拉姆內家族湯包場。",
+        "winter_family": "寒假親子建議：別府海地獄＋鐵輪地獄蒸自己動手蒸海鮮玉米＋九州自然動物公園，體驗感滿分。",
+        "summer_family": "暑假避暑建議：日間進大分縣立美術館 OPAM 吹冷氣，下午移往海拔較高的由布院與 32°C 長湯氣泡泉消暑。"
+      },
+      "stay_vibe": "別府北濱或鐵輪溫泉的精品設計飯店（如 Amanek Beppu 頂樓無邊際溫泉泳池）平日落在 $3,600–$4,800，由布院周邊質感民宿也可精控在 $4,500–$5,000 帶。",
+      "gourmet": [
+        "大分靈魂美食「雞天婦羅（とり天）」（酥脆嫩雞沾醋橘ポン酢，清爽不膩）",
+        "佐賀關產「關鯖魚・關竹莢魚」現切極鮮刺身",
+        "別府鐵輪「地獄蒸」天然溫泉蒸氣海鮮與地瓜時蔬",
+        "由布院手沖單品咖啡、起司蛋糕與大分香酸柑（カボス）氣泡飲"
+      ],
+      "tiers": {
+        "L1": [
+          {
+            "name": "別府海地獄＆由布院金鱗湖晨霧",
+            "tag": "經典必收",
+            "hours": "海地獄 08:00–17:00（全年無休）／金鱗湖全日",
+            "desc": "湛藍如寶石的千年湧泉與湯之坪山谷晨霧，是大分最具代表性的溫泉雙璧。",
+            "tip": "金鱗湖務必在 07:00 前散步，避開 10:00 後湧入的觀光巴士人潮。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "別府竹瓦溫泉・天然熱砂浴",
+            "tag": "百年名湯",
+            "hours": "普通浴 06:30–22:30／砂湯 08:00–22:30（第3週三公休）",
+            "desc": "1938 年建成的豪華唐破風木造浴場，穿上浴衣躺在溫泉溫熱的天然海砂下 15 分鐘，通體舒暢。",
+            "tip": "每月第 3 個星期三公休（遇假日順延），建議早場或傍晚預約砂湯免久候。",
+            "rule": {
+              "type": "closed_nth_weekday",
+              "nth": 3,
+              "weekday": 3
+            }
+          }
+        ],
+        "L2": [
+          {
+            "name": "大分縣立美術館（OPAM）",
+            "tag": "在地日常・建築冷氣",
+            "hours": "10:00–19:00（週五、六延至 20:00，原則無休）",
+            "desc": "普立茲克獎建築師坂茂設計的「相遇的五感美術館」，將大分竹工藝轉化為巨幅立面，館內開闊明亮又涼爽。",
+            "tip": "週五、六開到晚上 8 點，是盛夏避暑與母女質感行程的超級彩蛋。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "鐵輪地獄蒸工房・在地溫熱慢食",
+            "tag": "在地日常",
+            "hours": "10:00–19:00（每月第3週三公休）",
+            "desc": "在湯煙繚繞的鐵輪老街，親手把剛買的蝦蟹、干貝與九州野菜放入攝氏 98 度地熱蒸釜，吃最純粹的原味。",
+            "tip": "可順遊一旁的溫泉蒸足浴，完全免門票又極具別府日常氛圍。",
+            "rule": {
+              "type": "closed_nth_weekday",
+              "nth": 3,
+              "weekday": 3
+            }
+          }
+        ],
+        "L3": [
+          {
+            "name": "長湯溫泉・拉姆內溫泉館（ラムネ温泉館）",
+            "tag": "私房秘境・建築氣泡湯",
+            "hours": "10:00–22:00（第1週三公休；1月與5月為第2週三）",
+            "desc": "建築大師藤森照信以燒杉與白灰泥打造的童話湯屋，擁有日本極罕見高濃度天然氣泡碳酸泉，入池瞬間全身附滿銀色微氣泡。",
+            "tip": "距由布院開車約 45 分鐘；館內設有 60 分鐘包場「家族風呂」，雙人或母女能獨享氣泡名泉。",
+            "rule": {
+              "type": "closed_nth_weekday",
+              "nth": 1,
+              "weekday": 3,
+              "alt_months": [
+                1,
+                5
+              ],
+              "alt_nth": 2
+            }
+          }
+        ]
+      },
+      "itinerary_5d": [
+        {
+          "day": "Day 1",
+          "title": "抵達大分・別府頂樓湯池與雞天婦羅",
+          "plan": "飛抵大分機場搭巴士直達別府北濱 ➔ 入住附大浴場精品飯店 ➔ 晚餐大啖現炸大分雞天婦羅配柑橘醋。"
+        },
+        {
+          "day": "Day 2",
+          "title": "鐵輪湯煙・地獄蒸海鮮與竹瓦砂浴",
+          "plan": "上午海地獄賞藍泉 ➔ 中午鐵輪地獄蒸工房自蒸海鮮時蔬 ➔ 傍晚體驗百年竹瓦溫泉熱砂浴（避開第3週三）。"
+        },
+        {
+          "day": "Day 3",
+          "title": "秘境建築泡湯・長湯拉姆內溫泉館",
+          "plan": "自駕經山景公路往竹田長湯 ➔ 泡進藤森照信「拉姆內溫泉館」天然氣泡碳酸泉（可包家族風呂）➔ 午後轉往由布院住宿。"
+        },
+        {
+          "day": "Day 4",
+          "title": "金鱗湖晨霧・坂茂 OPAM 美術館光影",
+          "plan": "06:45 金鱗湖賞晨霧喝早茶 ➔ 湯之坪選物散策 ➔ 午後進大分市區逛 OPAM 美術館吹冷氣看建築光影 ➔ 晚餐關鯖魚刺身。"
+        },
+        {
+          "day": "Day 5",
+          "title": "大分市區選物・滿載而歸",
+          "plan": "大分站周邊採買大分柚子胡椒、香酸柑伴手禮與日系文具 ➔ 輕鬆前往大分機場搭機返台。"
+        }
+      ],
+      "stay_family": "全家 4–5 人推薦別府或由布院周邊的「獨棟溫泉民宿／貸切包棟別墅」，1 戶每晚約 $4,000–$5,000 即可獨享私人湯池與客廳，不用拆成兩間房。"
+    },
+    "TPE_KMQ": {
+      "iata": "KMQ",
+      "origin": "TPE",
+      "city_zh": "小松",
+      "prefecture": "石川・金澤・加賀溫泉",
+      "subtitle": "北陸靜奢庭園、九谷燒工藝與魯山人百年湯屋",
+      "vibe_quote": "從小松降落不必急著奔向市區，先在加賀山代溫泉靜泡一晚，再走進金澤的水鏡禪意。",
+      "seasons": {
+        "spring": {
+          "label": "春季北陸花見（3–5月）",
+          "line_teaser": "兼六園新綠＋那谷寺苔林＋山代溫泉古總湯，考後母女首選",
+          "note": "5 月中下旬至 6 月初氣溫最宜人，兼六園新綠配加賀山林微風，遊客比櫻花季少一半。"
+        },
+        "summer": {
+          "label": "盛夏禪意室內美學（6–8月）",
+          "line_teaser": "21世紀美術館＋鈴木大拙館水鏡放空＋鶴仙溪川床消暑",
+          "note": "金澤室內名館密度極高，炎夏專攻美術館、茶屋冰品與加賀溪畔川床，質感不打折。"
+        },
+        "autumn": {
+          "label": "秋楓那谷寺與北陸鮮味（9–11月）",
+          "line_teaser": "那谷寺奇岩楓紅＋北陸肥美喉黑魚與加賀溫泉",
+          "note": "11 月初北陸松葉蟹解禁且那谷寺紅葉漫山，兼六園也會架起經典雪吊準備入冬。"
+        },
+        "winter": {
+          "label": "雪吊庭園與寒蟹名湯（12–2月）",
+          "line_teaser": "兼六園雪吊名景＋山代古總湯暖身＋北陸甜蝦喉黑魚",
+          "note": "北陸冬季海鮮達年度巔峰，泡完山代溫泉再去金澤吃熱騰騰加賀治部煮（鴨肉料理）超享受。"
+        }
+      },
+      "scenarios": {
+        "couple": "2人說走就走建議：前兩晚住加賀山代／山中溫泉感受靜謐湯屋，後兩晚進金澤住香林坊精品飯店，慢逛建築與海鮮小酒館。",
+        "grad_mother_daughter": "母女考後／畢後建議：金澤 21 世紀美術館＋鈴木大拙館極簡拍照＋東茶屋街金箔甜點＋九谷燒彩繪體驗，文藝質感拉滿。",
+        "winter_family": "寒假親子建議：小松機場旁的「石川航空廣場」免費看真機＋加賀溫泉大浴場＋近江町市場海鮮丼，車程短又豐富。",
+        "summer_family": "暑假避暑建議：安排小松科學館／航空廣場、金澤 21 世紀美術館與山中溫泉鶴仙溪林蔭川床，涼爽好走。"
+      },
+      "stay_vibe": "金澤香林坊／車站周邊精品飯店（附天然大浴場如 Onyado Nono 金澤或三井花園）平日約 $3,400–$4,600，CP 值遠勝東京京都。",
+      "gourmet": [
+        "北陸必吃「喉黑魚（のどぐろ）」炭火鹽烤或炙燒壽司",
+        "近江町市場現撈北陸甜蝦、白蝦與季節海鮮丼",
+        "金澤鄉土料理「治部煮」（滑嫩鴨肉配加賀時蔬清甜勾芡）",
+        "東茶屋街現焙「加賀棒茶」與手打北陸蕎麥麵"
+      ],
+      "tiers": {
+        "L1": [
+          {
+            "name": "兼六園・東茶屋街江戶散策",
+            "tag": "經典必收",
+            "hours": "兼六園 07:00–18:00（冬季 08:00–17:00，全年無休）",
+            "desc": "日本三大名園之一，四季皆有代表景緻；順步走進木格出窗的東茶屋街，在百年老茶屋喝一杯加賀棒茶。",
+            "tip": "建議 07:30 趁清早進兼六園拍徽軫燈籠無人倒影，再散步吃金澤早茶。",
+            "rule": {
+              "type": "always_open"
+            }
+          },
+          {
+            "name": "金澤 21 世紀美術館",
+            "tag": "當代經典",
+            "hours": "10:00–18:00（展覽區週一公休；週五六延至 20:00）",
+            "desc": "妹島和世與西澤立衛打造的圓形玻璃美術館，透過《泳池》裝置從水底仰望天空，是母女必訪打卡名作。",
+            "tip": "想進《泳池》地下室須當日線上預約取號，切記避開週一展覽休館日。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                1
+              ],
+              "reservation": true
+            }
+          }
+        ],
+        "L2": [
+          {
+            "name": "山代溫泉古總湯・那谷寺奇岩古剎",
+            "tag": "在地日常",
+            "hours": "古總湯 06:00–22:00（第4週三上午休）／那谷寺 09:15–16:00 無休",
+            "desc": "距小松機場僅 25 分鐘車程，在明治彩繪玻璃與九谷燒磁磚環繞的木造古總湯泡源泉，順遊松尾芭蕉盛讚的千年那谷寺。",
+            "tip": "古總湯沒有淋浴設備，重現古法直接以勺舀湯沐浴，體驗最純粹的加賀湯文化。",
+            "rule": {
+              "type": "closed_nth_weekday",
+              "nth": 4,
+              "weekday": 3,
+              "partial": "上午休"
+            }
+          },
+          {
+            "name": "鈴木大拙館（水鏡之庭）",
+            "tag": "在地靜奢",
+            "hours": "09:30–17:00（週一公休，遇假日順延）",
+            "desc": "建築大師谷口吉生操刀的禪學紀念館，在極簡思索空間望著水鏡之庭每隔數分鐘蕩起的漣漪，讓心徹底靜下來。",
+            "tip": "就在兼六園步行 10 分鐘處，卻比主景區安靜十倍，記得避開週一休館。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                1
+              ]
+            }
+          }
+        ],
+        "L3": [
+          {
+            "name": "魯山人寓居跡・いろは草庵",
+            "tag": "私房秘境・美學草庵",
+            "hours": "09:00–17:00（週三公休，遇國定假日開館）",
+            "desc": "日本料理與陶藝一代宗師北大路魯山人百年前在山代溫泉潛心創作九谷燒的木造寓居，鮮少外國觀光客踏足。",
+            "tip": "坐在圍爐裏或緣廊對著幽靜苔庭品一杯加賀棒茶，順步兩分鐘就能接續泡古總湯，記得避開週三公休。",
+            "rule": {
+              "type": "closed_weekdays",
+              "weekdays": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "itinerary_5d": [
+        {
+          "day": "Day 1",
+          "title": "降落小松・直奔山代溫泉慢泡初夜",
+          "plan": "虎航抵小松機場（免急著拉車進金澤）➔ 25 分鐘直達山代溫泉入住 ➔ 傍晚泡古總湯九谷燒彩繪玻璃名湯。"
+        },
+        {
+          "day": "Day 2",
+          "title": "秘境魯山人草庵・那谷寺千年奇岩",
+          "plan": "造訪「魯山人寓居跡いろは草庵」（避開週三）靜品苔庭茶 ➔ 午後遊那谷寺奇岩苔林 ➔ 搭北陸新幹線／特急進金澤市區。"
+        },
+        {
+          "day": "Day 3",
+          "title": "兼六園晨光・21世紀美術館與鈴木大拙館",
+          "plan": "07:30 兼六園避開團客 ➔ 21 世紀美術館預約《泳池》（避開週一）➔ 下午在鈴木大拙館水鏡之庭放空 ➔ 晚餐鹽烤喉黑魚。"
+        },
+        {
+          "day": "Day 4",
+          "title": "近江町市場海鮮・東茶屋街與文具選物",
+          "plan": "近江町市場吃北陸甜蝦海鮮丼 ➔ 東茶屋街喝加賀棒茶吃金箔霜淇淋 ➔ 傍晚香林坊選物與日系文具巡禮。"
+        },
+        {
+          "day": "Day 5",
+          "title": "小松航空廣場或九谷燒・輕鬆返台",
+          "plan": "退房往小松方向移動 ➔ 親子可逛免費航空廣場看戰機與客機，大人可挑九谷燒質感器皿 ➔ 小松機場搭機返台。"
+        }
+      ],
+      "stay_family": "全家 4–5 人大推金澤「整棟町家民宿」或公寓式酒店（如 Minn Kanazawa 家庭房型），1 戶每晚 $3,800–$4,900，空間寬敞且步行可達近江町市場買海鮮回房加菜。"
+    }
+  }
+};
 
     const DEMO_DASH = {
       schema_version: 4,
@@ -880,7 +2522,9 @@
         { key: "TPE_KKJ", origin: "TPE", origin_name: "桃園", dest: "KKJ", name: "北九州", region: "jp", priority: true, grade: "A", score: 78.6, price: 7380, real_cost: 9580, bag_cost: 0, tpe_cost: 2200, is_fsc: true, real_target: 9700, real_market: 11400, discount_pct: 16, prev_min_real: 9400, is_record_low: false, pr_pct: 14, momentum_pct: -4.1, consecutive_drops: 2, dep_date: "2027-05-24", ret_date: "2027-05-29", trip_days: 6, nights: 5, lead_days: 28, leave_days: 5, airline: "星悅航空", duration: "2h15m", time_slot: "", hotel_price: 3450, hotel_source: "live", hotel_source_label: "實測", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "考後畢典前・母女黃金檔", short: "考後母女檔" }, school_conflict: null, advice: "星悅含託運達標，考後畢業季非常適合母女雙人慢旅門司港與小倉。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
         { key: "TPE_OIT", origin: "TPE", origin_name: "桃園", dest: "OIT", name: "大分", region: "jp", priority: true, grade: "A", score: 74.2, price: 5890, real_cost: 10290, bag_cost: 2200, tpe_cost: 2200, is_fsc: false, real_target: 10400, real_market: 11900, discount_pct: 14, prev_min_real: 9900, is_record_low: false, pr_pct: 22, momentum_pct: -2.8, consecutive_drops: 1, dep_date: "2027-03-14", ret_date: "2027-03-19", trip_days: 6, nights: 5, lead_days: 27, leave_days: 5, airline: "台灣虎航", duration: "2h", time_slot: "", hotel_price: 4100, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "couple", badge: "學期間・2人說走就走", short: "2人說走就走" }, advice: "由布院／別府質感溫泉旅宿落在 $4,100 甜帶，雙人快閃首選。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
         { key: "TPE_KMQ", origin: "TPE", origin_name: "桃園", dest: "KMQ", name: "小松", region: "jp", priority: true, grade: "B", score: 64.5, price: 6950, real_cost: 11350, bag_cost: 2200, tpe_cost: 2200, is_fsc: false, real_target: 10900, real_market: 12900, discount_pct: 12, prev_min_real: 10500, is_record_low: false, pr_pct: 35, momentum_pct: 0.8, consecutive_drops: 0, dep_date: "2027-06-04", ret_date: "2027-06-09", trip_days: 6, nights: 5, lead_days: 30, leave_days: 3, airline: "台灣虎航", duration: "2h45m", time_slot: "", hotel_price: 3850, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "畢業季・注意卡畢典區間(6/8-11)", short: "撞期風險" }, school_conflict: "卡畢典區間(6/8-11)", advice: "此檔期重疊 6/8-11 畢典候選區間，母女出遊建議改抓 5/17-6/7 或 6/12-28；金澤質感旅宿價格穩定，距機票目標價差 $450 列入優先觀察。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
-        { key: "DAD", origin: "RMQ", origin_name: "台中", dest: "DAD", name: "峴港", region: "sea", priority: false, grade: "A", score: 77.2, price: 7050, real_cost: 7050, bag_cost: 0, tpe_cost: 0, is_fsc: true, real_target: 7200, real_market: 9000, discount_pct: 22, prev_min_real: 7200, is_record_low: true, pr_pct: 8, momentum_pct: -5.4, consecutive_drops: 2, dep_date: "2027-01-24", ret_date: "2027-01-29", trip_days: 6, nights: 5, lead_days: 35, leave_days: 5, airline: "星宇航空", duration: "2h35m", time_slot: "07:50➔10:40", hotel_price: 3650, hotel_source: "live", hotel_source_label: "實測", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔" }, advice: "台中星宇直飛破史低，搭配海景精品四星每晚僅 $3,650，全家出遊極具 CP 值。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" }
+        { key: "DAD", origin: "RMQ", origin_name: "台中", dest: "DAD", name: "峴港", region: "sea", priority: false, grade: "A", score: 77.2, price: 7050, real_cost: 7050, bag_cost: 0, tpe_cost: 0, is_fsc: true, real_target: 7200, real_market: 9000, discount_pct: 22, prev_min_real: 7200, is_record_low: true, pr_pct: 8, momentum_pct: -5.4, consecutive_drops: 2, dep_date: "2027-01-24", ret_date: "2027-01-29", trip_days: 6, nights: 5, lead_days: 35, leave_days: 5, airline: "星宇航空", duration: "2h35m", time_slot: "07:50➔10:40", hotel_price: 3650, hotel_source: "live", hotel_source_label: "實測", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔" }, advice: "台中星宇直飛破史低，搭配海景精品四星每晚僅 $3,650，全家出遊極具 CP 值。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
+        { key: "KMJ", origin: "RMQ", origin_name: "台中", dest: "KMJ", name: "熊本", region: "jp", priority: false, grade: "A", score: 76.0, price: 10180, real_cost: 10180, bag_cost: 0, tpe_cost: 0, is_fsc: true, real_target: 10500, real_market: 12000, discount_pct: 15, prev_min_real: 9980, is_record_low: false, pr_pct: 18, momentum_pct: -3.2, consecutive_drops: 2, dep_date: "2027-05-21", ret_date: "2027-05-26", trip_days: 6, nights: 5, lead_days: 26, leave_days: 4, airline: "星宇航空", duration: "2h15m", time_slot: "約15:05去/19:15回", hotel_price: 3800, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "grad_mother_daughter", badge: "考後畢典前・母女黃金檔", short: "考後母女檔" }, school_conflict: null, advice: "台中星宇直飛免託運加價，5月考後檔自駕阿蘇高原與山鹿百年溫泉極舒適。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" },
+        { key: "HAN", origin: "RMQ", origin_name: "台中", dest: "HAN", name: "河內", region: "sea", priority: false, grade: "A", score: 73.4, price: 5280, real_cost: 7480, bag_cost: 2200, tpe_cost: 0, is_fsc: false, real_target: 7700, real_market: 9000, discount_pct: 17, prev_min_real: 7300, is_record_low: false, pr_pct: 20, momentum_pct: -2.5, consecutive_drops: 1, dep_date: "2027-02-01", ret_date: "2027-02-06", trip_days: 6, nights: 5, lead_days: 38, leave_days: 4, airline: "越捷航空", duration: "2h45m", time_slot: "約16:00去/20:30回", hotel_price: 3350, hotel_source: "model", hotel_source_label: "質感估", is_expensive_hotel: false, in_sweet_spot: true, travel_window: { code: "winter_family", badge: "寒假・親子全家/母女", short: "寒假檔" }, advice: "寒假北越涼爽乾季，全家住西湖兩房公寓每晚不到 $3,500，高 CP 值避寒首選。", flight_url: "https://www.google.com/travel/flights", hotel_url: "https://www.google.com/travel/hotels" }
       ],
       route_meta: {}
     };
@@ -1025,6 +2669,9 @@
         const hLbl = r.hotel_source_label || (hSrc === "live" ? "實測" : (hSrc === "history" ? "歷史均" : "質感估"));
         const tw = r.travel_window || classifyWindowClient(r.dep_date, r.ret_date);
         const sc = r.school_conflict || tw.conflict || detectSchoolConflictJs(r.dep_date, r.ret_date);
+        const cli = r.climate || evaluateClimateJs(r.region, r.dest, r.dep_date);
+        const cleanCity = (r.name || "").replace(/成田|羽田|仁川|關西/g, "");
+        const famUrl = r.hotel_family_url || `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${cleanCity} 家庭民宿 公寓式飯店 5人 ${r.dep_date || ""} to ${r.ret_date || ""}`)}`;
         return {
           ...r,
           nights,
@@ -1034,7 +2681,9 @@
           is_expensive_hotel: hp > 5000,
           in_sweet_spot: hp >= 3000 && hp <= 5000,
           travel_window: tw,
-          school_conflict: sc
+          school_conflict: sc,
+          climate: cli,
+          hotel_family_url: famUrl
         };
       });
 
@@ -1054,19 +2703,67 @@
             };
           });
       }
-      return { ...dash, routes, arbitrage: arb };
+      let openJaw = dash.open_jaw;
+      if (!openJaw) {
+        const map = Object.fromEntries(routes.map(x => [x.key, x]));
+        const ojSpecs = [
+          ["TPE_KMQ", "NGO", "北陸➔中部", "小松進・名古屋直飛回台中", "金澤與加賀溫泉一路向南接犬山、名古屋，不走回頭路。"],
+          ["KMJ", "TPE_OIT", "九州橫斷", "台中飛熊本進・大分出", "熊本城➔阿蘇火山➔長湯氣泡湯➔別府由布院順路橫貫九州。"],
+          ["KMJ", "TPE_KKJ", "九州縱貫", "台中飛熊本進・北九州出", "熊本山鹿溫泉一路向北收小倉與門司港百年洋樓。"],
+          ["DAD", "HAN", "越南雙城", "台中飛峴港進・河內直飛回台中", "中越海灘會安接北越千年古都與巴特莊，雙點都從台中直飛。"]
+        ];
+        openJaw = ojSpecs.filter(([a, b]) => map[a] && map[b]).map(([a, b, tag, title, desc]) => ({
+          tag, title, desc, in_key: a, out_key: b,
+          in_name: `${map[a].origin_name}➔${map[a].name}`,
+          out_name: `${map[b].origin_name}➔${map[b].name}`,
+          est_real_1p: Math.round((map[a].real_cost + map[b].real_cost) / 20) * 10,
+          avg_hotel: Math.round((map[a].hotel_price + map[b].hotel_price) / 100) * 50,
+          dep_sample: map[a].dep_date, ret_sample: map[a].ret_date
+        }));
+      }
+      return { ...dash, routes, arbitrage: arb, open_jaw: openJaw };
     }
 
-    function calcRoutePackage(r) {
-      const nightly = Math.round((r.hotel_price * HOTEL_MULT) / 50) * 50;
-      const hotelTotal = nightly * r.nights * ROOMS;
+    function stayUnitLabel() {
+      if (STAY_TYPE === "homestay") return "1戶民宿";
+      return `${ROOMS}房`;
+    }
+
+    function calcLocalExpenses(r) {
+      const days = r.trip_days || (r.nights + 1) || 5;
+      const airportLocal = r.origin === "RMQ" ? 1200 : 0;
+      const transitPerDay = r.region === "sea" ? 900 : (r.region === "kr" ? 1200 : 1600);
+      const foodPerPaxDay = r.region === "sea" ? 900 : (r.region === "kr" ? 1200 : 1500);
+      const transitTotal = transitPerDay * days;
+      const foodTotal = foodPerPaxDay * PAX * days;
+      return {
+        airportLocal,
+        transitTotal,
+        foodTotal,
+        total: airportLocal + transitTotal + foodTotal
+      };
+    }
+
+    function calcRoutePackage(r, withLocal = false) {
+      const rawNightly = Math.round((r.hotel_price * HOTEL_MULT) / 50) * 50;
+      const nightly = (STAY_TYPE === "homestay" && HOTEL_MULT === 1.0)
+        ? Math.min(Math.max(rawNightly, 3200), 5000)
+        : rawNightly;
+      const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
+      const hotelTotal = nightly * r.nights * units;
       const flightTotal = r.real_cost * PAX;
+      const local = calcLocalExpenses(r);
+      const baseTotal = flightTotal + hotelTotal;
+      const grandTotal = withLocal ? baseTotal + local.total : baseTotal;
       return {
         nightly,
+        units,
         hotelTotal,
         flightTotal,
-        pkgTotal: flightTotal + hotelTotal,
-        perPax: Math.round((flightTotal + hotelTotal) / PAX)
+        local,
+        baseTotal,
+        pkgTotal: grandTotal,
+        perPax: Math.round(grandTotal / PAX)
       };
     }
 
@@ -1076,28 +2773,30 @@
         el.classList.toggle("active", el.dataset.preset === name);
       });
       if (name === "couple") {
-        PAX = 2; ROOMS = 1;
+        PAX = 2; ROOMS = 1; STAY_TYPE = "hotel";
         document.getElementById("fWindow").value = "ALL";
       } else if (name === "mother_daughter") {
-        PAX = 2; ROOMS = 1;
-        // 若目前資料有考後/畢業季檔期則篩選，否則保持全部並高亮
+        PAX = 2; ROOMS = 1; STAY_TYPE = "hotel";
         const hasGrad = (DASH?.routes || []).some(r => r.travel_window?.code === "grad_mother_daughter");
         document.getElementById("fWindow").value = hasGrad ? "grad_mother_daughter" : "ALL";
       } else if (name === "family4") {
-        PAX = 4; ROOMS = 2;
+        PAX = 4; ROOMS = 1; STAY_TYPE = "homestay";
         document.getElementById("fWindow").value = "ALL";
       } else if (name === "family5") {
-        PAX = 5; ROOMS = 2;
+        PAX = 5; ROOMS = 1; STAY_TYPE = "homestay";
         document.getElementById("fWindow").value = "ALL";
       }
       document.getElementById("selPax").value = String(PAX);
-      document.getElementById("selRooms").value = String(ROOMS);
+      document.getElementById("selStayMode").value = STAY_TYPE === "homestay" ? "1_homestay" : `${ROOMS}_hotel`;
       renderAll();
     }
 
     function onCustomConfig() {
       PAX = Number(document.getElementById("selPax").value) || 2;
-      ROOMS = Number(document.getElementById("selRooms").value) || 1;
+      const mode = document.getElementById("selStayMode").value;
+      if (mode === "1_homestay") { ROOMS = 1; STAY_TYPE = "homestay"; }
+      else if (mode === "2_hotel") { ROOMS = 2; STAY_TYPE = "hotel"; }
+      else { ROOMS = 1; STAY_TYPE = "hotel"; }
       HOTEL_MULT = Number(document.getElementById("selHotelTier").value) || 1.0;
       document.querySelectorAll(".preset-pill").forEach(el => el.classList.remove("active"));
       renderAll();
@@ -1106,28 +2805,35 @@
     async function loadData() {
       const bust = "?t=" + Date.now();
       try {
-        const [dRes, lRes] = await Promise.all([
+        const [dRes, lRes, cRes] = await Promise.all([
           fetch("./dashboard_data.json" + bust),
-          fetch("./price_ledger.json" + bust)
+          fetch("./price_ledger.json" + bust),
+          fetch("./travel_curation.json" + bust).catch(() => ({ ok: false }))
         ]);
+        CURATION = (cRes && cRes.ok) ? await cRes.json() : FALLBACK_CURATION;
         if (!dRes.ok) throw new Error("missing");
         DASH = normalizeData(await dRes.json());
         LEDGER = lRes.ok ? await lRes.json() : { series: {} };
       } catch (_) {
+        CURATION = CURATION || FALLBACK_CURATION;
         DASH = normalizeData(DEMO_DASH);
         LEDGER = DEMO_LEDGER;
         document.getElementById("demoBanner").style.display = "block";
       }
       if (DASH.routes.length && !SELECTED_KEY) SELECTED_KEY = DASH.routes[0].key;
+      if (CURATION?.cities?.[SELECTED_KEY]) ACTIVE_CURATION_KEY = SELECTED_KEY;
       renderAll();
     }
 
     function renderAll() {
       renderHeaderAndKpis();
       renderArbitrage();
+      renderOpenJaw();
       renderVipCards();
       renderList();
       renderInspector();
+      renderCurationAtelier();
+      renderCompareDock();
       renderHealth();
     }
 
@@ -1143,7 +2849,7 @@
         ? " ｜ 2027 會考 5/15-16・畢典避雷 6/8-11・黃金窗 5/17-6/7 & 6/12-28"
         : "（已含廉航行李 +$2,200、桃園接駁 +$2,200/人）";
       document.getElementById("scenarioNote").textContent =
-        `目前試算：${PAX} 人・${ROOMS} 房・${tierText}${gradHint}`;
+        `目前試算：${PAX} 人・${stayUnitLabel()}・${tierText}${gradHint}`;
 
       const fx = DASH.fx_rates || {};
       const fxEl = document.getElementById("fxChips");
@@ -1226,7 +2932,7 @@
           </div>
           <div style="display:flex;justify-content:space-between;align-items:baseline;">
             <div>
-              <span class="col-label">${PAX}人${ROOMS}房 機＋酒全包</span>
+              <span class="col-label">${PAX}人 ${stayUnitLabel()} 機＋酒全包</span>
               <span class="col-pkg nums ${r.grade === 'S' ? 'hot' : ''}">${fmt(pkg.pkgTotal)}</span>
             </div>
             <div style="text-align:right;">
@@ -1271,6 +2977,7 @@
         if (fGrade === "S" && r.grade !== "S") return false;
         if (fGrade === "A" && !["S", "A"].includes(r.grade)) return false;
         if (fGrade === "B" && !["S", "A", "B"].includes(r.grade)) return false;
+        if (CURATED_ONLY && !CURATION?.cities?.[r.key]) return false;
         if (fSearch && !`${r.origin_name}${r.name}${r.airline}${r.dest}`.toLowerCase().includes(fSearch)) return false;
         return true;
       });
@@ -1307,16 +3014,28 @@
         const hotelHi = pkg.nightly > 5000;
         const momTxt = r.momentum_pct != null ? `${r.momentum_pct > 0 ? "↗+" : "↘"}${r.momentum_pct}%` : "平穩";
 
+        const cli = r.climate || { code: "golden", short: "黃金季" };
+        const cliCls = "b-cli-" + (cli.code || "golden");
+        const isPinned = PINNED_KEYS.includes(r.key);
+        const cNote = CUSTOM_NOTES[r.key] || {};
+        const customHit = cNote.target && Number(cNote.target) > 0 && r.real_cost <= Number(cNote.target);
+
         return `<article class="route-item ${isSel ? 'selected' : ''}" onclick="selectRoute('${r.key}')">
           <div class="route-head-cell">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="route-iata">${r.origin} ✈ ${r.dest}</span>
-              <span class="badge ${gCls}">${r.grade}級</span>
-              <span class="badge ${twCls}">${r.travel_window.short}</span>
-              ${r.school_conflict ? `<span class="badge b-s">⚠ ${r.school_conflict}</span>` : ''}
-              ${r.is_record_low ? '<span class="badge b-s">史低</span>' : ''}
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span class="route-iata">${r.origin} ✈ ${r.dest}</span>
+                <span class="badge ${gCls}">${r.grade}級</span>
+                <span class="badge ${cliCls}">${cli.short}</span>
+                <span class="badge ${twCls}">${r.travel_window.short}</span>
+                ${r.school_conflict ? `<span class="badge b-s">⚠ ${r.school_conflict}</span>` : ''}
+                ${customHit ? '<span class="badge b-custom-hit">★ 達自訂目標</span>' : ''}
+                ${CURATION?.cities?.[r.key] ? '<span class="badge b-curated">✦ 策展</span>' : ''}
+                ${r.is_record_low ? '<span class="badge b-s">史低</span>' : ''}
+              </div>
+              <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="event.stopPropagation();togglePin('${r.key}')">${isPinned ? '★ 已釘選' : '☆ 比較'}</button>
             </div>
-            <div class="route-city serif">${r.origin_name} ➔ ${r.name}</div>
+            <div class="route-city serif">${r.origin_name} ➔ ${r.name}${cNote.note ? ` <span style="font-size:0.72rem;font-family:sans-serif;font-weight:500;color:var(--teal);">✎ ${cNote.note.slice(0, 14)}</span>` : ''}</div>
             <div class="route-meta nums">${r.dep_date.slice(5)}~${r.ret_date.slice(5)}・${r.trip_days}天（請${r.leave_days ?? "-"}天）｜${r.airline}</div>
           </div>
 
@@ -1327,7 +3046,7 @@
           </div>
 
           <div>
-            <span class="col-label">${PAX}人${ROOMS}房 機＋酒全包</span>
+            <span class="col-label">${PAX}人 ${stayUnitLabel()} 機＋酒全包</span>
             <span class="col-pkg nums ${r.grade === 'S' ? 'hot' : ''}">${fmt(pkg.pkgTotal)}</span>
             <span class="col-sub nums">
               宿 ${fmtShort(pkg.nightly)}/晚
@@ -1345,8 +3064,10 @@
 
     function selectRoute(key) {
       SELECTED_KEY = key;
+      if (CURATION?.cities?.[key]) ACTIVE_CURATION_KEY = key;
       renderList();
       renderInspector();
+      renderCurationAtelier();
       if (window.innerWidth <= 1040) {
         document.getElementById("inspectorPanel").scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -1361,7 +3082,7 @@
     function renderInspector() {
       const r = (DASH.routes || []).find(x => x.key === SELECTED_KEY) || (DASH.routes || [])[0];
       if (!r) return;
-      const pkg = calcRoutePackage(r);
+      const pkg = calcRoutePackage(r, INCLUDE_LOCAL);
       const gCls = "b-" + r.grade.toLowerCase();
 
       document.getElementById("bpCodes").textContent = `${r.origin} ✈ ${r.dest}`;
@@ -1375,35 +3096,54 @@
       document.getElementById("bpAirline").textContent = r.time_slot ? `${r.airline} ${r.time_slot}` : r.airline;
       document.getElementById("bpLeave").textContent = `${r.trip_days}天${r.nights}夜・請${r.leave_days ?? "-"}天`;
 
-      document.getElementById("bpBudgetLabel").textContent = `${PAX}人 ${ROOMS}房・機票＋${r.nights}晚質感旅宿全包`;
+      const stayWord = STAY_TYPE === "homestay" ? "1戶全家民宿" : `${ROOMS}房質感旅宿`;
+      document.getElementById("bpBudgetLabel").textContent =
+        `${PAX}人 ${stayWord}・機票＋${r.nights}晚住宿${INCLUDE_LOCAL ? "＋當地花費" : "全包"}`;
       const totEl = document.getElementById("bpBudgetTotal");
       totEl.textContent = fmt(pkg.pkgTotal);
       totEl.className = "budget-total nums" + (r.grade === "S" ? " hot" : "");
       document.getElementById("bpPerPax").textContent = fmt(pkg.perPax);
 
+      const cli = r.climate || { code: "golden", label: "乾爽黃金季", tip: "氣候合宜適合出發。" };
+      const cliBadge = document.getElementById("bpClimateBadge");
+      cliBadge.className = "badge b-cli-" + (cli.code || "golden");
+      cliBadge.textContent = cli.label || cli.short;
+      document.getElementById("bpClimateTip").textContent = cli.tip || "";
+
+      document.getElementById("chkLocalExp").checked = INCLUDE_LOCAL;
+      document.getElementById("bpLocalSum").textContent = INCLUDE_LOCAL
+        ? `+${fmt(pkg.local.total)}`
+        : `估 +${fmtShort(pkg.local.total)}`;
+
       const hotelNote = `${fmtShort(pkg.nightly)}/晚（${r.hotel_source_label}・${pkg.nightly > 5000 ? "超$5K預算" : "符合$3-5K"}）`;
       document.getElementById("bpHotelNote").textContent = hotelNote;
       document.getElementById("bpHotelNote").style.color = pkg.nightly > 5000 ? "var(--terra)" : "var(--teal)";
 
-      // Stacked breakdown bar
       const ticketSum = r.price * PAX;
       const bagSum = (r.bag_cost || 0) * PAX;
       const tpeSum = (r.tpe_cost || 0) * PAX;
       const hotelSum = pkg.hotelTotal;
-      const denom = Math.max(ticketSum + bagSum + tpeSum + hotelSum, 1);
+      const localSum = INCLUDE_LOCAL ? pkg.local.total : 0;
+      const denom = Math.max(ticketSum + bagSum + tpeSum + hotelSum + localSum, 1);
 
       document.getElementById("bpStackBar").innerHTML = `
         <div class="seg-ticket" style="width:${(ticketSum / denom * 100).toFixed(1)}%"></div>
         <div class="seg-bag" style="width:${(bagSum / denom * 100).toFixed(1)}%"></div>
         <div class="seg-tpe" style="width:${(tpeSum / denom * 100).toFixed(1)}%"></div>
         <div class="seg-hotel" style="width:${(hotelSum / denom * 100).toFixed(1)}%"></div>
+        ${localSum ? `<div class="seg-local" style="width:${(localSum / denom * 100).toFixed(1)}%"></div>` : ""}
       `;
       document.getElementById("bpLegend").innerHTML = `
         <div class="leg-item"><span><i class="dot" style="background:var(--teal)"></i>票面 (${PAX}人)</span><strong>${fmtShort(ticketSum)}</strong></div>
-        <div class="leg-item"><span><i class="dot" style="background:var(--terra)"></i>旅宿 (${r.nights}晚×${ROOMS}房)</span><strong>${fmtShort(hotelSum)}</strong></div>
+        <div class="leg-item"><span><i class="dot" style="background:var(--terra)"></i>${STAY_TYPE === "homestay" ? "全家民宿" : "旅宿"} (${r.nights}晚×${pkg.units}${STAY_TYPE === "homestay" ? "戶" : "房"})</span><strong>${fmtShort(hotelSum)}</strong></div>
         <div class="leg-item"><span><i class="dot" style="background:#5B8C85"></i>行李還原</span><strong>${bagSum ? fmtShort(bagSum) : "已含託運"}</strong></div>
         <div class="leg-item"><span><i class="dot" style="background:var(--sand)"></i>桃園接駁時間</span><strong>${tpeSum ? fmtShort(tpeSum) : "台中免接駁"}</strong></div>
+        ${localSum ? `<div class="leg-item" style="grid-column:1/-1;"><span><i class="dot" style="background:var(--plum)"></i>當地預估（停車${fmtShort(pkg.local.airportLocal)}＋交通${fmtShort(pkg.local.transitTotal)}＋餐飲${fmtShort(pkg.local.foodTotal)}）</span><strong>${fmtShort(localSum)}</strong></div>` : ""}
       `;
+
+      const savedNote = CUSTOM_NOTES[r.key] || {};
+      document.getElementById("inpCustomTarget").value = savedNote.target || "";
+      document.getElementById("inpCustomNote").value = savedNote.note || "";
 
       // Mini leave calendar
       const calEl = document.getElementById("bpCalStrip");
@@ -1421,8 +3161,16 @@
       } catch (_) {}
 
       document.getElementById("bpAdvice").textContent = r.advice || "點擊下方按鈕即時核對時刻與質感旅宿空房。";
+      updateInspectorCurationPreview(r);
       document.getElementById("bpFlightLink").href = r.flight_url || "https://www.google.com/travel/flights";
-      document.getElementById("bpHotelLink").href = r.hotel_url || "https://www.google.com/travel/hotels";
+      const hLink = document.getElementById("bpHotelLink");
+      if (STAY_TYPE === "homestay") {
+        hLink.href = r.hotel_family_url || r.hotel_url || "https://www.google.com/travel/hotels";
+        hLink.textContent = "挑全家民宿／公寓";
+      } else {
+        hLink.href = r.hotel_url || "https://www.google.com/travel/hotels";
+        hLink.textContent = "挑質感飯店";
+      }
 
       renderChart();
     }
@@ -1466,12 +3214,23 @@
         }];
         if (targetVal && labels.length) {
           datasets.push({
-            label: `目標線 (${fmtShort(targetVal)})`,
+            label: `系統目標 (${fmtShort(targetVal)})`,
             data: labels.map(() => targetVal),
             borderColor: terraCol,
             borderDash: [4, 4],
             pointRadius: 0,
             borderWidth: 1.4
+          });
+        }
+        const customT = Number(CUSTOM_NOTES?.[key]?.target) || 0;
+        if (customT > 0 && labels.length) {
+          datasets.push({
+            label: `★ 自訂目標 (${fmtShort(customT)})`,
+            data: labels.map(() => customT),
+            borderColor: "#8C6B43",
+            borderDash: [2, 2],
+            pointRadius: 0,
+            borderWidth: 1.8
           });
         }
 
@@ -1547,6 +3306,393 @@
       document.getElementById("missedList").innerHTML = missed.length
         ? missed.map(m => `<span class="badge b-c">${m}</span>`).join("")
         : '<span class="badge b-a">本次主動掃描零漏網</span>';
+    }
+
+
+    function toggleCuratedOnly() {
+      CURATED_ONLY = !CURATED_ONLY;
+      document.getElementById("curatedOnlyBtn").classList.toggle("active", CURATED_ONLY);
+      renderList();
+      renderInspector();
+      renderCurationAtelier();
+    }
+
+    function scrollToAtelier() {
+      document.getElementById("curationAtelier").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function getSeasonKeyJs(depStr) {
+      let m = new Date().getMonth() + 1;
+      if (depStr && /^\d{4}-\d{2}-\d{2}$/.test(depStr)) m = Number(depStr.slice(5, 7));
+      if (m >= 3 && m <= 5) return "spring";
+      if (m >= 6 && m <= 8) return "summer";
+      if (m >= 9 && m <= 11) return "autumn";
+      return "winter";
+    }
+
+    function jsIsoWeekday(dateObj) {
+      const d = dateObj.getDay();
+      return d === 0 ? 7 : d;
+    }
+
+    function nthWeekdayInMonthJs(year, month1, nth, isoWd) {
+      const first = new Date(year, month1 - 1, 1);
+      const offset = (isoWd - jsIsoWeekday(first) + 7) % 7;
+      const day = 1 + offset + (nth - 1) * 7;
+      const cand = new Date(year, month1 - 1, day);
+      if (cand.getMonth() !== month1 - 1) return null;
+      return cand;
+    }
+
+    function evaluateSpotScheduleJs(rule, depStr, retStr) {
+      if (!rule) return { text: "營業中", cls: "sp-ok" };
+      const validDates = depStr && retStr && /^\d{4}-\d{2}-\d{2}$/.test(depStr) && /^\d{4}-\d{2}-\d{2}$/.test(retStr);
+      if (!validDates) {
+        if (rule.type === "reservation_only" || rule.reservation) return { text: "須事前預約", cls: "sp-rsv" };
+        return { text: "依現場營業", cls: "sp-ok" };
+      }
+      const d1 = new Date(depStr + "T00:00:00");
+      const d2 = new Date(retStr + "T00:00:00");
+      const days = [];
+      for (let cur = new Date(d1); cur <= d2 && days.length <= 14; cur.setDate(cur.getDate() + 1)) {
+        days.push(new Date(cur));
+      }
+      const fmtDay = d => `${d.getMonth() + 1}/${d.getDate()}(${WEEKDAYS_ZH[d.getDay()]})`;
+
+      if (rule.type === "open_weekdays") {
+        const allowed = new Set(rule.weekdays || []);
+        const hits = days.filter(d => allowed.has(jsIsoWeekday(d))).map(fmtDay);
+        if (hits.length) return { text: `✓ 本檔期可約：${hits.slice(0, 3).join("、")}`, cls: "sp-ok" };
+        return { text: "⚠ 本檔期無開館日", cls: "sp-warn" };
+      }
+      if (rule.type === "closed_weekdays") {
+        const closed = new Set(rule.weekdays || []);
+        const hits = days.filter(d => closed.has(jsIsoWeekday(d))).map(fmtDay);
+        if (hits.length) return { text: `避開 ${hits.slice(0, 2).join("、")} 公休`, cls: "sp-note" };
+        return { text: rule.reservation ? "✓ 全程開放・須預約" : "✓ 本檔期全程開放", cls: "sp-ok" };
+      }
+      if (rule.type === "closed_nth_weekday") {
+        const isoWd = rule.weekday || 3;
+        const altSet = new Set(rule.alt_months || []);
+        const hits = [];
+        for (const d of days) {
+          const m1 = d.getMonth() + 1;
+          const nth = altSet.has(m1) ? (rule.alt_nth || rule.nth || 1) : (rule.nth || 1);
+          const target = nthWeekdayInMonthJs(d.getFullYear(), m1, nth, isoWd);
+          if (target && target.getDate() === d.getDate()) hits.push(fmtDay(d));
+        }
+        if (hits.length) return { text: `避開 ${hits[0]} ${rule.partial || "公休"}`, cls: "sp-note" };
+        return { text: "✓ 本檔期正常開放", cls: "sp-ok" };
+      }
+      if (rule.type === "reservation_only") {
+        return { text: "事前預約限定", cls: "sp-rsv" };
+      }
+      return { text: "✓ 全程開放", cls: "sp-ok" };
+    }
+
+    function updateInspectorCurationPreview(route) {
+      const box = document.getElementById("bpCurationPreview");
+      const city = CURATION?.cities?.[route?.key];
+      if (!city) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      const sk = getSeasonKeyJs(route.dep_date);
+      const sInfo = city.seasons?.[sk] || {};
+      const l3 = city.tiers?.L3?.[0];
+      const sched = l3 ? evaluateSpotScheduleJs(l3.rule, route.dep_date, route.ret_date) : null;
+      document.getElementById("bpCurSeason").textContent = `✦ ${sInfo.label || "當季私房策展"}`;
+      document.getElementById("bpCurText").innerHTML =
+        `${sInfo.line_teaser || city.subtitle}` +
+        (l3 ? `<div style="margin-top:4px;">秘境「<strong>${l3.name}</strong>」<span class="sched-pill ${sched.cls}" style="margin-left:4px;">${sched.text}</span></div>` : "");
+    }
+
+    function switchCurationCity(key) {
+      ACTIVE_CURATION_KEY = key;
+      const matched = (DASH?.routes || []).find(r => r.key === key);
+      if (matched) {
+        SELECTED_KEY = key;
+        renderList();
+        renderInspector();
+      }
+      renderCurationAtelier();
+    }
+
+    function renderSpotCard(spot, depStr, retStr) {
+      const sched = evaluateSpotScheduleJs(spot.rule, depStr, retStr);
+      return `<div class="spot-card">
+        <div class="spot-top">
+          <div class="spot-name">${spot.name}</div>
+          <span class="sched-pill ${sched.cls}">${sched.text}</span>
+        </div>
+        <div class="spot-hours">${spot.hours}</div>
+        <p class="spot-desc">${spot.desc}</p>
+        <div class="spot-tip">禮賓建議：${spot.tip}</div>
+      </div>`;
+    }
+
+    function renderCurationAtelier() {
+      const cities = CURATION?.cities || {};
+      const keys = Object.keys(cities);
+      if (!keys.length) return;
+      if (!cities[ACTIVE_CURATION_KEY]) ACTIVE_CURATION_KEY = keys[0];
+
+      const city = cities[ACTIVE_CURATION_KEY];
+      const route = (DASH?.routes || []).find(r => r.key === ACTIVE_CURATION_KEY);
+      const depStr = route?.dep_date || "";
+      const retStr = route?.ret_date || "";
+
+      document.getElementById("atCityTabs").innerHTML = keys.map(k => {
+        const c = cities[k];
+        return `<button class="city-tab ${k === ACTIVE_CURATION_KEY ? 'active' : ''}" onclick="switchCurationCity('${k}')">${c.city_zh} ${c.iata}</button>`;
+      }).join("");
+
+      document.getElementById("atCityTitle").textContent = `${city.city_zh}・${city.prefecture}（${city.subtitle}）`;
+      document.getElementById("atQuote").textContent = city.vibe_quote;
+
+      const sk = getSeasonKeyJs(depStr);
+      const sInfo = city.seasons?.[sk] || Object.values(city.seasons || {})[0] || {};
+      const dateBanner = depStr && retStr ? ` ｜ 同步比對檔期 ${depStr.slice(5)} ~ ${retStr.slice(5)}` : " ｜ 自由檢視模式";
+      document.getElementById("atSeasonLabel").textContent = `${sInfo.label || "季節策展"}${dateBanner}`;
+      document.getElementById("atSeasonNote").textContent = sInfo.note || sInfo.line_teaser || "";
+
+      let scKey = "couple";
+      if (ACTIVE_PRESET === "mother_daughter" || route?.travel_window?.code === "grad_mother_daughter") scKey = "grad_mother_daughter";
+      else if (ACTIVE_PRESET === "family4" || ACTIVE_PRESET === "family5" || PAX >= 4) {
+        scKey = sk === "summer" ? "summer_family" : "winter_family";
+      } else if (route?.travel_window?.code === "summer_family") scKey = "summer_family";
+      else if (route?.travel_window?.code === "winter_family") scKey = "winter_family";
+
+      const scNames = {
+        couple: "同行情景・2人說走就走",
+        grad_mother_daughter: "同行情景・母女考後／畢後輕旅",
+        winter_family: "同行情景・寒假親子全家",
+        summer_family: "同行情景・暑假親子避暑"
+      };
+      document.getElementById("atScenarioLabel").textContent = scNames[scKey] || "同行情景節奏";
+      document.getElementById("atScenarioNote").textContent = city.scenarios?.[scKey] || city.scenarios?.couple || "";
+
+      document.getElementById("tierL1").innerHTML = (city.tiers?.L1 || []).map(s => renderSpotCard(s, depStr, retStr)).join("");
+      document.getElementById("tierL2").innerHTML = (city.tiers?.L2 || []).map(s => renderSpotCard(s, depStr, retStr)).join("");
+      document.getElementById("tierL3").innerHTML = (city.tiers?.L3 || []).map(s => renderSpotCard(s, depStr, retStr)).join("");
+
+      document.getElementById("atItinTitle").textContent = `${city.city_zh} 5 日質感慢旅骨架`;
+      document.getElementById("atDayList").innerHTML = (city.itinerary_5d || []).map(d => `
+        <div class="day-row">
+          <div class="day-badge nums">${d.day}</div>
+          <div>
+            <div class="day-title">${d.title}</div>
+            <div class="day-plan">${d.plan}</div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("atGourmetList").innerHTML = (city.gourmet || []).map(g => `<li>${g}</li>`).join("");
+      const useFamilyStay = STAY_TYPE === "homestay" || PAX >= 4;
+      document.getElementById("atStayKicker").textContent = useFamilyStay
+        ? "FAMILY HOMESTAY・全家 1 戶民宿 ($3,000–$5,000/晚)"
+        : "BOUTIQUE STAY・雙人質感旅宿 ($3,000–$5,000/晚)";
+      document.getElementById("atStayTitle").textContent = useFamilyStay
+        ? "1 戶包棟／公寓民宿心法"
+        : "精品雙人房與泡湯心法";
+      document.getElementById("atStayVibe").textContent = (useFamilyStay && city.stay_family)
+        ? city.stay_family
+        : (city.stay_vibe || "-");
+    }
+
+    async function copyItineraryText() {
+      const city = CURATION?.cities?.[ACTIVE_CURATION_KEY];
+      if (!city) return;
+      const route = (DASH?.routes || []).find(r => r.key === ACTIVE_CURATION_KEY);
+      const header = `✈️ 【${city.city_zh}・${city.prefecture} 5 日質感行程】` +
+        (route ? `\n參考檔期：${route.dep_date} ~ ${route.ret_date}（${PAX}人 ${stayUnitLabel()}全包 ${fmt(calcRoutePackage(route).pkgTotal)}）` : "");
+      const days = (city.itinerary_5d || []).map(d => `${d.day}｜${d.title}\n  ${d.plan}`).join("\n");
+      const l3 = city.tiers?.L3?.[0] ? `\n✦ 秘境亮點：${city.tiers.L3[0].name}（${city.tiers.L3[0].hours}）` : "";
+      const txt = `${header}\n\n${days}${l3}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const btn = document.getElementById("copyItinBtn");
+        btn.textContent = "已複製行程 ✓";
+        setTimeout(() => btn.textContent = "複製 5 日行程摘要", 1800);
+      } catch (_) {
+        alert(txt);
+      }
+    }
+
+
+    function evaluateClimateJs(region, dest, depStr) {
+      let m = new Date().getMonth() + 1;
+      if (depStr && /^\d{4}-\d{2}-\d{2}$/.test(depStr)) m = Number(depStr.slice(5, 7));
+      if (dest === "DAD") {
+        if (m >= 2 && m <= 5) return { code: "golden", short: "黃金季", label: "乾爽黃金季", tip: "中越晴朗少雨、海色最藍，沙灘與古鎮皆宜。" };
+        if (m >= 6 && m <= 8) return { code: "indoor", short: "避暑型", label: "藍海避暑型", tip: "晴朗少雨但正午日照強，建議清晨玩海、中午巴拿山或室內 SPA。" };
+        return { code: "rainy", short: "雨季提醒", label: "中越雨季提醒", tip: "9–12 月中越易降雨，建議排好室內咖啡與飯店設施備案。" };
+      }
+      if (dest === "HAN") {
+        if (m >= 10 || m <= 4) return { code: "golden", short: "黃金季", label: "涼爽黃金季", tip: "北越乾爽微涼，極適合還劍湖慢步與寧平、下龍灣遊船。" };
+        if (m >= 5 && m <= 8) return { code: "indoor", short: "避暑型", label: "盛夏避暑型", tip: "北越夏季炎熱偶有陣雨，白天鎖定巴特莊陶瓷館與西湖咖啡館。" };
+        return { code: "cool", short: "換季微雨", label: "換季舒爽", tip: "夏末轉秋漸涼，備妥輕便摺疊傘即可輕鬆出遊。" };
+      }
+      if (dest === "PQC") {
+        if (m >= 11 || m <= 4) return { code: "golden", short: "黃金季", label: "乾季黃金期", tip: "富國島全年最晴朗無風浪時段，極適合海島度假。" };
+        if (m >= 6 && m <= 10) return { code: "rainy", short: "雨季提醒", label: "季風雨季提醒", tip: "西南季風易有短時強陣雨，建議挑選設施豐富的度假村。" };
+        return { code: "indoor", short: "換季暖熱", label: "暖熱換季", tip: "氣溫偏高偶有陣雨，正午適合泳池與飯店 SPA。" };
+      }
+      if (region === "sea") {
+        if (m >= 11 || m <= 2) return { code: "golden", short: "黃金季", label: "乾爽涼季", tip: "泰國全年最舒爽少雨時節，白日戶外與夜市都輕鬆。" };
+        if (m >= 3 && m <= 5) return { code: "indoor", short: "避暑型", label: "熱季避暑型", tip: "日間高溫，優先安排冷氣商場、精品咖啡與傍晚活動。" };
+        return { code: "rainy", short: "午後雷雨", label: "雨季午後陣雨", tip: "多為午後短時雷陣雨，彈性安排室內按摩與咖啡館即可。" };
+      }
+      if (["CTS", "HKD", "AKJ"].includes(dest)) {
+        if (m >= 6 && m <= 9) return { code: "golden", short: "避暑黃金", label: "盛夏避暑黃金", tip: "北海道夏季乾爽不悶熱，是日本最理想的暑假避暑勝地。" };
+        if (m === 12 || m <= 2) return { code: "cool", short: "雪國湯旅", label: "粉雪溫泉季", tip: "白雪配露天風呂極具氛圍，注意防滑鞋與防風外套。" };
+        return { code: "golden", short: "舒爽好行", label: "春秋舒爽季", tip: "氣溫涼爽遊客較少，適合自駕慢遊。" };
+      }
+      if (["OKA", "ISG"].includes(dest)) {
+        if ([3, 4, 5, 10, 11].includes(m)) return { code: "golden", short: "黃金季", label: "海島黃金季", tip: "海風宜人不酷熱，避開颱風高峰期最輕鬆。" };
+        if (m === 6) return { code: "rainy", short: "梅雨留意", label: "沖繩梅雨季", tip: "6 月較易降雨，預留水族館與室內咖啡備案。" };
+        if (m >= 7 && m <= 9) return { code: "indoor", short: "海泳防曬", label: "盛夏海泳型", tip: "海水最藍但須防曬並留意夏季颱風動態。" };
+        return { code: "cool", short: "暖冬慢旅", label: "暖冬舒適", tip: "冬季約 18–21°C 少雨舒服，適合純放鬆慢遊。" };
+      }
+      if ([3, 4, 5, 10, 11].includes(m)) return { code: "golden", short: "黃金季", label: "春秋黃金季", tip: "氣溫乾爽舒適，庭園散策、溫泉與戶外體驗皆在巔峰。" };
+      if (m === 6) return { code: "rainy", short: "梅雨微雨", label: "初夏梅雨季", tip: "6 月偶有細雨但氣溫溫和且繡球花盛開，排室內美術館超詩意。" };
+      if (m >= 7 && m <= 9) return { code: "indoor", short: "避暑型", label: "盛夏室內避暑", tip: "正午偏熱，建議清晨逛戶外名園、中午轉進冷氣美術館與湯屋。" };
+      return { code: "cool", short: "冬日暖湯", label: "晴冷溫泉季", tip: "晴冷少雨、能見度極佳，泡露天溫泉與品嚐冬季海鮮最對味。" };
+    }
+
+    function renderOpenJaw() {
+      const combos = DASH.open_jaw || [];
+      const sec = document.getElementById("openJawSection");
+      if (!combos.length) { sec.style.display = "none"; return; }
+      sec.style.display = "block";
+      const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
+      document.getElementById("openJawGrid").innerHTML = combos.map(c => {
+        const nightly = Math.round((c.avg_hotel * HOTEL_MULT) / 50) * 50;
+        const estPkg = c.est_real_1p * PAX + nightly * 5 * units;
+        return `<div class="card oj-card" onclick="inspectOpenJaw('${c.in_key}','${c.out_key}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge b-grad">${c.tag}</span>
+            <span class="nums" style="font-size:0.75rem;color:var(--muted);">均機 ${fmtShort(c.est_real_1p)}/人</span>
+          </div>
+          <div class="serif" style="font-weight:700;font-size:0.96rem;">${c.title}</div>
+          <div style="font-size:0.76rem;color:var(--ink-soft);">${c.desc}</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;padding-top:6px;border-top:1px dashed var(--border);">
+            <span style="font-size:0.72rem;color:var(--muted);">${PAX}人 ${stayUnitLabel()}・5晚估</span>
+            <strong class="nums" style="color:var(--teal);font-size:0.95rem;">${fmt(estPkg)}</strong>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function inspectOpenJaw(kIn, kOut) {
+      PINNED_KEYS = [kIn, kOut].filter(k => (DASH?.routes || []).some(r => r.key === k));
+      renderList();
+      renderCompareDock();
+      if (PINNED_KEYS.length >= 2) openCompareModal();
+      else selectRoute(kIn);
+    }
+
+    function toggleLocalExpenses() {
+      INCLUDE_LOCAL = document.getElementById("chkLocalExp").checked;
+      renderInspector();
+    }
+
+    function savePersonalNote() {
+      if (!SELECTED_KEY) return;
+      const tVal = document.getElementById("inpCustomTarget").value.trim();
+      const nVal = document.getElementById("inpCustomNote").value.trim();
+      if (!tVal && !nVal) delete CUSTOM_NOTES[SELECTED_KEY];
+      else CUSTOM_NOTES[SELECTED_KEY] = { target: tVal ? Number(tVal) : "", note: nVal };
+      try { localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(CUSTOM_NOTES)); } catch (_) {}
+      const tag = document.getElementById("personalSavedTag");
+      tag.style.opacity = "1";
+      clearTimeout(window._noteTimer);
+      window._noteTimer = setTimeout(() => { tag.style.opacity = "0"; }, 1200);
+      renderList();
+      renderChart();
+    }
+
+    function togglePin(key) {
+      const idx = PINNED_KEYS.indexOf(key);
+      if (idx >= 0) PINNED_KEYS.splice(idx, 1);
+      else {
+        if (PINNED_KEYS.length >= 3) PINNED_KEYS.shift();
+        PINNED_KEYS.push(key);
+      }
+      renderList();
+      renderCompareDock();
+    }
+
+    function clearPins() {
+      PINNED_KEYS = [];
+      closeCompareModal();
+      renderList();
+      renderCompareDock();
+    }
+
+    function renderCompareDock() {
+      const dock = document.getElementById("compareDock");
+      const routes = DASH?.routes || [];
+      PINNED_KEYS = PINNED_KEYS.filter(k => routes.some(r => r.key === k));
+      if (!PINNED_KEYS.length) {
+        dock.style.display = "none";
+        return;
+      }
+      dock.style.display = "flex";
+      document.getElementById("dockCount").textContent = PINNED_KEYS.length;
+      document.getElementById("dockChips").innerHTML = PINNED_KEYS.map(k => {
+        const r = routes.find(x => x.key === k);
+        return `<span class="dock-chip">${r.origin_name}➔${r.name} <button onclick="togglePin('${k}')">×</button></span>`;
+      }).join("");
+    }
+
+    function openCompareModal() {
+      if (!PINNED_KEYS.length) return;
+      const routes = PINNED_KEYS.map(k => (DASH?.routes || []).find(r => r.key === k)).filter(Boolean);
+      const stayWord = STAY_TYPE === "homestay" ? "1戶全家民宿" : `${ROOMS}房精品飯店`;
+      document.getElementById("pkModalTitle").textContent = `候選行程並排 PK（${PAX}人・${stayWord}${INCLUDE_LOCAL ? "＋當地花費" : ""}）`;
+
+      const pkgs = routes.map(r => calcRoutePackage(r, INCLUDE_LOCAL));
+      const minPkg = Math.min(...pkgs.map(p => p.pkgTotal));
+
+      document.getElementById("pkGrid").innerHTML = routes.map((r, idx) => {
+        const p = pkgs[idx];
+        const isBest = p.pkgTotal === minPkg && routes.length > 1;
+        const city = CURATION?.cities?.[r.key];
+        const l3 = city?.tiers?.L3?.[0];
+        const l3Sched = l3 ? evaluateSpotScheduleJs(l3.rule, r.dep_date, r.ret_date) : null;
+        const cli = r.climate || { code: "golden", label: "乾爽黃金季" };
+        const hUrl = STAY_TYPE === "homestay" ? (r.hotel_family_url || r.hotel_url) : r.hotel_url;
+        return `<div class="pk-col" style="${isBest ? 'border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft);' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="route-iata">${r.origin} ✈ ${r.dest}</span>
+            ${isBest ? '<span class="badge b-a">最省預算勝出</span>' : `<span class="badge b-${r.grade.toLowerCase()}">${r.grade}級 ${r.score}</span>`}
+          </div>
+          <div class="serif" style="font-size:1.12rem;font-weight:700;">${r.origin_name} ➔ ${r.name}</div>
+          <div class="nums" style="font-size:1.38rem;font-weight:800;color:${r.grade === 'S' ? 'var(--terra)' : 'var(--teal)'};">${fmt(p.pkgTotal)}</div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-top:-4px;">人均 ${fmt(p.perPax)}・${r.nights}晚${stayUnitLabel()}</div>
+
+          <div class="pk-kv"><span class="pk-k">出發檔期</span><strong class="nums">${r.dep_date.slice(5)}~${r.ret_date.slice(5)} (${r.trip_days}天)</strong></div>
+          <div class="pk-kv"><span class="pk-k">請假 / 情景</span><strong>請${r.leave_days ?? "-"}天・${r.travel_window.short}</strong></div>
+          ${r.school_conflict ? `<div class="pk-kv"><span class="pk-k">行事曆避雷</span><strong style="color:var(--terra);">⚠ ${r.school_conflict}</strong></div>` : ""}
+          <div class="pk-kv"><span class="pk-k">氣候體感</span><span class="badge b-cli-${cli.code}">${cli.label}</span></div>
+          <div class="pk-kv"><span class="pk-k">單人機票落地</span><strong class="nums">${fmt(r.real_cost)} (${r.airline})</strong></div>
+          <div class="pk-kv"><span class="pk-k">住宿每晚</span><strong class="nums">${fmt(p.nightly)} (${r.hotel_source_label})</strong></div>
+          <div class="pk-kv"><span class="pk-k">私房秘境</span><span style="text-align:right;font-size:0.74rem;">${l3 ? `${l3.name.split("（")[0]}<br><span class="sched-pill ${l3Sched.cls}">${l3Sched.text}</span>` : "一般航點"}</span></div>
+
+          <div class="cta-row" style="margin-top:auto;padding-top:6px;">
+            <a class="cta-btn cta-primary" href="${r.flight_url}" target="_blank" rel="noopener">查航班</a>
+            <a class="cta-btn cta-secondary" href="${hUrl}" target="_blank" rel="noopener">${STAY_TYPE === "homestay" ? "挑民宿" : "挑飯店"}</a>
+          </div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("pkModalBackdrop").style.display = "flex";
+    }
+
+    function closeCompareModal() {
+      document.getElementById("pkModalBackdrop").style.display = "none";
     }
 
     initTheme();
