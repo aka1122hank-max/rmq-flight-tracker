@@ -36,27 +36,43 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: pip install requests
+      - name: Install Python deps & CJK font for charts
+        run: |
+          pip install requests matplotlib
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
 
-      - name: Run RMQ Flight Tracker (Flagship v2)
+      - name: Phase 1 - Scan flights, build ledger & chart
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
           PUSH_MODE: ${{ inputs.push_mode || 'auto' }}
           IGNORE_COOLDOWN: ${{ inputs.ignore_cooldown || 'false' }}
-        run: python rmq_tracker.py
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python rmq_tracker.py --phase scan
 
-      - name: Commit and push ledger & health telemetry
+      - name: Phase 2 - Commit & push ledger, dashboard data & chart
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add -f price_ledger.json run_health.json
+          git add -f price_ledger.json run_health.json dashboard_data.json
+          if [ -f weekly_chart.png ]; then
+            git add -f weekly_chart.png
+          fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update flight ledger & health [skip ci]"
+            git commit -m "chore: update flight ledger, dashboard & chart [skip ci]"
             git pull --rebase origin main
             git push
           else
-            echo "時序庫與健康紀錄無變動，略過 commit。"
+            echo "資料檔案無變動，略過 commit。"
           fi
+
+      - name: Phase 3 - Push LINE Flex notifications (after chart is live)
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          sleep 4
+          python rmq_tracker.py --phase notify
