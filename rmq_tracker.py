@@ -29,7 +29,7 @@ DASHBOARD_URL_ENV = (
 CHART_BASE_URL_ENV = os.environ.get("CHART_BASE_URL", "").strip()
 
 # ==========================================
-# 1. 旗艦 v4.3 核心策略、真實落地成本與精品住宿參數
+# 1. 旗艦 v4.5 核心策略、真實落地成本與精品住宿參數
 # ==========================================
 LEDGER_FILE = "price_ledger.json"
 LEGACY_HISTORY_FILE = "sent_history.json"
@@ -519,22 +519,73 @@ def evaluate_spot_schedule(rule, dep_str, ret_str):
     return None
 
 
-def build_curation_teaser(route_key, dep_str, ret_str, curation_cities):
-    """為 4 座深度策展核心城產出 1 行 LINE 精品策展引語（不撐爆 50KB）"""
+LINE_THEME_FALLBACK = {
+    "storybook": {"kicker": "STORYBOOK DREAM・繪本圓夢", "header_bg": "#C46A5B", "accent": "#C46A5B", "soft_bg": "#FDF2EE", "pill_bg": "#FBE3DC", "pill_fg": "#9A4235"},
+    "onsen_zen": {"kicker": "ONSEN ZEN・和風湯煙", "header_bg": "#245953", "accent": "#245953", "soft_bg": "#EDF5F3", "pill_bg": "#DFF0EC", "pill_fg": "#1B4641"},
+    "heritage_craft": {"kicker": "HERITAGE CRAFT・昭和工藝", "header_bg": "#1F2D3D", "accent": "#A67647", "soft_bg": "#F4EFE6", "pill_bg": "#EAE0D0", "pill_fg": "#6B4926"},
+    "tropical_resort": {"kicker": "TROPICAL RESORT・海灣度假", "header_bg": "#1E6B7B", "accent": "#D47E2A", "soft_bg": "#F9F4EA", "pill_bg": "#FDEBD2", "pill_fg": "#9A5513"},
+}
+
+
+def build_curation_bundle(route_key, dep_str, ret_str, curation_cities):
+    """為 9 座深度策展城產出主題色票＋食／社／酒物／秘境微摘要（精簡不超 LINE 50KB）"""
     city = curation_cities.get(route_key)
     if not city:
-        return ""
-    season_key = get_season_key(dep_str)
-    s_info = city.get("seasons", {}).get(season_key, {})
+        return {"teaser": "", "lines": [], "theme_spec": None, "theme_label": ""}
+
+    studio = city.get("studio") or {}
+    theme_id = studio.get("theme", "onsen_zen")
+    theme_spec = studio.get("theme_spec") or LINE_THEME_FALLBACK.get(theme_id, LINE_THEME_FALLBACK["onsen_zen"])
+    theme_label = studio.get("theme_label", "")
+
+    lines = []
+    rests = city.get("table_restaurants") or []
+    if rests:
+        r0 = rests[0]
+        r_name = r0["name"].split("（")[0]
+        lines.append(f"食｜{r_name}（{r0['cuisine']}）")
+
+    shrines = city.get("shrines_sanctuary") or []
+    if shrines:
+        s0 = shrines[0]
+        s_name = s0["name"].split("（")[0]
+        om = s0["omamori"].split("（")[0]
+        if len(om) > 16:
+            om = om[:15] + "…"
+        lines.append(f"社｜{s_name}・{om}")
+
+    sakes = city.get("local_sake") or []
+    goods = city.get("lifestyle_goods") or []
+    sake_part = sakes[0]["name"].split("（")[0] if sakes else ""
+    good_part = goods[0]["name"].split("（")[0] if goods else ""
+    if sake_part and good_part:
+        lines.append(f"物｜{sake_part[:10]} ＋ {good_part[:10]}")
+    elif sake_part:
+        lines.append(f"酒｜{sake_part}")
+
     l3_list = city.get("tiers", {}).get("L3", [])
     l3_part = ""
     if l3_list:
         l3 = l3_list[0]
         sched = evaluate_spot_schedule(l3.get("rule"), dep_str, ret_str)
         l3_name = l3["name"].split("（")[0].split("・")[0]
-        l3_part = f"｜秘境「{l3_name}」{sched}" if sched else f"｜秘境「{l3_name}」"
+        l3_part = f"秘境「{l3_name}」{sched}" if sched else f"秘境「{l3_name}」"
+        lines.append(f"秘｜{l3_part}")
+
+    season_key = get_season_key(dep_str)
+    s_info = city.get("seasons", {}).get(season_key, {})
     teaser = s_info.get("line_teaser", city.get("subtitle", ""))
-    return f"✦ 策展：{teaser}{l3_part}"
+    full_teaser = f"✦ 策展：{teaser}{'｜' + l3_part if l3_part else ''}"
+    return {
+        "teaser": full_teaser,
+        "lines": lines,
+        "theme_spec": theme_spec,
+        "theme_label": theme_label,
+    }
+
+
+def build_curation_teaser(route_key, dep_str, ret_str, curation_cities):
+    return build_curation_bundle(route_key, dep_str, ret_str, curation_cities)["teaser"]
 
 
 
@@ -1640,7 +1691,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
     TERRA_HOTEL = "#C87D55"
     GOLD_S = "#B85C38"
 
-    top8 = sorted(all_evaluated, key=lambda x: x["eval"]["score"], reverse=True)[:8]
+    top8 = sorted(all_evaluated, key=lambda x: x["eval"]["score"], reverse=True)[:6]
     top8.reverse()
 
     fig, (ax1, ax2) = plt.subplots(
@@ -1655,7 +1706,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
                 spine.set_visible(False)
             else:
                 spine.set_color("#D8CFC2")
-        ax.tick_params(colors=MUTED_STONE, labelsize=9.2)
+        ax.tick_params(colors=MUTED_STONE, labelsize=10.8)
 
     # 左圖：Top 8 雙人機+酒全包成本堆疊條（2人機票真實落地 + 1房精品住宿）
     labels, flight_2p, hotel_totals, total_pkgs = [], [], [], []
@@ -1682,17 +1733,17 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         label=("精品住宿 (1房)" if use_zh else "Boutique Hotel (1 Rm)"),
     )
 
-    max_x = max(total_pkgs) * 1.28 if total_pkgs else 50000
+    max_x = max(total_pkgs) * 1.38 if total_pkgs else 50000
     ax1.set_xlim(0, max_x)
     ax1.set_yticks(y_pos)
-    ax1.set_yticklabels(labels, fontweight="bold", color=INK_NAVY, fontsize=9.8)
+    ax1.set_yticklabels(labels, fontweight="bold", color=INK_NAVY, fontsize=11.6)
     ax1.grid(axis="x", color=GRID_SAND, linestyle="--", alpha=0.85)
     ax1.set_axisbelow(True)
     ax1.set_title(
-        "Top 8 雙人機＋酒全包預算 (TWD)" if use_zh else "Top 8 2-Pax Flight + Hotel Budget",
-        color=INK_NAVY, fontsize=11.8, fontweight="bold", pad=12,
+        "Top 6 雙人機＋酒全包預算 (TWD)" if use_zh else "Top 6 2-Pax Flight + Hotel Budget",
+        color=INK_NAVY, fontsize=13.0, fontweight="bold", pad=26,
     )
-    ax1.legend(loc="lower right", facecolor=PANEL_WHITE, edgecolor="#D8CFC2", labelcolor=INK_NAVY, fontsize=8.4)
+    ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.005), ncol=2, frameon=False, labelcolor=INK_NAVY, fontsize=10.2)
 
     for idx, (tot, x_item) in enumerate(zip(total_pkgs, top8)):
         g = x_item["eval"]["grade"]
@@ -1702,7 +1753,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
             tot + max_x * 0.015,
             idx,
             f"${tot:,} ({g}・{n}晚)" if use_zh else f"${tot:,} ({g})",
-            va="center", ha="left", color=txt_col, fontsize=8.4, fontweight="bold",
+            va="center", ha="left", color=txt_col, fontsize=10.6, fontweight="bold",
         )
 
     # 右圖：近 21 日區域真實落地均價走勢（或首日全包 CP 價值分佈）
@@ -1754,20 +1805,20 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
             ax2.annotate(
                 tag,
                 (x_item["primary"]["pkg_2p_total"], x_item["eval"]["discount_pct"]),
-                xytext=(5, 4), textcoords="offset points", color=INK_NAVY, fontsize=8.6, fontweight="bold",
+                xytext=(6, 4), textcoords="offset points", color=INK_NAVY, fontsize=10.6, fontweight="bold",
             )
         ax2.grid(True, color=GRID_SAND, linestyle="--", alpha=0.85)
         ax2.set_xlabel("雙人機+酒全包 (TWD)" if use_zh else "2P Package (TWD)", color=MUTED_STONE, fontsize=9)
         ax2.set_ylabel("機票低於行情 %" if use_zh else "Flight Discount %", color=MUTED_STONE, fontsize=9)
         ax2.set_title(
             "全線機＋酒價值分布 (左上最超值)" if use_zh else "Flight+Hotel Value Map",
-            color=INK_NAVY, fontsize=11.8, fontweight="bold", pad=12,
+            color=INK_NAVY, fontsize=13.0, fontweight="bold", pad=26,
         )
 
     sup = (
-        f"TAICHUNG TRAVEL CONCIERGE v4.3 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
+        f"TAICHUNG TRAVEL CONCIERGE v4.5 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
         if use_zh
-        else f"TAICHUNG TRAVEL CONCIERGE v4.3 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
+        else f"TAICHUNG TRAVEL CONCIERGE v4.5 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
     )
     fig.suptitle(sup, color=INK_NAVY, fontsize=13.0, fontweight="bold", y=0.965)
     plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.925])
@@ -1778,7 +1829,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
 
 
 # ==========================================
-# 11. LINE 旗艦 v4.3 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
+# 11. LINE 旗艦 v4.5 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
 # ==========================================
 def make_pill(text, bg_color, text_color):
     return {
@@ -1891,14 +1942,13 @@ def build_card0_overview(
     proj_str = f"+{cb['projected_end']}" if isinstance(cb["projected_end"], int) and cb["projected_end"] >= 0 else str(cb["projected_end"])
     fx_line = format_fx_banner(fx_rates)
 
-    champ_text = "今日無有效直飛報價"
+    champ_line1 = "今日無有效直飛報價"
+    champ_line2 = ""
     if all_evaluated:
         champ = max(all_evaluated, key=lambda x: x["eval"]["score"])
         r, p = champ["route"], champ["primary"]
-        champ_text = (
-            f"{r['origin_name']} ✈ {r['name']}（{champ['eval']['grade']}級・{p['travel_window']['short']}）\n"
-            f"單人落地 ${p['cost']['real_cost']:,} ｜ 2人機+酒 ${p['pkg_2p_total']:,}"
-        )
+        champ_line1 = f"{r['origin_name']} ✈ {r['name']}｜{champ['eval']['grade']}級・{p['travel_window']['short']}"
+        champ_line2 = f"單人落地 ${p['cost']['real_cost']:,} ｜ 2人機+酒 ${p['pkg_2p_total']:,}"
 
     eval_map = {x["key"]: x for x in all_evaluated}
     vip_lines = []
@@ -1940,7 +1990,8 @@ def build_card0_overview(
             "paddingAll": "9px",
             "contents": [
                 {"type": "text", "text": "TODAY'S PICK・本日質感首選", "size": "xxs", "weight": "bold", "color": "#B85C38"},
-                {"type": "text", "text": champ_text, "size": "xs", "weight": "bold", "color": "#1C232B", "wrap": True, "margin": "xs"},
+                {"type": "text", "text": champ_line1, "size": "xs", "weight": "bold", "color": "#1C232B", "adjustMode": "shrink-to-fit", "margin": "xs"},
+                *([{"type": "text", "text": champ_line2, "size": "xs", "weight": "bold", "color": "#245953", "adjustMode": "shrink-to-fit"}] if champ_line2 else []),
             ],
         },
         {"type": "text", "text": "VIP 航點快覽（北九州・大分・小松）", "size": "xxs", "weight": "bold", "color": "#245953", "margin": "xs"},
@@ -1957,7 +2008,7 @@ def build_card0_overview(
             "style": "primary",
             "color": "#245953",
             "height": "sm",
-            "action": {"type": "uri", "label": "開啟質感旅行戰情室 (2-5人試算)", "uri": dashboard_url},
+            "action": {"type": "uri", "label": "開啟旅行戰情室 (2-5人)", "uri": dashboard_url},
         })
     footer_contents.append({
         "type": "text",
@@ -2022,7 +2073,45 @@ def build_card0_overview(
     return bubble
 
 
-def build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dashboard_url):
+def build_card1_curation_digest(all_evaluated, curation_cities):
+    """填補 Card 1 下半留白：呈現 2 座焦點策展城【嚴選食・淨心社・地酒】預告"""
+    if not curation_cities:
+        return []
+    curated_hits = [x for x in sorted(all_evaluated, key=lambda z: z["eval"]["score"], reverse=True) if x["key"] in curation_cities]
+    picks = [x["key"] for x in curated_hits[:2]]
+    if len(picks) < 2:
+        for fallback_k in ("NRT", "TAK", "NGO", "KMJ"):
+            if fallback_k in curation_cities and fallback_k not in picks:
+                picks.append(fallback_k)
+            if len(picks) >= 2:
+                break
+    lines = []
+    for ck in picks:
+        c = curation_cities[ck]
+        th = (c.get("studio") or {}).get("theme_label", "")
+        r0 = (c.get("table_restaurants") or [{}])[0].get("name", "").split("（")[0]
+        s0 = (c.get("shrines_sanctuary") or [{}])[0].get("name", "").split("（")[0]
+        j0 = (c.get("local_sake") or [{}])[0].get("name", "").split("（")[0]
+        lines.append(f"• {c['city_zh']}({th[:4]})：{r0}｜{s0}｜{j0[:9]}")
+    if not lines:
+        return []
+    return [
+        {"type": "separator", "margin": "xs", "color": "#E5DDD0"},
+        {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#F4EFE6",
+            "cornerRadius": "8px",
+            "paddingAll": "9px",
+            "contents": [
+                {"type": "text", "text": "本週風物策展預告（食・社・地酒）", "size": "xxs", "weight": "bold", "color": "#8C5E35"},
+                {"type": "text", "text": "\n".join(lines), "size": "xxs", "color": "#44403C", "wrap": True, "margin": "xs"},
+            ],
+        },
+    ]
+
+
+def build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dashboard_url, all_evaluated=None, curation_cities=None):
     """Card 1：大盤量化與精品行程週報卡（溫濕度 + 跳水 Top 3 + 請假CP王 + 機酒地板王）"""
     ra = weekly_summary["region_avg"]
 
@@ -2062,7 +2151,7 @@ def build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dash
             "type": "button",
             "style": "secondary",
             "height": "sm",
-            "action": {"type": "uri", "label": "檢視 60 天走勢與 2-5人全家預算", "uri": dashboard_url},
+            "action": {"type": "uri", "label": "看60天走勢與全家試算", "uri": dashboard_url},
         })
     footer_contents.append({
         "type": "text",
@@ -2117,6 +2206,7 @@ def build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dash
                 {"type": "separator", "margin": "xs", "color": "#E5DDD0"},
                 {"type": "text", "text": "質感行程精選榜", "size": "xs", "weight": "bold", "color": "#1C232B"},
                 {"type": "text", "text": "\n".join(highlights) if highlights else weekly_summary["best_window_text"], "size": "xxs", "color": "#44403C", "wrap": True},
+                *build_card1_curation_digest(all_evaluated or [], curation_cities or {}),
             ],
         },
         "footer": {
@@ -2130,7 +2220,7 @@ def build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dash
     }
 
 
-def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
+def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_url=""):
     """登機證風格精品旅訊卡：100% 呈現單人落地機票 + 精品住宿 + 2人機酒全包"""
     route = item["route"]
     primary = item["primary"]
@@ -2288,7 +2378,75 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
         })
 
     hotel_url = build_hotel_search_url(route["name"], primary["dep_date"], primary["ret_date"])
-    header_bg = "#245953" if is_tpe else ("#4A3B5C" if route["region"] == "sea" else "#1C232B")
+    t_spec = primary.get("theme_spec")
+    if t_spec:
+        header_bg = t_spec.get("header_bg", "#1C232B")
+        kicker_line = f"{route['origin']} ✈ {route['dest']} ｜ {t_spec.get('kicker', '').split('・')[-1]}"
+        curation_bg = t_spec.get("soft_bg", "#F7F4EF")
+        curation_accent = t_spec.get("accent", "#245953")
+    else:
+        header_bg = "#245953" if is_tpe else ("#1E6B7B" if route["region"] == "sea" else ("#4A3B5C" if route["region"] == "kr" else "#1C232B"))
+        kicker_line = f"{route['origin']} ✈ {route['dest']}"
+        curation_bg = "#F7F4EF"
+        curation_accent = "#245953"
+
+    curation_lines = primary.get("curation_lines") or []
+    advice_contents = [
+        {"type": "text", "text": ev["advice"], "size": "xxs", "color": "#44403C", "wrap": True},
+    ]
+    if curation_lines:
+        advice_contents.append({"type": "separator", "margin": "xs", "color": "#E5DDD0"})
+        for cl in curation_lines[:4]:
+            advice_contents.append({
+                "type": "text",
+                "text": cl,
+                "size": "xxs",
+                "color": curation_accent if cl.startswith(("食｜", "秘｜")) else "#3F3B36",
+                "weight": "bold" if cl.startswith(("食｜", "秘｜")) else "regular",
+                "wrap": True,
+            })
+    elif primary.get("curation_teaser"):
+        advice_contents.append({
+            "type": "text",
+            "text": primary["curation_teaser"],
+            "size": "xxs",
+            "color": curation_accent,
+            "weight": "bold",
+            "wrap": True,
+        })
+
+    footer_btns = [
+        {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "sm",
+            "contents": [
+                {
+                    "type": "button",
+                    "style": "primary",
+                    "color": header_bg,
+                    "height": "sm",
+                    "flex": 1,
+                    "action": {"type": "uri", "label": "查航班", "uri": primary["link"]},
+                },
+                {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "flex": 1,
+                    "action": {"type": "uri", "label": "挑飯店", "uri": hotel_url},
+                },
+            ],
+        }
+    ]
+    if primary.get("has_curation") and dashboard_url and dashboard_url.startswith("http"):
+        studio_uri = f"{dashboard_url.rstrip('/')}/?city={item['key']}&mode=studio"
+        footer_btns.append({
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {"type": "uri", "label": f"開啟{route['name']}互動手冊", "uri": studio_uri},
+        })
 
     return {
         "type": "bubble",
@@ -2305,7 +2463,7 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
                     "layout": "vertical",
                     "flex": 1,
                     "contents": [
-                        {"type": "text", "text": f"{route['origin']} ✈ {route['dest']}", "color": "#E2D5C0", "size": "xxs", "weight": "bold"},
+                        {"type": "text", "text": kicker_line, "color": "#EFE3D0", "size": "xxs", "weight": "bold", "adjustMode": "shrink-to-fit"},
                         {"type": "text", "text": f"{route['origin_name']} ➔ {route['name']}", "color": "#FFFFFF", "weight": "bold", "size": "md", "adjustMode": "shrink-to-fit"},
                     ],
                 },
@@ -2325,19 +2483,12 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
                 {
                     "type": "box",
                     "layout": "vertical",
-                    "backgroundColor": "#F7F4EF",
+                    "backgroundColor": curation_bg,
                     "cornerRadius": "8px",
                     "paddingAll": "8px",
                     "margin": "sm",
                     "spacing": "xs",
-                    "contents": [
-                        {"type": "text", "text": ev["advice"], "size": "xxs", "color": "#44403C", "wrap": True},
-                        *(
-                            [{"type": "text", "text": primary["curation_teaser"], "size": "xxs", "color": "#245953", "weight": "bold", "wrap": True}]
-                            if primary.get("curation_teaser")
-                            else []
-                        ),
-                    ],
+                    "contents": advice_contents,
                 },
             ],
         },
@@ -2348,28 +2499,7 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str):
             "paddingAll": "10px",
             "backgroundColor": "#FAF8F5",
             "contents": [
-                {
-                    "type": "box",
-                    "layout": "horizontal",
-                    "spacing": "sm",
-                    "contents": [
-                        {
-                            "type": "button",
-                            "style": "primary",
-                            "color": "#1C232B",
-                            "height": "sm",
-                            "flex": 1,
-                            "action": {"type": "uri", "label": "查航班時刻", "uri": primary["link"]},
-                        },
-                        {
-                            "type": "button",
-                            "style": "secondary",
-                            "height": "sm",
-                            "flex": 1,
-                            "action": {"type": "uri", "label": "查精品飯店", "uri": hotel_url},
-                        },
-                    ],
-                },
+                *footer_btns,
                 {
                     "type": "text",
                     "text": f"{updated_at} ｜ Serp 剩 {quota_left if quota_left is not None else 'N/A'} ｜ LINE {line_quota_str}",
@@ -2674,7 +2804,10 @@ def run_scan_phase(defer_notify=False):
         primary.update(hotel_info)
         primary["pkg_2p_total"] = primary["cost"]["real_cost"] * 2 + primary["hotel_price"] * nights
         primary["climate"] = evaluate_climate_comfort(route["region"], route["dest"], primary["dep_date"])
-        primary["curation_teaser"] = build_curation_teaser(key, primary["dep_date"], primary["ret_date"], curation_cities)
+        _cbund = build_curation_bundle(key, primary["dep_date"], primary["ret_date"], curation_cities)
+        primary["curation_teaser"] = _cbund["teaser"]
+        primary["curation_lines"] = _cbund["lines"]
+        primary["theme_spec"] = _cbund["theme_spec"]
         primary["has_curation"] = key in curation_cities
 
         price = primary["price"]
@@ -2765,7 +2898,7 @@ def run_scan_phase(defer_notify=False):
             fx_rates, dashboard_url, active_chart_url
         )
         card1 = (
-            build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dashboard_url)
+            build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dashboard_url, all_evaluated, curation_cities)
             if effective_mode == "overview"
             else None
         )
@@ -2783,7 +2916,7 @@ def run_scan_phase(defer_notify=False):
         head_cards = [card0] + ([card1] if card1 else [])
 
         if main_items:
-            main_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str) for x in main_items[:10]]
+            main_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str, dashboard_url) for x in main_items[:10]]
             all_main_bubbles = head_cards + main_bubbles
             for idx in range(0, len(all_main_bubbles), 6):
                 line_messages.append({
@@ -2792,7 +2925,7 @@ def run_scan_phase(defer_notify=False):
                     "contents": {"type": "carousel", "contents": all_main_bubbles[idx:idx + 6]},
                 })
         elif tpe_jp_selected:
-            jp_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str) for x in tpe_jp_selected[:10]]
+            jp_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str, dashboard_url) for x in tpe_jp_selected[:10]]
             all_jp_bubbles = head_cards + jp_bubbles
             for idx in range(0, len(all_jp_bubbles), 6):
                 line_messages.append({
@@ -2803,7 +2936,7 @@ def run_scan_phase(defer_notify=False):
             tpe_jp_selected = []
 
         if tpe_jp_selected:
-            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str) for x in tpe_jp_selected[:12]]
+            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_after, line_quota_str, dashboard_url) for x in tpe_jp_selected[:12]]
             for idx in range(0, len(tpe_bubbles), 6):
                 line_messages.append({
                     "type": "flex",
@@ -2958,7 +3091,10 @@ def run_replay_phase(defer_notify=False):
         hotel_info = resolve_boutique_hotel(rk, route, primary, [], ledger)
         primary.update(hotel_info)
         primary["pkg_2p_total"] = primary["cost"]["real_cost"] * 2 + primary["hotel_price"] * nights
-        primary["curation_teaser"] = build_curation_teaser(rk, dep_date, ret_date, curation_cities)
+        _cbund = build_curation_bundle(rk, dep_date, ret_date, curation_cities)
+        primary["curation_teaser"] = _cbund["teaser"]
+        primary["curation_lines"] = _cbund["lines"]
+        primary["theme_spec"] = _cbund["theme_spec"]
         primary["has_curation"] = rk in curation_cities
 
         prev_min_real = row.get("prev_min_real")
@@ -3006,7 +3142,7 @@ def run_replay_phase(defer_notify=False):
             fx_rates, dashboard_url, active_chart_url
         )
         card1 = (
-            build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dashboard_url)
+            build_card1_weekly_summary(weekly_summary, arbitrage_pairs, updated_at, dashboard_url, all_evaluated, curation_cities)
             if effective_mode == "overview"
             else None
         )
@@ -3022,7 +3158,7 @@ def run_replay_phase(defer_notify=False):
 
         head_cards = [card0] + ([card1] if card1 else [])
         if main_items:
-            main_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str) for x in main_items[:10]]
+            main_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str, dashboard_url) for x in main_items[:10]]
             all_main_bubbles = head_cards + main_bubbles
             for idx in range(0, len(all_main_bubbles), 6):
                 line_messages.append({
@@ -3031,7 +3167,7 @@ def run_replay_phase(defer_notify=False):
                     "contents": {"type": "carousel", "contents": all_main_bubbles[idx:idx + 6]},
                 })
         elif tpe_jp_selected:
-            jp_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str) for x in tpe_jp_selected[:10]]
+            jp_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str, dashboard_url) for x in tpe_jp_selected[:10]]
             all_jp_bubbles = head_cards + jp_bubbles
             for idx in range(0, len(all_jp_bubbles), 6):
                 line_messages.append({
@@ -3042,7 +3178,7 @@ def run_replay_phase(defer_notify=False):
             tpe_jp_selected = []
 
         if tpe_jp_selected:
-            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str) for x in tpe_jp_selected[:12]]
+            tpe_bubbles = [build_flight_bubble(x, updated_at, quota_now, line_quota_str, dashboard_url) for x in tpe_jp_selected[:12]]
             for idx in range(0, len(tpe_bubbles), 6):
                 line_messages.append({
                     "type": "flex",
@@ -3074,7 +3210,7 @@ def run_replay_phase(defer_notify=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.3 Boutique Curation")
+    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v4.5 Boutique Curation")
     parser.add_argument("--phase", choices=["all", "scan", "notify", "replay"], default="all")
     args = parser.parse_args()
 
