@@ -1,5 +1,5 @@
 {
-  "schema_version": 6.2,
+  "schema_version": 6.3,
   "updated_at": "2026-12-22",
   "trips": [
     {
@@ -333,6 +333,48 @@
       "photos": []
     },
     {
+      "id": "trip_2026_06_ktn",
+      "title": "台中➔墾丁・無行李快閃公路旅行",
+      "dates": "2026-06-19",
+      "days": 1,
+      "nights": 0,
+      "pax": 2,
+      "party_type": "雙人慢旅",
+      "theme": "tropical_resort",
+      "city_zh": "屏東・墾丁南灣",
+      "route_keys": [],
+      "region": "tw",
+      "flight_note": "台中出發無行李說走就走自駕一日快閃（南灣海灘）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "徹底貫徹「說走就走」精神的一趟公路快閃！不帶行李直接從台中一路南下墾丁南灣海灘看海吹風，享受最純粹無拘束的夏日海岸線。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "景點",
+          "name": "墾丁南灣海灘・無行李公路快閃",
+          "tag": "revisit",
+          "note": "想看海就直接出發的爽快感，偶爾來趟零包袱自駕超紓壓"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1 (06/19)",
+          "title": "台中出發南下墾丁・南灣海灘看海快閃",
+          "note": "輕裝無行李自駕直奔南灣海灘吹海風放空，當日輕鬆返程。"
+        }
+      ]
+    },
+    {
       "id": "trip_2026_03_toya",
       "title": "北海道・洞爺湖乃の風 溫泉慢旅",
       "dates": "2026-03-30 ~ 2026-03-31",
@@ -348,7 +390,7 @@
         "TPE_HKD"
       ],
       "region": "jp",
-      "flight_note": "北海道湖景溫泉渡假（預約飯店直達接駁巴士往返）",
+      "flight_note": "北海道湖景溫泉渡假（預約札幌站北口往返雙人直達接駁巴士）",
       "album_url": "",
       "thumbs": [],
       "summary": "春末雪融之際入住洞爺湖畔首選溫泉飯店「乃の風リゾート」，頂樓無邊際天空露天風呂直面羊蹄山與洞爺湖景，接駁巴士直達省去拉車辛勞。",
@@ -364,7 +406,7 @@
         {
           "name": "The Lake View Toya Nonokaze Resort（乃の風リゾート）",
           "verdict": "revisit",
-          "note": "全室面湖＋頂樓天空露天風呂視野無敵，接駁巴士務必提早預約"
+          "note": "全室面湖＋頂樓天空露天風呂視野無敵，已預約札幌站北口往返雙人接駁巴士"
         }
       ],
       "memories": [
@@ -406,6 +448,488 @@
         }
       ],
       "photos": []
+    },
+    {
+      "id": "trip_2025_08_tnn",
+      "title": "台南歷史博物館＆味全龍職棒輕旅",
+      "dates": "2025-08-16",
+      "days": 1,
+      "nights": 0,
+      "pax": 2,
+      "party_type": "國內家族行",
+      "theme": "heritage_craft",
+      "city_zh": "台南・安南區",
+      "route_keys": [],
+      "region": "tw",
+      "flight_note": "國內輕旅（Klook 預訂國立臺灣歷史博物館門票＋8 月味全龍職棒觀賽）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "結合室內人文展館與台灣職棒熱血的盛夏輕旅行！透過 Klook 預訂國立臺灣歷史博物館避暑看展，搭配 8 月味全龍球賽觀戰，知性與熱血兼顧。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "景點",
+          "name": "國立臺灣歷史博物館（台南）",
+          "tag": "revisit",
+          "note": "展館寬敞且全室內冷氣舒適，盛夏避暑兼深度認識台灣歷史"
+        },
+        {
+          "cat": "景點",
+          "name": "味全龍職棒賽事現場觀戰",
+          "tag": "revisit",
+          "note": "國內看球同樣熱血，隨時補充棒球能量"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1 (08/16)",
+          "title": "國立臺灣歷史博物館看展・台南輕旅",
+          "note": "憑 Klook 電子票入館吹冷氣參觀常設展與特展，享受府城慢旅。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2024_10_tyo",
+      "title": "東京神樂坂・橫濱「日本一」總冠軍賽雙人行",
+      "dates": "2024-10-25 ~ 2024-10-28",
+      "days": 4,
+      "nights": 3,
+      "pax": 2,
+      "party_type": "雙人慢旅",
+      "theme": "heritage_craft",
+      "city_zh": "東京神樂坂・橫濱",
+      "route_keys": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND"
+      ],
+      "region": "jp",
+      "flight_note": "2024 日本大賽總冠軍賽朝聖（入住神樂坂公寓＋10/26 橫濱球場雙人觀戰）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "棒球迷夢寐以求的「日本一」總冠軍賽現場朝聖之旅！落腳充滿法式小巷韻味的東京神樂坂公寓，專程前往橫濱球場（Yokohama Stadium）見證 2024 年軟銀鷹對戰橫濱 DeNA 的巔峰對決。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [
+        {
+          "name": "FL Residence Kagura Futei II（東京神樂坂公寓）",
+          "verdict": "revisit",
+          "note": "神樂坂地段優雅安靜、鄰近飯田橋與牛込神樂坂站，機能與生活感兼具"
+        }
+      ],
+      "memories": [
+        {
+          "cat": "景點",
+          "name": "2024/10/26 橫濱球場・SMBC 日本大賽總冠軍賽（雙人門票）",
+          "tag": "revisit",
+          "note": "日本職棒最高殿堂「日本一」首戰現場氣氛沸騰，一生難忘的看球里程碑"
+        },
+        {
+          "cat": "住宿",
+          "name": "東京神樂坂巷弄氛圍",
+          "tag": "revisit",
+          "note": "避開新宿澀谷喧囂，充滿質感小酒館與和風坂道"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1",
+          "title": "抵達東京・入住神樂坂 FL Residence",
+          "note": "辦理公寓入住後漫步神樂坂石板巷弄覓食暖身。"
+        },
+        {
+          "day": "Day 2 (10/26)",
+          "title": "重頭戲！橫濱球場「日本一」總冠軍賽觀戰",
+          "note": "移動至橫濱港未來與關內，進場見證 2024 日本大賽現場熱血對決。"
+        },
+        {
+          "day": "Day 3–4",
+          "title": "東京市區慢逛採買・滿載返台",
+          "note": "神樂坂與市區補貨後搭機返台（可點「編輯基本資料」補入實際航班與天數）。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2024_2025_ktn",
+      "title": "墾丁中油招待所・7 次海岸慢旅合輯",
+      "dates": "2024-06-29 ~ 2025-10-11",
+      "days": 8,
+      "nights": 8,
+      "pax": 5,
+      "party_type": "國內家族行",
+      "theme": "tropical_resort",
+      "city_zh": "屏東・墾丁",
+      "route_keys": [],
+      "region": "tw",
+      "flight_note": "台灣中油員工休閒住宿系統・墾丁站 7 次過夜紀錄彙整",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "2024 至 2025 年間高達 7 次造訪中油墾丁站員工招待所的國境之南足跡合輯！涵蓋雙十連假與多次週末度假，是全家最熟悉自在的後花園避寒看海基地。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [
+        {
+          "name": "中油墾丁站員工休閒招待所（共入住 7 梯次）",
+          "verdict": "revisit",
+          "note": "位置絕佳、CP 值無敵的專屬員工福利，連假與夏秋週末皆搶房成功"
+        }
+      ],
+      "memories": [
+        {
+          "cat": "住宿",
+          "name": "2025 年度 3 梯次入住紀錄",
+          "tag": "revisit",
+          "note": "2025/05/24（1晚）、2025/06/21（1晚）、2025/10/10–10/11 雙十連假（2晚）"
+        },
+        {
+          "cat": "住宿",
+          "name": "2024 年度 4 梯次入住紀錄",
+          "tag": "revisit",
+          "note": "2024/06/29、2024/07/27、2024/08/24、2024/10/19（共 4 趟週末海岸充電）"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "2025 雙十",
+          "title": "2025/10/10–10/11 墾丁站 2 晚連假慢旅",
+          "note": "入秋微涼最舒服的墾丁連假，連住兩晚徹底放空。"
+        },
+        {
+          "day": "2025 初夏",
+          "title": "2025/05/24 ＆ 2025/06/21 墾丁站週末看海",
+          "note": "梅雨季前後連兩月南下享受碧海藍天。"
+        },
+        {
+          "day": "2024 夏秋",
+          "title": "2024/06/29・07/27・08/24・10/19 四度入住",
+          "note": "2024 年橫跨盛夏到十月共四次入駐墾丁招待所，堪稱家族年度秘密基地。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2024_04_jp",
+      "title": "2024 春季日本 7 日自由行（待補城市）",
+      "dates": "2024-04-16 ~ 2024-04-22",
+      "days": 7,
+      "nights": 6,
+      "pax": 2,
+      "party_type": "雙人慢旅",
+      "theme": "onsen_zen",
+      "city_zh": "日本（待補城市）",
+      "route_keys": [],
+      "region": "jp",
+      "flight_note": "信箱確認：2024/04/16 購買 WaySim 日本 7 天 eSIM（可點「編輯基本資料」補入城市與航班）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "2024 年 4 月中旬春季 7 日日本行程（由信箱 WaySim 7 天 eSIM 訂單建檔）。隨時可點右上角「編輯基本資料」補上城市、飯店與相片。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "交通",
+          "name": "WaySim 日本 7 天 eSIM（2024/04/16 訂單）",
+          "tag": "revisit",
+          "note": "信箱留有網卡購買紀錄，確認 2024 年 4 月赴日 7 日"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1–7",
+          "title": "2024/04/16 起 7 日日本春季行程",
+          "note": "可點下方「＋ 新增每日足跡」或右上「編輯基本資料」補完這趟回憶。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2023_12_jp",
+      "title": "2023 歲末日本 5 日冬旅（待補城市）",
+      "dates": "2023-12-11 ~ 2023-12-15",
+      "days": 5,
+      "nights": 4,
+      "pax": 2,
+      "party_type": "雙人慢旅",
+      "theme": "onsen_zen",
+      "city_zh": "日本（待補城市）",
+      "route_keys": [],
+      "region": "jp",
+      "flight_note": "信箱確認：2023/12/11 購買 WaySim 日本 5 天 eSIM（可點「編輯基本資料」補入城市與航班）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "2023 年 12 月歲末 5 日日本行程（由信箱 WaySim 5 天 eSIM 訂單建檔）。隨時可點「編輯基本資料」補上城市、點燈景點與相片。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "交通",
+          "name": "WaySim 日本 5 天 eSIM（2023/12/11 訂單）",
+          "tag": "revisit",
+          "note": "信箱留有網卡購買紀錄，確認 2023 年 12 月赴日 5 日"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1–5",
+          "title": "2023/12/11 起 5 日日本冬季行程",
+          "note": "可點下方「＋ 新增每日足跡」或右上「編輯基本資料」補完這趟回憶。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2023_07_fuk",
+      "title": "福岡 7 日全家暑期行＋軟銀鷹 PayPay 巨蛋觀戰",
+      "dates": "2023-07-23 ~ 2023-07-29",
+      "days": 7,
+      "nights": 6,
+      "pax": 5,
+      "party_type": "全家5人行",
+      "theme": "storybook",
+      "city_zh": "福岡",
+      "route_keys": [
+        "TPE_FUK",
+        "TPE_KKJ"
+      ],
+      "region": "jp",
+      "flight_note": "2023 暑假全家 5 人福岡行（7/23 7天 eSIM ＋ 7/28 PayPay 巨蛋外野席 5 張）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "疫情解封後全家 5 人首度暑假重返九州福岡！7 月 28 日一家五口齊聚福岡 PayPay 巨蛋外野應援席為軟銀鷹吶喊加油，充滿盛夏熱血與親子歡笑。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "景點",
+          "name": "2023/07/28 福岡 PayPay 巨蛋・軟銀鷹例行賽外野席 5 人同樂",
+          "tag": "revisit",
+          "note": "全家五口一起在主場外野感受軟銀鷹震撼應援，室內巨蛋吹冷氣看球超舒服"
+        },
+        {
+          "cat": "交通",
+          "name": "WaySim 日本 7 天 eSIM（2023/07/23 啟用）",
+          "tag": "revisit",
+          "note": "暑假 7 日行程上網流暢穩定"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1–5 (07/23–27)",
+          "title": "抵達福岡・暑假九州親子慢旅",
+          "note": "展開疫情後首度全家 5 人暑假九州行（可隨時點「編輯基本資料」補入住宿與景點）。"
+        },
+        {
+          "day": "Day 6 (07/28)",
+          "title": "全家 5 人攻佔 PayPay 巨蛋・軟銀鷹主場應援",
+          "note": "5 張外野席門票進場為福岡軟銀鷹加油，體驗巨蛋勝利煙火！"
+        },
+        {
+          "day": "Day 7 (07/29)",
+          "title": "博多市區採買・滿載返台",
+          "note": "整理戰利品搭機返抵台灣。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2023_06_jp",
+      "title": "2023 初夏日本 5 日雙人行（待補城市）",
+      "dates": "2023-06-06 ~ 2023-06-10",
+      "days": 5,
+      "nights": 4,
+      "pax": 2,
+      "party_type": "雙人慢旅",
+      "theme": "onsen_zen",
+      "city_zh": "日本（待補城市）",
+      "route_keys": [],
+      "region": "jp",
+      "flight_note": "信箱確認：2023/06/06 購買 2 張 WaySim 日本 5 天 eSIM（雙人行）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "2023 年 6 月初雙人 5 日日本小旅行（由信箱 2 張 WaySim 5 天 eSIM 訂單建檔）。隨時可點「編輯基本資料」補上城市、飯店與相片。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "交通",
+          "name": "WaySim 日本 5 天 eSIM × 2 張（2023/06/06 訂單）",
+          "tag": "revisit",
+          "note": "信箱留有雙人網卡訂單，確認 2023 年 6 月雙人赴日 5 日"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1–5",
+          "title": "2023/06/06 起 5 日日本雙人行程",
+          "note": "可點下方「＋ 新增每日足跡」或右上「編輯基本資料」補完這趟回憶。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2023_04_fuk",
+      "title": "福岡・北九州 5 日雙人行（華航＋SUNQ PASS）",
+      "dates": "2023-04-26 ~ 2023-04-30",
+      "days": 5,
+      "nights": 4,
+      "pax": 2,
+      "party_type": "雙人慢旅",
+      "theme": "heritage_craft",
+      "city_zh": "福岡・北九州",
+      "route_keys": [
+        "TPE_FUK",
+        "TPE_KKJ",
+        "TPE_OIT"
+      ],
+      "region": "jp",
+      "flight_note": "中華航空 CI0110 / CI0117（桃園 TPE 往返福岡 FUK・雙人）＋ KKday SUNQ PASS 北部九州 3 日券",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "疫情解封後重返日本九州的雙人復出首發！搭乘華航 CI0110 / CI0117 桃園往返福岡，搭配 4/27 啟用的 SUNQ PASS 北部九州 3 日高速巴士券，自在穿梭北九州溫泉鄉與港町。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "交通",
+          "name": "KKday SUNQ PASS 北部九州 3 日券（4/27–4/29 啟用）",
+          "tag": "revisit",
+          "note": "高速巴士直達由布院、別府、黑川或小倉等地免轉乘，雙人慢旅超方便"
+        },
+        {
+          "cat": "交通",
+          "name": "中華航空 CI0110 / CI0117 桃園往返福岡",
+          "tag": "revisit",
+          "note": "傳統航空含行李與餐點，解封後第一趟飛九州從容又舒心"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1 (04/26)",
+          "title": "華航 CI0110 桃園飛福岡・久違九州夜色",
+          "note": "抵達福岡機場進市區入住，兌換並確認隔日啟用的 SUNQ PASS。"
+        },
+        {
+          "day": "Day 2–4 (04/27–29)",
+          "title": "SUNQ PASS 北部九州 3 日高速巴士暢遊",
+          "note": "連三日運用 SUNQ PASS 暢搭北部九州高速巴士與市區公車慢旅。"
+        },
+        {
+          "day": "Day 5 (04/30)",
+          "title": "福岡採買補貨・華航 CI0117 返台",
+          "note": "博多市區最後巡禮後搭華航晚班機返抵桃園。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2019_04_ila",
+      "title": "宜蘭礁溪・長榮鳳凰酒店一泊二食溫泉行",
+      "dates": "2019-04-26 ~ 2019-04-27",
+      "days": 2,
+      "nights": 1,
+      "pax": 2,
+      "party_type": "溫泉度假",
+      "theme": "onsen_zen",
+      "city_zh": "宜蘭・礁溪",
+      "route_keys": [],
+      "region": "tw",
+      "flight_note": "宜蘭礁溪高質感溫泉度假（長榮鳳凰酒店一泊二食）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "不趕行程的純粹泡湯放空兩天一夜！入住礁溪頂級指標溫泉飯店「長榮鳳凰酒店」，享受房內美人湯池、露天 SPA 慢活區與豐盛一泊二食饗宴。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [
+        {
+          "name": "礁溪 長榮鳳凰酒店（Evergreen Resort Hotel Jiaosi）",
+          "verdict": "revisit",
+          "note": "一泊二食餐點豐盛、千坪慢活 SPA 設施與美人湯泉質俱佳"
+        }
+      ],
+      "memories": [
+        {
+          "cat": "住宿",
+          "name": "長榮鳳凰酒店 一泊二食＆房內泡湯",
+          "tag": "revisit",
+          "note": "進飯店就不用出門的頂級微度假節奏"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1 (04/26)",
+          "title": "入住礁溪長榮鳳凰酒店・慢活 SPA 與晚餐",
+          "note": "辦理入住後暢享館內溫泉 SPA 與豐盛晚餐，夜晚於房內泡美人湯。"
+        },
+        {
+          "day": "Day 2 (04/27)",
+          "title": "晨湯早餐・礁溪伴手禮後賦歸",
+          "note": "享用自助早餐與晨間泡湯，悠閒退房買伴手禮回台中。"
+        }
+      ]
     },
     {
       "id": "trip_2019_01_okj",
@@ -504,6 +1028,104 @@
           "day": "Day 7–11",
           "title": "岡山大和 Roynet 連住 4 晚・小豆島與倉敷美觀返台",
           "note": "定點慢遊小豆島與倉敷美觀老街，從容採買後搭機返台。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2018_11_oka",
+      "title": "沖繩 4 日全家輕旅（大榮超值計畫票）",
+      "dates": "2018-11-30 ~ 2018-12-03",
+      "days": 4,
+      "nights": 3,
+      "pax": 5,
+      "party_type": "全家5人行",
+      "theme": "tropical_resort",
+      "city_zh": "沖繩・那霸",
+      "route_keys": [
+        "OKA"
+      ],
+      "region": "jp",
+      "flight_note": "大榮旅遊 11/30 沖繩 4 日計畫票 5 位（含稅 NT$ 3,300/人・機票實付 $16,500）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "神級清倉價代表作！透過大榮旅遊搶到含稅每人僅 $3,300 的沖繩 4 日計畫機票，一家五口機票總價僅 $16,500，在初冬 22°C 舒爽氣溫下輕鬆快閃沖繩。",
+      "budget": {
+        "est_flight": 16500,
+        "act_flight": 16500,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "交通",
+          "name": "大榮旅遊沖繩 4 日計畫票（含稅 $3,300/人 × 5 人 = $16,500）",
+          "tag": "revisit",
+          "note": "超狂神價紀錄！驗證旅行社即期清倉／計畫票對全家 5 人省錢威力驚人"
+        },
+        {
+          "cat": "景點",
+          "name": "11 月底～12 月初沖繩暖冬氣候",
+          "tag": "revisit",
+          "note": "沒有酷暑與颱風，氣溫約 20–24°C 超適合帶全家慢逛"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1–4 (11/30–12/03)",
+          "title": "全家 5 人 $3,300/人超值飛沖繩 4 日暖冬慢旅",
+          "note": "運用大榮旅遊計畫票快閃那霸與沖繩本島，四天三夜輕鬆充飽電返台。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2018_06_tpe",
+      "title": "台北南港 3 日城市輕旅",
+      "dates": "2018-06-09 ~ 2018-06-11",
+      "days": 3,
+      "nights": 2,
+      "pax": 5,
+      "party_type": "國內家族行",
+      "theme": "storybook",
+      "city_zh": "台北・南港",
+      "route_keys": [],
+      "region": "tw",
+      "flight_note": "國內 3 日城市小旅行（入住台北南港洛碁大飯店 2 晚）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "初夏北上台北的三天兩夜城市輕旅，入住交通四通八達的南港洛碁大飯店，搭捷運與三鐵共構逛遍台北景點與美食。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [
+        {
+          "name": "洛碁大飯店 南港館（Green World Nangang）",
+          "verdict": "revisit",
+          "note": "鄰近南港車站三鐵共構與 CITYLINK，停車與捷運移動都便利"
+        }
+      ],
+      "memories": [
+        {
+          "cat": "住宿",
+          "name": "南港洛碁大飯店 2 晚住宿",
+          "tag": "revisit",
+          "note": "北上出遊高機能落腳點"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1–3 (06/09–06/11)",
+          "title": "入住南港洛碁大飯店・大台北 3 日輕鬆行",
+          "note": "以南港為基地暢遊大台北都會景點與美食。"
         }
       ]
     },
@@ -610,13 +1232,63 @@
       ]
     },
     {
+      "id": "trip_2016_11_oka",
+      "title": "沖繩 5 日包車家族行（鈦美規劃）",
+      "dates": "2016-11-16 ~ 2016-11-20",
+      "days": 5,
+      "nights": 4,
+      "pax": 5,
+      "party_type": "全家5人行",
+      "theme": "tropical_resort",
+      "city_zh": "沖繩・那霸",
+      "route_keys": [
+        "OKA"
+      ],
+      "region": "jp",
+      "flight_note": "鈦美旅行社沖繩 5 日專屬包車規劃 ＋ 11/15 昇恆昌免稅預購",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "帶家人免自駕勞累的沖繩 5 日專屬包車之旅！由鈦美旅行社客製規劃五天路線，出發前也先做好昇恆昌免稅預購，秋末沖繩氣候宜人舒適。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "交通",
+          "name": "鈦美旅行社・沖繩 5 日專屬包車",
+          "tag": "revisit",
+          "note": "家族人數多時包車免找停車位與右駕壓力，長輩小孩都能在車上補眠"
+        },
+        {
+          "cat": "採買選物",
+          "name": "昇恆昌免稅線上預購（出發前一日確認）",
+          "tag": "revisit",
+          "note": "先網購好免稅品到機場直接提領省時間"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1–5 (11/16–11/20)",
+          "title": "沖繩 5 日客製包車慢遊",
+          "note": "五天四夜包車暢遊沖繩本島北中南經典海景與美食，滿載伴手禮返台。"
+        }
+      ]
+    },
+    {
       "id": "trip_2016_06_fuk",
       "title": "九州鐵道 6 日＋軟銀鷹交流賽",
       "dates": "2016-06-06 ~ 2016-06-11",
       "days": 6,
       "nights": 5,
-      "pax": 2,
-      "party_type": "雙人慢旅",
+      "pax": 5,
+      "party_type": "全家5人行",
       "theme": "heritage_craft",
       "city_zh": "福岡・熊本・由布院・小倉",
       "route_keys": [
@@ -630,12 +1302,12 @@
       "album_url": "",
       "thumbs": [],
       "photos": [],
-      "summary": "鐵道迷與棒球迷的雙重夢幻行程！住博多車站旁 Airbnb 為基地，搭遍九州新幹線、由布院之森、音速號與阿蘇男孩號，壓軸 6/10 進場看軟銀鷹 vs 讀賣巨人交流戰熱血收尾。",
+      "summary": "全家 5 人鐵道迷與棒球迷的雙重夢幻行程！以博多車站旁 Airbnb（5 晚實付 $16,821）為基地，搭遍九州新幹線、由布院之森、音速號與阿蘇男孩號，壓軸 6/10 進場看軟銀鷹 vs 讀賣巨人交流戰熱血收尾。",
       "budget": {
         "est_flight": 0,
         "act_flight": 0,
         "est_hotel": 0,
-        "act_hotel": 0,
+        "act_hotel": 16821,
         "est_local": 0,
         "act_local": 0
       },
@@ -643,7 +1315,7 @@
         {
           "name": "博多站周邊 Airbnb 公寓",
           "verdict": "revisit",
-          "note": "連住免換房，每天早出晚歸搭 JR 放射狀玩遍北九州最有效率"
+          "note": "全家 5 人連住 5 晚（實付 NT$ 16,821），每天搭 JR 放射狀玩遍北九州最有效率"
         }
       ],
       "memories": [
@@ -746,6 +1418,12 @@
           "name": "虎航高雄飛關西超甜機票（$20,152）",
           "tag": "revisit",
           "note": "提早鎖定廉航特惠就能把預算大幅留給住宿與美食體驗"
+        },
+        {
+          "cat": "交通",
+          "name": "同期信箱備查：2015/09/19–10/02 復興航空 GE602/GE601 大阪 4 人訂位（$35,138）",
+          "tag": "next",
+          "note": "信箱另留有 9/19–10/02 大阪機票確認紀錄，若有異動出發日可點上方「編輯基本資料」微調"
         }
       ],
       "daily_logs": [
@@ -763,6 +1441,48 @@
           "day": "Day 8–10",
           "title": "甲子園雙戰朝聖（9/10 巨人戰・9/12 廣島戰）後返台",
           "note": "連看兩場甲子園現場賽事熱血滿點，大阪採買後搭機返台。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2015_05_lax",
+      "title": "美國・洛杉磯（LAX）跨太平洋飛行紀錄",
+      "dates": "2015-05-09",
+      "days": 5,
+      "nights": 4,
+      "pax": 1,
+      "party_type": "單人／商務考察",
+      "theme": "heritage_craft",
+      "city_zh": "美國・洛杉磯",
+      "route_keys": [],
+      "region": "overseas",
+      "flight_note": "長榮航空 BR11（2015/05/09 洛杉磯 LAX ➔ 桃園 TPE・單人搭乘）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "跨太平洋飛往美國西岸洛杉磯的珍貴長程飛行紀錄（信箱確認 5/9 搭乘長榮 BR11 由 LAX 返抵桃園；若為公務出差想歸檔或移除，可隨時點「編輯基本資料」調整）。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [],
+      "memories": [
+        {
+          "cat": "交通",
+          "name": "長榮航空 BR11（LAX ➔ TPE）",
+          "tag": "revisit",
+          "note": "跨太平洋長程航班紀錄"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "2015/05/09",
+          "title": "搭乘長榮 BR11 由洛杉磯 LAX 返抵桃園",
+          "note": "結束美國洛杉磯行程搭機返台（可點右上「編輯基本資料」補充去程日期與心得）。"
         }
       ]
     },
@@ -981,6 +1701,70 @@
           "day": "Day 3–4",
           "title": "宜蘭冬山河童玩節・饗宴鐵板燒與黑店冰品",
           "note": "全天冬山河玩水消暑，品嚐饗宴鐵板燒與黑店冰品後返家。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2009_10_gum",
+      "title": "關島 6 日海外婚禮之旅（11 人親友團）",
+      "dates": "2009-10-27 ~ 2009-11-01",
+      "days": 6,
+      "nights": 5,
+      "pax": 11,
+      "party_type": "親友11人團",
+      "theme": "tropical_resort",
+      "city_zh": "關島・杜夢灣",
+      "route_keys": [],
+      "region": "overseas",
+      "flight_note": "中華航空 CI26 / CI25（桃園 TPE 往返關島 GUM・親友共 11 人同行）",
+      "album_url": "",
+      "thumbs": [],
+      "photos": [],
+      "summary": "人生最珍貴的起點與里程碑！2009 年攜手 11 位至親好友搭乘華航 CI26 / CI25 飛往關島，入住關島喜來登度假酒店（Sheraton Laguna Guam Resort），在太平洋湛藍海景與夕陽見證下完成夢幻海外婚禮。",
+      "budget": {
+        "est_flight": 0,
+        "act_flight": 0,
+        "est_hotel": 0,
+        "act_hotel": 0,
+        "est_local": 0,
+        "act_local": 0
+      },
+      "stays": [
+        {
+          "name": "關島喜來登度假酒店（Sheraton Laguna Guam Resort）",
+          "verdict": "revisit",
+          "note": "無敵太平洋懸崖海景與無邊際泳池，承載海外婚禮與親友相聚的最美記憶"
+        }
+      ],
+      "memories": [
+        {
+          "cat": "景點",
+          "name": "關島海外婚禮典禮＆喜來登無邊際海景夕陽",
+          "tag": "revisit",
+          "note": "11 位至親好友跨海同行祝福，家族相簿裡永遠的第一篇章"
+        },
+        {
+          "cat": "交通",
+          "name": "中華航空 CI26 / CI25 桃園直飛關島",
+          "tag": "revisit",
+          "note": "紅眼去程換取整整多天海島慢活時光"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1 (10/27)",
+          "title": "華航 CI26 飛抵關島・11 人親友團入住喜來登",
+          "note": "抵達亞加納海灣入住關島喜來登，迎接湛藍太平洋海風。"
+        },
+        {
+          "day": "Day 2–5 (10/28–31)",
+          "title": "浪漫海外婚禮典禮・杜夢灣海灘與親友慢旅",
+          "note": "舉辦人生重要海外婚禮典禮，與 11 位親友同遊關島海灣、教堂與免稅商圈。"
+        },
+        {
+          "day": "Day 6 (11/01)",
+          "title": "滿載祝福・華航 CI25 返抵桃園",
+          "note": "帶著滿滿幸福回憶與親友搭機返台。"
         }
       ]
     }
