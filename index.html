@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v6.4 ｜ Travel Concierge</title>
+  <title>台中質感旅行機酒戰情室 v6.6 ｜ Travel Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -585,7 +585,7 @@
     }
   
     /* ==========================================
-       v6.4 精品三層行程策展誌（Editorial Curation Atelier）
+       v6.6 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +771,7 @@
 
   
     /* ==========================================
-       v6.4 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v6.6 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -961,7 +961,7 @@
 
   
     /* ==========================================
-       v6.4 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v6.6 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1265,7 +1265,7 @@
 
   
     /* ==========================================
-       v6.4 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v6.6 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1360,7 +1360,7 @@
 
 
     /* ==========================================
-       v6.4 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
+       v6.6 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
        ========================================== */
     .cal-view-wrap {
       display: none;
@@ -1550,7 +1550,7 @@
     }
 
     /* ==========================================
-       v6.4 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
+       v6.6 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
        ========================================== */
     .plan-deals-wrap {
       margin-top: 12px;
@@ -1690,13 +1690,22 @@
       border-radius: 10px;
       border: 1px solid var(--border);
     }
+    .jn-back-list-btn { display: none; }
     @media (max-width: 960px) {
       .jn-workspace { grid-template-columns: 1fr; }
+      .jn-back-list-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #F7F4EF;
+        border-color: rgba(255, 255, 255, 0.28);
+      }
     }
 
 
     /* ==========================================
-       v6.4 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
+       v6.6 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
        ========================================== */
     .jn-photo-sec {
       margin: 12px 0 14px;
@@ -1842,7 +1851,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.4</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.6</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
@@ -1991,7 +2000,7 @@
           <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
           <button class="btn" id="parserToggleBtn" onclick="toggleClearanceParser()" style="border-color:var(--terra);color:var(--terra);">＋ 貼上清倉文秒算</button>
         </div>
-        <!-- v6.4 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
+        <!-- v6.6 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
         <div class="parser-panel" id="clearanceParserPanel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <div>
@@ -2489,7 +2498,7 @@
       </div>
     </section>
 
-    <!-- ==================== v6.4 家族足跡遊記典藏館 ==================== -->
+    <!-- ==================== v6.6 家族足跡遊記典藏館 ==================== -->
     <section id="journalShell">
       <div class="jn-topbar">
         <div>
@@ -2539,7 +2548,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v6.4 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v6.6 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -3823,7 +3832,7 @@
 
 
     // ==========================================
-    // v6.4 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v6.6 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -4689,7 +4698,7 @@
 
 
     // ==========================================
-    // v6.4 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v6.6 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -4936,7 +4945,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.4 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.6 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -4990,7 +4999,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.4//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.6//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;
@@ -5085,7 +5094,7 @@
 
 
     // ==========================================
-    // v6.4 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
+    // v6.6 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
     // ==========================================
     let CAL_VIEW_ON = false;
     let CAL_YEAR = 2026;
@@ -5686,7 +5695,7 @@
       renderPromoDrawer();
     };
     // ==========================================
-    // v6.4 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
+    // v6.6 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
     // ==========================================
     const JOURNAL_STORAGE_KEY = "rmq_travelogues_v61";
     const JOURNAL_IDB_NAME = "rmq_travelogues_db_v62";
@@ -6057,6 +6066,23 @@
       JOURNAL_PHOTO_LIMIT = PHOTO_PAGE_STEP;
       JOURNAL_PHOTO_DAY = "ALL";
       renderJournalAll();
+      if (window.innerWidth <= 960) {
+        const reader = document.getElementById("jnReader");
+        if (reader) {
+          requestAnimationFrame(() => {
+            reader.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+      }
+    }
+
+    function scrollJournalToList() {
+      const topBar = document.querySelector("#journalShell .jn-topbar") || document.getElementById("journalShell");
+      if (topBar) {
+        requestAnimationFrame(() => {
+          topBar.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
     }
 
     function setJournalPhotoDay(dayVal) {
@@ -6195,6 +6221,7 @@
               <div style="font-size:0.8rem;color:#D8D2C7;">${t.flight_note || ""}</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn jn-back-list-btn" onclick="scrollJournalToList()">← 返回列表</button>
               <button class="btn" onclick="editJournalMeta('${t.id}')">✎ 編輯基本資料</button>
               ${t.album_url ? `<a class="btn" style="text-decoration:none;" href="${t.album_url}" target="_blank" rel="noopener">Google 相簿 ↗</a>` : ""}
               <button class="btn" onclick="printJournalPdf('${t.id}')">列印遊記 PDF</button>
@@ -6637,7 +6664,7 @@
       ).join("");
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v6.4</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v6.6</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${t.title}</h1>
           <div style="font-size:9.5pt;color:#444;">${t.dates} ・ ${t.pax} 人 ${t.days} 天 ・ ${t.flight_note || ""}</div>
           <div style="font-size:9pt;color:#245953;margin-top:6px;font-weight:700;">總實花：${actTot ? fmt(actTot) : "未填"}（機 ${fmt(b.act_flight)}｜宿 ${fmt(b.act_hotel)}｜當地 ${fmt(b.act_local)}）</div>
