@@ -35,7 +35,7 @@ DASHBOARD_URL_ENV = (
 CHART_BASE_URL_ENV = os.environ.get("CHART_BASE_URL", "").strip()
 
 # ==========================================
-# 1. 旗艦 v5.1 核心策略、真實落地成本與精品住宿參數
+# 1. 旗艦 v6.0 核心策略、真實落地成本與精品住宿參數
 # ==========================================
 LEDGER_FILE = "price_ledger.json"
 LEGACY_HISTORY_FILE = "sent_history.json"
@@ -45,6 +45,7 @@ CHART_FILE = "weekly_chart.png"
 CARDS_DIR = "cards"
 PENDING_PAYLOAD_FILE = ".pending_line_payload.json"
 CURATION_FILE = "travel_curation.json"
+CLEARANCE_DEALS_FILE = "clearance_deals.json"
 
 COOLDOWN_HOURS = 48
 PRICE_DROP_OVERRIDE = 500          # 冷卻期內真實成本再降 >= $500 破例重推
@@ -134,6 +135,15 @@ TW_HOLIDAYS = [
 ]
 
 # 2027（115學年度）會考與畢業典禮鎖定避雷區間（重疊即亮警示，避免誤訂撞期）
+
+# 補狙自動避開之天價／撞期禁區（避免把 SerpApi 額度浪費在春節 $34K 或撞會考／畢典）
+SNIPER_BLACKOUT_RANGES = [
+    ("2027-01-29", "2027-02-14", "春節天價禁區"),
+    ("2027-04-28", "2027-05-06", "日本黃金週禁區"),
+    ("2027-05-14", "2027-05-15", "國中會考禁區"),
+    ("2027-06-08", "2027-06-11", "畢業典禮禁區"),
+]
+
 KEY_SCHOOL_CONFLICTS = [
     ("2027-05-15", "2027-05-16", "卡國中會考(5/15-16)"),
     ("2027-06-08", "2027-06-11", "卡畢典區間(6/8-11)"),
@@ -470,41 +480,72 @@ def detect_school_conflict(dep_str, ret_str, time_slot="", airline=""):
 CORE_CURATION_KEYS = ["TAK", "KMJ", "NGO", "NRT", "DAD", "HAN", "TPE_KKJ", "TPE_OIT", "TPE_KMQ"]
 
 
+def load_clearance_deals(now_tw):
+    """載入選配之台灣清倉／計畫機票檔（clearance_deals.json），自動濾除已過期航班（0 SerpApi 消耗）"""
+    if not os.path.exists(CLEARANCE_DEALS_FILE):
+        return []
+    try:
+        with open(CLEARANCE_DEALS_FILE, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        items = raw.get("deals", raw) if isinstance(raw, dict) else raw
+        if not isinstance(items, list):
+            return []
+        today_str = now_tw.strftime("%Y-%m-%d")
+        return [d for d in items if isinstance(d, dict) and str(d.get("dep_date", "")) >= today_str]
+    except Exception:
+        return []
+
+
 def restore_stale_route_from_ledger(key, route, ledger, now_tw, max_age_days=CORE_STALE_DAYS):
-    """若當日未命中，自動從 price_ledger.json 沿用近 7 天快照（標記快取沿用，零額度維持覆蓋率）"""
+    """
+    安全版 7 天快取沿用（v6.0）：
+    - 絕不偽造「今天+28天」假日期，也絕不重複沿用 stale_cache 導致無限續命
+    - 僅沿用帶有真實 dep_date / ret_date / airline 且尚未過期（dep_date > 今日）的實測快照
+    """
     pts = ledger.get("series", {}).get(key) or []
     if not pts:
         return None
     cutoff = (now_tw.date() - timedelta(days=max_age_days)).strftime("%Y-%m-%d")
-    recent = [p for p in pts if p.get("d", "") >= cutoff]
-    if not recent:
+    today_str = now_tw.strftime("%Y-%m-%d")
+    valid_recent = [
+        p for p in pts
+        if p.get("d", "") >= cutoff
+        and p.get("src") != "stale_cache"
+        and p.get("dep") and p.get("ret")
+        and str(p.get("dep")) > today_str
+    ]
+    if not valid_recent:
         return None
-    last = recent[-1]
-    price = int(last.get("p") or last.get("r") or 0)
+    last = valid_recent[-1]
+    price = int(last.get("p") or 0)
     if price <= 0:
         return None
-    cost_info = calc_real_cost(route, price, "星宇航空" if route.get("base_type") == "fsc" else "台灣虎航")
+    dep_date = str(last["dep"])
+    ret_date = str(last["ret"])
+    airline = str(last.get("al") or ("星宇航空" if route.get("base_type") == "fsc" else "台灣虎航"))
+    cost_info = calc_real_cost(route, price, airline)
     age_days = max((now_tw.date() - datetime.strptime(last["d"], "%Y-%m-%d").date()).days, 1)
-    dep_date = (now_tw.date() + timedelta(days=28)).strftime("%Y-%m-%d")
-    ret_date = (now_tw.date() + timedelta(days=33)).strftime("%Y-%m-%d")
+    trip_days = int(last.get("td") or calc_trip_days(dep_date, ret_date) or 5)
+    lead_days = days_until_departure(dep_date)
+    ref_slot = str(last.get("ts") or lookup_ref_timetable(route["origin"], route["dest"], airline))
     return {
-        "label": f"快取{age_days}d前",
+        "label": f"近期參考({age_days}d前)",
         "price": price,
         "dep_date": dep_date,
         "ret_date": ret_date,
-        "trip_days": 6,
-        "lead_days": 28,
-        "airline": "星宇航空" if route.get("base_type") == "fsc" else "台灣虎航",
+        "trip_days": trip_days,
+        "lead_days": lead_days,
+        "airline": airline,
         "duration": "",
-        "time_slot": lookup_ref_timetable(route["origin"], route["dest"], "星宇" if route.get("base_type") == "fsc" else "虎航"),
+        "time_slot": ref_slot,
         "is_ref_time": True,
         "hotel_price": int(last["h"]) if last.get("h") else None,
         "leave_days": calc_leave_days(dep_date, ret_date),
-        "is_last_minute": False,
-        "is_long_trip": False,
-        "holiday": None,
-        "dest_peak": None,
-        "link": f"https://www.google.com/travel/flights?q=Flights%20to%20{route['dest']}%20from%20{route['origin']}",
+        "is_last_minute": lead_days < MIN_DAYS_AHEAD,
+        "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
+        "holiday": detect_holiday(dep_date, ret_date),
+        "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
+        "link": str(last.get("url") or f"https://www.google.com/travel/flights?q=Flights%20to%20{route['dest']}%20from%20{route['origin']}%20on%20{dep_date}%20through%20{ret_date}%20nonstop"),
         "source": "stale_cache",
         "stale_age_days": age_days,
         "cost": cost_info,
@@ -513,7 +554,7 @@ def restore_stale_route_from_ledger(key, route, ledger, now_tw, max_age_days=COR
 
 
 def evaluate_tiered_health(all_evaluated, ledger, now_tw, used_tp):
-    """分層健康度：熱門線即時命中 vs 核心 9 城 7 天新鮮度（避免單一地板假警報）"""
+    """分層健康度：熱門線即時命中 vs 核心 9 城 7 天真實新鮮度（排除 stale_cache 自循環）"""
     live_keys = {x["key"] for x in all_evaluated if x["primary"].get("source") != "stale_cache"}
     core_fresh = 0
     cutoff = (now_tw.date() - timedelta(days=CORE_STALE_DAYS)).strftime("%Y-%m-%d")
@@ -522,7 +563,7 @@ def evaluate_tiered_health(all_evaluated, ledger, now_tw, used_tp):
             core_fresh += 1
             continue
         pts = ledger.get("series", {}).get(ck) or []
-        if any(p.get("d", "") >= cutoff for p in pts):
+        if any(p.get("d", "") >= cutoff and p.get("src") != "stale_cache" for p in pts):
             core_fresh += 1
     tp_live_cnt = sum(1 for x in all_evaluated if x["primary"].get("source") == "travelpayouts")
     if used_tp:
@@ -535,7 +576,6 @@ def evaluate_tiered_health(all_evaluated, ledger, now_tw, used_tp):
         "core_total": len(CORE_CURATION_KEYS),
         "abnormal": abnormal,
     }
-
 
 def load_travel_curation():
     if not os.path.exists(CURATION_FILE):
@@ -1147,9 +1187,12 @@ def save_ledger(ledger, now_tw):
     atomic_write_json(LEDGER_FILE, payload)
 
 
-def update_series_and_quant(ledger, route_key, today_str, price, real_cost, source, lead_days, hotel_price, hotel_source):
+def update_series_and_quant(
+    ledger, route_key, today_str, price, real_cost, source, lead_days,
+    hotel_price, hotel_source, meta_snap=None
+):
     pts = ledger["series"].setdefault(route_key, [])
-    past_pts = [p for p in pts if p.get("d") != today_str]
+    past_pts = [p for p in pts if p.get("d") != today_str and p.get("src") != "stale_cache"]
     pr_pct = None
     momentum_pct = None
     consecutive_drops = 0
@@ -1173,19 +1216,33 @@ def update_series_and_quant(ledger, route_key, today_str, price, real_cost, sour
             else:
                 break
 
-    entry = {"d": today_str, "p": price, "r": real_cost, "src": source}
-    if lead_days < 365:
-        entry["ld"] = lead_days
-    if hotel_price:
-        entry["h"] = hotel_price
-        entry["hs"] = hotel_source
+    # stale_cache 僅作顯示沿用，絕不回寫 ledger 避免無限續命與汙染 60 天走勢
+    if source != "stale_cache":
+        entry = {"d": today_str, "p": price, "r": real_cost, "src": source}
+        if lead_days < 365:
+            entry["ld"] = lead_days
+        if hotel_price:
+            entry["h"] = hotel_price
+            entry["hs"] = hotel_source
+        if isinstance(meta_snap, dict):
+            for k_src, k_dst in (
+                ("dep_date", "dep"),
+                ("ret_date", "ret"),
+                ("airline", "al"),
+                ("time_slot", "ts"),
+                ("trip_days", "td"),
+                ("link", "url"),
+            ):
+                val = meta_snap.get(k_src)
+                if val and "彈性" not in str(val):
+                    entry[k_dst] = val
 
-    today_existing = next((p for p in pts if p.get("d") == today_str), None)
-    if today_existing:
-        if real_cost < today_existing["r"]:
-            today_existing.update(entry)
-    else:
-        pts.append(entry)
+        today_existing = next((p for p in pts if p.get("d") == today_str), None)
+        if today_existing:
+            if real_cost < today_existing["r"]:
+                today_existing.update(entry)
+        else:
+            pts.append(entry)
 
     return {
         "pr_pct": pr_pct,
@@ -1193,7 +1250,6 @@ def update_series_and_quant(ledger, route_key, today_str, price, real_cost, sour
         "momentum_pct": momentum_pct,
         "consecutive_drops": consecutive_drops,
     }
-
 
 def compute_arbitrage_summary(all_evaluated):
     """計算台中直飛 vs 桃園北上同航點真實落地價差"""
@@ -1422,7 +1478,7 @@ IATA_AIRLINE_ZH = {
 
 def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
     """
-    旗艦 v5.1 併發＋黑名單 Travelpayouts (Aviasales v3) 直飛廣掃：
+    旗艦 v6.0 併發＋黑名單 Travelpayouts (Aviasales v3) 直飛廣掃：
     - 移除無效 grouped_prices 第二層（避免 250s 逾時拖垮流程）
     - 8 線併發查詢 + 連續未命中黑名單跳過（每 TP_MISS_SKIP_DAYS 天再探測）
     - 放寬跨月與 limit=30、支援 alt_dests（如 BKK+DMK）
@@ -1813,27 +1869,46 @@ def fetch_wide_explore(now_tw, cb, metrics):
 # ==========================================
 # 8. 第二層：台中日越＆泰國精準補狙引擎 (Google Flights + 紅眼過濾)
 # ==========================================
+def _overlaps_sniper_blackout(dep_dt, ret_dt):
+    d1, d2 = dep_dt.date(), ret_dt.date()
+    for b_start, b_end, _ in SNIPER_BLACKOUT_RANGES:
+        bs = datetime.strptime(b_start, "%Y-%m-%d").date()
+        be = datetime.strptime(b_end, "%Y-%m-%d").date()
+        if d1 <= be and d2 >= bs:
+            return True
+    return False
+
+
 def pick_sniper_dates(route, now_tw):
+    """專案檔期狙擊表（v6.0）：優先鎖定 2027/5/16 考後午飛東京虎航，並自動繞開春節、黃金週與撞期禁區"""
+    base_today = now_tw.replace(hour=0, minute=0, second=0, microsecond=0)
     if route.get("exam_dream"):
         exam_dep = datetime(2027, 5, 16, tzinfo=TW_TZ)
-        days_to_exam = (exam_dep - now_tw.replace(hour=0, minute=0, second=0, microsecond=0)).days
-        if 10 <= days_to_exam <= 65:
+        days_to_exam = (exam_dep - base_today).days
+        # 提早至 165 天內即納入 5/16 專案狙擊，不再把 SerpApi 額度浪費在 1/31 春節天價！
+        if 10 <= days_to_exam <= 165:
             ret_dt = exam_dep + timedelta(days=7 if now_tw.day % 2 == 0 else 5)
             return exam_dep.strftime("%Y-%m-%d"), ret_dt.strftime("%Y-%m-%d")
 
-    lead_pool = [14, 28, 42]
-    base_lead = lead_pool[now_tw.day % len(lead_pool)]
+    lead_pool = [18, 32, 46, 60]
+    start_idx = now_tw.day % len(lead_pool)
     allowed_wd = route.get("sniper_wd", [4, 6, 1])
     nights = 5 if (route.get("prefer_airline") == "tigerair" and route["dest"] == "NRT") else (4 if (now_tw.day % 2 == 1) else 5)
 
-    cand = now_tw.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=base_lead)
-    for _ in range(7):
-        if cand.weekday() in allowed_wd:
-            break
-        cand += timedelta(days=1)
-    ret = cand + timedelta(days=nights)
-    return cand.strftime("%Y-%m-%d"), ret.strftime("%Y-%m-%d")
+    for shift in range(len(lead_pool) + 4):
+        lead = lead_pool[(start_idx + shift) % len(lead_pool)] + (14 if shift >= len(lead_pool) else 0)
+        cand = base_today + timedelta(days=lead)
+        for _ in range(7):
+            if cand.weekday() in allowed_wd:
+                break
+            cand += timedelta(days=1)
+        ret = cand + timedelta(days=nights)
+        if not _overlaps_sniper_blackout(cand, ret):
+            return cand.strftime("%Y-%m-%d"), ret.strftime("%Y-%m-%d")
 
+    # Fallback if somehow all overlapped
+    cand = base_today + timedelta(days=35)
+    return cand.strftime("%Y-%m-%d"), (cand + timedelta(days=nights)).strftime("%Y-%m-%d")
 
 def select_sniper_targets(results, stats, sniper_cap, now_tw=None):
     """ROI 加權動態補狙：優先 5/16 考後 NRT 與核心 9 城；連續高價冷門線自動拉長冷卻"""
@@ -2262,9 +2337,9 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         )
 
     sup = (
-        f"TAICHUNG TRAVEL CONCIERGE v5.1 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
+        f"TAICHUNG TRAVEL CONCIERGE v6.0 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
         if use_zh
-        else f"TAICHUNG TRAVEL CONCIERGE v5.1 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
+        else f"TAICHUNG TRAVEL CONCIERGE v6.0 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
     )
     fig.suptitle(sup, color=INK_NAVY, fontsize=13.0, fontweight="bold", y=0.965)
     plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.925])
@@ -2276,7 +2351,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
 
 
 # ==========================================
-# 10B. 旗艦 v5.1：4 大主題專屬「插畫封面圖」生成器（cards/hero_<KEY>.png）
+# 10B. 旗艦 v6.0：4 大主題專屬「插畫封面圖」生成器（cards/hero_<KEY>.png）
 # ==========================================
 def generate_theme_hero_cards(notify_items, curation_cities, now_tw):
     """為本次推播的深度策展城即時繪製專屬風格封面圖（繪本／湯煙／工藝／南洋），供 LINE Flex Hero 呈現"""
@@ -2458,7 +2533,7 @@ def generate_theme_hero_cards(notify_items, curation_cities, now_tw):
 
 
 # ==========================================
-# 11. LINE 旗艦 v5.1 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
+# 11. LINE 旗艦 v6.0 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
 # ==========================================
 def make_pill(text, bg_color, text_color):
     return {
@@ -3334,7 +3409,7 @@ def send_line_text(message):
 # ==========================================
 def build_dashboard_payload(
     all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label,
-    cb, health_payload, now_tw
+    cb, health_payload, now_tw, clearance_deals=None
 ):
     routes_data = []
     for x in sorted(all_evaluated, key=lambda z: z["eval"]["score"], reverse=True):
@@ -3417,6 +3492,7 @@ def build_dashboard_payload(
         "weekly_summary": weekly_summary,
         "arbitrage": arbitrage_pairs,
         "open_jaw": open_jaw_pairs,
+        "clearance_deals": clearance_deals or [],
         "health": health_payload,
         "routes": routes_data,
         "route_meta": {
@@ -3473,7 +3549,7 @@ def run_scan_phase(defer_notify=False):
         if TRAVELPAYOUTS_TOKEN:
             results, windows, dur_label, active_keys = fetch_travelpayouts_wide(now_tw, cb["windows"], metrics, stats)
             metrics["engines_used"].append(f"Travelpayouts免費廣掃({metrics.get('tp_hits', 0)}城)")
-            print(f"🌐 已啟用 Travelpayouts 免費廣掃：命中 {metrics.get('tp_hits', 0)} 城（消耗 0 次 SerpApi！）")
+            print(f"🌐 已啟用 Travelpayouts 8線併發廣掃：命中 {metrics.get('tp_hits', 0)} 城（黑名單略過 {metrics.get('tp_skipped', 0)} 城，消耗 0 次 SerpApi！）")
             if AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET:
                 am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4)
                 metrics["engines_used"].append(f"Amadeus傳航({len(am_hits)}命中)")
@@ -3545,16 +3621,17 @@ def run_scan_phase(defer_notify=False):
             ledger, key, today_str, price, real_cost,
             primary["source"], primary.get("lead_days", 999),
             primary["hotel_price"], primary["hotel_source"],
+            meta_snap=primary,
         )
+        ev = score_and_grade(route, primary, is_record_low, quant)
         if primary.get("source") == "sniper":
             st_rk = stats.setdefault(key, {})
             if ev["discount_pct"] < -25:
                 st_rk["high_price_streak"] = int(st_rk.get("high_price_streak", 0) or 0) + 1
             else:
                 st_rk["high_price_streak"] = 0
-        ev = score_and_grade(route, primary, is_record_low, quant)
 
-        if prev_min_real is None or real_cost < prev_min_real:
+        if primary.get("source") != "stale_cache" and (prev_min_real is None or real_cost < prev_min_real):
             stats.setdefault(key, {}).update({
                 "min_price": price,
                 "min_real_cost": real_cost,
@@ -3584,7 +3661,7 @@ def run_scan_phase(defer_notify=False):
         all_evaluated.append(item)
 
         flight_key = f"{key}_{primary['dep_date']}_{primary['ret_date']}"
-        is_alert_worthy = ev["grade"] in ("S", "A") or is_record_low
+        is_alert_worthy = (primary.get("source") != "stale_cache") and (ev["grade"] in ("S", "A") or is_record_low)
 
         if effective_mode == "overview":
             notify_items.append(item)
@@ -3713,8 +3790,9 @@ def run_scan_phase(defer_notify=False):
         "tiered_health": evaluate_tiered_health(all_evaluated, ledger, now_tw, bool(TRAVELPAYOUTS_TOKEN)),
         "missed_routes": missed_routes,
     }
+    clearance_deals = load_clearance_deals(now_tw)
     dashboard_payload = build_dashboard_payload(
-        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw
+        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw, clearance_deals
     )
 
     atomic_write_json(HEALTH_FILE, health_payload)
@@ -3932,8 +4010,9 @@ def run_replay_phase(defer_notify=False):
         "serpapi_left": quota_now,
         "line_quota": line_quota_str,
     }
+    clearance_deals = load_clearance_deals(now_tw)
     dashboard_payload = build_dashboard_payload(
-        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw
+        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw, clearance_deals
     )
     atomic_write_json(HEALTH_FILE, health_payload)
     atomic_write_json(DASHBOARD_DATA_FILE, dashboard_payload)
@@ -3946,7 +4025,7 @@ def run_replay_phase(defer_notify=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v5.1 Boutique Curation")
+    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v6.0 Boutique Curation")
     parser.add_argument("--phase", choices=["all", "scan", "notify", "replay"], default="all")
     args = parser.parse_args()
 

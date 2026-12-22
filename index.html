@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v5.1 ｜ Travel Concierge</title>
+  <title>台中質感旅行機酒戰情室 v6.0 ｜ Travel Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -585,7 +585,7 @@
     }
   
     /* ==========================================
-       v5.1 精品三層行程策展誌（Editorial Curation Atelier）
+       v6.0 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +771,7 @@
 
   
     /* ==========================================
-       v5.1 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v6.0 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -961,7 +961,7 @@
 
   
     /* ==========================================
-       v5.1 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v6.0 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1265,7 +1265,7 @@
 
   
     /* ==========================================
-       v5.1 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v6.0 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1360,7 +1360,7 @@
 
 
     /* ==========================================
-       v5.1 即期清艙月曆視圖・OTA 折扣碼折疊抽屜・一鍵複製詢價公版
+       v6.0 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
        ========================================== */
     .cal-view-wrap {
       display: none;
@@ -1375,10 +1375,35 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
       flex-wrap: wrap;
     }
+    .cal-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .airline-pills { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .al-pill {
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .al-pill.active { background: var(--navy-header); color: #F7F4EF; border-color: var(--navy-header); }
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -1392,7 +1417,7 @@
       padding: 4px 0;
     }
     .cal-cell {
-      min-height: 76px;
+      min-height: 82px;
       background: var(--surface-warm);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -1425,6 +1450,19 @@
     }
     .cal-deal:hover { border-color: var(--terra); transform: translateY(-1px); }
     .cal-deal.s-grade { border-left-color: var(--terra); }
+    .cal-deal.is-clearance { border-left-color: #B85C38; background: #FFFBF4; }
+    [data-theme="cabin"] .cal-deal.is-clearance { background: #263145; }
+    .cal-deal.is-stale { border-left-style: dashed; opacity: 0.8; }
+    .seat-tag {
+      display: inline-block;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-size: 0.6rem;
+      font-weight: 800;
+      margin-left: 2px;
+    }
+    .seat-hot { background: #B85C38; color: #FFFFFF; }
+    .seat-warn { background: var(--sand-soft); color: var(--sand); }
     .promo-drawer {
       margin-top: 10px;
       background: var(--surface-warm);
@@ -1459,21 +1497,57 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .promo-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
+    .promo-row.expired { opacity: 0.5; border-style: dashed; }
+    .promo-savings-bar {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--teal-soft);
+      color: var(--teal);
       font-size: 0.75rem;
-      background: var(--bg-subtle);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .parser-panel {
+      display: none;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--terra);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .parser-panel.active { display: block; }
+    .parser-textarea {
+      width: 100%;
+      min-height: 112px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-warm);
       color: var(--ink);
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px dashed var(--border-strong);
+      font-family: inherit;
+      font-size: 0.8rem;
+      resize: vertical;
+      outline: none;
+    }
+    .parser-textarea:focus { border-color: var(--teal); }
+    .parsed-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--terra);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.78rem;
     }
     @media (max-width: 640px) {
-      .cal-cell { min-height: 58px; padding: 3px; }
+      .cal-cell { min-height: 60px; padding: 3px; }
       .cal-deal { font-size: 0.6rem; }
     }
-
   </style>
 </head>
 <body>
@@ -1501,7 +1575,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v5.1</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.0</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
@@ -1647,18 +1721,49 @@
           <input class="filter-input" type="text" id="fSearch" placeholder="搜尋城市 / 航空..." style="width:140px;" oninput="renderList()" />
           <button class="btn" id="curatedOnlyBtn" onclick="toggleCuratedOnly()">✦ 僅看策展 9 城</button>
           <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
+          <button class="btn" id="parserToggleBtn" onclick="toggleClearanceParser()" style="border-color:var(--terra);color:var(--terra);">＋ 貼上清倉文秒算</button>
         </div>
+        <!-- v6.0 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
+        <div class="parser-panel" id="clearanceParserPanel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <strong class="serif" style="font-size:0.98rem;">FB / LINE 清倉貼文・一貼即解析（0 API 消耗）</strong>
+              <span class="badge b-s" style="margin-left:6px;">自動算台中真實落地價＋防雷</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn" onclick="fillSampleClearancePost('single')">載入星宇單篇範例</button>
+              <button class="btn" onclick="fillSampleClearancePost('batch')">載入傑弟批次範例</button>
+              <button class="btn" onclick="toggleClearanceParser()">收合</button>
+            </div>
+          </div>
+          <textarea class="parser-textarea" id="clearancePasteInput" placeholder="直接整篇貼上 FB／LINE 清倉貼文（例如老K星宇東京 11800 限量6席），或貼上多行清單（如 12/28 星宇航空 | 東京5日 | 11800→6）..."></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <span style="font-size:0.73rem;color:var(--muted);">自動拆解航司、航班號、起降時刻、天數、剩餘席次、行李與不可退改警示</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn" onclick="document.getElementById('clearancePasteInput').value='';document.getElementById('parsedPreviewBox').innerHTML='';">清空</button>
+              <button class="btn active" onclick="previewParsedClearance()">1 秒解析試算</button>
+            </div>
+          </div>
+          <div id="parsedPreviewBox"></div>
+        </div>
+
         <div class="route-list" id="routeList"></div>
         <div class="cal-view-wrap" id="calViewWrap">
           <div class="cal-view-head">
             <div>
               <strong class="serif" id="calMonthTitle" style="font-size:1.02rem;">2026年12月</strong>
-              <span class="badge b-s" style="margin-left:6px;">紅框＝14天內即期出發</span>
+              <span class="badge b-s" style="margin-left:6px;">紅框＝14天內即期</span>
+              <span class="badge b-b" style="margin-left:4px;" id="calClearanceCount">清倉 0 筆</span>
             </div>
-            <div style="display:flex;gap:6px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn" id="calPriceModeBtn" onclick="toggleCalPriceMode()">目前：台中真實落地價</button>
               <button class="btn" onclick="shiftCalMonth(-1)">‹ 上個月</button>
               <button class="btn" onclick="shiftCalMonth(1)">下個月 ›</button>
             </div>
+          </div>
+          <div class="cal-toolbar">
+            <div class="airline-pills" id="calAirlinePills"></div>
+            <span style="font-size:0.7rem;color:var(--muted);">橘邊＝清倉團票｜綠邊＝散客掃描｜虛線＝近期參考</span>
           </div>
           <div class="cal-grid" id="calGrid"></div>
         </div>
@@ -1754,43 +1859,23 @@
             <a class="cta-btn cta-secondary" id="bpHotelLink" href="#" target="_blank" rel="noopener">挑質感飯店</a>
           </div>
           <button class="btn" style="width:100%;margin-top:8px;" id="bpCopyQuoteBtn" onclick="copyInquiryTemplate()">複製詢價／揪團公版（自動帶入航線與機酒估算）</button>
-          <details class="promo-drawer">
+          <div class="promo-savings-bar" id="bpPromoSavingsBar">
+            <span>套用有效折扣碼估省</span>
+            <span class="nums" id="bpPromoSavingsVal">-</span>
+          </div>
+          <details class="promo-drawer" id="bpPromoDrawer">
             <summary>
-              <span>OTA 折扣碼抽屜（下訂前順手複製）</span>
-              <span class="badge b-a">4 家</span>
+              <span>OTA 折扣碼抽屜（效期自動管理）</span>
+              <span class="badge b-a" id="promoActiveCount">有效 0 組</span>
             </summary>
-            <div class="promo-grid">
-              <div class="promo-row">
-                <div><strong>Trip.com</strong> <span style="color:var(--muted);font-size:0.71rem;">機票2% / 訂房5% / 票券6%</span></div>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('TRAVELERTW26F', this)">TRAVELERTW26F</button>
-                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('TRAVELERTW26H', this)">TRAVELERTW26H</button>
-                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('JAYDI26T', this)">JAYDI26T</button>
-                </div>
-              </div>
-              <div class="promo-row">
-                <div><strong>易遊網</strong> <span style="color:var(--muted);font-size:0.71rem;">機票1% / 飯店3%</span></div>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('ezkolf1', this)">ezkolf1</button>
-                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('ezkolh3', this)">ezkolh3</button>
-                </div>
-              </div>
-              <div class="promo-row">
-                <div><strong>KKday</strong> <span style="color:var(--muted);font-size:0.71rem;">滿1500/2500/機票折300</span></div>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('KKJAYDI', this)">KKJAYDI</button>
-                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('KKJAYDI92', this)">KKJAYDI92</button>
-                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('KKJAYP', this)">KKJAYP</button>
-                </div>
-              </div>
-              <div class="promo-row">
-                <div><strong>Klook</strong> <span style="color:var(--muted);font-size:0.71rem;">全站 92 折</span></div>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                  <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('DECALL250', this)">DECALL250</button>
-                </div>
-              </div>
-              <div style="font-size:0.69rem;color:var(--muted);">* 折扣碼為公開活動整理，實際折抵門檻與適用航線以各平台結帳當下為準。</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap;">
+              <label style="font-size:0.71rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" id="chkShowExpiredPromos" onchange="renderPromoDrawer()" /> 顯示已過期
+              </label>
+              <button class="btn" style="padding:2px 8px;font-size:0.7rem;" onclick="openAddPromoPrompt()">＋ 自訂折扣碼</button>
             </div>
+            <div class="promo-grid" id="promoGridBody"></div>
+            <div style="font-size:0.69rem;color:var(--muted);margin-top:6px;">* 過期碼會自動灰顯隱藏；實際折抵門檻與指定連結以各平台結帳當下為準。</div>
           </details>
           <button class="studio-launch-btn" id="bpOpenStudioBtn" onclick="openCityInStudio(SELECTED_KEY)">開啟 5 分頁互動行程手冊（時間軸・待辦・記帳・願望） ➔</button>
         </div>
@@ -2130,7 +2215,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v5.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v6.0 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -3414,7 +3499,7 @@
 
 
     // ==========================================
-    // v5.1 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v6.0 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -4280,7 +4365,7 @@
 
 
     // ==========================================
-    // v5.1 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v6.0 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -4527,7 +4612,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v5.1 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.0 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -4581,7 +4666,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v5.1//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.0//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;
@@ -4676,11 +4761,354 @@
 
 
     // ==========================================
-    // v5.1 即期清艙月曆視圖・OTA 折扣碼複製・詢價公版
+    // v6.0 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
     // ==========================================
     let CAL_VIEW_ON = false;
     let CAL_YEAR = 2026;
     let CAL_MONTH = 12;
+    let CAL_AIRLINE = "ALL";
+    let CAL_SHOW_REAL = true;
+
+    const CLEARANCE_STORAGE_KEY = "rmq_clearance_deals_v6";
+    const PROMO_STORAGE_KEY = "rmq_promos_v6";
+
+    const DEFAULT_PROMOS = [
+      { id: "p1", brand: "Trip.com", label: "機票 2% 折扣", code: "TRAVELERTW26F", kind: "flight", pct: 2, expires_at: "2026-12-31" },
+      { id: "p2", brand: "Trip.com", label: "訂房 5% 折扣", code: "TRAVELERTW26H", kind: "hotel", pct: 5, expires_at: "2026-12-31" },
+      { id: "p3", brand: "Trip.com", label: "票券 6% 折扣", code: "JAYDI26T", kind: "ticket", pct: 6, expires_at: "2026-12-31" },
+      { id: "p4", brand: "易遊網", label: "機票 1% 折扣", code: "ezkolf1", kind: "flight", pct: 1, expires_at: "2026-12-31" },
+      { id: "p5", brand: "易遊網", label: "飯店 3% 折扣", code: "ezkolh3", kind: "hotel", pct: 3, expires_at: "2026-12-31" },
+      { id: "p6", brand: "KKday", label: "全站滿2500享92折", code: "KKJAYDI92", kind: "ticket", pct: 8, expires_at: "2027-03-31" },
+      { id: "p7", brand: "KKday", label: "機票滿7000折300", code: "KKJAYP", kind: "flight", flat: 300, expires_at: "2027-03-31" },
+      { id: "p8", brand: "Klook", label: "全站 92 折", code: "DECALL250", kind: "ticket", pct: 8, expires_at: "2026-12-31" }
+    ];
+
+    let USER_CLEARANCE_DEALS = [];
+    try { USER_CLEARANCE_DEALS = JSON.parse(localStorage.getItem(CLEARANCE_STORAGE_KEY) || "[]") || []; } catch (_) { USER_CLEARANCE_DEALS = []; }
+
+    let USER_PROMOS = null;
+    try { USER_PROMOS = JSON.parse(localStorage.getItem(PROMO_STORAGE_KEY) || "null"); } catch (_) { USER_PROMOS = null; }
+    if (!Array.isArray(USER_PROMOS) || !USER_PROMOS.length) USER_PROMOS = DEFAULT_PROMOS.slice();
+
+    let PENDING_PARSED_DEALS = [];
+
+    const CITY_DICT_V6 = [
+      ["東京成田", "NRT", "jp", 4600], ["東京羽田", "HND", "jp", 4800], ["東京", "NRT", "jp", 4600], ["成田", "NRT", "jp", 4600],
+      ["大阪關西", "KIX", "jp", 4200], ["大阪", "KIX", "jp", 4200], ["關西", "KIX", "jp", 4200],
+      ["名古屋", "NGO", "jp", 3700], ["高松", "TAK", "jp", 3500], ["熊本", "KMJ", "jp", 3600],
+      ["福岡", "FUK", "jp", 4100], ["北九州", "KKJ", "jp", 3300], ["大分", "OIT", "jp", 3900],
+      ["小松", "KMQ", "jp", 3800], ["沖繩", "OKA", "jp", 4100], ["那霸", "OKA", "jp", 4100],
+      ["石垣島", "ISG", "jp", 4500], ["石垣", "ISG", "jp", 4500], ["札幌", "CTS", "jp", 4300],
+      ["函館", "HKD", "jp", 3800], ["仙台", "SDJ", "jp", 3600], ["秋田", "AXT", "jp", 3300],
+      ["岡山", "OKJ", "jp", 3400], ["佐賀", "HSG", "jp", 3300], ["峴港", "DAD", "sea", 3600],
+      ["河內", "HAN", "sea", 3200], ["富國島", "PQC", "sea", 4200], ["曼谷", "BKK", "sea", 3600],
+      ["清邁", "CNX", "sea", 3300], ["首爾", "ICN", "kr", 3900]
+    ];
+
+    const AIRLINE_DICT_V6 = [
+      ["星宇航空", "星宇", true], ["星宇", "星宇", true], ["JX", "星宇", true],
+      ["台灣虎航", "虎航", false], ["虎航", "虎航", false], ["IT", "虎航", false],
+      ["長榮航空", "長榮", true], ["長榮", "長榮", true], ["BR", "長榮", true],
+      ["中華航空", "華航", true], ["華航", "華航", true], ["CI", "華航", true],
+      ["星悅航空", "星悅", true], ["星悅", "星悅", true],
+      ["樂桃航空", "樂桃", false], ["樂桃", "樂桃", false],
+      ["酷航", "酷航", false], ["越捷航空", "越捷", false], ["越捷", "越捷", false],
+      ["日航", "日航", true], ["全日空", "ANA", true], ["國泰", "國泰", true]
+    ];
+
+    function getAllClearanceDeals() {
+      const fromDash = Array.isArray(DASH?.clearance_deals) ? DASH.clearance_deals : [];
+      const merged = [...USER_CLEARANCE_DEALS, ...fromDash];
+      const seen = new Set();
+      return merged.filter(d => {
+        const sig = `${d.dep_date}_${d.airline}_${d.dest_name}_${d.price}`;
+        if (seen.has(sig)) return false;
+        seen.add(sig);
+        return true;
+      });
+    }
+
+    function saveUserClearanceDeals() {
+      try { localStorage.setItem(CLEARANCE_STORAGE_KEY, JSON.stringify(USER_CLEARANCE_DEALS)); } catch (_) {}
+    }
+
+    function toggleClearanceParser() {
+      const p = document.getElementById("clearanceParserPanel");
+      const btn = document.getElementById("parserToggleBtn");
+      const isOpen = p.classList.toggle("active");
+      btn.classList.toggle("active", isOpen);
+      if (isOpen) document.getElementById("clearancePasteInput").focus();
+    }
+
+    function fillSampleClearancePost(kind) {
+      const ta = document.getElementById("clearancePasteInput");
+      if (kind === "single") {
+        ta.value = `✈️搭星宇 東京5天機票 11800\n🚨限量6席 只賣到今天\n💵：11,800/席 📅：12/28\n老K清倉機票\n▶️去程 JX1800 桃園 10:00 ➔ 成田14:10\n▶️回程 JX801 成田 13:45 ➔ 桃園 16:50\n✅含稅 ✅含機上餐 均為現金價\n🎒含托運行李23公斤/件+手提行李7公斤\n🌟訂單一經確認無法退款、改期、換人`;
+      } else {
+        ta.value = `12/26 虎航 | 石垣島5日 | 4999→2\n12/26 華航 | 高雄高松6日 | 7999→8\n12/28 星宇航空 | 東京5日 | 11800→6\n12/31 樂桃 | 名古屋5日 | 9800→3\n12/31 長榮 | 小松5日 | 12800→8`;
+      }
+      previewParsedClearance();
+    }
+
+    function inferYearForMonthDay(m, d) {
+      const now = new Date();
+      let y = now.getFullYear();
+      const cand = new Date(y, m - 1, d);
+      const diffDays = (cand - now) / 86400000;
+      if (diffDays < -30) y += 1;
+      return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function addDaysStr(ymd, add) {
+      const dt = new Date(ymd + "T00:00:00");
+      dt.setDate(dt.getDate() + add);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+
+    function computeClearanceRealCost(originCode, price, hasBag) {
+      const bagCost = hasBag ? 0 : 2200;
+      const transferCost = originCode === "RMQ" ? 0 : (originCode === "TPE" ? 2200 : 2000);
+      return { bagCost, transferCost, realCost: price + bagCost + transferCost };
+    }
+
+    function parseClearanceText(rawText) {
+      const text = (rawText || "").trim();
+      if (!text) return [];
+      const lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const batchLines = lines.filter(l => /\d{1,2}\/\d{1,2}/.test(l) && /\|/.test(l) && /\d{4,5}/.test(l));
+      const chunks = batchLines.length >= 2 ? batchLines : [text];
+      const out = [];
+
+      for (const chunk of chunks) {
+        const dm = chunk.match(/(\d{1,2})\/(\d{1,2})/);
+        if (!dm) continue;
+        const depDate = inferYearForMonthDay(Number(dm[1]), Number(dm[2]));
+
+        const dayM = chunk.match(/(\d+)\s*[天日]/);
+        const tripDays = dayM ? Math.max(2, Math.min(14, Number(dayM[1]))) : 5;
+        const retDate = addDaysStr(depDate, tripDays - 1);
+
+        let airline = "直飛航空", airlineShort = "航空", isFsc = false;
+        for (const [kw, shortName, fscFlag] of AIRLINE_DICT_V6) {
+          if (chunk.toUpperCase().includes(kw.toUpperCase())) {
+            airline = kw.length <= 2 ? shortName + "航空" : kw;
+            airlineShort = shortName;
+            isFsc = fscFlag;
+            break;
+          }
+        }
+
+        let originCode = "TPE", originName = "桃園";
+        if (/台中|清泉崗|RMQ/.test(chunk)) { originCode = "RMQ"; originName = "台中"; }
+        else if (/高雄|小港|KHH/.test(chunk)) { originCode = "KHH"; originName = "高雄"; }
+        else if (/台南|TNN/.test(chunk)) { originCode = "TNN"; originName = "台南"; }
+        else if (/松山|TSA/.test(chunk)) { originCode = "TSA"; originName = "松山"; }
+
+        let destName = "日本", destCode = "TYO", region = "jp", hotelBase = 4000;
+        for (const [cname, iata, reg, hb] of CITY_DICT_V6) {
+          if (chunk.includes(cname)) {
+            destName = cname; destCode = iata; region = reg; hotelBase = hb;
+            break;
+          }
+        }
+
+        // Price: look for 4-5 digit number >= 2500 (ignoring dates/times/flight numbers)
+        const cleanedForPrice = chunk
+          .replace(/[A-Z]{2}\d{3,4}/gi, " ")
+          .replace(/\d{1,2}:\d{2}/g, " ")
+          .replace(/202\d/g, " ");
+        const priceMatches = [...cleanedForPrice.matchAll(/(?:NT\$|\$|：|:|\||\s|^)(\d{1,2},?\d{3,4})(?=\s|元|\/|→|-|$)/g)]
+          .map(m => Number(m[1].replace(/,/g, "")))
+          .filter(v => v >= 2500 && v <= 65000);
+        if (!priceMatches.length) continue;
+        const price = Math.min(...priceMatches);
+
+        // Seats left: 限量6席 / 剩2席 / →6 / -6
+        let seats = null;
+        const sm1 = chunk.match(/(?:限量|剩餘|僅剩|剩)\s*(\d{1,2})\s*[席位張]/);
+        const sm2 = chunk.match(/\d{4,5}\s*(?:→|➔|->|-)\s*(\d{1,2})(?:\b|$)/);
+        if (sm1) seats = Number(sm1[1]);
+        else if (sm2) seats = Number(sm2[1]);
+
+        // Flight numbers & time slots
+        const flNums = [...chunk.matchAll(/\b([A-Z]{2}\d{3,4})\b/g)].map(m => m[1]);
+        const timeSlots = [...chunk.matchAll(/(\d{1,2}:\d{2})\s*(?:➔|→|->|~|-)\s*[^\d\n]{0,4}(\d{1,2}:\d{2})/g)]
+          .map(m => `${m[1]}➔${m[2]}`);
+
+        const hasBagMention = /(?:托運|託運|行李)\s*\d+\s*(?:公斤|kg)/i.test(chunk) || /含行李|含託運|含托運/.test(chunk);
+        const hasBag = isFsc || hasBagMention;
+        const nonRefund = /無法退款|不可退|無法退改|改期、換人|不可改期/.test(chunk);
+        const cashOnly = /現金價|限現金/.test(chunk);
+        const todayOnly = /只賣到今天|限今日|今日止/.test(chunk);
+
+        const cost = computeClearanceRealCost(originCode, price, hasBag);
+        const leadDays = Math.round((new Date(depDate + "T00:00:00") - new Date().setHours(0, 0, 0, 0)) / 86400000);
+
+        out.push({
+          id: "clr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          source: "clearance",
+          origin: originCode,
+          origin_name: originName,
+          dest: destCode,
+          dest_name: destName,
+          region,
+          airline,
+          airline_short: airlineShort,
+          flight_nos: flNums.join(" / "),
+          time_slot: timeSlots.join(" ｜ "),
+          dep_date: depDate,
+          ret_date: retDate,
+          trip_days: tripDays,
+          nights: Math.max(tripDays - 1, 1),
+          lead_days: leadDays,
+          price,
+          bag_cost: cost.bagCost,
+          transfer_cost: cost.transferCost,
+          real_cost: cost.realCost,
+          has_bag: hasBag,
+          seats,
+          hotel_price: hotelBase,
+          non_refund: nonRefund,
+          cash_only: cashOnly,
+          today_only: todayOnly,
+          raw_excerpt: chunk.slice(0, 140)
+        });
+      }
+      return out;
+    }
+
+    function previewParsedClearance() {
+      const raw = document.getElementById("clearancePasteInput").value;
+      const parsed = parseClearanceText(raw);
+      PENDING_PARSED_DEALS = parsed;
+      const box = document.getElementById("parsedPreviewBox");
+      if (!parsed.length) {
+        box.innerHTML = `<div class="parsed-card" style="color:var(--terra);">未偵測到有效「日期(MM/DD)＋金額」組合，請確認貼文包含出發日與票價。</div>`;
+        return;
+      }
+      const stayWord = STAY_TYPE === "homestay" ? "1戶民宿" : `${ROOMS}房`;
+      const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
+      box.innerHTML = parsed.map(d => {
+        const nightly = Math.round((d.hotel_price * HOTEL_MULT) / 50) * 50;
+        const pkg = d.real_cost * PAX + nightly * d.nights * units;
+        const risks = [];
+        if (d.non_refund) risks.push("不可退改換人");
+        if (d.cash_only) risks.push("現金價");
+        if (d.today_only) risks.push("只賣今天");
+        if (!d.has_bag) risks.push("廉航未含託運(+2,200)");
+        return `<div class="parsed-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong>${d.origin_name}(${d.origin}) ➔ ${d.dest_name} ｜ ${d.airline} ${d.flight_nos ? `(${d.flight_nos})` : ""}</strong>
+            <div>
+              ${d.seats != null ? `<span class="badge ${d.seats <= 3 ? 'b-s' : 'b-b'}">剩 ${d.seats} 席</span>` : '<span class="badge b-b">清倉票</span>'}
+              <span class="badge b-a">${d.dep_date.slice(5)}~${d.ret_date.slice(5)} (${d.trip_days}天)</span>
+            </div>
+          </div>
+          <div style="margin-top:5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <span class="nums">表面 <strong>${fmt(d.price)}</strong> ➔ 台中真實落地 <strong style="color:var(--terra);">${fmt(d.real_cost)}/人</strong>（${d.transfer_cost ? `含${d.origin_name}接駁+$${d.transfer_cost.toLocaleString()}` : "台中直飛"}${d.bag_cost ? `＋行李+$2,200` : "・含託運"}）</span>
+            <span class="nums" style="color:var(--teal);font-weight:700;">${PAX}人${stayWord}機酒估 ${fmt(pkg)}</span>
+          </div>
+          ${d.time_slot ? `<div style="font-size:0.72rem;color:var(--ink-soft);margin-top:3px;">時刻：${d.time_slot}</div>` : ""}
+          ${risks.length ? `<div style="font-size:0.72rem;color:var(--terra);margin-top:3px;font-weight:700;">防雷提醒：${risks.join("・")}</div>` : ""}
+        </div>`;
+      }).join("") + `
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+          <button class="btn active" onclick="commitParsedClearance()">寫入清艙月曆（共 ${parsed.length} 筆）</button>
+        </div>`;
+    }
+
+    function commitParsedClearance() {
+      if (!PENDING_PARSED_DEALS.length) return;
+      USER_CLEARANCE_DEALS = [...PENDING_PARSED_DEALS, ...USER_CLEARANCE_DEALS].slice(0, 60);
+      saveUserClearanceDeals();
+      const first = PENDING_PARSED_DEALS[0];
+      CAL_YEAR = Number(first.dep_date.slice(0, 4));
+      CAL_MONTH = Number(first.dep_date.slice(5, 7));
+      PENDING_PARSED_DEALS = [];
+      document.getElementById("parsedPreviewBox").innerHTML = "";
+      document.getElementById("clearancePasteInput").value = "";
+      document.getElementById("clearanceParserPanel").classList.remove("active");
+      document.getElementById("parserToggleBtn").classList.remove("active");
+      if (!CAL_VIEW_ON) toggleCalView();
+      else renderClearanceCalendar();
+    }
+
+    function inspectClearanceDeal(dealId) {
+      const d = getAllClearanceDeals().find(x => x.id === dealId);
+      if (!d) return;
+      const stayWord = STAY_TYPE === "homestay" ? "1戶全家民宿" : `${ROOMS}房精品飯店`;
+      const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
+      const nightly = Math.round((d.hotel_price * HOTEL_MULT) / 50) * 50;
+      const pkg = d.real_cost * PAX + nightly * d.nights * units;
+      const isUserOwned = USER_CLEARANCE_DEALS.some(x => x.id === dealId);
+      const risks = [];
+      if (d.non_refund) risks.push("訂單確認後無法退款／改期／換人");
+      if (d.cash_only) risks.push("現金價（注意刷卡手續費）");
+      if (d.today_only) risks.push("限時快閃（只賣今天）");
+      if (!d.has_bag) risks.push("廉航票價未明列託運行李，已自動加計 $2,200/人");
+
+      openStudioModal(`清倉團票剖析｜${d.origin_name}➔${d.dest_name}`, `
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.8rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${d.airline} ${d.flight_nos || ""}</strong>
+            ${d.seats != null ? `<span class="badge ${d.seats <= 3 ? 'b-s' : 'b-b'}">剩餘 ${d.seats} 席</span>` : '<span class="badge b-b">清倉團票</span>'}
+          </div>
+          <div class="nums">日期：<strong>${d.dep_date} ~ ${d.ret_date}</strong>（${d.trip_days}天${d.nights}夜）</div>
+          ${d.time_slot ? `<div class="nums">時刻：${d.time_slot}</div>` : ""}
+          <div style="background:var(--surface-warm);border:1px solid var(--border);border-radius:10px;padding:9px 11px;">
+            <div class="nums">表面報價：<strong>${fmt(d.price)}/人</strong>（${d.has_bag ? "含託運行李" : "+$2,200 行李還原"}）</div>
+            <div class="nums" style="color:var(--terra);font-weight:700;margin-top:2px;">台中真實落地：${fmt(d.real_cost)}/人（${d.transfer_cost ? `含${d.origin_name}北上/接駁 +$${d.transfer_cost.toLocaleString()}` : "台中直飛"}）</div>
+            <div class="nums" style="color:var(--teal);font-weight:700;margin-top:2px;">${PAX}人 ${stayWord}機酒全包估：${fmt(pkg)}（人均 ${fmt(Math.round(pkg / PAX))}）</div>
+          </div>
+          ${risks.length ? `<div style="background:var(--terra-soft);color:var(--terra);border-radius:9px;padding:7px 10px;font-size:0.74rem;font-weight:700;">防雷檢核：${risks.join("；")}</div>` : ""}
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+            <button class="st-btn-main" onclick="copyClearanceShare('${d.id}','family')">複製家人分享卡</button>
+            <button class="st-btn-main sec" onclick="copyClearanceShare('${d.id}','inquiry')">複製訂購公版</button>
+          </div>
+          ${isUserOwned ? `<button class="st-m-btn del" style="padding:6px;" onclick="deleteClearanceDeal('${d.id}')">從本機月曆移除此筆</button>` : ""}
+        </div>
+      `);
+    }
+
+    async function copyClearanceShare(dealId, mode) {
+      const d = getAllClearanceDeals().find(x => x.id === dealId);
+      if (!d) return;
+      const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
+      const nightly = Math.round((d.hotel_price * HOTEL_MULT) / 50) * 50;
+      const pkg = d.real_cost * PAX + nightly * d.nights * units;
+      const txt = mode === "inquiry"
+        ? [
+            "【清倉機票訂購／詢價公版】",
+            "姓名：",
+            `航司＋航點：${d.airline} ${d.flight_nos || ""}（${d.origin_name}➔${d.dest_name}）`,
+            `張數：${PAX} 張`,
+            "聯絡電話：",
+            `出發日期：${d.dep_date}（${d.trip_days}天，報價 NT$ ${d.price.toLocaleString()}）`,
+            "備註："
+          ].join("\n")
+        : [
+            `✈️【清倉快閃評估】${d.origin_name}➔${d.dest_name}（${d.airline} ${d.flight_nos || ""}）`,
+            `📅 ${d.dep_date} ~ ${d.ret_date}（${d.trip_days}天${d.seats != null ? `・剩${d.seats}席` : ""}）`,
+            d.time_slot ? `🕒 ${d.time_slot}` : "",
+            `💰 表面 $${d.price.toLocaleString()} ➔ 台中真實落地 $${d.real_cost.toLocaleString()}/人`,
+            `🏨 ${PAX}人機＋酒全包估 NT$ ${Math.round(pkg).toLocaleString()}`,
+            d.non_refund ? "⚠️ 提醒：清倉票確認後無法退款、改期、換人" : ""
+          ].filter(Boolean).join("\n");
+      try {
+        await navigator.clipboard.writeText(txt);
+        closeStudioModal();
+        alert(mode === "inquiry" ? "已複製訂購／詢價公版！" : "已複製家人評估分享卡！");
+      } catch (_) {
+        alert(txt);
+      }
+    }
+
+    function deleteClearanceDeal(dealId) {
+      USER_CLEARANCE_DEALS = USER_CLEARANCE_DEALS.filter(x => x.id !== dealId);
+      saveUserClearanceDeals();
+      closeStudioModal();
+      renderClearanceCalendar();
+    }
 
     function toggleCalView() {
       CAL_VIEW_ON = !CAL_VIEW_ON;
@@ -4688,14 +5116,26 @@
       document.getElementById("routeList").style.display = CAL_VIEW_ON ? "none" : "flex";
       document.getElementById("calViewWrap").classList.toggle("active", CAL_VIEW_ON);
       if (CAL_VIEW_ON) {
+        const allC = getAllClearanceDeals();
         const list = getFilteredRoutes();
-        const firstValid = list.find(r => /^\d{4}-\d{2}-\d{2}$/.test(r.dep_date || ""));
-        if (firstValid) {
-          CAL_YEAR = Number(firstValid.dep_date.slice(0, 4));
-          CAL_MONTH = Number(firstValid.dep_date.slice(5, 7));
+        const firstDate = allC[0]?.dep_date || list.find(r => /^\d{4}-\d{2}-\d{2}$/.test(r.dep_date || ""))?.dep_date;
+        if (firstDate) {
+          CAL_YEAR = Number(firstDate.slice(0, 4));
+          CAL_MONTH = Number(firstDate.slice(5, 7));
         }
         renderClearanceCalendar();
       }
+    }
+
+    function toggleCalPriceMode() {
+      CAL_SHOW_REAL = !CAL_SHOW_REAL;
+      document.getElementById("calPriceModeBtn").textContent = CAL_SHOW_REAL ? "目前：台中真實落地價" : "目前：表面票面價";
+      renderClearanceCalendar();
+    }
+
+    function setCalAirlineFilter(al) {
+      CAL_AIRLINE = al;
+      renderClearanceCalendar();
     }
 
     function shiftCalMonth(delta) {
@@ -4709,15 +5149,33 @@
       const wrap = document.getElementById("calGrid");
       if (!wrap) return;
       document.getElementById("calMonthTitle").textContent = `${CAL_YEAR}年${CAL_MONTH}月`;
-      const list = getFilteredRoutes();
+
+      const alOptions = ["ALL", "虎航", "星宇", "長榮", "華航", "樂桃", "酷航", "越捷", "星悅"];
+      document.getElementById("calAirlinePills").innerHTML = alOptions.map(a =>
+        `<button class="al-pill ${CAL_AIRLINE === a ? 'active' : ''}" onclick="setCalAirlineFilter('${a}')">${a === "ALL" ? "全部航司" : a}</button>`
+      ).join("");
+
+      const clrDeals = getAllClearanceDeals();
+      document.getElementById("calClearanceCount").textContent = `清倉 ${clrDeals.length} 筆`;
+
       const byDay = {};
-      list.forEach(r => {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(r.dep_date || "")) return;
-        const y = Number(r.dep_date.slice(0, 4));
-        const m = Number(r.dep_date.slice(5, 7));
-        const d = Number(r.dep_date.slice(8, 10));
+      const matchAl = alStr => CAL_AIRLINE === "ALL" || String(alStr || "").includes(CAL_AIRLINE);
+
+      // 1) Merge clearance deals first (highest visual priority)
+      clrDeals.forEach(d => {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d.dep_date || "") || !matchAl(d.airline)) return;
+        const y = Number(d.dep_date.slice(0, 4)), m = Number(d.dep_date.slice(5, 7)), day = Number(d.dep_date.slice(8, 10));
         if (y === CAL_YEAR && m === CAL_MONTH) {
-          (byDay[d] = byDay[d] || []).push(r);
+          (byDay[day] = byDay[day] || []).push({ ...d, _kind: "clearance" });
+        }
+      });
+
+      // 2) Merge filtered radar routes
+      getFilteredRoutes().forEach(r => {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(r.dep_date || "") || !matchAl(r.airline)) return;
+        const y = Number(r.dep_date.slice(0, 4)), m = Number(r.dep_date.slice(5, 7)), day = Number(r.dep_date.slice(8, 10));
+        if (y === CAL_YEAR && m === CAL_MONTH) {
+          (byDay[day] = byDay[day] || []).push({ ...r, _kind: "radar" });
         }
       });
 
@@ -4729,19 +5187,114 @@
       for (let i = 0; i < firstDow; i++) out += `<div class="cal-cell empty"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const deals = byDay[d] || [];
-        const hasSoon = deals.some(x => (x.lead_days ?? 999) <= 14);
-        const dealsHtml = deals.slice(0, 3).map(r => `
-          <div class="cal-deal ${r.grade === 'S' ? 's-grade' : ''}" onclick="selectRoute('${r.key}')">
-            <strong>${r.name}</strong> ${fmtShort(r.real_cost)}<br/>
-            <span style="color:var(--muted);">${r.airline.slice(0, 4)}・${r.trip_days}天</span>
-          </div>
-        `).join("") + (deals.length > 3 ? `<div style="font-size:0.62rem;color:var(--muted);">+${deals.length - 3} 筆</div>` : "");
+        const hasSoon = deals.some(x => (x.lead_days ?? 999) <= 14 && (x.lead_days ?? 0) >= 0);
+        const dealsHtml = deals.slice(0, 4).map(it => {
+          const shownPrice = CAL_SHOW_REAL ? it.real_cost : it.price;
+          if (it._kind === "clearance") {
+            const seatHtml = it.seats != null
+              ? `<span class="seat-tag ${it.seats <= 3 ? 'seat-hot' : 'seat-warn'}">剩${it.seats}</span>`
+              : `<span class="seat-tag seat-warn">清倉</span>`;
+            return `<div class="cal-deal is-clearance" onclick="inspectClearanceDeal('${it.id}')">
+              <strong>${it.dest_name}</strong> ${fmtShort(shownPrice)}${seatHtml}<br/>
+              <span style="color:var(--muted);">${it.airline_short || it.airline.slice(0, 2)}・${it.origin_name}${it.trip_days}日</span>
+            </div>`;
+          }
+          const isStale = it.source === "stale_cache";
+          return `<div class="cal-deal ${it.grade === 'S' ? 's-grade' : ''} ${isStale ? 'is-stale' : ''}" onclick="selectRoute('${it.key}')">
+            <strong>${it.name}</strong> ${fmtShort(shownPrice)}<br/>
+            <span style="color:var(--muted);">${it.airline.slice(0, 4)}・${isStale ? "參考" : it.trip_days + "天"}</span>
+          </div>`;
+        }).join("") + (deals.length > 4 ? `<div style="font-size:0.62rem;color:var(--muted);">+${deals.length - 4} 筆</div>` : "");
         out += `<div class="cal-cell ${hasSoon ? 'is-soon' : ''}">
           <div class="cal-cell-num"><span>${d}</span>${hasSoon ? '<span style="color:var(--terra);font-size:0.6rem;">即期</span>' : ''}</div>
           ${dealsHtml}
         </div>`;
       }
       wrap.innerHTML = out;
+    }
+
+    function isPromoExpired(p) {
+      if (!p.expires_at) return false;
+      const today = new Date().toISOString().slice(0, 10);
+      return p.expires_at < today;
+    }
+
+    function renderPromoDrawer() {
+      const box = document.getElementById("promoGridBody");
+      if (!box) return;
+      const showExp = document.getElementById("chkShowExpiredPromos")?.checked;
+      const activeList = USER_PROMOS.filter(p => !isPromoExpired(p));
+      document.getElementById("promoActiveCount").textContent = `有效 ${activeList.length} 組`;
+
+      const displayList = showExp ? USER_PROMOS : activeList;
+      box.innerHTML = displayList.length ? displayList.map(p => {
+        const exp = isPromoExpired(p);
+        return `<div class="promo-row ${exp ? 'expired' : ''}">
+          <div>
+            <strong>${p.brand}</strong> <span style="color:var(--muted);font-size:0.71rem;">${p.label}</span>
+            <div style="font-size:0.66rem;color:${exp ? 'var(--terra)' : 'var(--muted)'};">${exp ? '已過期' : '有效至'} ${p.expires_at || '長期'}</div>
+          </div>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="copyPromoCode('${p.code}', this)">${p.code}</button>
+          </div>
+        </div>`;
+      }).join("") : `<div style="font-size:0.74rem;color:var(--muted);padding:4px 0;">目前無尚未過期的折扣碼，可點「＋自訂折扣碼」新增最新月度碼。</div>`;
+
+      // Compute dynamic net savings for selected route!
+      const r = (DASH?.routes || []).find(x => x.key === SELECTED_KEY);
+      const bar = document.getElementById("bpPromoSavingsBar");
+      if (!r || !bar) return;
+      const pkg = calcRoutePackage(r, false);
+      const ticketSum = r.price * PAX;
+      const bestFlightSave = activeList.filter(p => p.kind === "flight").reduce((mx, p) => {
+        const sv = p.flat ? (ticketSum >= 7000 ? p.flat : 0) : Math.round(ticketSum * (p.pct || 0) / 100);
+        return Math.max(mx, sv);
+      }, 0);
+      const bestHotelSave = activeList.filter(p => p.kind === "hotel").reduce((mx, p) => {
+        const sv = Math.round(pkg.hotelTotal * (p.pct || 0) / 100);
+        return Math.max(mx, sv);
+      }, 0);
+      const totSave = bestFlightSave + bestHotelSave;
+      document.getElementById("bpPromoSavingsVal").textContent = totSave > 0
+        ? `估省 NT$ ${totSave.toLocaleString()}（折後約 ${fmt(pkg.pkgTotal - totSave)}）`
+        : "請更新有效機票／訂房折扣碼";
+    }
+
+    function openAddPromoPrompt() {
+      openStudioModal("新增／更新 OTA 折扣碼", `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input class="st-input" id="mPrBrand" placeholder="平台（例：Trip.com / KKday / Klook / 易遊網）" />
+          <input class="st-input" id="mPrLabel" placeholder="優惠說明（例：機票 2% 折扣）" />
+          <input class="st-input" id="mPrCode" placeholder="折扣碼（例：TRIP2027F）" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select class="st-input" id="mPrKind">
+              <option value="flight">機票折扣</option>
+              <option value="hotel">訂房折扣</option>
+              <option value="ticket">票券/全站</option>
+            </select>
+            <input class="st-input" type="number" id="mPrPct" placeholder="折抵 %（例：5）" value="5" />
+          </div>
+          <input class="st-input" type="date" id="mPrExp" value="2027-03-31" />
+          <button class="st-btn-main" onclick="saveNewPromo()">儲存折扣碼</button>
+        </div>
+      `);
+    }
+
+    function saveNewPromo() {
+      const code = document.getElementById("mPrCode").value.trim();
+      if (!code) return;
+      USER_PROMOS.unshift({
+        id: "up_" + Date.now(),
+        brand: document.getElementById("mPrBrand").value.trim() || "OTA",
+        label: document.getElementById("mPrLabel").value.trim() || "專屬折扣",
+        code,
+        kind: document.getElementById("mPrKind").value,
+        pct: Number(document.getElementById("mPrPct").value) || 0,
+        expires_at: document.getElementById("mPrExp").value || "2027-12-31"
+      });
+      try { localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(USER_PROMOS)); } catch (_) {}
+      closeStudioModal();
+      renderPromoDrawer();
     }
 
     async function copyPromoCode(code, btnEl) {
@@ -4781,12 +5334,16 @@
       }
     }
 
-    const _origRenderListV51 = renderList;
+    const _origRenderListV60 = renderList;
     renderList = function() {
-      _origRenderListV51();
+      _origRenderListV60();
       if (CAL_VIEW_ON) renderClearanceCalendar();
     };
-
+    const _origRenderInspectorV60 = renderInspector;
+    renderInspector = function() {
+      _origRenderInspectorV60();
+      renderPromoDrawer();
+    };
     initTheme();
     checkLock();
   </script>
