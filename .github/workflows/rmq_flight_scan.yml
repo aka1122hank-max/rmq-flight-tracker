@@ -63,13 +63,20 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
           CHART_BASE_URL: ${{ vars.CHART_BASE_URL }}
-        run: python rmq_tracker.py --phase scan
+        run: |
+          if [ -f clearance_scraper.py ]; then
+            python clearance_scraper.py || true
+          fi
+          python rmq_tracker.py --phase scan
 
       - name: Phase 2 - Commit & push ledger, dashboard data, chart & themed LINE hero cards
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add -f price_ledger.json run_health.json dashboard_data.json
+          if [ -f clearance_deals.json ]; then
+            git add -f clearance_deals.json
+          fi
           if [ -f weekly_chart.png ]; then
             git add -f weekly_chart.png
           fi
@@ -77,7 +84,7 @@ jobs:
             git add -f cards/*.png || true
           fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update flight ledger, dashboard & v5.0 themed visuals [skip ci]"
+            git commit -m "chore: update flight ledger, dashboard & v6.0 themed visuals & clearance deals [skip ci]"
             git pull --rebase origin main
             git push
           else
