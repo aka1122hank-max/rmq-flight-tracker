@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行戰情室 v7.1 ｜ Flagship Travel OS</title>
+  <title>台中質感旅行戰情室 v7.2 ｜ Flagship Travel OS</title>
   <meta name="theme-color" content="#1C232B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -591,7 +591,7 @@
     }
   
     /* ==========================================
-       v7.1 精品三層行程策展誌（Editorial Curation Atelier）
+       v7.2 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -777,7 +777,7 @@
 
   
     /* ==========================================
-       v7.1 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v7.2 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -967,7 +967,7 @@
 
   
     /* ==========================================
-       v7.1 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v7.2 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1271,7 +1271,7 @@
 
   
     /* ==========================================
-       v7.1 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v7.2 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1366,7 +1366,7 @@
 
 
     /* ==========================================
-       v7.1 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
+       v7.2 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
        ========================================== */
     .cal-view-wrap {
       display: none;
@@ -1556,7 +1556,7 @@
     }
 
     /* ==========================================
-       v7.1 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
+       v7.2 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
        ========================================== */
     .plan-deals-wrap {
       margin-top: 12px;
@@ -1711,7 +1711,7 @@
 
 
     /* ==========================================
-       v7.1 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
+       v7.2 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
        ========================================== */
     .jn-photo-sec {
       margin: 12px 0 14px;
@@ -1832,7 +1832,7 @@
 
 
     /* ==========================================
-       v7.1 S 級溫潤鎏金提示（低調呼吸光暈・尊重 prefers-reduced-motion）
+       v7.2 S 級溫潤鎏金提示（低調呼吸光暈・尊重 prefers-reduced-motion）
        ========================================== */
     :root, [data-theme="ivory"] {
       --gold-accent: #B47B1E;
@@ -1879,7 +1879,7 @@
 
 
     /* ==========================================
-       v7.1 全國清酒地圖誌（Interactive Japan Sake Atlas）
+       v7.2 全國清酒地圖誌（Interactive Japan Sake Atlas）
        ========================================== */
     .sake-atlas {
       margin-top: 22px;
@@ -2007,7 +2007,7 @@
 
 
     /* ==========================================
-       v7.1 FLAGSHIP TRAVEL OS — 今日 3 秒決策首屏・一圖三層全國地圖誌・隨身工具箱
+       v7.2 FLAGSHIP TRAVEL OS — 今日 3 秒決策首屏・一圖三層全國地圖誌・隨身工具箱
        ========================================== */
     .v7-decision-studio {
       margin-bottom: 18px;
@@ -2330,7 +2330,7 @@
 
 
     /* ==========================================
-       v7.1 PWA 離線就緒徽章 ＋ 全家雙軌興趣圖釘（精品退稅／日職球場／文具扭蛋）
+       v7.2 PWA 離線就緒徽章 ＋ 全家雙軌興趣圖釘（精品退稅／日職球場／文具扭蛋）
        ========================================== */
     .pwa-pill {
       display: inline-flex;
@@ -2405,6 +2405,119 @@
       line-height: 1.48;
     }
 
+
+    /* ==========================================
+       v7.2 跨裝置 LINE 同步・離線快取自癒・司機飯店卡・免稅秒記帳・預算扣打條・本趟尋寶總覽
+       ========================================== */
+    .pwa-pill { cursor: pointer; transition: all 0.15s ease; }
+    .pwa-pill:hover { border-color: var(--teal); transform: translateY(-1px); }
+
+    /* Taxi Japanese Hotel Driver Card */
+    .taxi-card-jp {
+      background: #FFFCF6;
+      color: #1C232B;
+      border: 2.5px solid #1C232B;
+      border-radius: 18px;
+      padding: 18px;
+      line-height: 1.55;
+    }
+    .taxi-card-jp.is-xl { font-size: 1.18rem; }
+    .taxi-hotel-main {
+      background: #E5F1EE;
+      border-left: 5px solid #245953;
+      padding: 12px 14px;
+      border-radius: 11px;
+      margin: 10px 0;
+    }
+    .taxi-hotel-name { font-size: 1.32em; font-weight: 800; color: #1C232B; }
+    .taxi-hotel-addr { font-size: 1.02em; font-weight: 700; color: #1D4742; margin-top: 4px; }
+    .taxi-hotel-tel { font-size: 0.92em; font-weight: 700; color: #8C6B43; margin-top: 4px; }
+
+    /* Tax Quick Expense Box */
+    .tax-quicklog {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: var(--surface-warm);
+      border: 1.5px dashed var(--teal);
+    }
+
+    /* Studio Expense Budget Quota & Category Breakdown */
+    .st-budget-card {
+      background: var(--st-card);
+      border: var(--st-border);
+      border-radius: var(--st-radius);
+      padding: 13px 15px;
+      box-shadow: var(--st-shadow);
+      margin-bottom: 13px;
+    }
+    .st-budget-track {
+      height: 11px;
+      border-radius: 999px;
+      background: var(--st-bg-warm);
+      border: 1.4px solid var(--st-ink);
+      overflow: hidden;
+      margin: 7px 0 6px;
+    }
+    .st-budget-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--st-tri), var(--st-accent));
+      transition: width 0.25s ease;
+    }
+    .st-budget-fill.over { background: #C4493A; }
+    .st-cat-stack {
+      height: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--st-bg-warm);
+      margin: 8px 0 6px;
+    }
+    .st-cat-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 0.71rem;
+      color: var(--st-ink-soft);
+    }
+
+    /* Atlas Layer 0: Auto-Focused Trip Treasure Kit */
+    .tk-banner {
+      background: linear-gradient(135deg, var(--gold-soft), var(--surface-warm));
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tk-section-h {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 12px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sync-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .sync-kv {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+    }
+
   </style>
 </head>
 <body>
@@ -2423,7 +2536,7 @@
         </form>
         <div class="lock-err" id="lockErr"></div>
         <div style="margin-top:10px;font-size:0.72rem;color:var(--muted);">驗證成功後將於本機記住；LINE 戰情圖表不受影響</div>
-        <button type="button" class="lock-diet-btn" onclick="openPocketToolsModal('diet')">餐桌急用・免解鎖直開日文忌口卡</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;"><button type="button" class="lock-diet-btn" style="margin-top:0;" onclick="openPocketToolsModal('diet')">日文忌口卡</button><button type="button" class="lock-diet-btn" style="margin-top:0;" onclick="openPocketToolsModal('taxi')">司機飯店卡</button></div><button type="button" class="lock-diet-btn" style="margin-top:8px;font-size:0.72rem;" onclick="forceRefreshPwaCache()">↻ 強制更新離線版本（保留本機行程）</button>
       </div>
     </div>
   </div>
@@ -2433,7 +2546,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v7.1</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v7.2</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
@@ -2444,7 +2557,7 @@
           <button class="mode-tab" id="modeJournalBtn" onclick="switchAppMode('journal')">足跡遊記</button>
         </div>
         <div id="fxChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-        <span class="pwa-pill" id="pwaStatusBadge" title="離線快取狀態">⚡ 離線同步中</span>
+        <button type="button" class="pwa-pill" id="pwaStatusBadge" onclick="openOfflineSyncCenter()" title="點擊開啟離線快取與同步自癒中心">⚡ 離線同步中</button>
         <button class="btn pwa-install-btn" id="pwaInstallBtn" onclick="triggerPwaInstall()">安裝離線 App</button>
         <button class="btn" id="pocketBtn" onclick="openPocketToolsModal('diet')" style="border-color:var(--teal);color:var(--teal);">隨身工具</button>
         <button class="btn" id="themeBtn" onclick="toggleTheme()">夜航艙</button>
@@ -2452,7 +2565,7 @@
       </div>
     </header>
     <div id="radarShell">
-    <!-- v7.1 今日 3 秒決策首屏（預設簡約決策模式，一鍵展開指揮官完整戰情） -->
+    <!-- v7.2 今日 3 秒決策首屏（預設簡約決策模式，一鍵展開指揮官完整戰情） -->
     <section class="v7-decision-studio" id="v7DecisionStudio">
       <div class="v7-decision-top">
         <div>
@@ -2616,7 +2729,7 @@
           <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
           <button class="btn" id="parserToggleBtn" onclick="toggleClearanceParser()" style="border-color:var(--terra);color:var(--terra);">＋ 貼上清倉文秒算</button>
         </div>
-        <!-- v7.1 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
+        <!-- v7.2 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
         <div class="parser-panel" id="clearanceParserPanel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <div>
@@ -2913,7 +3026,7 @@
     </div><!-- /#commanderWorkspace -->
     </div><!-- /#radarShell -->
 
-    <!-- ==================== v7.1 全國互動地圖誌（一圖三層：清酒風土 × 機票金光 × 家族足跡制霸） ==================== -->
+    <!-- ==================== v7.2 全國互動地圖誌（一圖三層：清酒風土 × 機票金光 × 家族足跡制霸） ==================== -->
     <section id="atlasShell">
       <section class="sake-atlas" id="sakeAtlasSection" style="margin-top:0;">
         <div class="sa-banner">
@@ -2922,10 +3035,11 @@
             <h2 class="atelier-title serif" style="margin:4px 0 4px;">全日本互動地圖誌（42 款清酒 × 機票鎏金 × 制霸拼圖 × 全家雙軌興趣）</h2>
             <p class="atelier-quote" style="margin:0;">整合全國 8 大產區清酒與 1.5L 免稅行李精算、當日機票金光熱度、家族 26 趟制霸成就，以及精品退稅動線・日職球場賽季・文具扭蛋尋寶圖釘。</p>
             <div class="atlas-layer-bar" role="tablist">
+              <button class="atlas-layer-btn" id="alLayerTripkit" onclick="setAtlasLayer('tripkit')">🎯 本趟尋寶總覽</button>
               <button class="atlas-layer-btn active" id="alLayerSake" onclick="setAtlasLayer('sake')">圖層 A・全國清酒（42 款）</button>
               <button class="atlas-layer-btn" id="alLayerFlight" onclick="setAtlasLayer('flight')">圖層 B・機票鎏金熱度</button>
               <button class="atlas-layer-btn" id="alLayerFootprint" onclick="setAtlasLayer('footprint')">圖層 C・家族制霸成就</button>
-              <button class="atlas-layer-btn" id="alLayerInterest" onclick="setAtlasLayer('interest')">圖層 D・全家雙軌興趣（24 釘）</button>
+              <button class="atlas-layer-btn" id="alLayerInterest" onclick="setAtlasLayer('interest')">圖層 D・雙軌興趣（24 釘）</button>
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -3007,6 +3121,22 @@
 
           <!-- Right: Dynamic Layer Workspace -->
           <div id="saRightPanel">
+            <!-- Layer 0: Auto-Focused Trip Treasure Kit (combines Sake + Luxury + NPB + Stationery for active trip) -->
+            <div id="saLayerTripkitPane" style="display:none;">
+              <div class="tk-banner">
+                <div>
+                  <div style="font-size:0.7rem;letter-spacing:0.12em;font-weight:800;color:var(--gold-accent);text-transform:uppercase;">TRIP TREASURE BRIEF・行程連動尋寶清單</div>
+                  <strong class="serif" style="font-size:1.08rem;" id="tkHeaderTitle">自動對焦目前規劃產區</strong>
+                  <div style="font-size:0.76rem;color:var(--ink-soft);margin-top:2px;" id="tkHeaderSub">免切換四個圖層，一次看齊該區必買地酒、退稅精品、當季球場與文具扭蛋。</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn active" id="tkBatchWishBtn" onclick="pushAllTripKitToWishlist()">＋ 全收進本城願望清單</button>
+                  <button class="btn" id="tkOpenStudioBtn" onclick="openActiveRegionStudio()">開 5 分頁手冊 ➔</button>
+                </div>
+              </div>
+              <div id="saTripkitBody"></div>
+            </div>
+
             <!-- Layer A: Sake Duty-Free Calculator + Filters + 42 Bottles -->
             <div id="saLayerSakePane">
               <div class="df-bar" id="saDutyFreeBar">
@@ -3134,6 +3264,7 @@
               <option value="heritage_craft">昭和工藝風</option>
               <option value="tropical_resort">南洋度假風</option>
             </select>
+            <button class="st-m-btn add" onclick="createStudioSyncLink()">LINE 同步連結</button>
             <button class="st-m-btn add" onclick="openExportCenterModal()">匯出PDF / 行事曆 / 分享</button>
             <button class="st-m-btn" style="background:var(--st-warn-soft);" onclick="archiveStudioToJournal()">結案轉遊記</button>
             <button class="st-m-btn" onclick="document.getElementById('stImportFile').click()">還原</button>
@@ -3249,6 +3380,23 @@
           </div>
         </div>
 
+        <div class="st-budget-card" id="stBudgetHealthCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">本趟預算扣打 ＆ 分類占比</strong>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <span class="st-pill nums" id="stBudgetRemainPill">扣打計算中</span>
+              <button class="st-m-btn" onclick="editStudioBudgetTarget()">改目標</button>
+            </div>
+          </div>
+          <div class="st-budget-track"><div class="st-budget-fill" id="stBudgetFill" style="width:0%;"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--st-ink-soft);flex-wrap:wrap;gap:6px;">
+            <span class="nums" id="stBudgetUsedLbl">已花 NT$ 0</span>
+            <span class="nums" id="stBudgetTargetLbl">目標預算：自動參照戰情室</span>
+          </div>
+          <div class="st-cat-stack" id="stCatStack"></div>
+          <div class="st-cat-legend nums" id="stCatLegend"></div>
+        </div>
+
         <div class="st-card">
           <div class="st-sec-title">
             <span>新增花費</span>
@@ -3327,7 +3475,7 @@
       </div>
     </section>
 
-    <!-- ==================== v7.1 家族足跡遊記典藏館 ==================== -->
+    <!-- ==================== v7.2 家族足跡遊記典藏館 ==================== -->
     <section id="journalShell">
       <div class="jn-topbar">
         <div>
@@ -3377,7 +3525,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v7.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v7.2 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -3449,7 +3597,7 @@
     let CUSTOM_NOTES = {};
     try { CUSTOM_NOTES = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || "{}") || {}; } catch (_) { CUSTOM_NOTES = {}; }
 
-    const FALLBACK_CURATION = {"schema_version":4,"updated_at":"2026-12-20","cities":{"TAK":{"iata":"TAK","origin":"RMQ","city_zh":"高松","prefecture":"香川・瀨戶內","subtitle":"庭園建築、設計湯屋與瀨戶內海的緩慢節奏","vibe_quote":"把行程減到一天兩個點，留給清晨的栗林公園與午後的佛生山湯煙。","seasons":{"spring":{"label":"春季新綠（3–5月）","line_teaser":"栗林公園新綠＋瀨戶內海微風最舒爽，考後檔完美避開黃金週","note":"氣溫宜人最適合跳島直島與清晨逛園；5 月下旬起梅雨前海風清透，拍照光線最佳。"},"summer":{"label":"盛夏避暑（6–8月）","line_teaser":"早晨逛園＋正午躲進佛生山設計湯屋與室內美術館吹冷氣","note":"中午日照強，建議 07:30 晨遊栗林公園，11:30 後轉進冷氣展館、北濱倉庫咖啡與佛生山溫泉吃刨冰。"},"autumn":{"label":"秋楓藝術（9–11月）","line_teaser":"栗林公園楓紅倒影＋微涼海風最適合跳島看建築","note":"11 月中下旬栗林公園紅葉倒映南湖極美，傍晚氣溫偏涼，正好銜接設計溫泉。"},"winter":{"label":"暖冬湯旅（12–2月）","line_teaser":"暖湯配熱騰騰釜揚手打烏龍與海港老倉庫手沖咖啡","note":"瀨戶內海冬季少雪晴朗，適合泡完佛生山露天風呂後，去老店吃剛起鍋的讚岐烏龍與烤骨付鳥。"}},"scenarios":{"couple":"2人說走就走建議：住高松港海景或佛生山周邊附大浴場質感旅宿，每天只排 2 個核心點，傍晚在北濱倉庫區小酌放空。","grad_mother_daughter":"母女考後／畢後建議：安排栗林公園和船與掬月亭抹茶、北濱 Alley 質感選物店，再挑一天輕裝跳島直島看草間彌生與地中美術館。","winter_family":"寒假親子建議：高松步調平緩不趕車，排入栗林公園遊船、讚岐烏龍麵手打教室與高松港水族館，全家老小都輕鬆。","summer_family":"暑假避暑建議：日間優先安排四國水族館、高松市美術館與琴平室內體驗，黃昏再移動到海港或溫泉湯屋。"},"stay_vibe":"首選高松車站／兵庫町商店街附天然大浴場的精品飯店（如 JR Clement Inn 或 Dormy Inn 質感房型），$3,200–$4,500 區間就能享有海景浴場與便利交通。","gourmet":["手打讚岐烏龍麵（冷掛或釜揚原味，配現炸竹輪天婦羅）","香川名物「骨付鳥」（帶骨烤雞腿，選嫩雞わかどり皮酥多汁配生啤）","瀨戶內海當季鯛魚釜飯與橄欖鰤魚刺身","北濱 Alley 老倉庫手沖單品咖啡與和三盆糖手作甜點"],"tiers":{"L1":[{"name":"栗林公園・掬月亭晨間遊船","tag":"經典必收","hours":"07:00–17:00（依季節微調，全年無休）","desc":"建於 1700 年代的池泉迴遊式大名庭園，六池十三山以紫雲山為借景，是香川最具代表性的慢旅起點。","tip":"建議 07:30 入園避開團客，先搭南湖和船，再去掬月亭喝一碗配和三盆糖的抹茶。","rule":{"type":"always_open"}},{"name":"直島跳島・地中美術館建築巡禮","tag":"瀨戶內經典","hours":"10:00–17:00（多數展館週一公休，須事前預約）","desc":"從高松港搭高速船或渡輪即可抵達，安藤忠雄清水模建築把自然光引入地下，讓莫內《睡蓮》隨天色變化。","tip":"地中美術館採完全時間預約制，確認機票日期後就先上官網卡位。","rule":{"type":"closed_weekdays","weekdays":[1],"reservation":true}}],"L2":[{"name":"佛生山溫泉・天平湯","tag":"在地日常","hours":"平日 11:00–24:00／週末 09:00–24:00（週二公休）","desc":"建築師岡昇平操刀的極簡木構溫泉，高濃度重曹泉讓肌膚滑潤，館內擺滿精選書籍與文青雜貨。","tip":"搭琴電琴平線到佛生山站散步 10 分鐘，泡完湯在休憩區吃季節刨冰，夏天特別消暑。","rule":{"type":"closed_weekdays","weekdays":[2]}},{"name":"北濱 Alley 海港倉庫聚落","tag":"在地質感","hours":"11:00–19:00（各店異，多數週二或週三公休）","desc":"由昭和時代海運倉庫改造的選物店、古書店與獨立咖啡聚落，海風配紅磚鐵皮極具港町生活感。","tip":"傍晚散步順道看瀨戶內海夕陽，接著步行去瓦町吃熱騰騰骨付鳥。","rule":{"type":"closed_weekdays","weekdays":[2]}}],"L3":[{"name":"野口勇庭園美術館","tag":"私房秘境・極稀缺","hours":"僅週二、四、六開放（10:00 / 13:00 / 15:00 三場，須預約）","desc":"日裔美籍雕塑大師野口勇生前最後 20 年的牟禮町工作室與戶外石雕庭園，因門檻極高，連多數當地居民都未曾造訪。","tip":"每場限時 1 小時且至少須提前 2 週預約，只要機票涵蓋二／四／六就值得優先搶約。","rule":{"type":"open_weekdays","weekdays":[2,4,6],"reservation":true}}]},"itinerary_5d":[{"day":"Day 1","title":"抵達高松・海港倉庫夕陽與骨付鳥","plan":"星宇早去午抵寄放行李 ➔ 北濱 Alley 倉庫喝手沖咖啡 ➔ 晚餐老店品嚐香川骨付鳥與在地生啤 ➔ 回飯店泡大浴場。"},{"day":"Day 2","title":"栗林公園晨遊・佛生山極簡溫泉","plan":"07:30 栗林公園和船與掬月亭抹茶 ➔ 午餐手打讚岐烏龍 ➔ 搭琴電赴佛生山町散步 ➔ 佛生山溫泉泡湯放空。"},{"day":"Day 3","title":"直島建築跳島（避開週一休館）","plan":"高松港搭渡輪往直島 ➔ 地中美術館＆李禹煥美術館 ➔ 本村家計畫散策 ➔ 傍晚返高松品嚐瀨戶內鯛魚釜飯。"},{"day":"Day 4","title":"秘境野口勇庭園・屋島眺望內海","plan":"預約場次造訪牟禮町野口勇庭園美術館（二/四/六）➔ 午後登屋島展望台俯瞰瀨戶內群島 ➔ 丸龜町商店街選物。"},{"day":"Day 5","title":"琴平參道或市區慢食・從容返台","plan":"早起吃一碗在地朝烏龍 ➔ 兵庫町採買和三盆與橄欖伴手禮 ➔ 前往高松機場搭午後航班直飛台中。"}],"stay_family":"全家 4–5 人推薦高松車站或栗林公園周邊的「整層公寓式民宿／町家包棟」（附 2 臥室、廚房與洗衣機），1 戶每晚落在 $3,600–$4,800，比訂兩間飯店省下近半預算又自在。","studio":{"theme":"onsen_zen","theme_label":"和風湯煙編輯誌","lat":34.3428,"lon":134.0466,"curr":"JPY","default_dep":"2027-05-24","flight_note":"星宇航空 RMQ ➔ TAK（約 08:50 去 / 13:20 回）","theme_spec":{"kicker":"ONSEN ZEN・和風湯煙","header_bg":"#245953","accent":"#245953","soft_bg":"#EDF5F3","pill_bg":"#DFF0EC","pill_fg":"#1B4641","pace_badge":"湯煙留白・公休防雷慢旅模式","pace_tip":"一天只排 2 個主景點，留出清晨庭園與傍晚大浴場泡湯時間；出發前自動核對美術館與百年湯屋公休日。"}},"table_restaurants":[{"name":"手打十段 うどんバカ一代","cuisine":"手打讚岐烏龍麵","badge":"Tabelog 百名店 3.7+","reserve":"現場排隊（早上人較少）","must_order":"釜バター（奶油黑胡椒溫泉蛋烏龍）、冷掛烏龍配竹輪天婦羅","area":"高松市區"},{"name":"骨付鳥 一鶴（高松店）","cuisine":"香川帶骨炭烤雞腿","badge":"創立 70 年名舖","reserve":"現場候位（建議17:00首批）","must_order":"嫩雞（ひなどり）皮脆多汁、飯糰沾雞油配高麗菜＆生啤","area":"瓦町／兵庫町"},{"name":"郷土料理 瀬戸の味 魚夏","cuisine":"瀨戶內海旬魚割烹","badge":"在地口碑名店","reserve":"建議提前預約","must_order":"瀨戶內真鯛釜飯、當季橄欖鰤魚與車蝦刺身","area":"高松片原町"}],"shrines_sanctuary":[{"name":"金刀比羅宮（こんぴらさん）","vibe":"沿 785 階石階拾級而上，登頂本宮遠眺讚岐平野與瀨戶內山嵐，洗滌煩憂的海上守護神殿","omamori":"「幸福黃色御守＋迷你金刀比羅犬」","wish_tag":"幸福開運・旅途平安","best_time":"上午 08:00 前起登避開團客與烈日","note":"參拜後必去境內資生堂「神椿」咖啡廳吃和三盆聖代歇腳。"},{"name":"田村神社（讚岐國一之宮）","vibe":"千年湧泉龍神信仰的古老一之宮，境內林蔭清涼、充滿在地日常祈福溫度","omamori":"金龍開運守＆十二干支陶鈴","wish_tag":"家運昌隆・財運健康","best_time":"上午 09:00–11:00","note":"距佛生山溫泉車程僅 10 分鐘，剛好串聯「淨心參拜➔設計湯屋」半日線。"}],"local_sake":[{"name":"悅凱陣（丸尾本店）／川鶴 純米吟釀","type":"香川地酒","flavor":"悅凱陣旨味厚實可溫飲；川鶴清爽果香搭瀨戶內白身魚","where":"高松三越 B1 酒專區／栗林庵物產館"},{"name":"小豆島橄欖琴酒（Olive Gin）","type":"瀨戶內工藝烈酒","flavor":"橄欖葉與柑橘草本清香，加氣泡水作餐前酒","where":"高松港栗林庵／高松機場免稅店"}],"lifestyle_goods":[{"name":"香川漆器（輕量日常湯碗與筷子）","category":"傳統生活食器","why":"溫潤木胎上漆不燙手，盛味噌湯或白飯都能讓餐桌升級","where":"北濱 Alley 選物店／丸龜町工藝舖"},{"name":"三谷製糖・羽根讚岐和三盆干菓子","category":"茶席質感伴手","why":"入口即化的細緻手工砂糖，配無糖抹茶或黑咖啡極雅緻","where":"栗林公園掬月亭周邊／高松站"},{"name":"小豆島初榨橄欖護唇膏＆護手霜","category":"天然保養日用品","why":"成分純淨不黏膩，秋冬或機艙乾燥時隨身必備","where":"高松港伴手禮館／高松機場"}]},"NGO":{"iata":"NGO","origin":"RMQ","city_zh":"名古屋","prefecture":"愛知・犬山・有松","subtitle":"古城河畔溫泉、工業設計殿堂與靜奢老街","vibe_quote":"不必趕去東京京都人擠人，從台中直飛降落中部，把時間留給犬山城晨光與覺王山百年秘境別墅。","seasons":{"spring":{"label":"春季古城花見（3–5月）","line_teaser":"犬山城櫻吹雪＋德川園新綠＋覺王山揚輝莊百年秘境別墅","note":"5 月下旬考後母女檔氣溫舒爽、避開黃金週人潮，散步有松老街與犬山城下町極為愜意。"},"summer":{"label":"盛夏室內美學避暑（6–8月）","line_teaser":"豐田產業技術紀念館＋名古屋科學館全冷氣大空間，傍晚榮町逛文具小酌","note":"名古屋盛夏偏熱，白天專攻高質感全冷氣展館（豐田紀念館、科學館、美術館），傍晚再移往大須或飯店大浴場。"},"autumn":{"label":"秋楓庭園與城下町（9–11月）","line_teaser":"德川園紅葉水鏡＋犬山寂光院楓葉階梯＋鰻魚飯三吃","note":"11 月中下旬德川園與犬山寂光院楓紅絕美，搭配微涼夜風泡頂樓大浴場最對味。"},"winter":{"label":"冬日暖湯與微醺（12–2月）","line_teaser":"犬山白帝之湯露天風呂＋榮町精品選物與機場威士忌巡禮","note":"中部冬季晴朗少雨，很適合排兩晚質感溫泉旅宿，順遊丸善文具旗艦店與中部國際機場免稅巡禮。"}},"scenarios":{"couple":"2人說走就走建議：台中虎航午去下午回不累人，1 晚住犬山享受白帝之湯、2 晚回名古屋榮町住附大浴場飯店，慢逛丸善文具、精品街與鰻魚釜飯。","grad_mother_daughter":"母女考後／畢後建議：犬山城下町和服漫步＋中日大樓 Blue Bottle 咖啡＆HARBS 千層蛋糕＋有松藍染手作，質感與好拍兼顧。","winter_family":"寒假親子建議：豐田產業技術紀念館、名古屋港水族館與樂高樂園／磁浮鐵道館，全程室內或平地好走，住 1 戶家庭公寓超省心。","summer_family":"暑假避暑建議：主打名古屋市科學館巨蛋天文館、豐田產業技術紀念館與機場波音 787 飛行主題館，全程冷氣吹滿不中暑。"},"stay_vibe":"2 人首選榮町／伏見附大浴場精品飯店（如西鐵 Croom 頂樓風呂）或犬山英迪格風格溫泉旅宿，平日精挑可控制在 $3,600–$4,900。","stay_family":"全家 4–5 人推薦鶴舞、金山或大須周邊「2LDK 公寓式旅宿／包棟町家」（含客廳、廚房與洗衣機），1 戶每晚 $3,600–$4,900 即可舒適入住全家。","gourmet":["名古屋炭烤「鰻魚飯三吃（ひつまぶし）」與現炊鯛魚釜飯","酥脆胡椒香「手羽先」炸雞翅配冰涼生啤","愛知頂級「名古屋交趾雞（名古屋コーチン）」炭火親子丼與串燒","榮町丸善散策後的 Blue Bottle 手沖單品與 HARBS 季節水果千層"],"tiers":{"L1":[{"name":"國寶犬山城・城下町＆有樂苑","tag":"經典必收","hours":"09:00–17:00（12/29–12/31 休）","desc":"日本現存最古老木造天守，登頂可 360 度俯瞰木曾川河谷；鄰近國寶茶室「如庵」坐落有樂苑內，禪意十足。","tip":"從名鐵名古屋搭特急僅 25 分鐘，建議早上 09:00 首批登城免排隊。","rule":{"type":"always_open"}},{"name":"名古屋市科學館＆德川園","tag":"經典避暑・庭園","hours":"09:30–17:00（週一公休，遇假日順延）","desc":"擁有金氏紀錄超大型球幕天文館與極寒實驗室，夏天進館涼爽度滿分；鄰近的德川園則呈現大名池泉庭園四季風貌。","tip":"兩館皆為週一休館，安排行程時自動避開週一即可順暢串聯。","rule":{"type":"closed_weekdays","weekdays":[1]}}],"L2":[{"name":"豐田產業技術紀念館","tag":"在地日常・全冷氣","hours":"09:30–17:00（週一公休）","desc":"由百年前紅磚紡織工廠改建，從自動化織布機到現代汽車工藝實機運轉展示，規模震撼且全館冷氣舒適，大人小孩都著迷。","tip":"離名古屋站僅一站車程，館內咖啡館空間開闊，非常適合作為午後避暑主場。","rule":{"type":"closed_weekdays","weekdays":[1]}},{"name":"有松絞染百年老街散策","tag":"在地工藝","hours":"老街全日／有松絞染會館 09:30–17:00（週三公休）","desc":"江戶時代東海道宿場町保留至今的百年町家群，幾乎沒有外國團客，可靜賞 400 年歷史的藍染工藝與改建咖啡屋。","tip":"搭名鐵名古屋本線 20 分鐘直達有松站，步行 3 分鐘即入老街。","rule":{"type":"closed_weekdays","weekdays":[3]}}],"L3":[{"name":"揚輝莊・聽松閣（覺王山百年秘境別墅）","tag":"私房秘境・建築瑰寶","hours":"09:30–16:30（週一公休，遇假日順延次日）","desc":"松坂屋百貨創辦人於大正至昭和初期打造的山丘別莊，地下室竟藏著融合印度泰姬瑪哈陵壁畫與西式舞廳的奇幻空間，連多數名古屋市民都未曾走入。","tip":"建議先逛覺王山日泰寺參道咖啡店，再購票入聽松閣細看彩繪玻璃與地下秘道（避開週一）。","rule":{"type":"closed_weekdays","weekdays":[1]}}]},"itinerary_5d":[{"day":"Day 1","title":"台中直飛名古屋・榮町選物與鰻魚釜飯","plan":"台中搭虎航午去抵中部機場 ➔ 名鐵 μ-SKY 直奔市區放行李 ➔ 晚餐炭烤鰻魚飯三吃 ➔ 飯店頂樓大浴場洗塵。"},{"day":"Day 2","title":"國寶犬山城・木曾川畔慢旅","plan":"名鐵直達犬山 ➔ 09:00 首批登國寶天守俯瞰木曾川 ➔ 有樂苑品抹茶與城下町輕食 ➔ 午後泡犬山名湯或返市區逛丸善文具。"},{"day":"Day 3","title":"覺王山秘境揚輝莊・有松百年藍染街","plan":"上午造訪秘境「揚輝莊・聽松閣」（避開週一）看地下印度風宴會廳 ➔ 午後搭名鐵漫步有松絞染老街 ➔ 晚餐手羽先配生啤。"},{"day":"Day 4","title":"豐田紅磚工業殿堂・大須與榮町午茶","plan":"上午吹冷氣逛豐田產業技術紀念館 ➔ 午後中日大樓 Blue Bottle 咖啡與 HARBS 千層 ➔ 榮町精品街與大須商店街散步。"},{"day":"Day 5","title":"中部機場波音787館・免稅威士忌返台","plan":"從容退房提早抵中部國際機場 ➔ 逛 Flight of Dreams 波音 787 館＆機場展望風呂 ➔ 免稅店尋寶威士忌直飛台中。"}],"studio":{"theme":"heritage_craft","theme_label":"昭和古城工藝風","lat":35.1815,"lon":136.9066,"curr":"JPY","default_dep":"2027-05-21","flight_note":"台灣虎航 RMQ ➔ NGO（約 12:00 去 / 16:45 回）","theme_spec":{"kicker":"HERITAGE CRAFT・昭和工藝","header_bg":"#1F2D3D","accent":"#A67647","soft_bg":"#F4EFE6","pill_bg":"#EAE0D0","pill_fg":"#6B4926","pace_badge":"工藝票券・建築與選物巡禮模式","pace_tip":"串聯國寶城池、紅磚洋館、百年文具旗艦店與地酒微醺，白天逛室內工藝名館吹冷氣，入夜輕鬆小酌。"}},"table_restaurants":[{"name":"あつた蓬萊軒（神宮店／松坂屋店）","cuisine":"炭烤鰻魚飯三吃","badge":"百年名店・Tabelog 3.7+","reserve":"現場取號（建議開門前30分）","must_order":"招牌ひつまぶし（原味➔佐藥味➔高湯茶泡飯三吃）","area":"熱田神宮／榮町"},{"name":"鳥開總本家（榮／名站）","cuisine":"名古屋交趾雞親子丼＆手羽先","badge":"日本炸雞大賞金獎","reserve":"現場候位","must_order":"特選名古屋交趾雞滑蛋親子丼、金獎胡椒香手羽先","area":"榮町／名古屋站"},{"name":"鰻と釜めし 九（ここ）","cuisine":"現炊鯛魚釜飯與炭火燒鰻","badge":"高質感私房口碑","reserve":"建議事前預約","must_order":"現炊釜飯與清爽炭烤料理（無厚重醬汁負擔）","area":"名古屋市區"}],"shrines_sanctuary":[{"name":"熱田神宮（森林能量聖地）","vibe":"市中心竟藏著 19 萬平方公尺千年楠木林，參拜完去「清水社」掬三瓢湧泉洗淨身心","omamori":"白底金紋「勝守」與雅緻「身體健全守」","wish_tag":"勝運除厄・身心淨化","best_time":"清晨 07:30–09:00（樹影晨光最靜謐）","note":"境內必吃百年露台「宮きしめん」清湯寬麵，感受在地晨間日常。"},{"name":"三光稻荷神社＆針綱神社（犬山城麓）","vibe":"坐落國寶犬山城腳下，可體驗「錢洗池」洗淨金錢祈求財運與家宅平安","omamori":"粉紅愛心繪馬、錢洗開運守與安產健康守","wish_tag":"財運倍增・良緣家安","best_time":"上午 08:30（登犬山城前順路參拜）","note":"參拜完順步登天守，俯瞰木曾川景色開闊舒心。"}],"local_sake":[{"name":"蓬萊泉「空／美」（關谷釀造）純米大吟釀","type":"愛知夢幻地酒","flavor":"水蜜桃般吟釀香與絲滑甘甜，中部酒專指標款","where":"名古屋站 JR 高島屋 B2 酒窖／榮三越"},{"name":"中部國際機場免稅限定日本威士忌（山崎 Smoky Batch 等）","type":"機場限量收藏","flavor":"煙燻與木桶果香，假日搭伊比利豬小酌首選","where":"中部國際機場出境免稅區"}],"lifestyle_goods":[{"name":"丸善（Maruzen）日系六角鋼珠筆（OHTO CR01/02）與手帳","category":"職人書寫文具","why":"名古屋榮町丸善樓層完整、試寫空間極佳，文具控必補筆芯與筆記本","where":"榮町丸善名古屋本店"},{"name":"有松鳴海絞・手工藍染純棉手帕與門簾","category":"江戶工藝織品","why":"400 年手工紮染立體紋理，透氣耐用且每件花紋獨一無二","where":"有松老街百年染坊"},{"name":"常滑燒（Tokoname）朱泥急須茶壺","category":"日本六古窯茶器","why":"含鐵陶土能柔化茶湯澀味，在家泡烏龍茶或日本煎茶超順口","where":"中部機場常滑工藝區／榮町百貨"}]},"KMJ":{"iata":"KMJ","origin":"RMQ","city_zh":"熊本","prefecture":"熊本・阿蘇・山鹿溫泉","subtitle":"星宇直飛火之國、百年劇場名湯與榻榻米美術館","vibe_quote":"台中直飛熊本只要兩小時出頭，離開市電喧囂，走進百年山鹿溫泉與滿室藺草香的榻榻米美術館。","seasons":{"spring":{"label":"春季名城與新綠草原（3–5月）","line_teaser":"熊本城櫻花＋阿蘇草千里翠綠高原＋山鹿百年櫻湯","note":"5 月下旬考後母女檔正值阿蘇高原轉為嫩綠，氣溫涼爽且無梅雨困擾，自駕視野無敵。"},"summer":{"label":"盛夏阿蘇高原避暑（6–8月）","line_teaser":"阿蘇高原均溫涼爽＋CAMK 免費冷氣光影館＋小國町榻榻米美術館","note":"阿蘇與南小國海拔高、比平地涼 5–6°C，市區則排入 CAMK 現代美術館與櫻町商場吹冷氣。"},"autumn":{"label":"秋芒草原與銀杏名城（9–11月）","line_teaser":"熊本城金黃銀杏＋阿蘇滿山芒草與山鹿溫泉慢旅","note":"11 月熊本城天守旁巨大銀杏轉黃，搭配山鹿微涼溫泉與新鮮天草海鮮最對時節。"},"winter":{"label":"冬日暖泉與劇場美學（12–2月）","line_teaser":"山鹿櫻湯滑潤美肌泉＋八千代座百年木造劇場＋熱騰騰熊本拉麵","note":"冬季阿蘇山偶有薄雪遠景，最適合泡完山鹿滑潤溫泉後回市區吃熱呼呼太平燕與阿蘇赤豚。"}},"scenarios":{"couple":"2人說走就走建議：台中星宇下午直飛不趕早，前兩晚自駕住阿蘇／山鹿質感溫泉宿，後兩晚回熊本市電沿線享受微醺居酒屋。","grad_mother_daughter":"母女考後／畢後建議：水前寺成趣園抹茶＋CAMK 現代美術館光影拍照＋山鹿復古燈籠工藝與百年櫻湯，步調優雅好拍。","winter_family":"寒假親子建議：熊本城天守登高、阿蘇卡德利動物樂園或草原散步，住 1 戶熊本市區家庭公寓飯店（附上下舖與廚房）超輕鬆。","summer_family":"暑假避暑建議：上山往阿蘇高原與小國町避暑、探訪清涼的白川水源，市區則安排 CAMK 美術館與櫻町室內用餐。"},"stay_vibe":"2 人首選熊本下通／櫻町附天然大浴場精品飯店（如 Dormy Inn 熊本或三井花園），平日雙人房約 $3,300–$4,400，步行即可吃遍宵夜。","stay_family":"全家 4–5 人推薦熊本市區公寓式飯店（如 Fav Hotel Kumamoto 5 人家庭房含小廚房）或阿蘇獨棟木屋民宿，1 戶每晚 $3,800–$4,900 即可住下全家。","gourmet":["熊本「阿蘇赤豚／火之國豚」炭火鹽烤厚切豬排（不沾厚重醬汁吃原味鮮甜）","天草直送鮮甜海膽、真鯛與車蝦刺身料理","熊本名物「太平燕」（滿滿鮮蝦、高麗菜與冬粉的清爽鮮湯）","蒜香黑麻油豚骨「熊本拉麵」與阿蘇小國町濃醇鮮乳霜淇淋"],"tiers":{"L1":[{"name":"熊本城修復天守・水前寺成趣園","tag":"經典必收","hours":"熊本城 09:00–17:00（全年無休）／水前寺 08:30–17:00","desc":"沿著凌空特別參觀步道仰望武者返石垣與全新開放的天守閣；再轉往阿蘇湧泉匯聚的水前寺成趣園，於古今傳授之間品茶。","tip":"傍晚退去旅遊團後，從城彩苑遠望點燈的熊本城天守最有氣勢。","rule":{"type":"always_open"}},{"name":"阿蘇草千里・白川水源清泉","tag":"九州自然經典","hours":"全日開放（阿蘇火山博物館 09:00–17:00）","desc":"百萬平方公尺遼闊草原與冒煙的中岳火口同框，鄰近的白川水源每分鐘湧出 60 噸 14°C 冰涼泉水，夏天消暑極佳。","tip":"建議自駕順遊大觀峰展望台，視野開闊且停車免費。","rule":{"type":"always_open"}}],"L2":[{"name":"熊本市現代美術館（CAMK）","tag":"在地日常・免費冷氣","hours":"10:00–20:00（週二公休，常設區免費）","desc":"隱身市區百貨三樓的驚喜美學空間，永久典藏草間彌生與 James Turrell 光影穹頂，開到晚上 8 點且冷氣超涼。","tip":"就位於上通／下通商店街入口旁，逛街累了隨時進去吹冷氣看藝術。","rule":{"type":"closed_weekdays","weekdays":[2]}},{"name":"山鹿豐前街道＆百年「櫻湯」名湯","tag":"在地名湯","hours":"櫻湯 06:00–24:00（每月第3週三公休）","desc":"熊本在地人最愛的古老溫泉宿場町，江戶風格木造「櫻湯」泉質滑順如化妝水，泡完順步老街買手工山鹿羊羹。","tip":"避開每月第 3 個星期三公休；自駕距熊本市區僅 50 分鐘。","rule":{"type":"closed_nth_weekday","nth":3,"weekday":3}}],"L3":[{"name":"山鹿八千代座・小國町坂本善三美術館","tag":"私房秘境・雙建築國寶","hours":"八千代座 09:00–18:00（第2週三休）／坂本善三 09:00–17:00（週一休）","desc":"1910 年建成的國指定重要文化財「八千代座」保留完整木造旋轉舞台與地下機關「奈落」；往阿蘇小國町更藏有罕見「全館鋪設榻榻米」的坂本善三美術館，脫鞋赤腳看畫靜謐無比。","tip":"八千代座遇公演日改外部參觀，建議先查官網並避開第 2 週三休館。","rule":{"type":"closed_nth_weekday","nth":2,"weekday":3}}]},"itinerary_5d":[{"day":"Day 1","title":"台中星宇直飛熊本・下通夜色開吃","plan":"台中 15:05 星宇直飛熊本 ➔ 搭機場巴士直抵櫻町／下通入住 ➔ 晚餐熱騰騰熊本拉麵或阿蘇赤豚鹽烤料理。"},{"day":"Day 2","title":"百年山鹿溫泉・秘境八千代座木造劇場","plan":"取車自駕北上山鹿豐前街道 ➔ 參訪 1910 年國寶劇場「八千代座」（避開第2週三）➔ 泡江戶木造「櫻湯」美肌名泉。"},{"day":"Day 3","title":"阿蘇草千里・秘境榻榻米坂本善三美術館","plan":"自駕穿越阿蘇草千里與大觀峰 ➔ 探訪南小國「坂本善三美術館」（避開週一）脫鞋踏榻榻米賞畫 ➔ 順遊白川水源。"},{"day":"Day 4","title":"熊本城登天守・水前寺茶道＆CAMK光影","plan":"上午熊本城特別步道登天守 ➔ 水前寺成趣園喝抹茶 ➔ 午後進 CAMK 現代美術館吹冷氣看光影裝置（避開週二）➔ 晚餐天草鮮魚刺身。"},{"day":"Day 5","title":"上下通文具選物・星宇晚班滿載回台中","plan":"睡到自然醒逛鶴屋百貨＆在地文具選物 ➔ 午餐清爽太平燕 ➔ 傍晚從容赴阿蘇熊本機場搭 19:15 星宇直飛台中。"}],"studio":{"theme":"onsen_zen","theme_label":"和風湯煙編輯誌","lat":32.8031,"lon":130.7079,"curr":"JPY","default_dep":"2027-05-21","flight_note":"星宇航空 RMQ ➔ KMJ（約 15:05 去 / 19:15 回）","theme_spec":{"kicker":"ONSEN ZEN・和風湯煙","header_bg":"#245953","accent":"#245953","soft_bg":"#EDF5F3","pill_bg":"#DFF0EC","pill_fg":"#1B4641","pace_badge":"湯煙留白・公休防雷慢旅模式","pace_tip":"一天只排 2 個主景點，留出清晨庭園與傍晚大浴場泡湯時間；出發前自動核對美術館與百年湯屋公休日。"}},"table_restaurants":[{"name":"紅蘭亭（下通本店）","cuisine":"熊本名物太平燕","badge":"創業 90 年老舖","reserve":"現場候位","must_order":"經典鮮蝦蔬菜冬粉「太平燕」、酥脆炸春捲","area":"熊本下通"},{"name":"天草鮮魚割烹・磯料理（熊本市區）","cuisine":"天草直送活鮮海產","badge":"在地老饕推","reserve":"晚餐建議預約","must_order":"天草車蝦、真鯛刺身、海膽蓋飯與鹽烤旬魚","area":"熊本市區／天草"},{"name":"阿蘇赤豚 炭火鹽烤料理（勝烈亭改沾岩鹽原味）","cuisine":"火之國頂級豚肉","badge":"米其林必比登推薦","reserve":"現場取號","must_order":"六白黑豚／阿蘇赤豚「改沾岩鹽與檸檬」享受清爽原味鮮甜（免厚重醬汁）","area":"熊本新市街／阿蘇"}],"shrines_sanctuary":[{"name":"加藤神社（熊本城天守正面聖境）","vibe":"緊鄰熊本城本丸，能以零遮擋最佳視角仰望天守閣與古銀杏，氣勢沉穩開闊","omamori":"「必勝開運守」與熊本城石垣紋樣「厄除守」","wish_tag":"考運必勝・事業穩固","best_time":"上午 08:30–09:30","note":"清晨人少極好靜坐仰望城堡，祈求學業與職場順遂。"},{"name":"阿蘇神社（日本全國 500 座阿蘇神社總本社）","vibe":"剛完成百年樓門復原重建，門前町處處湧出清澈甘甜的阿蘇伏流水「水基」","omamori":"木質復原樓門紀念守＆結緣高砂松守","wish_tag":"重生開運・家庭和樂","best_time":"上午 09:00–11:00","note":"參拜後可沿門前町拿杯子試喝各處甘泉水基，身心瞬間清涼。"}],"local_sake":[{"name":"産土（うぶすな・花の香酒造）2025 穗增／山田錦","type":"SAKETIME #8・熊本代表地酒","flavor":"微氣泡多汁、帶香蕉與柑橘系香氣（2026-12-20 全國榜第 8 名・4.46 分）","where":"熊本市區地酒專賣店／鶴屋百貨／熊本機場免稅（生酒須冷藏防漏）"},{"name":"球磨燒酎「鳥飼」純米吟釀燒酎","type":"世界地理標誌燒酎","flavor":"哈密瓜與花果香氣，加冰塊或蘇打水清爽順口","where":"鶴屋百貨 B1 酒窖／熊本機場免稅店"}],"lifestyle_goods":[{"name":"八代產・天然國產藺草杯墊與榻榻米香氛小物","category":"療癒居家選物","why":"熊本八代占日本 9 成藺草產量，放書桌散發淡雅天然草香超舒壓","where":"櫻町商場／鶴屋百貨工藝層"},{"name":"山鹿和紙工藝燈飾與書籤","category":"傳統職人雜貨","why":"細膩純手工和紙工藝，輕巧好帶又能點亮居家角落","where":"山鹿豐前街道工藝館"},{"name":"阿蘇小國杉（Oguni Cedar）原木砧板與杯墊","category":"自然生活木器","why":"木紋細密帶有天然淡香與抑菌力，廚房與茶席都實用","where":"南小國町道之驛／市區選物店"}]},"NRT":{"iata":"NRT","origin":"RMQ","city_zh":"東京","prefecture":"舞濱・澀谷・銀座","subtitle":"5/16考完虎航午飛、平日迪士尼雙園與韓流朝聖","vibe_quote":"5/16 中午會考一結束直奔清泉崗搭虎航 15:30 飛東京，週一週二平日爽玩迪士尼雙園，回新浦安天然溫泉把雙腿泡軟。","seasons":{"spring":{"label":"春季 5/16 考後直衝黃金檔（3–5月）","line_teaser":"5/16 考完搭虎航 15:30 直飛成田！週一二平日玩新開幕《無敵破壞王》＋海洋美食節","note":"5/16（日）中午會考結束剛好接台中虎航 IT790（15:30去），週一二進迪士尼避開週末人潮、週三順遊根津美術館也避開週一休館，動線滿分。"},"summer":{"label":"盛夏室內避暑與夜間水舞（6–8月）","line_teaser":"白天專攻迪士尼室內設施＆澀谷唱片行冷氣，傍晚賞海洋水舞秀","note":"東京盛夏偏熱，迪士尼建議善用 DPA 減少戶外排隊，正午進主題餐廳或新浦安飯店午休，傍晚再戰夜間遊行。"},"autumn":{"label":"秋爽萬聖遊行與銀杏（9–11月）","line_teaser":"迪士尼萬聖限定遊行＋表參道秋日林蔭＋銀座職人壽司","note":"10–11 月氣候最舒爽，迪士尼萬聖與聖誕檔期氛圍極佳，搭配銀座與表參道散步剛剛好。"},"winter":{"label":"冬日聖誕點燈與暖湯（12–2月）","line_teaser":"迪士尼冬季燈飾＋晴冷能見度遠眺富士山＋新浦安天然溫泉","note":"東京冬季晴朗少雨，白天陽光舒服、夜晚燈飾華麗，玩完雙園回飯店泡天然溫泉最療癒。"}},"scenarios":{"couple":"2人說走就走建議：住銀座或表參道精品飯店，白天逛美術館與伊東屋文具旗艦店，晚上預約職人壽司與隱藏版威士忌吧。","grad_mother_daughter":"母女 5/16 考後直衝建議：5/16（日）考完試直奔清泉崗搭 15:30 虎航 IT790 飛成田，連住新浦安溫泉飯店；5/17（一）與 5/18（二）趁平日人少玩遍迪士尼雙園，5/19（三）衝新大久保＋澀谷 Tower Records 掃 BABYMONSTER 周邊＋根津美術館＋銀座；回程可選 5/21（五）虎航回桃園／星宇回台中（6天），或 5/23（日）虎航 IT791 直飛回台中（8天）。","winter_family":"寒假親子建議：全家 4–5 人住新浦安 1 戶家庭套房或東京灣公寓式飯店（含免費迪士尼接駁車），雙園＋台場室內樂園輕鬆玩。","summer_family":"暑假避暑建議：日間主攻迪士尼室內設施、團隊實驗室 teamLab Planets（全室內冷氣）與銀座百貨，避開正午烈日。"},"stay_vibe":"2 人首選「新浦安站」附大浴場／天然溫泉飯店（如三井花園飯店 PRANA 或東京灣伊夢 Emion），搭 JR 到舞濱僅 3 分鐘且有免費接駁車，平日可控制在 $3,800–$5,000。","stay_family":"全家 4–5 人推薦新浦安「三井花園 PRANA 家庭四人／五人房」或東京灣公寓式旅宿（如 MIMARU 東京系列 1 戶整層），每晚 $4,500–$5,500 就能住下全家免拆兩間房。","gourmet":["銀座職人握壽司與築地場外市場現撈鮮甜海膽、鮪魚丼","銀座 HARBS 季節限定水果千層蛋糕與表參道獨立手沖咖啡","新大久保韓流街現炸無骨蜂蜜炸雞＆牽絲起司熱狗","舞濱與東京市區清爽鯛魚湯拉麵、炭火燒鳥（清爽原味）"],"tiers":{"L1":[{"name":"東京迪士尼樂園 Land・2027 新設施《無敵破壞王》","tag":"經典必收・2027新開幕","hours":"09:00–21:00（全年無休，建議提早 30 分鐘排隊入園）","desc":"2027 年 4 月 15 日全球首座《無敵破壞王》室內互動射擊設施盛大開幕，搭配美女與野獸「城堡奇緣」與夜間電子大遊行。","tip":"入園後第一時間打開官方 App 買好美女與野獸 DPA，並直衝《無敵破壞王》室內冷氣設施。","rule":{"type":"always_open"}},{"name":"東京迪士尼海洋 Sea・夢幻泉鄉＆春季美食節","tag":"經典必收・夢幻泉鄉","hours":"09:00–21:00（全年無休）","desc":"以冰雪奇緣、魔髮奇緣與彼得潘打造的新園區「夢幻泉鄉」，2027 年 4/13 起同步舉辦限定美食節與夜間港灣水舞秀。","tip":"建議連住新浦安溫泉飯店，搭飯店免費接駁車 15 分鐘直達門口，玩到閉園回房直接泡大浴場。","rule":{"type":"always_open"}}],"L2":[{"name":"新大久保韓流街＆澀谷 Tower Records 旗艦店","tag":"母女追星・韓流朝聖","hours":"新大久保多 10:00–21:00／Tower Records 11:00–22:00","desc":"東京最大 K-POP 聚落！拍韓式人生四格、逛偶像周邊，再搭山手線 10 分鐘到澀谷 Tower Records 掃 BABYMONSTER 專輯、手燈與日版限定周邊。","tip":"Tower Records 澀谷店常有 K-POP 專屬大型應援牆與限定小卡，適合安排在週一避開週末人潮。","rule":{"type":"always_open"}},{"name":"銀座伊東屋 Itoya 文具旗艦店＆HARBS 午茶","tag":"在地質感・大人選物","hours":"伊東屋 10:00–20:00（全年無休）／HARBS 11:00–20:00","desc":"12 層樓的百年文具殿堂，從日系鋼筆、紙品到旅人筆記本一應俱全；逛完步行 5 分鐘到 Lumine 或銀座店吃水果千層。","tip":"伊東屋 11 樓藏有室內水耕農場、12 樓有景觀咖啡座，是銀座最優雅的歇腳處。","rule":{"type":"always_open"}}],"L3":[{"name":"表參道・根津美術館（隈研吾竹林茶室秘境）","tag":"私房秘境・建築庭園","hours":"10:00–17:00（週一公休，遇假日順延次日）","desc":"隱身表參道精品街盡頭，穿過隈研吾設計的長竹廊瞬間隔絕東京喧囂，館後藏有一座宛如京都深山的池泉庭園與玻璃茶室 NEZUCAFÉ。","tip":"從澀谷散步過來只要 15 分鐘，記得避開週一公休，在玻璃茶室對著滿眼綠意喝抹茶超療癒。","rule":{"type":"closed_weekdays","weekdays":[1]}}]},"itinerary_5d":[{"day":"Day 1","title":"5/16（日）會考結束直衝！台中虎航 15:30 飛成田","plan":"12:30 會考結束直奔清泉崗 ➔ 15:30 台灣虎航 IT790 台中直飛成田（19:55抵）➔ 利木津巴士直達新浦安溫泉飯店入住泡大浴場。"},{"day":"Day 2","title":"5/17（一）平日東京迪士尼樂園 Land・新設施《無敵破壞王》","plan":"搭飯店免費接駁車入園（避開週末人潮！）➔ 直衝 2027/4/15 新開幕《無敵破壞王》與美女與野獸 ➔ 日間花車＆夜間電子大遊行 ➔ 回飯店泡湯。"},{"day":"Day 3","title":"5/18（二）平日東京迪士尼海洋 Sea・夢幻泉鄉＆美食節","plan":"上午主攻夢幻泉鄉（冰雪奇緣、魔髮奇緣、彼得潘）➔ 中午吃海洋美食節限定料理 ➔ 夜間港灣水舞秀＆採買達菲熊周邊。"},{"day":"Day 4","title":"5/19（三）新大久保韓流 × 澀谷 BABYMONSTER × 根津美術館 × 銀座","plan":"上午新大久保拍人生四格吃蜂蜜炸雞 ➔ 澀谷 Tower Records 掃 BABYMONSTER 專輯手燈 ➔ 表參道根津美術館竹林茶室（週三正常開館）➔ 銀座伊東屋＆HARBS 千層。"},{"day":"Day 5","title":"5/20–21（四/五）舞濱或銀座補貨・彈性返台中","plan":"上午逛舞濱 Ikspiari 或銀座最後採買 ➔ 搭利木津巴士赴成田機場免稅補貨（6天可選虎航回桃園／星宇回台中；若拉長至 5/23（日）則可搭虎航 IT791 直飛回台中）。"}],"studio":{"theme":"storybook","theme_label":"日系粉彩繪本風","lat":35.6329,"lon":139.8804,"curr":"JPY","default_dep":"2027-05-16","flight_note":"台灣虎航 IT790（15:30 台中➔19:55 成田・二日飛）優先","theme_spec":{"kicker":"STORYBOOK DREAM・繪本圓夢","header_bg":"#C46A5B","accent":"#C46A5B","soft_bg":"#FDF2EE","pill_bg":"#FBE3DC","pill_fg":"#9A4235","pace_badge":"分秒必爭・DPA 與開園節奏模式","pace_tip":"迪士尼建議開園前 30 分鐘抵達排隊，入園即開官方 App 搶 DPA，午後善用室內設施與餐廳吹冷氣歇腳。"}},"table_restaurants":[{"name":"銀座 鮨 まんてん（Mantensushi）","cuisine":"江戶前無菜單握壽司","badge":"Tabelog 3.6+・高CP名店","reserve":"須提前線上預約","must_order":"當季旬魚握壽司、北海道海膽、現蒸鮑魚套餐","area":"丸之內／日比谷"},{"name":"真鯛らーめん 麵魚（錦糸町／東京站）","cuisine":"宇和島真鯛清湯拉麵","badge":"Tabelog 百名店","reserve":"現場排隊（避開12點）","must_order":"濃厚真鯛拉麵配煙燻舒肥豬叉燒與鯛魚雜炊","area":"東京站周邊"},{"name":"HARBS 銀座／有樂町店","cuisine":"手作鮮奶油水果千層","badge":"人氣經典午茶","reserve":"現場候位／可外帶","must_order":"經典水果千層蛋糕（Mille Crepes）、季節草莓蛋糕","area":"銀座"}],"shrines_sanctuary":[{"name":"明治神宮・清正井","vibe":"步入原宿車站旁的百年參天巨木林道，瞬間隔絕城市喧囂的東京最強淨化森境","omamori":"「除厄開運守」與木質「神宮楠木錦守」","wish_tag":"考後開運・家宅平安","best_time":"清晨 07:30–09:00（晨光穿林幾乎無團客）","note":"從澀谷／表參道順路可達，參拜後散步去根津美術館氣場一脈相承。"},{"name":"日枝神社（赤坂山王）","vibe":"千本朱紅鳥居與都會靜謐山丘社殿，供奉神猿「まさる（勝）」寓意勝運與消災","omamori":"可愛神猿造型「まさる守（勝守）」","wish_tag":"升學勝運・健康除厄","best_time":"上午 09:00–11:00","note":"設有戶外電扶梯上山完全不費腿力，離銀座搭地鐵僅 5 分鐘。"}],"local_sake":[{"name":"澤乃井（小澤酒造）東京奧多摩純米大吟釀","type":"東京在地清酒","flavor":"湧泉釀造、俐落微辛口，配握壽司合適","where":"銀座松屋／三越地下酒窖（B1 和酒專區）"},{"name":"成田機場免稅限定單一麥芽威士忌","type":"機場限定收藏","flavor":"出境前順逛免稅櫃位比價","where":"成田機場出境免稅店（Fa-So-La／JAL Duty Free）"}],"lifestyle_goods":[{"name":"伊東屋 G.Itoya 原創筆記本與日系金屬筆款","category":"職人書寫文具","why":"12 層樓百年文具殿堂，滑順紙品與極簡筆具每天辦公都會用到","where":"銀座中央通 G.Itoya"},{"name":"中川政七商店・奈良蚊帳織拭布與季節家品","category":"日常織品器物","why":"越洗越柔軟的純棉拭布與優雅餐廚小物，實用又耐看","where":"表參道／東京站 KITTE"},{"name":"合羽橋道具街・日本製輕量不沾玉子燒鍋與削皮刀","category":"實用廚房道具","why":"主廚級手感但價格親民，回家做早餐天天有感","where":"淺草合羽橋或銀座百貨生活層"}]},"DAD":{"iata":"DAD","origin":"RMQ","city_zh":"峴港","prefecture":"中越・會安・陵姑灣","subtitle":"星宇早飛度假海灣、會安燈火與海岸景觀火車","vibe_quote":"台中星宇早去午抵，花不到日本一半的旅宿預算，在美溪白沙與會安古鎮過五天慢度假生活。","seasons":{"spring":{"label":"乾爽黃金季（3–5月）","line_teaser":"中越最乾爽藍海季！美溪海景＋會安古鎮夜燈＋海雲關海岸火車","note":"3–5 月是峴港一年中氣候最完美時段，晴朗少雨且不悶熱，5 月考後母女檔直接滿分。"},"summer":{"label":"盛夏海灣戲水（6–8月）","line_teaser":"藍天白沙＋高海拔涼爽巴拿山避暑＋免費冷氣攝影美術館","note":"海天極藍但正午日照強，建議清晨玩海、正午去高海拔巴拿山或冷氣美術館＆咖啡館 SPA，黃昏再逛會安。"},"autumn":{"label":"中越雨季提醒（9–11月）","line_teaser":"淡季房價超甜但屬中越雨季，排室內 SPA、烘焙咖啡與藝廊備案","note":"10–11 月為中越豪雨高峰期，若撿到破盤神價出發，建議挑選設施豐富的度假飯店與室內會安藝廊行程。"},"winter":{"label":"涼爽轉乾季（12–2月）","line_teaser":"22–26°C 舒爽氣溫最適合會安慢步、現撈海鮮與越式滴漏咖啡","note":"1–2 月寒假雨勢漸歇、氣溫宛如台灣暖秋，非常適合全家不流汗輕鬆走古鎮與吃海鮮。"}},"scenarios":{"couple":"2人說走就走建議：台中星宇早班直飛，2 晚美溪無邊際泳池海景房＋2 晚會安靜謐精品 Villa，每天享受沙灘咖啡、越式按摩與現撈海鮮。","grad_mother_daughter":"母女考後／畢後建議：5 月乾季剛剛好！會安古鎮訂製奧黛拍照、Precious Heritage 美術館靜賞攝影、手作燈籠與質感下午茶。","winter_family":"寒假親子建議：租 1 戶美溪沙灘兩房一廳海景公寓或會安雙臥泳池 Villa（$3,600–$4,800/晚），排巴拿山纜車與迦南島竹籃船。","summer_family":"暑假避暑建議：清晨沙灘戲水、正午上海拔 1,400 公尺的巴拿山避暑吹涼風，傍晚全家去美溪海鮮街大啖現撈蝦蟹。"},"stay_vibe":"2 人在美溪沙灘或會安河畔花 $3,000–$4,600 就能住進頂樓無邊際泳池精品飯店或設計度假 Villa，CP 值碾壓亞洲多數海島。","stay_family":"全家 4–5 人大推美溪海景「兩房兩衛公寓酒店（Condotel）」或會安「整棟雙臥私人泳池 Villa」，1 戶每晚僅 $3,500–$4,900，空間極度寬敞。","gourmet":["美溪沙灘現點現撈炭烤大龍蝦、奶油胡椒蟹與烤鮮魷（海鮮天堂）","中越靈魂「廣南麵（Mì Quảng）」（鮮蝦嫩雞佐香草花生脆餅）","會安脆皮「越式法包（Bánh Mì）」配炭烤嫩豬或香茅雞（可請店家去豬肝醬）","山茶半島與漢江畔獨立烘豆屋「鹽味咖啡（Cà Phê Muối）」與椰子冰沙咖啡"],"tiers":{"L1":[{"name":"美溪沙灘晨光・會安世界遺產古鎮","tag":"經典必收","hours":"全日開放（會安燈籠點燈約 17:30 起）","desc":"曾被富比士評為世界六大最美沙灘之一，搭配 40 分鐘車程外的會安黃牆百年古鎮，白日海灣、入夜萬盞燈籠截然不同。","tip":"會安建議 16:00 抵達看金黃斜陽照在黃牆上，入夜後再搭手搖燈籠船。","rule":{"type":"always_open"}},{"name":"巴拿山黃金佛手橋・高海拔雲霧避暑","tag":"高空避暑經典","hours":"08:00–20:00（全年無休）","desc":"搭乘世界最長單線高空纜車直上 1,487 公尺山頂，氣溫比市區低 6–8°C，穿梭巨手石橋與歐風城堡。","tip":"搭 08:00 首班纜車上山，能在雲霧散開、團客未到前拍到空靈佛手橋。","rule":{"type":"always_open"}}],"L2":[{"name":"山茶半島海景公路＆美溪在地海鮮街","tag":"在地日常","hours":"全日開放（海鮮熱炒多於 16:00–23:00 營業）","desc":"沿著壯麗海岸線探訪靈應寺白玉觀音，傍晚到當地人聚集的海鮮大排檔在水族箱前現挑現稱，價格透明鮮度滿分。","tip":"叫 Grab 包車繞山茶半島安全又便宜，傍晚順路看漢江龍橋日落。","rule":{"type":"always_open"}},{"name":"漢江畔獨立烘豆咖啡＆質感越式 SPA","tag":"在地慢活","hours":"咖啡館多 07:30–22:00／SPA 09:00–22:00","desc":"避開正午烈日，鑽進峴港建築設計系咖啡館喝一杯招牌鹽味咖啡，接著做 90 分鐘高質感精油熱石按摩。","tip":"中越高品質 SPA 預約含免費飯店接送，雙人或母女午後最享受。","rule":{"type":"always_open"}}],"L3":[{"name":"海雲關景觀火車往陵姑灣・會安 Precious Heritage 美術館","tag":"私房秘境・絕景與藝廊","hours":"火車每日上午對開／美術館 08:00–20:00（全年免費開放）","desc":"搭上中越最新「遺產觀光列車」沿懸崖鐵道貼海駛過海雲關直抵如畫的陵姑灣（Lăng Cô），沿途幾乎無觀光團；會安老屋內的 Precious Heritage 則是法國攝影師 Réhahn 耗時十年紀錄越南 54 民族服飾的冷氣免費藝廊，質感堪比歐洲當代館。","tip":"景觀火車去程務必選右側靠海座位，抵達陵姑灣吃現蒸牡蠣海鮮再包車回峴港。","rule":{"type":"always_open"}}]},"itinerary_5d":[{"day":"Day 1","title":"台中星宇早飛峴港・美溪海風與現撈海鮮","plan":"台中 07:50 星宇直飛峴港 ➔ 中午前抵達入住海景旅宿／公寓 ➔ 午後漢江獨立咖啡屋喝鹽味咖啡 ➔ 晚餐美溪現撈炭烤龍蝦海鮮。"},{"day":"Day 2","title":"秘境海雲關海岸火車・陵姑灣絕景慢食","plan":"上午搭海雲關景觀火車貼海行駛往陵姑灣 ➔ 潟湖旁品嚐現撈鮮蚵與蒸魚 ➔ 午後返峴港享受 90 分鐘精油熱石 SPA。"},{"day":"Day 3","title":"巴拿山高空避暑・夜訪會安古鎮","plan":"08:00 首班纜車登巴拿山拍佛手橋吹涼風 ➔ 傍晚轉往會安入住精品 Villa ➔ 漫步秋盆河燈籠夜景。"},{"day":"Day 4","title":"秘境 Precious Heritage 藝廊・會安慢活手作","plan":"上午走進免費冷氣名館 Precious Heritage 攝影美術館 ➔ 體驗手繪燈籠或品嚐會安越式法包＆廣南麵 ➔ 泳池畔放空。"},{"day":"Day 5","title":"美溪沙灘晨步・星宇輕鬆返台中","plan":"早起看美溪沙灘日出吃飯店早餐 ➔ 前往峴港國際機場（距市區僅 15 分鐘）搭機直飛回台中。"}],"studio":{"theme":"tropical_resort","theme_label":"南洋海灣度假風","lat":16.0544,"lon":108.2022,"curr":"VND","default_dep":"2027-01-24","flight_note":"星宇航空 RMQ ➔ DAD（約 07:50 去 / 10:40 回）","theme_spec":{"kicker":"TROPICAL RESORT・海灣度假","header_bg":"#1E6B7B","accent":"#D47E2A","soft_bg":"#F9F4EA","pill_bg":"#FDEBD2","pill_fg":"#9A5513","pace_badge":"海灣慢活・晨光／正午避暑／黃昏三段模式","pace_tip":"刻意拿掉緊繃分鐘感：清晨看海散步、正午安排冷氣藝廊＋精品咖啡＋精油 SPA，黃昏再出動逛古鎮吃海鮮。"}},"table_restaurants":[{"name":"Bé Mặn / Hải Sản Năm Đảnh（美溪在地海鮮）","cuisine":"中越現撈炭烤海鮮","badge":"在地人滿座名店","reserve":"建議 17:30 前入座","must_order":"奶油蒜香烤大龍蝦、香茅蒸蛤蜊、胡椒烤海蟹、烤鮮魷","area":"美溪沙灘／山茶"},{"name":"Mì Quảng Bà Mua（廣南麵老舖）","cuisine":"中越靈魂廣南麵","badge":"米其林必比登推薦","reserve":"現場入座","must_order":"鮮蝦嫩雞廣南麵（Mì Quảng Tôm Gà）佐花生米餅與香草","area":"峴港市中心"},{"name":"Morning Glory Original（會安古鎮）","cuisine":"精緻越南宮廷家常菜","badge":"米其林入選名店","reserve":"晚餐建議官網訂位","must_order":"會安白玫瑰蝦餃、酥炸海鮮春捲、香茅烤嫩豬肉串","area":"會安古鎮"}],"shrines_sanctuary":[{"name":"山茶半島・靈應寺（Linh Ứng Pagoda）","vibe":"背山面海矗立 67 公尺白玉觀音，海風徐來俯瞰整片弧形美溪海灣，視野極度療癒","omamori":"平安沉香手串與佛牌結緣品","wish_tag":"海風靜心・闔家平安","best_time":"清晨 07:30–09:00 或黃昏 16:30（涼爽看海灣金色光線）","note":"建議穿過膝衣著，在觀音廣場吹海風放空 30 分鐘特別舒心。"},{"name":"五行山・玄空洞天然岩寺（Marble Mountains）","vibe":"鐘乳石洞頂開出天然天窗，陽光如聖光直灑千年石佛，宛如走入神聖秘境","omamori":"手作沉香線香與平安玉石飾品","wish_tag":"心靈沉澱・開智慧","best_time":"上午 08:30–10:00（搭電梯上山省力又涼爽）","note":"洞內天然陰涼比戶外低 4–5°C，是非常有靈氣的避暑靜心點。"}],"local_sake":[{"name":"7 Bridges Brewing Co. 漢江精釀啤酒","type":"峴港在地精釀","flavor":"熱帶百香果 IPA 與清爽龍眼小麥啤，配美溪海風超解暑","where":"漢江畔 Taproom（看龍橋夜景超棒）"},{"name":"Sông Cái 越南山林手工琴酒（Dry Gin）","type":"世界獲獎越南烈酒","flavor":"融合北越山林花椒、佛手柑與野生柑橘，全球烈酒大賽金牌","where":"峴港機場免稅店／精品選物酒吧"}],"lifestyle_goods":[{"name":"43 Factory / XLIII 精品咖啡豆＆不鏽鋼越式滴漏壺","category":"居家咖啡器物","why":"峴港世界級設計烘豆品牌，把現烘單品豆與滴漏壺帶回台灣天天喝","where":"峴港美溪周邊精品咖啡館"},{"name":"會安手工絲綢披肩與客製輕量棉麻襯衫","category":"質感穿搭織品","why":"24 小時即可量身訂製透氣亞麻衣，台灣盛夏穿極舒適","where":"會安古鎮口碑老裁縫舖"},{"name":"Marou 越南單一產區職人黑巧克力＆帶皮烘焙腰果","category":"日常精品茶點","why":"法籍創辦人打造的精品 Bean-to-Bar 巧克力，包裝極具設計感","where":"峴港漢市場旁精品店／會安選物店"}]},"HAN":{"iata":"HAN","origin":"RMQ","city_zh":"河內","prefecture":"北越・西湖・寧平下龍灣","subtitle":"法式梧桐林蔭、千年古都咖啡與紅磚陶藝殿堂","vibe_quote":"在河內法式黃牆與西湖落日之間，聽著老城樹影風聲，走進紅磚旋渦般的巴特莊陶瓷博物館。","seasons":{"spring":{"label":"春季微涼舒適（3–4月）","line_teaser":"20–26°C 涼爽微風！還劍湖散步＋西湖咖啡＋巴特莊紅磚陶瓷館","note":"3–4 月與 10–12 月是北越最舒爽季節，不悶不熱，最適合步行逛法式街區與搭船遊陸龍灣。"},"summer":{"label":"盛夏室內美學避暑（5–8月）","line_teaser":"日間進巴特莊陶瓷館＆越南美術館吹冷氣，黃昏轉西湖看落日","note":"5–8 月北越偏熱偶有午後雷陣雨，白天鎖定巴特莊博物館、文廟陰涼長廊與法式冷氣咖啡館。"},"autumn":{"label":"河內最美金秋（9–11月）","line_teaser":"北越年度最美乾爽秋色！西湖夕陽＋下龍灣過夜遊船＋炙烤鱧魚","note":"10–11 月河內秋高氣爽、花香滿街，是當地人公認一年最迷人的黃金季節。"},"winter":{"label":"暖冬法式漫遊（12–2月）","line_teaser":"15–20°C 微涼如春，熱騰騰炭烤豬肉米線配蛋咖啡最對味","note":"寒假 1–2 月氣溫涼爽完全不流汗，全家搭船遊下龍灣或寧平長安生態區非常舒服。"}},"scenarios":{"couple":"2人說走就走建議：住還劍湖法式精品飯店或西湖湖景房，白日看紅磚陶瓷建築與藝廊，夜晚小酌河內隱藏版 Speakeasy 酒吧。","grad_mother_daughter":"母女考後／畢後建議：巴特莊陶瓷博物館拍紅磚建築大片＆手作拉坯、法式大教堂周邊質感咖啡巡禮與越式洗頭 SPA。","winter_family":"寒假親子建議：住 1 戶西湖區兩房公寓式酒店（$3,200–$4,500/晚），包車一日遊寧平陸龍灣划船穿洞與看水上木偶戲。","summer_family":"暑假避暑建議：選擇下龍灣冷氣豪華日遊船／過夜郵輪＋巴特莊陶瓷博物館室內體驗＋昇龍水上木偶劇院，免曝曬。"},"stay_vibe":"2 人在還劍湖法式區或西湖畔，$3,000–$4,400 就能住進具法式殖民美學與頂樓泳池的精品旅宿（如 Peridot Grand / La Siesta 系列）。","stay_family":"全家 4–5 人推薦西湖區高樓層「兩房兩衛公寓式酒店（Serviced Apartment）」或老城法式露台整層民宿，1 戶每晚僅 $3,200–$4,600。","gourmet":["河內靈魂「炙烤鱧魚鍋（Chả Cá Lã Vọng）」（薑黃鮮魚配大量蒔蘿香蔥，米其林必比登常客）","炭火烤豬肉米線「Bún Chả」（鮮甜炭烤五花肉沾酸甜魚露配清爽米線）","老字號清甜「河內雞肉河粉（Phở Gà）」配現炸油條","百年老宅「越式蛋咖啡（Cà Phê Trứng）」與西湖手沖精品豆"],"tiers":{"L1":[{"name":"還劍湖・聖若瑟大教堂＆三十六古街","tag":"經典必收","hours":"街區全日開放（週五晚至週日還劍湖周邊為步行街）","desc":"千年古都心臟地帶，哥德式灰牆教堂配法式黃屋與濃蔭梧桐，週末夜晚湖畔化為無車步行區極具風情。","tip":"清晨 07:00 環湖散步空氣最清涼，順道喝一杯老店蛋咖啡展開一天。","rule":{"type":"always_open"}},{"name":"寧平陸龍灣（長安生態船）或下龍灣遊船","tag":"世界遺產經典","hours":"建議安排 1 日包車或 2 天 1 夜遊船（全年開放）","desc":"喀斯特石灰岩峰林倒映碧綠水道，寧平長安手搖船穿越天然水洞靜謐清幽，車程比下龍灣更短。","tip":"2–5 人直接預約河內出發私人包車，彈性控制出發時間免跟團趕行程。","rule":{"type":"always_open"}}],"L2":[{"name":"西湖落日設計咖啡聚落＆文廟國子監","tag":"在地日常","hours":"文廟 08:00–17:00 無休／西湖咖啡多 08:00–22:00","desc":"避開老城區喇叭聲，河內年輕設計師與外派族週末最愛聚集在西湖東岸喝手沖、看夕陽染紅湖面。","tip":"文廟是越南千年第一座大學，古木參天蔭涼好走，對剛考完試的孩子別具祝福意義。","rule":{"type":"always_open"}},{"name":"昇龍水上木偶劇院＆越南美術館","tag":"在地藝文・全冷氣","hours":"美術館 08:30–17:00 無休／木偶戲每日多場次","desc":"世界獨有的水面木偶傳統藝術配現場民樂演奏，全場 50 分鐘無語言門檻；鄰近的法式黃樓越南美術館收藏極佳漆畫。","tip":"水上木偶戲熱門場次易售罄，建議提前 2–3 天線上訂票選前排座位。","rule":{"type":"always_open"}}],"L3":[{"name":"巴特莊陶瓷博物館（Bát Tràng Pottery Museum）","tag":"私房秘境・當代建築地標","hours":"平日 08:00–17:30／週末 08:00–18:00（全年開放）","desc":"越南建築大師黃淑豪以「7 座旋轉陶藝拉坯」為靈感打造的不規則紅磚雕塑建築，坐落於七百年歷史的紅河畔陶藝古村，光影層次絕美，連許多河內在地人都尚未造訪。","tip":"從還劍湖搭 Grab 僅 30 分鐘；地下室可直接體驗拉坯彩繪，頂樓咖啡座遠眺紅河視野極佳。","rule":{"type":"always_open"}}]},"itinerary_5d":[{"day":"Day 1","title":"台中直飛河內・還劍湖夜色與炭烤米線","plan":"台中搭越捷下午直飛河內 ➔ 專車接送入住還劍湖精品旅宿／西湖公寓 ➔ 晚餐米其林推薦炭烤豬肉米線 Bún Chả。"},{"day":"Day 2","title":"秘境巴特莊紅磚陶瓷館・西湖落日咖啡","plan":"上午搭 Grab 造訪「巴特莊陶瓷博物館」拍紅磚旋渦建築＆體驗手作陶藝 ➔ 傍晚轉西湖畔設計咖啡館賞夕陽 ➔ 晚餐炙烤鱧魚鍋。"},{"day":"Day 3","title":"寧平陸龍灣（長安生態手搖船）一日慢遊","plan":"包車 90 分鐘赴寧平 ➔ 搭手搖船穿越長安石灰岩水洞 ➔ 午後返河內享越式洗頭與精油按摩放鬆。"},{"day":"Day 4","title":"文廟國子監・法式大教堂＆水上木偶戲","plan":"上午逛千年文廟祈福與越南美術館吹冷氣 ➔ 午餐清甜雞肉河粉＋百年蛋咖啡 ➔ 傍晚欣賞昇龍水上木偶劇院。"},{"day":"Day 5","title":"三十六古街選物採買・輕鬆返台中","plan":"上午採買蓮花茶、腰果與越式咖啡豆伴手禮 ➔ 前往內排機場搭機直飛回台中。"}],"studio":{"theme":"tropical_resort","theme_label":"南洋海灣度假風","lat":21.0285,"lon":105.8542,"curr":"VND","default_dep":"2027-02-01","flight_note":"越捷航空 RMQ ➔ HAN（約 16:00 去 / 20:30 回）","theme_spec":{"kicker":"TROPICAL RESORT・海灣度假","header_bg":"#1E6B7B","accent":"#D47E2A","soft_bg":"#F9F4EA","pill_bg":"#FDEBD2","pill_fg":"#9A5513","pace_badge":"海灣慢活・晨光／正午避暑／黃昏三段模式","pace_tip":"刻意拿掉緊繃分鐘感：清晨看海散步、正午安排冷氣藝廊＋精品咖啡＋精油 SPA，黃昏再出動逛古鎮吃海鮮。"}},"table_restaurants":[{"name":"Chả Cá Thăng Long（昇龍炙烤鱧魚）","cuisine":"河內百年炙烤鱧魚鍋","badge":"米其林必比登推薦","reserve":"現場候位／可訂位","must_order":"薑黃鐵板煎新鮮無刺鱧魚配大量蒔蘿香蔥、花生與清爽米線","area":"河內老城區"},{"name":"Bún Chả Đắc Kim / 香連烤肉米線","cuisine":"河內炭火烤豬肉米線","badge":"米其林必比登推薦","reserve":"現場入座","must_order":"炭烤焦香五花豬肉佐酸甜魚露沾湯、米線與鮮蝦炸春捲","area":"三十六古街"},{"name":"Phở Gà Nguyệt（老字號雞肉河粉）","cuisine":"清甜土雞肉河粉","badge":"米其林必比登推薦","reserve":"現場入座","must_order":"全雞腿肉湯河粉／乾拌雞肉河粉（純雞骨清湯，鮮甜回甘）","area":"還劍湖周邊"}],"shrines_sanctuary":[{"name":"文廟・國子監（Văn Miếu）","vibe":"建於 1070 年的越南第一座大學，五進紅牆古院與百年老樹林蔭，書卷氣息沉靜雅致","omamori":"書法大師手寫祝福「心／安／順／達」墨寶掛軸","wish_tag":"考運亨通・學業智慧","best_time":"上午 08:00 開門首批入園","note":"非常適合剛考完試或求學中的孩子祈願祝福，且古木蔭涼極好走。"},{"name":"西湖・鎮國古寺（Chùa Trấn Quốc）","vibe":"擁有 1,500 年歷史、座落西湖孤島上的紅磚六角寶塔古剎，黃昏倒映湖水寧靜如畫","omamori":"蓮花祈福平安結＆天然檀香","wish_tag":"靜心轉運・旅途安康","best_time":"黃昏 16:30–17:30（看西湖夕陽染紅古塔）","note":"參拜完正好漫步西湖東岸找間設計咖啡館歇腳。"}],"local_sake":[{"name":"Pasteur Street / Furbrew 河內風味精釀","type":"北越精釀啤酒","flavor":"茉莉花 IPA 與河內酸梅小麥啤，清爽解膩","where":"還劍湖周邊／西湖 Taproom"},{"name":"The Haflington（隱藏版博物館風 Speakeasy 酒吧）","type":"世界百大口碑酒吧","flavor":"以法式殖民骨董與威士忌特調聞名，適合雙人優雅微醺","where":"河內老城 Hàng Mã 街隱藏樓梯上樓（建議訂位）"}],"lifestyle_goods":[{"name":"巴特莊古村・現代極簡釉色手作馬克杯與茶碗","category":"當代職人食器","why":"七百年陶藝村新一代設計師器皿，輕薄溫潤、日常喝咖啡泡茶超有質感","where":"巴特莊陶瓷博物館設計店"},{"name":"Collective Memory 河內風格選物（香氛蠟燭＆漆器盤）","category":"北越生活設計","why":"匯聚越南獨立設計師的蓮花香氛、手工漆器收納盤與海報","where":"聖若瑟大教堂旁"},{"name":"西湖古法薰香蓮花茶（Trà Sen Tây Hồ）","category":"頂級日常好茶","why":"以新鮮西湖蓮花蕊反覆薰製的清雅綠茶，回台冷泡熱沖皆宜","where":"老城老字號茶行／精品超市"}]},"TPE_KKJ":{"iata":"KKJ","origin":"TPE","city_zh":"北九州","prefecture":"福岡・門司港小倉","subtitle":"明治港町洋館、工業美學與跨海峽慢食","vibe_quote":"避開博多商圈的擁擠，在小倉與門司港之間，收藏一座百年海峽城市的靜奢洋樓。","seasons":{"spring":{"label":"春季紫藤與海峽（3–5月）","line_teaser":"小倉城櫻花＋河內藤園紫藤隧道，5月下旬考後檔海風最宜人","note":"4 月底至 5 月初為河內藤園紫藤盛季（須搶票）；5 月下旬考後檔人潮退去，漫步門司港洋樓最舒服。"},"summer":{"label":"盛夏海風與室內名館（6–8月）","line_teaser":"TOTO 博物館＋生命之旅博物館全冷氣吹涼，傍晚登皿倉山看夜景","note":"白天躲進 TOTO 博物館與生命之旅博物館完全不怕酷暑，黃昏再搭關門連絡船吹海風。"},"autumn":{"label":"秋爽洋館散策（9–11月）","line_teaser":"小倉城庭園紅葉與門司港清爽海風，最適合洋館建築慢旅","note":"能見度高，皿倉山夜景清澈銳利，白天走訪若松南海岸與小倉城下町剛剛好。"},"winter":{"label":"冬味河豚與港町點燈（12–2月）","line_teaser":"關門海峽當季河豚刺身＋門司港冬季燈飾，雙人小酌首選","note":"冬季正是下關與門司港河豚最肥美的季節，搭配星悅航空含託運直飛超從容。"}},"scenarios":{"couple":"2人說走就走建議：住小倉站旁或門司港 Premier 質感飯店，早起搭船去唐戶市場吃現握壽司，晚上找間小倉靜謐威士忌吧小酌。","grad_mother_daughter":"母女考後／畢後建議：門司港復古洋樓街拍＋小倉城庭園品抹茶＋預約制洋館午茶，動線全靠 JR 串聯免拉車。","winter_family":"寒假親子建議：九州鐵道紀念館＋生命之旅恐龍博物館＋關門海底人行隧道步行跨縣，小孩絕對印象深刻。","summer_family":"暑假避暑建議：主力排入全室內冷氣的 TOTO 博物館、生命之旅博物館與門司港室內展館，傍晚再看夜景。"},"stay_vibe":"推薦小倉站直結商旅或門司港海景飯店（Premier Hotel Mojiko），平日雙人房落在 $3,100–$4,200，清晨開窗就能看到關門海峽船影。","gourmet":["下關唐戶市場現握河豚＆季節海鮮壽司（週五六日最熱鬧）","門司港名物「燒咖哩」（推薦海鮮或嫩雞焗烤風味）","小倉旦過市場百年鮮魚熟食＆炭火烤地雞","小倉魚町復古喫茶店手沖咖啡與精選日威小酒館"],"tiers":{"L1":[{"name":"門司港懷舊建築群・跨海唐戶市場","tag":"經典必收","hours":"街區全日開放（連絡船約每 20 分鐘一班）","desc":"明治與大正時期的國際貿易港，保留舊門司三井俱樂部、紅磚海關與藍翼吊橋，搭船 5 分鐘即達本州下關。","tip":"建議上午先搭船去下關吃唐戶市場海鮮壽司，午後回門司港喝咖啡看夕陽。","rule":{"type":"always_open"}},{"name":"小倉城天守＆江戶書院庭園","tag":"城下町經典","hours":"09:00–19:00（全年無休）","desc":"罕見的唐造式天守閣與池泉迴遊式大名庭園，走進木造書院可端坐榻榻米體驗正統抹茶禮儀。","tip":"庭園人潮比福岡市區少一半以上，非常適合母女靜靜拍照品茶。","rule":{"type":"always_open"}}],"L2":[{"name":"TOTO 博物館（工業設計名館）","tag":"在地日常・冷氣首選","hours":"10:00–17:00（週一公休，免費入場）","desc":"全球衛浴龍頭發源地的建築級博物館，從百年陶瓷工藝到極簡現代設計，策展水準驚艷且全館冷氣舒適。","tip":"從小倉站搭計程車 10 分鐘即達，提供中文導覽，夏天與親子都超推。","rule":{"type":"closed_weekdays","weekdays":[1]}},{"name":"旦過市場散策＆皿倉山夜景","tag":"在地生活","hours":"市場 10:00–17:00（多數店週日休）／纜車至 22:00（週二休）","desc":"北九州人的百年廚房，傍晚轉往八幡搭登山纜車與坡道車，將百億美元等級的新日本三大夜景收入眼底。","tip":"皿倉山纜車每週二公休，安排夜景時請自動錯開星期二。","rule":{"type":"closed_weekdays","weekdays":[2]}}],"L3":[{"name":"舊松本家住宅（西日本工業俱樂部）","tag":"私房秘境・預約限定","hours":"原則僅限事前預約餐飲利用（另每年僅一次特別公開日）","desc":"東京車站建築師辰野金吾於 1909 年操刀的國家重要文化財，完整保存新藝術運動彩色玻璃洋館與正統和館，連在地人都難得入內。","tip":"透過西日本工業俱樂部事前預約法式或和食午餐，即可在百年國寶洋館內用餐並專人導覽（備餐可提前註明忌口）。","rule":{"type":"reservation_only","reservation":true}}]},"itinerary_5d":[{"day":"Day 1","title":"星悅直飛北九州・小倉夜色小酌","plan":"桃園搭星悅含託運直飛北九州機場 ➔ 利木津巴士直達小倉站入住 ➔ 魚町銀天街晚餐吃炭火地雞與關東煮。"},{"day":"Day 2","title":"門司港洋館・關門海峽雙城慢遊","plan":"搭 JR 抵門司港 ➔ 搭連絡船跨海唐戶市場吃現握壽司 ➔ 步行關門海底隧道回九州 ➔ 門司港咖啡館看海峽夕陽。"},{"day":"Day 3","title":"TOTO 設計館・國寶洋館預約午宴","plan":"上午逛 TOTO 博物館（避開週一）➔ 預約制造訪「舊松本家住宅」百年洋館午宴與導覽 ➔ 傍晚登皿倉山看百萬夜景。"},{"day":"Day 4","title":"小倉城庭園品茶・生命之旅或若松老街","plan":"小倉城書院庭園喝抹茶 ➔ 親子可轉生命之旅恐龍博物館，雙人／母女推薦去若松南海岸看紅磚老建築與海風喫茶。"},{"day":"Day 5","title":"旦過市場補貨・從容搭機返台","plan":"上午逛小倉井筒屋與文具雜貨選物 ➔ 輕鬆吃碗海鮮拉麵或蕎麥麵 ➔ 搭巴士赴北九州機場返台。"}],"stay_family":"全家 4–5 人首選小倉站步行圈的公寓式飯店（如 Fav Hotel 或家庭套房）或門司港海景家庭公寓，1 戶每晚 $3,500–$4,800 就能住下全家，搭 JR 去門司港免換車。","studio":{"theme":"heritage_craft","theme_label":"昭和港町工藝風","lat":33.8834,"lon":130.8752,"curr":"JPY","default_dep":"2027-05-24","flight_note":"星悅航空 TPE ➔ KKJ（含託運行李直飛）","theme_spec":{"kicker":"HERITAGE CRAFT・昭和工藝","header_bg":"#1F2D3D","accent":"#A67647","soft_bg":"#F4EFE6","pill_bg":"#EAE0D0","pill_fg":"#6B4926","pace_badge":"工藝票券・建築與選物巡禮模式","pace_tip":"串聯國寶城池、紅磚洋館、百年文具旗艦店與地酒微醺，白天逛室內工藝名館吹冷氣，入夜輕鬆小酌。"}},"table_restaurants":[{"name":"天壽司 京町店（或小倉旦過市場壽司老舖）","cuisine":"九州前創意握壽司","badge":"Tabelog 頂尖口碑","reserve":"老舖名店須提早預約","must_order":"關門海峽當季河豚、車蝦、紫蘇梅肉與柑橘鹽味握壽司","area":"小倉站步行圈"},{"name":"門司港茶寮／Bear Fruits 燒咖哩","cuisine":"門司港名物焗烤燒咖哩","badge":"港町代表名店","reserve":"現場候位","must_order":"海鮮干貝／嫩雞半熟蛋焗烤燒咖哩（清爽海鮮嫩雞口味）","area":"門司港懷舊區"},{"name":"唐戶市場・活きいき馬關街（週五六日）","cuisine":"海港現握河豚與海鮮","badge":"跨海峽必訪","reserve":"現場立食（09:30前最佳）","must_order":"下關河豚刺身、現握鮭魚肚、海膽軍艦與河豚味噌湯","area":"門司港搭船 5 分鐘至下關"}],"shrines_sanctuary":[{"name":"小倉・八坂神社（小倉城旁）","vibe":"緊鄰小倉城護城河與書院庭園，擁有 400 年祇園信仰歷史，朱紅鳥居配青松莊嚴清淨","omamori":"限量「小倉織御守」（幾何條紋質感極佳）","wish_tag":"厄除開運・織夢順遂","best_time":"上午 08:30–10:00","note":"全球少見用傳統工藝「小倉織」縫製的御守，設計控必收！"},{"name":"和布刈神社（關門海峽最北端）","vibe":"矗立九州最北端懸崖、緊貼關門大橋與湛藍海峽潮流，開闊海聲瞬間清空腦袋","omamori":"可愛河豚造型「ふく（福）御守」與海潮淨化鹽","wish_tag":"招福開運・航海旅安","best_time":"上午 09:00–11:00（退潮海色最清澈）","note":"從門司港搭復古潮風號小火車或計程車 8 分鐘即達。"}],"local_sake":[{"name":"門司港地ビール工房（門司港精釀啤酒）","type":"日本啤酒大賽常勝軍","flavor":"Weizen 果香與 Pilsner 清爽，港邊配夕陽","where":"門司港海峽廣場旁紅磚酒廠"},{"name":"天心（溝上酒造）／鍋島（佐賀・同區對照）","type":"北九州／佐賀地酒","flavor":"辛口澄澈或細緻果香，搭關門海峽海鮮壽司","where":"小倉井筒屋百貨地下酒窖"}],"lifestyle_goods":[{"name":"小倉織（Kokura Ori）條紋眼鏡袋與名片夾","category":"百年織品生活小物","why":"江戶時代武士袴布進化成現代高密度棉織品，耐磨耐洗又極具設計辨識度","where":"小倉井筒屋／魚町小倉織專賣店"},{"name":"TOTO 博物館限定極簡衛浴香氛＆陶瓷生活雜貨","category":"工業設計選物","why":"設計感與實用性兼具的北九州限定選品，別處買不到","where":"TOTO 博物館商店"},{"name":"門司港復古洋館・職人手沖咖啡濾掛禮盒","category":"港町日常咖啡","why":"九州深焙與中淺焙兼具，早晨沖一杯重溫海峽慢旅","where":"門司港老倉庫咖啡館"}]},"TPE_OIT":{"iata":"OIT","origin":"TPE","city_zh":"大分","prefecture":"別府・由布院・竹田長湯","subtitle":"建築大師美術館、湯煙溫泉與天然氣泡碳酸泉","vibe_quote":"在湧泉量日本第一的大分，從坂茂的玻璃光影一路泡進藤森照信的童話氣泡湯屋。","seasons":{"spring":{"label":"春季高原新綠（3–5月）","line_teaser":"由布岳翠綠山嵐＋OPAM 美術館＋長湯天然氣泡泉","note":"5 月下旬考後母女檔氣溫最迷人，由布院山谷清爽無酷暑，田園散步拍照零負擔。"},"summer":{"label":"盛夏冷泡氣泡泉（6–8月）","line_teaser":"長湯 32°C 天然氣泡溫泉夏天泡超消暑＋OPAM 全館冷氣看展","note":"拉姆內溫泉館露天池為 32°C 微溫碳酸泉，炎夏泡完全不燥熱，配由布院高原避暑絕佳。"},"autumn":{"label":"金鱗湖秋楓（9–11月）","line_teaser":"金鱗湖晨霧紅葉＋九重高原芒草，溫泉旅宿最美季節","note":"清晨 06:30 的金鱗湖水霧搭楓紅宛如水墨畫，建議至少在由布院或別府鐵輪住一晚質感旅宿。"},"winter":{"label":"冬日湯煙慢旅（12–2月）","line_teaser":"別府滿城白煙＋竹瓦熱砂浴＋地獄蒸熱騰騰海鮮時蔬","note":"寒流時泡進別府與長湯的熱泉最療癒，再吃盤外酥內嫩的大分名物雞天婦羅。"}},"scenarios":{"couple":"2人說走就走建議：租車自駕串聯別府、由布院與長湯溫泉，訂間附露天湯池的精品旅宿，享受不被打擾的溫泉慢旅。","grad_mother_daughter":"母女考後／畢後建議：住一晚別府質感溫泉飯店＋一晚由布院，安排 OPAM 美術館、金鱗湖早茶與拉姆內家族湯包場。","winter_family":"寒假親子建議：別府海地獄＋鐵輪地獄蒸自己動手蒸海鮮玉米＋九州自然動物公園，體驗感滿分。","summer_family":"暑假避暑建議：日間進大分縣立美術館 OPAM 吹冷氣，下午移往海拔較高的由布院與 32°C 長湯氣泡泉消暑。"},"stay_vibe":"別府北濱或鐵輪溫泉的精品設計飯店（如 Amanek Beppu 頂樓無邊際溫泉泳池）平日落在 $3,600–$4,800，由布院周邊質感民宿也可精控在 $4,500–$5,000 帶。","gourmet":["大分靈魂美食「雞天婦羅（とり天）」（酥脆嫩雞沾醋橘ポン酢，清爽不膩）","佐賀關產「關鯖魚・關竹莢魚」現切極鮮刺身","別府鐵輪「地獄蒸」天然溫泉蒸氣海鮮與地瓜時蔬","由布院手沖單品咖啡、起司蛋糕與大分香酸柑（カボス）氣泡飲"],"tiers":{"L1":[{"name":"別府海地獄＆由布院金鱗湖晨霧","tag":"經典必收","hours":"海地獄 08:00–17:00（全年無休）／金鱗湖全日","desc":"湛藍如寶石的千年湧泉與湯之坪山谷晨霧，是大分最具代表性的溫泉雙璧。","tip":"金鱗湖務必在 07:00 前散步，避開 10:00 後湧入的觀光巴士人潮。","rule":{"type":"always_open"}},{"name":"別府竹瓦溫泉・天然熱砂浴","tag":"百年名湯","hours":"普通浴 06:30–22:30／砂湯 08:00–22:30（第3週三公休）","desc":"1938 年建成的豪華唐破風木造浴場，穿上浴衣躺在溫泉溫熱的天然海砂下 15 分鐘，通體舒暢。","tip":"每月第 3 個星期三公休（遇假日順延），建議早場或傍晚預約砂湯免久候。","rule":{"type":"closed_nth_weekday","nth":3,"weekday":3}}],"L2":[{"name":"大分縣立美術館（OPAM）","tag":"在地日常・建築冷氣","hours":"10:00–19:00（週五、六延至 20:00，原則無休）","desc":"普立茲克獎建築師坂茂設計的「相遇的五感美術館」，將大分竹工藝轉化為巨幅立面，館內開闊明亮又涼爽。","tip":"週五、六開到晚上 8 點，是盛夏避暑與母女質感行程的超級彩蛋。","rule":{"type":"always_open"}},{"name":"鐵輪地獄蒸工房・在地溫熱慢食","tag":"在地日常","hours":"10:00–19:00（每月第3週三公休）","desc":"在湯煙繚繞的鐵輪老街，親手把剛買的蝦蟹、干貝與九州野菜放入攝氏 98 度地熱蒸釜，吃最純粹的原味。","tip":"可順遊一旁的溫泉蒸足浴，完全免門票又極具別府日常氛圍。","rule":{"type":"closed_nth_weekday","nth":3,"weekday":3}}],"L3":[{"name":"長湯溫泉・拉姆內溫泉館（ラムネ温泉館）","tag":"私房秘境・建築氣泡湯","hours":"10:00–22:00（第1週三公休；1月與5月為第2週三）","desc":"建築大師藤森照信以燒杉與白灰泥打造的童話湯屋，擁有日本極罕見高濃度天然氣泡碳酸泉，入池瞬間全身附滿銀色微氣泡。","tip":"距由布院開車約 45 分鐘；館內設有 60 分鐘包場「家族風呂」，雙人或母女能獨享氣泡名泉。","rule":{"type":"closed_nth_weekday","nth":1,"weekday":3,"alt_months":[1,5],"alt_nth":2}}]},"itinerary_5d":[{"day":"Day 1","title":"抵達大分・別府頂樓湯池與雞天婦羅","plan":"飛抵大分機場搭巴士直達別府北濱 ➔ 入住附大浴場精品飯店 ➔ 晚餐大啖現炸大分雞天婦羅配柑橘醋。"},{"day":"Day 2","title":"鐵輪湯煙・地獄蒸海鮮與竹瓦砂浴","plan":"上午海地獄賞藍泉 ➔ 中午鐵輪地獄蒸工房自蒸海鮮時蔬 ➔ 傍晚體驗百年竹瓦溫泉熱砂浴（避開第3週三）。"},{"day":"Day 3","title":"秘境建築泡湯・長湯拉姆內溫泉館","plan":"自駕經山景公路往竹田長湯 ➔ 泡進藤森照信「拉姆內溫泉館」天然氣泡碳酸泉（可包家族風呂）➔ 午後轉往由布院住宿。"},{"day":"Day 4","title":"金鱗湖晨霧・坂茂 OPAM 美術館光影","plan":"06:45 金鱗湖賞晨霧喝早茶 ➔ 湯之坪選物散策 ➔ 午後進大分市區逛 OPAM 美術館吹冷氣看建築光影 ➔ 晚餐關鯖魚刺身。"},{"day":"Day 5","title":"大分市區選物・滿載而歸","plan":"大分站周邊採買大分柚子胡椒、香酸柑伴手禮與日系文具 ➔ 輕鬆前往大分機場搭機返台。"}],"stay_family":"全家 4–5 人推薦別府或由布院周邊的「獨棟溫泉民宿／貸切包棟別墅」，1 戶每晚約 $4,000–$5,000 即可獨享私人湯池與客廳，不用拆成兩間房。","studio":{"theme":"onsen_zen","theme_label":"和風湯煙編輯誌","lat":33.2795,"lon":131.4975,"curr":"JPY","default_dep":"2027-05-24","flight_note":"台灣虎航 TPE ➔ OIT（別府由布院湯煙慢旅）","theme_spec":{"kicker":"ONSEN ZEN・和風湯煙","header_bg":"#245953","accent":"#245953","soft_bg":"#EDF5F3","pill_bg":"#DFF0EC","pill_fg":"#1B4641","pace_badge":"湯煙留白・公休防雷慢旅模式","pace_tip":"一天只排 2 個主景點，留出清晨庭園與傍晚大浴場泡湯時間；出發前自動核對美術館與百年湯屋公休日。"}},"table_restaurants":[{"name":"東洋軒（別府雞天婦羅發祥百年老店）","cuisine":"大分名物雞天婦羅","badge":"創業百年・Tabelog 3.6+","reserve":"現場取號（建議11:00開門）","must_order":"發祥元祖「とり天（雞天婦羅）」外酥內嫩沾清爽醋橘醬","area":"別府石垣"},{"name":"海鮮いづつ（別府北濱）","cuisine":"關鯖魚・關竹莢魚旬魚定食","badge":"Tabelog 3.6+ 排隊名店","reserve":"現場候位（11:00前排隊）","must_order":"大分名產琉球丼（醃漬鮮魚蓋飯）、現切關鯖魚刺身","area":"別府站步行 5 分鐘"},{"name":"由布院・古式手打そば 泉","cuisine":"金鱗湖畔手打蕎麥麵","badge":"米其林必比登等級口碑","reserve":"現場候位","must_order":"十割手打冷蕎麥麵、鴨南蠻熱蕎麥配湖畔綠意","area":"由布院金鱗湖畔"}],"shrines_sanctuary":[{"name":"宇佐神宮（日本全國 4 萬座八幡宮總本宮）","vibe":"國寶級三連本殿隱身太古原生樟木林，參拜禮儀獨特（二拜四拍手一拜），氣場厚重清寧","omamori":"國寶「宇佐八幡必勝開運守」與葫蘆除厄守","wish_tag":"最強勝運・心願成就","best_time":"清晨 08:00–09:30","note":"從大分機場或別府自駕約 45 分鐘，是九州重量級淨心聖地。"},{"name":"由布院・宇奈岐日女神社（六所宮）","vibe":"遠離湯之坪商店街喧囂，矗立數百年巨大杉樹群，陽光灑落苔蘚鳥居宛如宮崎駿秘境","omamori":"六所宮山林木守與健康安泰守","wish_tag":"遠離煩囂・靜心祈福","best_time":"上午 08:30–10:00","note":"距由布院站車程 5 分鐘，幾乎只有當地人散步參拜。"}],"local_sake":[{"name":"二階堂「吉四六」壺裝麥燒酎／兼八","type":"大分頂級麥燒酎","flavor":"吉四六醇淨雅香、兼八帶烘焙麥茶焦香，搭雞天婦羅與清爽料理很合","where":"大分站／別府地酒專賣店"},{"name":"西之關（萱島酒造）／鷹来屋・智恵美人","type":"大分地酒代表","flavor":"芳醇圓潤或清澈旨口，泡完溫泉微涼夜飲合適","where":"別府北濱酒舖／大分機場"}],"lifestyle_goods":[{"name":"日田小鹿田燒（Onta-yaki）飛鉋紋生活陶盤","category":"日本重要無形文化財食器","why":"三百年水車搗土、職人純手工刻紋，每只花紋皆帶手溫度且極耐日常使用","where":"由布院工藝選物店／大分縣立美術館 OPAM 商店"},{"name":"別府竹細工・職人手工竹編瀝水籃與餐筷","category":"傳統工藝生活道具","why":"日本竹工藝重鎮，極輕量又透氣耐用，盛水果或茶具美翻天","where":"別府竹細工傳統產業會館／OPAM 商店"},{"name":"大分產「柚子胡椒」＆「香酸柑（カボス）」天然調味料","category":"日常廚房神器","why":"一點點就能讓家常烤豬排、烤雞或湯麵瞬間充滿九州清香","where":"大分站伴手禮區／當地超市"}]},"TPE_KMQ":{"iata":"KMQ","origin":"TPE","city_zh":"小松","prefecture":"石川・金澤・加賀溫泉","subtitle":"北陸靜奢庭園、九谷燒工藝與魯山人百年湯屋","vibe_quote":"從小松降落不必急著奔向市區，先在加賀山代溫泉靜泡一晚，再走進金澤的水鏡禪意。","seasons":{"spring":{"label":"春季北陸花見（3–5月）","line_teaser":"兼六園新綠＋那谷寺苔林＋山代溫泉古總湯，考後母女首選","note":"5 月中下旬至 6 月初氣溫最宜人，兼六園新綠配加賀山林微風，遊客比櫻花季少一半。"},"summer":{"label":"盛夏禪意室內美學（6–8月）","line_teaser":"21世紀美術館＋鈴木大拙館水鏡放空＋鶴仙溪川床消暑","note":"金澤室內名館密度極高，炎夏專攻美術館、茶屋冰品與加賀溪畔川床，質感不打折。"},"autumn":{"label":"秋楓那谷寺與北陸鮮味（9–11月）","line_teaser":"那谷寺奇岩楓紅＋北陸肥美喉黑魚與加賀溫泉","note":"11 月初北陸松葉蟹解禁且那谷寺紅葉漫山，兼六園也會架起經典雪吊準備入冬。"},"winter":{"label":"雪吊庭園與寒蟹名湯（12–2月）","line_teaser":"兼六園雪吊名景＋山代古總湯暖身＋北陸甜蝦喉黑魚","note":"北陸冬季海鮮達年度巔峰，泡完山代溫泉再去金澤吃熱騰騰加賀治部煮（鴨肉料理）超享受。"}},"scenarios":{"couple":"2人說走就走建議：前兩晚住加賀山代／山中溫泉感受靜謐湯屋，後兩晚進金澤住香林坊精品飯店，慢逛建築與海鮮小酒館。","grad_mother_daughter":"母女考後／畢後建議：金澤 21 世紀美術館＋鈴木大拙館極簡拍照＋東茶屋街金箔甜點＋九谷燒彩繪體驗，文藝質感拉滿。","winter_family":"寒假親子建議：小松機場旁的「石川航空廣場」免費看真機＋加賀溫泉大浴場＋近江町市場海鮮丼，車程短又豐富。","summer_family":"暑假避暑建議：安排小松科學館／航空廣場、金澤 21 世紀美術館與山中溫泉鶴仙溪林蔭川床，涼爽好走。"},"stay_vibe":"金澤香林坊／車站周邊精品飯店（附天然大浴場如 Onyado Nono 金澤或三井花園）平日約 $3,400–$4,600，CP 值遠勝東京京都。","gourmet":["北陸必吃「喉黑魚（のどぐろ）」炭火鹽烤或炙燒壽司","近江町市場現撈北陸甜蝦、白蝦與季節海鮮丼","金澤鄉土料理「治部煮」（滑嫩鴨肉配加賀時蔬清甜勾芡）","東茶屋街現焙「加賀棒茶」與手打北陸蕎麥麵"],"tiers":{"L1":[{"name":"兼六園・東茶屋街江戶散策","tag":"經典必收","hours":"兼六園 07:00–18:00（冬季 08:00–17:00，全年無休）","desc":"日本三大名園之一，四季皆有代表景緻；順步走進木格出窗的東茶屋街，在百年老茶屋喝一杯加賀棒茶。","tip":"建議 07:30 趁清早進兼六園拍徽軫燈籠無人倒影，再散步吃金澤早茶。","rule":{"type":"always_open"}},{"name":"金澤 21 世紀美術館","tag":"當代經典","hours":"10:00–18:00（展覽區週一公休；週五六延至 20:00）","desc":"妹島和世與西澤立衛打造的圓形玻璃美術館，透過《泳池》裝置從水底仰望天空，是母女必訪打卡名作。","tip":"想進《泳池》地下室須當日線上預約取號，切記避開週一展覽休館日。","rule":{"type":"closed_weekdays","weekdays":[1],"reservation":true}}],"L2":[{"name":"山代溫泉古總湯・那谷寺奇岩古剎","tag":"在地日常","hours":"古總湯 06:00–22:00（第4週三上午休）／那谷寺 09:15–16:00 無休","desc":"距小松機場僅 25 分鐘車程，在明治彩繪玻璃與九谷燒磁磚環繞的木造古總湯泡源泉，順遊松尾芭蕉盛讚的千年那谷寺。","tip":"古總湯沒有淋浴設備，重現古法直接以勺舀湯沐浴，體驗最純粹的加賀湯文化。","rule":{"type":"closed_nth_weekday","nth":4,"weekday":3,"partial":"上午休"}},{"name":"鈴木大拙館（水鏡之庭）","tag":"在地靜奢","hours":"09:30–17:00（週一公休，遇假日順延）","desc":"建築大師谷口吉生操刀的禪學紀念館，在極簡思索空間望著水鏡之庭每隔數分鐘蕩起的漣漪，讓心徹底靜下來。","tip":"就在兼六園步行 10 分鐘處，卻比主景區安靜十倍，記得避開週一休館。","rule":{"type":"closed_weekdays","weekdays":[1]}}],"L3":[{"name":"魯山人寓居跡・いろは草庵","tag":"私房秘境・美學草庵","hours":"09:00–17:00（週三公休，遇國定假日開館）","desc":"日本料理與陶藝一代宗師北大路魯山人百年前在山代溫泉潛心創作九谷燒的木造寓居，鮮少外國觀光客踏足。","tip":"坐在圍爐裏或緣廊對著幽靜苔庭品一杯加賀棒茶，順步兩分鐘就能接續泡古總湯，記得避開週三公休。","rule":{"type":"closed_weekdays","weekdays":[3]}}]},"itinerary_5d":[{"day":"Day 1","title":"降落小松・直奔山代溫泉慢泡初夜","plan":"虎航抵小松機場（免急著拉車進金澤）➔ 25 分鐘直達山代溫泉入住 ➔ 傍晚泡古總湯九谷燒彩繪玻璃名湯。"},{"day":"Day 2","title":"秘境魯山人草庵・那谷寺千年奇岩","plan":"造訪「魯山人寓居跡いろは草庵」（避開週三）靜品苔庭茶 ➔ 午後遊那谷寺奇岩苔林 ➔ 搭北陸新幹線／特急進金澤市區。"},{"day":"Day 3","title":"兼六園晨光・21世紀美術館與鈴木大拙館","plan":"07:30 兼六園避開團客 ➔ 21 世紀美術館預約《泳池》（避開週一）➔ 下午在鈴木大拙館水鏡之庭放空 ➔ 晚餐鹽烤喉黑魚。"},{"day":"Day 4","title":"近江町市場海鮮・東茶屋街與文具選物","plan":"近江町市場吃北陸甜蝦海鮮丼 ➔ 東茶屋街喝加賀棒茶吃金箔霜淇淋 ➔ 傍晚香林坊選物與日系文具巡禮。"},{"day":"Day 5","title":"小松航空廣場或九谷燒・輕鬆返台","plan":"退房往小松方向移動 ➔ 親子可逛免費航空廣場看戰機與客機，大人可挑九谷燒質感器皿 ➔ 小松機場搭機返台。"}],"stay_family":"全家 4–5 人大推金澤「整棟町家民宿」或公寓式酒店（如 Minn Kanazawa 家庭房型），1 戶每晚 $3,800–$4,900，空間寬敞且步行可達近江町市場買海鮮回房加菜。","studio":{"theme":"onsen_zen","theme_label":"和風湯煙編輯誌","lat":36.5613,"lon":136.6562,"curr":"JPY","default_dep":"2027-05-24","flight_note":"台灣虎航 TPE ➔ KMQ（加賀溫泉＆金澤靜奢）","theme_spec":{"kicker":"ONSEN ZEN・和風湯煙","header_bg":"#245953","accent":"#245953","soft_bg":"#EDF5F3","pill_bg":"#DFF0EC","pill_fg":"#1B4641","pace_badge":"湯煙留白・公休防雷慢旅模式","pace_tip":"一天只排 2 個主景點，留出清晨庭園與傍晚大浴場泡湯時間；出發前自動核對美術館與百年湯屋公休日。"}},"table_restaurants":[{"name":"のどぐろ飯 本鋪 いたる（或金澤職人壽司 もりもり）","cuisine":"北陸喉黑魚＆甜蝦壽司","badge":"Tabelog 3.7+ 傳奇名店","reserve":"晚餐務必提前預約","must_order":"炭火炙燒喉黑魚（のどぐろ）釜飯／握壽司、北陸甘蝦、白蝦天婦羅","area":"金澤片町／近江町"},{"name":"金澤鄉土料理・加賀料理 杉の井（或大友樓）","cuisine":"加賀傳統治部煮懷石","badge":"百年名門料理","reserve":"須事前預約","must_order":"正統「鴨肉治部煮」（滑嫩鴨肉配加賀蓮根與山葵）、旬魚炊飯","area":"金澤兼六園周邊"},{"name":"山代溫泉・加賀棒茶茶寮＆手打蕎麥名店","cuisine":"溫泉鄉清爽慢食","badge":"在地質感口碑","reserve":"現場入座","must_order":"北陸十割手打蕎麥麵、現焙加賀棒茶與季節和菓子","area":"加賀山代溫泉"}],"shrines_sanctuary":[{"name":"金澤・尾山神社（神門彩繪玻璃名勝）","vibe":"融合和漢洋三種風格的國寶級彩繪玻璃神門，穿過後是靜謐雅致的池泉神苑","omamori":"彩繪玻璃花紋「必勝守」與雅緻「身體健全守」","wish_tag":"考運必勝・美學祈福","best_time":"上午 08:30–09:30（日照穿透彩繪玻璃最美）","note":"就在香林坊步行 5 分鐘處，清晨散步極舒心。"},{"name":"石浦神社（金澤最古老神社・21世紀美術館旁）","vibe":"擁有 1,400 年歷史卻以現代水玉點點美學聞名，101 座朱紅鳥居短道超好走","omamori":"「水玉點點（波點）開運御守」（數十種配色可挑）","wish_tag":"萬事圓滿・學業良緣","best_time":"上午 09:00–10:30（逛 21 世紀美術館前順訪）","note":"挑一款母女各自喜歡的顏色配對御守，質感與紀念性滿分。"}],"local_sake":[{"name":"農口尚彥研究所（小松市）山廢純米大吟釀","type":"清酒之神殿堂級地酒","flavor":"層次深邃如絲綢，距小松機場約 20 分鐘","where":"小松市酒造直營／金澤站百番街"},{"name":"萬歲樂「加賀梅酒」（五年熟成）","type":"北陸皇室級梅酒","flavor":"紅映梅酸甜濃郁帶杏仁核香","where":"金澤站 Anto 酒專區／小松機場免稅店"}],"lifestyle_goods":[{"name":"九谷燒（Kutani-yaki）現代九谷青窯小皿與馬克杯","category":"北陸職人食器","why":"融合手繪花鳥與現代留白美學，日常裝水果、甜點或佐料都像藝品","where":"山代溫泉工藝街／金澤東茶屋街選物店"},{"name":"丸八製茶場・獻上加賀棒茶（炒焙莖茶）","category":"日常紓壓好茶","why":"低咖啡因、帶有溫柔焦糖焙香，晚上喝也不影響睡眠，冷泡熱泡皆絕品","where":"金澤站百番街／東茶屋街"},{"name":"山中漆器・霧面木紋輕量便當盒與湯碗","category":"耐看日用器物","why":"石川加賀職人漆器，極簡溫潤、可進洗碗機款式越來越多超實用","where":"加賀山中溫泉／香林坊選物店"}]}},"themes":{"storybook":{"kicker":"STORYBOOK DREAM・繪本圓夢","header_bg":"#C46A5B","accent":"#C46A5B","soft_bg":"#FDF2EE","pill_bg":"#FBE3DC","pill_fg":"#9A4235","pace_badge":"分秒必爭・DPA 與開園節奏模式","pace_tip":"迪士尼建議開園前 30 分鐘抵達排隊，入園即開官方 App 搶 DPA，午後善用室內設施與餐廳吹冷氣歇腳。"},"onsen_zen":{"kicker":"ONSEN ZEN・和風湯煙","header_bg":"#245953","accent":"#245953","soft_bg":"#EDF5F3","pill_bg":"#DFF0EC","pill_fg":"#1B4641","pace_badge":"湯煙留白・公休防雷慢旅模式","pace_tip":"一天只排 2 個主景點，留出清晨庭園與傍晚大浴場泡湯時間；出發前自動核對美術館與百年湯屋公休日。"},"heritage_craft":{"kicker":"HERITAGE CRAFT・昭和工藝","header_bg":"#1F2D3D","accent":"#A67647","soft_bg":"#F4EFE6","pill_bg":"#EAE0D0","pill_fg":"#6B4926","pace_badge":"工藝票券・建築與選物巡禮模式","pace_tip":"串聯國寶城池、紅磚洋館、百年文具旗艦店與地酒微醺，白天逛室內工藝名館吹冷氣，入夜輕鬆小酌。"},"tropical_resort":{"kicker":"TROPICAL RESORT・海灣度假","header_bg":"#1E6B7B","accent":"#D47E2A","soft_bg":"#F9F4EA","pill_bg":"#FDEBD2","pill_fg":"#9A5513","pace_badge":"海灣慢活・晨光／正午避暑／黃昏三段模式","pace_tip":"刻意拿掉緊繃分鐘感：清晨看海散步、正午安排冷氣藝廊＋精品咖啡＋精油 SPA，黃昏再出動逛古鎮吃海鮮。"}}};
+    const FALLBACK_CURATION = {"schema_version":4,"updated_at":"2026-12-20","cities":{"TAK":{"iata":"TAK","origin":"RMQ","city_zh":"高松","prefecture":"香川・瀨戶內","subtitle":"庭園建築、設計湯屋與瀨戶內海的緩慢節奏","vibe_quote":"把行程減到一天兩個點，留給清晨的栗林公園與午後的佛生山湯煙。","seasons":{"spring":{"label":"春季新綠（3–5月）","line_teaser":"栗林公園新綠＋瀨戶內海微風最舒爽，考後檔完美避開黃金週","note":"氣溫宜人最適合跳島直島與清晨逛園；5 月下旬起梅雨前海風清透，拍照光線最佳。"},"summer":{"label":"盛夏避暑（6–8月）","line_teaser":"早晨逛園＋正午躲進佛生山設計湯屋與室內美術館吹冷氣","note":"中午日照強，建議 07:30 晨遊栗林公園，11:30 後轉進冷氣展館、北濱倉庫咖啡與佛生山溫泉吃刨冰。"},"autumn":{"label":"秋楓藝術（9–11月）","line_teaser":"栗林公園楓紅倒影＋微涼海風最適合跳島看建築","note":"11 月中下旬栗林公園紅葉倒映南湖極美，傍晚氣溫偏涼，正好銜接設計溫泉。"},"winter":{"label":"暖冬湯旅（12–2月）","line_teaser":"暖湯配熱騰騰釜揚手打烏龍與海港老倉庫手沖咖啡","note":"瀨戶內海冬季少雪晴朗，適合泡完佛生山露天風呂後，去老店吃剛起鍋的讚岐烏龍與烤骨付鳥。"}},"scenarios":{"couple":"2人說走就走建議：住高松港海景或佛生山周邊附大浴場質感旅宿，每天只排 2 個核心點，傍晚在北濱倉庫區小酌放空。","grad_mother_daughter":"母女考後／畢後建議：安排栗林公園和船與掬月亭抹茶、北濱 Alley 質感選物店，再挑一天輕裝跳島直島看草間彌生與地中美術館。","winter_family":"寒假親子建議：高松步調平緩不趕車，排入栗林公園遊船、讚岐烏龍麵手打教室與高松港水族館，全家老小都輕鬆。","summer_family":"暑假避暑建議：日間優先安排四國水族館、高松市美術館與琴平室內體驗，黃昏再移動到海港或溫泉湯屋。"},"stay_vibe":"首選高松車站／兵庫町商店街附天然大浴場的精品飯店（如 JR Clement Inn 或 Dormy Inn 質感房型），$3,200–$4,500 區間就能享有海景浴場與便利交通。","gourmet":["手打讚岐烏龍麵（冷掛或釜揚原味，配現炸竹輪天婦羅）","香川名物「骨付鳥」（帶骨烤雞腿，選嫩雞わかどり皮酥多汁配生啤）","瀨戶內海當季鯛魚釜飯與橄欖鰤魚刺身","北濱 Alley 老倉庫手沖單品咖啡與和三盆糖手作甜點"],"tiers":{"L1":[{"name":"栗林公園・掬月亭晨間遊船","tag":"經典必收","hours":"07:00–17:00（依季節微調，全年無休）","desc":"建於 1700 年代的池泉迴遊式大名庭園，六池十三山以紫雲山為借景，是香川最具代表性的慢旅起點。","tip":"建議 07:30 入園避開團客，先搭南湖和船，再去掬月亭喝一碗配和三盆糖的抹茶。","rule":{"type":"always_open"}},{"name":"直島跳島・地中美術館建築巡禮","tag":"瀨戶內經典","hours":"10:00–17:00（多數展館週一公休，須事前預約）","desc":"從高松港搭高速船或渡輪即可抵達，安藤忠雄清水模建築把自然光引入地下，讓莫內《睡蓮》隨天色變化。","tip":"地中美術館採完全時間預約制，確認機票日期後就先上官網卡位。","rule":{"type":"closed_weekdays","weekdays":[1],"reservation":true}}],"L2":[{"name":"佛生山溫泉・天平湯","tag":"在地日常","hours":"平日 11:00–24:00／週末 09:00–24:00（週二公休）","desc":"建築師岡昇平操刀的極簡木構溫泉，高濃度重曹泉讓肌膚滑潤，館內擺滿精選書籍與文青雜貨。","tip":"搭琴電琴平線到佛生山站散步 10 分鐘，泡完湯在休憩區吃季節刨冰，夏天特別消暑。","rule":{"type":"closed_weekdays","weekdays":[2]}},{"name":"北濱 Alley 海港倉庫聚落","tag":"在地質感","hours":"11:00–19:00（各店異，多數週二或週三公休）","desc":"由昭和時代海運倉庫改造的選物店、古書店與獨立咖啡聚落，海風配紅磚鐵皮極具港町生活感。","tip":"傍晚散步順道看瀨戶內海夕陽，接著步行去瓦町吃熱騰騰骨付鳥。","rule":{"type":"closed_weekdays","weekdays":[2]}}],"L3":[{"name":"野口勇庭園美術館","tag":"私房秘境・極稀缺","hours":"僅週二、四、六開放（10:00 / 13:00 / 15:00 三場，須預約）","desc":"日裔美籍雕塑大師野口勇生前最後 20 年的牟禮町工作室與戶外石雕庭園，因門檻極高，連多數當地居民都未曾造訪。","tip":"每場限時 1 小時且至少須提前 2 週預約，只要機票涵蓋二／四／六就值得優先搶約。","rule":{"type":"open_weekdays","weekdays":[2,4,6],"reservation":true}}]},"itinerary_5d":[{"day":"Day 1","title":"抵達高松・海港倉庫夕陽與骨付鳥","plan":"星宇早去午抵寄放行李 ➔ 北濱 Alley 倉庫喝手沖咖啡 ➔ 晚餐老店品嚐香川骨付鳥與在地生啤 ➔ 回飯店泡大浴場。"},{"day":"Day 2","title":"栗林公園晨遊・佛生山極簡溫泉","plan":"07:30 栗林公園和船與掬月亭抹茶 ➔ 午餐手打讚岐烏龍 ➔ 搭琴電赴佛生山町散步 ➔ 佛生山溫泉泡湯放空。"},{"day":"Day 3","title":"直島建築跳島（避開週一休館）","plan":"高松港搭渡輪往直島 ➔ 地中美術館＆李禹煥美術館 ➔ 本村家計畫散策 ➔ 傍晚返高松品嚐瀨戶內鯛魚釜飯。"},{"day":"Day 4","title":"秘境野口勇庭園・屋島眺望內海","plan":"預約場次造訪牟禮町野口勇庭園美術館（二/四/六）➔ 午後登屋島展望台俯瞰瀨戶內群島 ➔ 丸龜町商店街選物。"},{"day":"Day 5","title":"琴平參道或市區慢食・從容返台","plan":"早起吃一碗在地朝烏龍 ➔ 兵庫町採買和三盆與橄欖伴手禮 ➔ 前往高松機場搭午後航班直飛台中。"}],"stay_family":"全家 4–5 人推薦高松車站或栗林公園周邊的「整層公寓式民宿／町家包棟」（附 2 臥室、廚房與洗衣機），1 戶每晚落在 $3,600–$4,800，比訂兩間飯店省下近半預算又自在。","studio":{"theme":"onsen_zen","theme_label":"和風湯煙編輯誌","lat":34.3428,"lon":134.0466,"curr":"JPY","default_dep":"2027-05-24","flight_note":"星宇航空 RMQ ➔ TAK（約 08:50 去 / 13:20 回）","theme_spec":{"kicker":"ONSEN ZEN・和風湯煙","header_bg":"#245953","accent":"#245953","soft_bg":"#EDF5F3","pill_bg":"#DFF0EC","pill_fg":"#1B4641","pace_badge":"湯煙留白・公休防雷慢旅模式","pace_tip":"一天只排 2 個主景點，留出清晨庭園與傍晚大浴場泡湯時間；出發前自動核對美術館與百年湯屋公休日。"}},"table_restaurants":[{"name":"手打十段 うどんバカ一代","cuisine":"手打讚岐烏龍麵","badge":"Tabelog 百名店 3.7+","reserve":"現場排隊（早上人較少）","must_order":"釜バター（奶油黑胡椒溫泉蛋烏龍）、冷掛烏龍配竹輪天婦羅","area":"高松市區"},{"name":"骨付鳥 一鶴（高松店）","cuisine":"香川帶骨炭烤雞腿","badge":"創立 70 年名舖","reserve":"現場候位（建議17:00首批）","must_order":"嫩雞（ひなどり）皮脆多汁、飯糰沾雞油配高麗菜＆生啤","area":"瓦町／兵庫町"},{"name":"郷土料理 瀬戸の味 魚夏","cuisine":"瀨戶內海旬魚割烹","badge":"在地口碑名店","reserve":"建議提前預約","must_order":"瀨戶內真鯛釜飯、當季橄欖鰤魚與車蝦刺身","area":"高松片原町"}],"shrines_sanctuary":[{"name":"金刀比羅宮（こんぴらさん）","vibe":"沿 785 階石階拾級而上，登頂本宮遠眺讚岐平野與瀨戶內山嵐，洗滌煩憂的海上守護神殿","omamori":"「幸福黃色御守＋迷你金刀比羅犬」","wish_tag":"幸福開運・旅途平安","best_time":"上午 08:00 前起登避開團客與烈日","note":"參拜後必去境內資生堂「神椿」咖啡廳吃和三盆聖代歇腳。"},{"name":"田村神社（讚岐國一之宮）","vibe":"千年湧泉龍神信仰的古老一之宮，境內林蔭清涼、充滿在地日常祈福溫度","omamori":"金龍開運守＆十二干支陶鈴","wish_tag":"家運昌隆・財運健康","best_time":"上午 09:00–11:00","note":"距佛生山溫泉車程僅 10 分鐘，剛好串聯「淨心參拜➔設計湯屋」半日線。"}],"local_sake":[{"name":"悅凱陣（丸尾本店）／川鶴 純米吟釀","type":"香川地酒","flavor":"悅凱陣旨味厚實可溫飲；川鶴清爽果香搭瀨戶內白身魚","where":"高松三越 B1 酒專區／栗林庵物產館"},{"name":"小豆島橄欖琴酒（Olive Gin）","type":"瀨戶內工藝烈酒","flavor":"橄欖葉與柑橘草本清香，加氣泡水作餐前酒","where":"高松港栗林庵／高松機場免稅店"}],"lifestyle_goods":[{"name":"香川漆器（輕量日常湯碗與筷子）","category":"傳統生活食器","why":"溫潤木胎上漆不燙手，盛味噌湯或白飯都能讓餐桌升級","where":"北濱 Alley 選物店／丸龜町工藝舖"},{"name":"三谷製糖・羽根讚岐和三盆干菓子","category":"茶席質感伴手","why":"入口即化的細緻手工砂糖，配無糖抹茶或黑咖啡極雅緻","where":"栗林公園掬月亭周邊／高松站"},{"name":"小豆島初榨橄欖護唇膏＆護手霜","category":"天然保養日用品","why":"成分純淨不黏膩，秋冬或機艙乾燥時隨身必備","where":"高松港伴手禮館／高松機場"}]},"NRT":{"iata":"NRT","origin":"RMQ","city_zh":"東京","prefecture":"舞濱・澀谷・銀座","subtitle":"5/16考完虎航午飛、平日迪士尼雙園與韓流朝聖","vibe_quote":"5/16 中午會考一結束直奔清泉崗搭虎航 15:30 飛東京，週一週二平日爽玩迪士尼雙園，回新浦安天然溫泉把雙腿泡軟。","seasons":{"spring":{"label":"春季 5/16 考後直衝黃金檔（3–5月）","line_teaser":"5/16 考完搭虎航 15:30 直飛成田！週一二平日玩新開幕《無敵破壞王》＋海洋美食節","note":"5/16（日）中午會考結束剛好接台中虎航 IT790（15:30去），週一二進迪士尼避開週末人潮、週三順遊根津美術館也避開週一休館，動線滿分。"},"summer":{"label":"盛夏室內避暑與夜間水舞（6–8月）","line_teaser":"白天專攻迪士尼室內設施＆澀谷唱片行冷氣，傍晚賞海洋水舞秀","note":"東京盛夏偏熱，迪士尼建議善用 DPA 減少戶外排隊，正午進主題餐廳或新浦安飯店午休，傍晚再戰夜間遊行。"},"autumn":{"label":"秋爽萬聖遊行與銀杏（9–11月）","line_teaser":"迪士尼萬聖限定遊行＋表參道秋日林蔭＋銀座職人壽司","note":"10–11 月氣候最舒爽，迪士尼萬聖與聖誕檔期氛圍極佳，搭配銀座與表參道散步剛剛好。"},"winter":{"label":"冬日聖誕點燈與暖湯（12–2月）","line_teaser":"迪士尼冬季燈飾＋晴冷能見度遠眺富士山＋新浦安天然溫泉","note":"東京冬季晴朗少雨，白天陽光舒服、夜晚燈飾華麗，玩完雙園回飯店泡天然溫泉最療癒。"}},"scenarios":{"couple":"2人說走就走建議：住銀座或表參道精品飯店，白天逛美術館與伊東屋文具旗艦店，晚上預約職人壽司與隱藏版威士忌吧。","grad_mother_daughter":"母女 5/16 考後直衝建議：5/16（日）考完試直奔清泉崗搭 15:30 虎航 IT790 飛成田，連住新浦安溫泉飯店；5/17（一）與 5/18（二）趁平日人少玩遍迪士尼雙園，5/19（三）衝新大久保＋澀谷 Tower Records 掃 BABYMONSTER 周邊＋根津美術館＋銀座；回程可選 5/21（五）虎航回桃園／星宇回台中（6天），或 5/23（日）虎航 IT791 直飛回台中（8天）。","winter_family":"寒假親子建議：全家 4–5 人住新浦安 1 戶家庭套房或東京灣公寓式飯店（含免費迪士尼接駁車），雙園＋台場室內樂園輕鬆玩。","summer_family":"暑假避暑建議：日間主攻迪士尼室內設施、團隊實驗室 teamLab Planets（全室內冷氣）與銀座百貨，避開正午烈日。"},"stay_vibe":"2 人首選「新浦安站」附大浴場／天然溫泉飯店（如三井花園飯店 PRANA 或東京灣伊夢 Emion），搭 JR 到舞濱僅 3 分鐘且有免費接駁車，平日可控制在 $3,800–$5,000。","stay_family":"全家 4–5 人推薦新浦安「三井花園 PRANA 家庭四人／五人房」或東京灣公寓式旅宿（如 MIMARU 東京系列 1 戶整層），每晚 $4,500–$5,500 就能住下全家免拆兩間房。","gourmet":["銀座職人握壽司與築地場外市場現撈鮮甜海膽、鮪魚丼","銀座 HARBS 季節限定水果千層蛋糕與表參道獨立手沖咖啡","新大久保韓流街現炸無骨蜂蜜炸雞＆牽絲起司熱狗","舞濱與東京市區清爽鯛魚湯拉麵、炭火燒鳥（清爽原味）"],"tiers":{"L1":[{"name":"東京迪士尼樂園 Land・2027 新設施《無敵破壞王》","tag":"經典必收・2027新開幕","hours":"09:00–21:00（全年無休，建議提早 30 分鐘排隊入園）","desc":"2027 年 4 月 15 日全球首座《無敵破壞王》室內互動射擊設施盛大開幕，搭配美女與野獸「城堡奇緣」與夜間電子大遊行。","tip":"入園後第一時間打開官方 App 買好美女與野獸 DPA，並直衝《無敵破壞王》室內冷氣設施。","rule":{"type":"always_open"}},{"name":"東京迪士尼海洋 Sea・夢幻泉鄉＆春季美食節","tag":"經典必收・夢幻泉鄉","hours":"09:00–21:00（全年無休）","desc":"以冰雪奇緣、魔髮奇緣與彼得潘打造的新園區「夢幻泉鄉」，2027 年 4/13 起同步舉辦限定美食節與夜間港灣水舞秀。","tip":"建議連住新浦安溫泉飯店，搭飯店免費接駁車 15 分鐘直達門口，玩到閉園回房直接泡大浴場。","rule":{"type":"always_open"}}],"L2":[{"name":"新大久保韓流街＆澀谷 Tower Records 旗艦店","tag":"母女追星・韓流朝聖","hours":"新大久保多 10:00–21:00／Tower Records 11:00–22:00","desc":"東京最大 K-POP 聚落！拍韓式人生四格、逛偶像周邊，再搭山手線 10 分鐘到澀谷 Tower Records 掃 BABYMONSTER 專輯、手燈與日版限定周邊。","tip":"Tower Records 澀谷店常有 K-POP 專屬大型應援牆與限定小卡，適合安排在週一避開週末人潮。","rule":{"type":"always_open"}},{"name":"銀座伊東屋 Itoya 文具旗艦店＆HARBS 午茶","tag":"在地質感・大人選物","hours":"伊東屋 10:00–20:00（全年無休）／HARBS 11:00–20:00","desc":"12 層樓的百年文具殿堂，從日系鋼筆、紙品到旅人筆記本一應俱全；逛完步行 5 分鐘到 Lumine 或銀座店吃水果千層。","tip":"伊東屋 11 樓藏有室內水耕農場、12 樓有景觀咖啡座，是銀座最優雅的歇腳處。","rule":{"type":"always_open"}}],"L3":[{"name":"表參道・根津美術館（隈研吾竹林茶室秘境）","tag":"私房秘境・建築庭園","hours":"10:00–17:00（週一公休，遇假日順延次日）","desc":"隱身表參道精品街盡頭，穿過隈研吾設計的長竹廊瞬間隔絕東京喧囂，館後藏有一座宛如京都深山的池泉庭園與玻璃茶室 NEZUCAFÉ。","tip":"從澀谷散步過來只要 15 分鐘，記得避開週一公休，在玻璃茶室對著滿眼綠意喝抹茶超療癒。","rule":{"type":"closed_weekdays","weekdays":[1]}}]},"itinerary_5d":[{"day":"Day 1","title":"5/16（日）會考結束直衝！台中虎航 15:30 飛成田","plan":"12:30 會考結束直奔清泉崗 ➔ 15:30 台灣虎航 IT790 台中直飛成田（19:55抵）➔ 利木津巴士直達新浦安溫泉飯店入住泡大浴場。"},{"day":"Day 2","title":"5/17（一）平日東京迪士尼樂園 Land・新設施《無敵破壞王》","plan":"搭飯店免費接駁車入園（避開週末人潮！）➔ 直衝 2027/4/15 新開幕《無敵破壞王》與美女與野獸 ➔ 日間花車＆夜間電子大遊行 ➔ 回飯店泡湯。"},{"day":"Day 3","title":"5/18（二）平日東京迪士尼海洋 Sea・夢幻泉鄉＆美食節","plan":"上午主攻夢幻泉鄉（冰雪奇緣、魔髮奇緣、彼得潘）➔ 中午吃海洋美食節限定料理 ➔ 夜間港灣水舞秀＆採買達菲熊周邊。"},{"day":"Day 4","title":"5/19（三）新大久保韓流 × 澀谷 BABYMONSTER × 根津美術館 × 銀座","plan":"上午新大久保拍人生四格吃蜂蜜炸雞 ➔ 澀谷 Tower Records 掃 BABYMONSTER 專輯手燈 ➔ 表參道根津美術館竹林茶室（週三正常開館）➔ 銀座伊東屋＆HARBS 千層。"},{"day":"Day 5","title":"5/20–21（四/五）舞濱或銀座補貨・彈性返台中","plan":"上午逛舞濱 Ikspiari 或銀座最後採買 ➔ 搭利木津巴士赴成田機場免稅補貨（6天可選虎航回桃園／星宇回台中；若拉長至 5/23（日）則可搭虎航 IT791 直飛回台中）。"}],"studio":{"theme":"storybook","theme_label":"日系粉彩繪本風","lat":35.6329,"lon":139.8804,"curr":"JPY","default_dep":"2027-05-16","flight_note":"台灣虎航 IT790（15:30 台中➔19:55 成田・二日飛）優先","theme_spec":{"kicker":"STORYBOOK DREAM・繪本圓夢","header_bg":"#C46A5B","accent":"#C46A5B","soft_bg":"#FDF2EE","pill_bg":"#FBE3DC","pill_fg":"#9A4235","pace_badge":"分秒必爭・DPA 與開園節奏模式","pace_tip":"迪士尼建議開園前 30 分鐘抵達排隊，入園即開官方 App 搶 DPA，午後善用室內設施與餐廳吹冷氣歇腳。"}},"table_restaurants":[{"name":"銀座 鮨 まんてん（Mantensushi）","cuisine":"江戶前無菜單握壽司","badge":"Tabelog 3.6+・高CP名店","reserve":"須提前線上預約","must_order":"當季旬魚握壽司、北海道海膽、現蒸鮑魚套餐","area":"丸之內／日比谷"},{"name":"真鯛らーめん 麵魚（錦糸町／東京站）","cuisine":"宇和島真鯛清湯拉麵","badge":"Tabelog 百名店","reserve":"現場排隊（避開12點）","must_order":"濃厚真鯛拉麵配煙燻舒肥豬叉燒與鯛魚雜炊","area":"東京站周邊"},{"name":"HARBS 銀座／有樂町店","cuisine":"手作鮮奶油水果千層","badge":"人氣經典午茶","reserve":"現場候位／可外帶","must_order":"經典水果千層蛋糕（Mille Crepes）、季節草莓蛋糕","area":"銀座"}],"shrines_sanctuary":[{"name":"明治神宮・清正井","vibe":"步入原宿車站旁的百年參天巨木林道，瞬間隔絕城市喧囂的東京最強淨化森境","omamori":"「除厄開運守」與木質「神宮楠木錦守」","wish_tag":"考後開運・家宅平安","best_time":"清晨 07:30–09:00（晨光穿林幾乎無團客）","note":"從澀谷／表參道順路可達，參拜後散步去根津美術館氣場一脈相承。"},{"name":"日枝神社（赤坂山王）","vibe":"千本朱紅鳥居與都會靜謐山丘社殿，供奉神猿「まさる（勝）」寓意勝運與消災","omamori":"可愛神猿造型「まさる守（勝守）」","wish_tag":"升學勝運・健康除厄","best_time":"上午 09:00–11:00","note":"設有戶外電扶梯上山完全不費腿力，離銀座搭地鐵僅 5 分鐘。"}],"local_sake":[{"name":"澤乃井（小澤酒造）東京奧多摩純米大吟釀","type":"東京在地清酒","flavor":"湧泉釀造、俐落微辛口，配握壽司合適","where":"銀座松屋／三越地下酒窖（B1 和酒專區）"},{"name":"成田機場免稅限定單一麥芽威士忌","type":"機場限定收藏","flavor":"出境前順逛免稅櫃位比價","where":"成田機場出境免稅店（Fa-So-La／JAL Duty Free）"}],"lifestyle_goods":[{"name":"伊東屋 G.Itoya 原創筆記本與日系金屬筆款","category":"職人書寫文具","why":"12 層樓百年文具殿堂，滑順紙品與極簡筆具每天辦公都會用到","where":"銀座中央通 G.Itoya"},{"name":"中川政七商店・奈良蚊帳織拭布與季節家品","category":"日常織品器物","why":"越洗越柔軟的純棉拭布與優雅餐廚小物，實用又耐看","where":"表參道／東京站 KITTE"},{"name":"合羽橋道具街・日本製輕量不沾玉子燒鍋與削皮刀","category":"實用廚房道具","why":"主廚級手感但價格親民，回家做早餐天天有感","where":"淺草合羽橋或銀座百貨生活層"}]}},"themes":{"storybook":{"kicker":"STORYBOOK DREAM・繪本圓夢","header_bg":"#C46A5B","accent":"#C46A5B","soft_bg":"#FDF2EE","pill_bg":"#FBE3DC","pill_fg":"#9A4235","pace_badge":"分秒必爭・DPA 與開園節奏模式","pace_tip":"迪士尼建議開園前 30 分鐘抵達排隊，入園即開官方 App 搶 DPA，午後善用室內設施與餐廳吹冷氣歇腳。"},"onsen_zen":{"kicker":"ONSEN ZEN・和風湯煙","header_bg":"#245953","accent":"#245953","soft_bg":"#EDF5F3","pill_bg":"#DFF0EC","pill_fg":"#1B4641","pace_badge":"湯煙留白・公休防雷慢旅模式","pace_tip":"一天只排 2 個主景點，留出清晨庭園與傍晚大浴場泡湯時間；出發前自動核對美術館與百年湯屋公休日。"},"heritage_craft":{"kicker":"HERITAGE CRAFT・昭和工藝","header_bg":"#1F2D3D","accent":"#A67647","soft_bg":"#F4EFE6","pill_bg":"#EAE0D0","pill_fg":"#6B4926","pace_badge":"工藝票券・建築與選物巡禮模式","pace_tip":"串聯國寶城池、紅磚洋館、百年文具旗艦店與地酒微醺，白天逛室內工藝名館吹冷氣，入夜輕鬆小酌。"},"tropical_resort":{"kicker":"TROPICAL RESORT・海灣度假","header_bg":"#1E6B7B","accent":"#D47E2A","soft_bg":"#F9F4EA","pill_bg":"#FDEBD2","pill_fg":"#9A5513","pace_badge":"海灣慢活・晨光／正午避暑／黃昏三段模式","pace_tip":"刻意拿掉緊繃分鐘感：清晨看海散步、正午安排冷氣藝廊＋精品咖啡＋精油 SPA，黃昏再出動逛古鎮吃海鮮。"}}};
 
     const DEMO_DASH = {
       schema_version: 4,
@@ -4671,7 +4819,7 @@
 
 
     // ==========================================
-    // v7.1 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v7.2 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -5537,7 +5685,7 @@
 
 
     // ==========================================
-    // v7.1 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v7.2 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -5784,7 +5932,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v7.1 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v7.2 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -5838,7 +5986,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v7.1//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v7.2//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;
@@ -5933,7 +6081,7 @@
 
 
     // ==========================================
-    // v7.1 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
+    // v7.2 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
     // ==========================================
     let CAL_VIEW_ON = false;
     let CAL_YEAR = 2026;
@@ -6534,13 +6682,13 @@
       renderPromoDrawer();
     };
     // ==========================================
-    // v7.1 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
+    // v7.2 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
     // ==========================================
     const JOURNAL_STORAGE_KEY = "rmq_travelogues_v61";
     const JOURNAL_IDB_NAME = "rmq_travelogues_db_v62";
     const JOURNAL_IDB_STORE = "kv";
     const MAX_PHOTOS_PER_TRIP = 12;
-    const FALLBACK_TRAVELOGUES = [{"id":"trip_2026_10_kkj","title":"北九州・小倉・別府 6 日秋季慢旅","dates":"2026-10-18 ~ 2026-10-23","days":6,"nights":5,"pax":5,"party_type":"全家5人行","theme":"heritage_craft","city_zh":"北九州・小倉・別府","route_keys":["TPE_KKJ","TPE_OIT","TPE_FUK"],"region":"jp","flight_note":"中華航空 CI7380 / CI7381（台中清泉崗 RMQ 直飛北九州 KKJ）","album_url":"","thumbs":[],"summary":"台中清泉崗直飛北九州的秋季慢旅！全程不頻繁拉行李，以小倉與別府為雙核心，串聯音速號特急、鐵輪地獄蒸、御宿野乃天然溫泉、門司港懷舊區、和布刈神社與旦過市場，兼顧神社交錯靜心與 Bic Camera／AEON 採買。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"Hotel Reference Kokura Station Front（小倉站前 Reference 飯店）","verdict":"revisit","note":"10/18–10/20 連住 2 晚，小倉站前交通位置極佳，搭新幹線與音速號省時省力"},{"name":"御宿野乃別府（Onyado Nono Beppu）","verdict":"revisit","note":"10/20–10/22 連住 2 晚（參考房價 ¥40,500），全館榻榻米、天然溫泉大浴場配免費夜鳴拉麵超療癒"},{"name":"Comfort Hotel Kokura（小倉康福飯店）","verdict":"revisit","note":"10/22–10/23 最後 1 晚（參考房價 ¥14,900），近小倉站與空港直達巴士站，返程搭 17:25 巴士從容無壓力"}],"memories":[{"cat":"餐桌","name":"小倉魚町元祖鐵板燒烏龍＆炭烤地雞","tag":"revisit","note":"抵達北九州首晚必吃小倉名物，香氣十足且符合不吃牛／內臟偏好"},{"cat":"餐桌","name":"別府 とよ常（Toyotsune）特大蝦天丼＆鐵輪地獄蒸海鮮","tag":"revisit","note":"別府雙重味蕾記憶：自蒸地熱海鮮原味清甜，とよ常天丼份量霸氣酥脆"},{"cat":"餐桌","name":"門司港燒咖哩＆博多 Daiton 非牛雞肉午間套餐","tag":"revisit","note":"避開牛肉的安心美味選擇，配天神藍瓶咖啡玻璃屋步調剛剛好"},{"cat":"景點","name":"警固神社・大濠公園・別府海地獄・八幡朝見神社・和布刈神社","tag":"revisit","note":"串聯海峽景觀、溫泉地熱與靜謐神社的經典北九州動線"},{"cat":"採買選物","name":"小倉 Bic Camera 預約廚具・別府 TOKIWA 在地調味料・AEON Mall 八幡東","tag":"revisit","note":"先預約家電廚具再到店取貨超省時，TOKIWA 買大分在地調味伴手禮很齊全"},{"cat":"景點","name":"下關唐戶市場＆舊松本家住宅百年洋館預約午宴","tag":"next","note":"下次再飛北九州 KKJ 時優先排入跨海峽壽司與百年國寶洋館導覽"}],"daily_logs":[{"day":"Day 1 (10/18)","title":"台中華航 CI7380 直飛北九州・小倉燒烏龍夜色","note":"台中清泉崗出發直飛 KKJ ➔ 利木津巴士抵小倉入住 Hotel Reference ➔ 魚町品嚐小倉元祖燒烏龍與炭烤地雞。"},{"day":"Day 2 (10/19)","title":"新幹線往博多天神・警固神社與藍瓶玻璃屋","note":"搭新幹線赴博多 ➔ Daiton 享用非牛雞肉午間套餐 ➔ 參拜警固神社、造訪天神 Blue Bottle 玻璃屋 ➔ 大濠公園悠閒散策。"},{"day":"Day 3 (10/20)","title":"音速號特急往別府・地獄蒸海鮮與御宿野乃名湯","note":"搭 Sonic 音速號赴別府 ➔ 鐵輪地獄蒸工房體驗地熱料理 ➔ 遊海地獄 ➔ 入住御宿野乃別府泡天然溫泉配免費夜鳴拉麵。"},{"day":"Day 4 (10/21)","title":"別府慢早晨・とよ常特大蝦天丼與八幡朝見神社","note":"悠閒泡晨湯後午餐吃 とよ常大蝦天丼 ➔ 參拜八幡朝見神社 ➔ 逛 TOKIWA 百貨採買大分在地調味料。"},{"day":"Day 5 (10/22)","title":"返小倉領 Bic Camera 廚具・門司港懷舊與和布刈神社","note":"搭音速號返小倉入住 Comfort Hotel ➔ Bic Camera 領取預約廚具 ➔ 赴門司港吃燒咖哩並參拜關門海峽和布刈神社。"},{"day":"Day 6 (10/23)","title":"旦過市場早市・AEON 八幡東採買與 CI7381 返台中","note":"上午逛旦過市場品嚐小吃 ➔ AEON Mall 八幡東最後補貨 ➔ 17:25 直達巴士往北九州機場搭華航 CI7381 直飛回台中。"}],"photos":[]},{"id":"trip_2026_09_ngo","title":"名古屋・犬山 5 日雙人慢旅","dates":"2026-09-07 ~ 2026-09-11","days":5,"nights":4,"pax":2,"party_type":"雙人慢旅","theme":"heritage_craft","city_zh":"名古屋・犬山","route_keys":["NGO"],"region":"jp","flight_note":"台灣虎航 IT778 / IT779（台中 RMQ 往返名古屋 NGO）","album_url":"","thumbs":[],"summary":"台中虎航直飛中部最輕鬆的一趟雙人小旅行，從榮町精品街與丸善文具，一路住進犬山英迪格感受木曾川晨霧與白帝之湯，最後在中部機場收編山崎煙燻威士忌滿載回台。","budget":{"est_flight":18500,"act_flight":17800,"est_hotel":18000,"act_hotel":19600,"est_local":15000,"act_local":16200},"stays":[{"name":"犬山英迪格酒店（Hotel Indigo Inuyama Urakuen Garden）","verdict":"revisit","note":"木曾川與國寶犬山城視野極佳，白帝之湯溫泉質感滿分"},{"name":"西鐵 Hotel Croom 名古屋","verdict":"revisit","note":"位置方便且附頂樓大浴場，逛完榮町直接泡湯解疲勞"},{"name":"Hotel MYSTAYS 名古屋榮","verdict":"next","note":"首晚過渡經濟實惠，下次可全程集中大浴場或設計房型"}],"memories":[{"cat":"餐桌","name":"鰻と釜めし 九","tag":"revisit","note":"炭烤鰻魚飯與釜飯清爽無負擔，太太超喜歡"},{"cat":"餐桌","name":"新八食堂 / HARBS Lachic / Blue Bottle 中日大廈 / 客美多","tag":"revisit","note":"榮町步行圈的完美正餐與午茶動線"},{"cat":"採買選物","name":"丸善文具名古屋本店（OHTO CR01 / CR02 鋼珠筆與筆芯）","tag":"revisit","note":"樓層完整好試寫，下次去中部固定補筆芯"},{"cat":"採買選物","name":"中部國際機場免稅・山崎煙燻風味 第4批次（Smoky Batch）","tag":"revisit","note":"提早入關巡櫃撿到寶，假日搭伊比利豬小酌絕配"},{"cat":"景點","name":"犬山城下町・大須商店街・Hermès 名古屋榮店","tag":"revisit","note":"步調比東京大阪舒服許多，適合雙人慢逛"},{"cat":"景點","name":"覺王山「揚輝莊・聽松閣」＆有松絞染老街","tag":"next","note":"這趟時間留給犬山與榮町，下次直飛名古屋優先補完"}],"daily_logs":[{"day":"Day 1","title":"台中虎航 IT778 飛名古屋・榮町暖身","note":"抵達入住 MYSTAYS 名古屋榮，逛榮町與品嚐晚餐。"},{"day":"Day 2","title":"犬山城下町・入住犬山英迪格溫泉","note":"移動至犬山漫步城下町，入住英迪格享受白帝之湯露天風呂。"},{"day":"Day 3","title":"返榮町・丸善文具與精品巡禮","note":"退房回名古屋入住西鐵 Croom，逛 Hermès 榮店、丸善買 OHTO 筆具與 HARBS 午茶。"},{"day":"Day 4","title":"大須商店街・Blue Bottle 與鰻魚釜飯","note":"中日大廈藍瓶咖啡、大須散步與大啖鰻と釜めし 九。"},{"day":"Day 5","title":"中部機場免稅尋寶・虎航 IT779 回台中","note":"機場免稅入手山崎 Smoky Batch 第4批次，直飛返抵台中。"}],"photos":[]},{"id":"trip_2026_08_koj","title":"鹿兒島・指宿 8 日全家五口療癒之旅","dates":"2026-08-20 ~ 2026-08-27","days":8,"nights":7,"pax":5,"party_type":"全家5人行","theme":"onsen_zen","city_zh":"鹿兒島・指宿・霧島","route_keys":["KMJ","TPE_KMI","TPE_KKJ","TPE_OIT"],"region":"jp","flight_note":"鹿兒島機場進出（爸爸、媽媽、高二哥哥、國三姐姐、小六弟弟｜CUTE 2DAY PASS・City View Bus・指宿 1 Day Pass）","album_url":"","thumbs":[],"photos":[],"photo_total_hint":380,"summary":"全家五口（爸媽＋高二哥哥＋國三姐姐＋小六弟弟）8 天 7 夜的鹿兒島與指宿療癒之旅！連住 STAYTUS 買 Aeon 食材自煮兩晚溫馨壽喜燒，串聯櫻島湯之平展望所、水族館、仙巖園、平川動物園、霧島神宮九面土鈴、指宿池田湖・長崎鼻・唐船峽流水素麵，再加上 JINS 配鏡、Workman Plus、Nishimuta、AEON MALL 與機場模擬機，返台以竹北青花驕麻辣鍋畫下圓滿句點。","budget":{"est_flight":52000,"act_flight":50500,"est_hotel":32000,"act_hotel":30800,"est_local":36000,"act_local":34500},"stays":[{"name":"STAYTUS（斯泰圖斯酒店・主力連住基地）","verdict":"revisit","note":"8/20–22、8/23–27 全家五口主力落腳處，空間自在且能自己買 Aeon 新鮮食材料理壽喜燒晚餐，超有家的溫度"},{"name":"Quintessa Hotel 鹿児島天文館（昆特薩酒店）","verdict":"revisit","note":"8/22 入住並提供前後寄放行李，出門就是天文館商圈、Sukiya、山形屋、Loft 與小金太拉麵，生活機能滿分"}],"memories":[{"cat":"餐桌","name":"とんかつ 黒田 炸豬排・珍満食堂・ラーメン小金太・直球カルビ・幸拉麵・月よみ鶏そば","tag":"revisit","note":"從抵達鹿兒島第一餐吃到機場雞白湯拉麵，每餐都對味；返台後直奔竹北「青花驕」麻辣鍋圓滿收尾"},{"cat":"餐桌","name":"唐船峽流水素麵＆STAYTUS 自煮 Aeon 壽喜燒（連吃兩晚）","tag":"revisit","note":"盛夏吃冰涼流水素麵超消暑；連兩晚逛 Aeon 買菜回 STAYTUS 親手煮壽喜燒，是最溫馨的家族回憶"},{"cat":"景點","name":"櫻島湯之平展望所・鹿兒島水族館・仙巖園・平川動物園・池田湖＆長崎鼻","tag":"revisit","note":"活用 CUTE 2DAY PASS、City View Bus 與指宿 1 Day Pass，完全免自駕就順暢玩遍海陸火山與動物園"},{"cat":"景點","name":"霧島神宮祈福（御守＆九面土鈴）＆鹿兒島國內線展望台模擬機","tag":"revisit","note":"搭 JR 普通車至國分站轉巴士參拜霧島神宮收經典九面土鈴；返程帶高二哥哥與小六弟弟操作機場模擬機超開心"},{"cat":"採買選物","name":"JINS 配鏡・Workman Plus（卸本町＆指宿）・Nishimuta N’sCITY・AEON MALL・業務超市・唐吉訶德・福砂屋","tag":"revisit","note":"首日幫哥哥姐姐配好 JINS 眼鏡，後續橫掃鹿兒島與指宿 Workman Plus、Nishimuta 與超市，機場必收福砂屋長崎蛋糕"},{"cat":"交通","name":"指宿鐵道精準銜接（14:33 指宿➔14:42 田口田・16:43 二月田返鹿兒島中央）","tag":"revisit","note":"神級時刻表銜接！下午順利連逛麥當勞、Workman Plus² 指宿店與 UNIQLO 指宿店，從容搭車回市區"}],"daily_logs":[{"day":"Day 1 (08/20 四)","title":"啟程與鹿兒島市區初探・黒田炸豬排＆JINS 配鏡","note":"抵達鹿兒島機場進市區 ➔ 午餐享用 とんかつ 黒田 炸豬排 ➔ 下午高二哥哥與國三姐姐於 JINS 配鏡 ➔ 傍晚逛 Aeon 買新鮮食材，回 STAYTUS 親手料理溫馨壽喜燒晚餐。"},{"day":"Day 2 (08/21 五)","title":"CUTE 2DAY PASS・櫻島火山絕景＆水族館探索","note":"啟用 CUTE 2DAY PASS 搭渡輪赴櫻島 ➔ 湯之平展望所眺望壯闊火山 ➔ 午餐 珍満食堂（味の里 珍満）➔ 下午陪小六弟弟逛鹿兒島水族館 ➔ 晚上續逛 Aeon 採購，回 STAYTUS 享第二晚壽喜燒。"},{"day":"Day 3 (08/22 六)","title":"仙巖園歷史巡禮・山形屋特產展＆小金太拉麵","note":"早晨寄放行李於 Quintessa Hotel 鹿兒島天文館 ➔ すき家（Sukiya）早午餐 ➔ 搭 City View Bus 遊仙巖園 ➔ 回天文館逛山形屋 6F 鹿兒島特產展（漢堡與拉麵）＆ Loft ➔ 晚餐人氣名店 ラーメン小金太。"},{"day":"Day 4 (08/23 日)","title":"平川動物園・Workman Plus 與 Nishimuta 大採買","note":"續寄行李搭車遊平川動物園 ➔ 回程於松崎站下車逛 Workman Plus 鹿兒島卸本町店 ➔ 步行至 ニシムタ（Nishimuta）N’sCITY 谷山店深度大採買 ➔ 谷山電停站返天文館領行李，入住 STAYTUS。"},{"day":"Day 5 (08/24 一)","title":"AEON MALL KAGOSHIMA BAY 專屬購物日","note":"全家自鹿兒島中央站出發前往永旺購物中心鹿兒島店（AEON MALL KAGOSHIMA BAY）盡情血拚，悠閒挑選服飾、生活雜貨並享用商場美食，傍晚返回飯店休息。"},{"day":"Day 6 (08/25 二)","title":"霧島神宮九面土鈴祈福・直球カルビ＆業務超市","note":"搭 JR 普通車至國分站轉巴士參拜霧島神宮，採買御守與代表性九面土鈴 ➔ 返回鹿兒島中央站享用 直球カルビ 中央駅西口店 燒肉晚餐 ➔ 飯後逛業務超市 あけぼの 中央駅前店 ➔ 宿 STAYTUS。"},{"day":"Day 7 (08/26 三)","title":"指宿鐵道 1 Day Pass・唐船峽流水素麵＆指宿採買接力","note":"買 1 Day Pass 搭 JR 赴指宿遊池田湖與長崎鼻 ➔ 中午唐船峽吃消暑流水素麵 ➔ 14:33 指宿站發車➔14:42 抵田口田，連逛麥當勞、Workman Plus² 指宿店、UNIQLO 指宿店 ➔ 16:43 二月田返鹿兒島中央 ➔ 晚餐幸拉麵＋壓軸 Aeon 超市＆唐吉訶德。"},{"day":"Day 8 (08/27 四)","title":"國內線展望台模擬機・月よみ鶏そば・福砂屋＆竹北青花驕收尾","note":"09:00 搭專車巴士赴機場完成報到托運 ➔ 帶高二哥哥與小六弟弟至國內線展望台體驗飛行模擬機 ➔ 午餐 月よみ鶏そば 雞白湯拉麵＋採買福砂屋長崎蛋糕 ➔ 搭機返國後於竹北享用 青花驕 麻辣鍋圓滿收尾。"}]},{"id":"trip_2026_06_ktn","title":"台中➔墾丁・無行李快閃公路旅行","dates":"2026-06-19","days":1,"nights":0,"pax":2,"party_type":"雙人慢旅","theme":"tropical_resort","city_zh":"屏東・墾丁南灣","route_keys":[],"region":"tw","flight_note":"台中出發無行李說走就走自駕一日快閃（南灣海灘）","album_url":"","thumbs":[],"photos":[],"summary":"徹底貫徹「說走就走」精神的一趟公路快閃！不帶行李直接從台中一路南下墾丁南灣海灘看海吹風，享受最純粹無拘束的夏日海岸線。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"景點","name":"墾丁南灣海灘・無行李公路快閃","tag":"revisit","note":"想看海就直接出發的爽快感，偶爾來趟零包袱自駕超紓壓"}],"daily_logs":[{"day":"Day 1 (06/19)","title":"台中出發南下墾丁・南灣海灘看海快閃","note":"輕裝無行李自駕直奔南灣海灘吹海風放空，當日輕鬆返程。"}]},{"id":"trip_2026_03_toya","title":"北海道・洞爺湖乃の風 溫泉慢旅","dates":"2026-03-30 ~ 2026-03-31","days":2,"nights":1,"pax":2,"party_type":"溫泉度假","theme":"onsen_zen","city_zh":"北海道・洞爺湖","route_keys":["CTS","TPE_CTS","TPE_HKD"],"region":"jp","flight_note":"北海道湖景溫泉渡假（預約札幌站北口往返雙人直達接駁巴士）","album_url":"","thumbs":[],"summary":"春末雪融之際入住洞爺湖畔首選溫泉飯店「乃の風リゾート」，頂樓無邊際天空露天風呂直面羊蹄山與洞爺湖景，接駁巴士直達省去拉車辛勞。","budget":{"est_flight":26000,"act_flight":25200,"est_hotel":12000,"act_hotel":12800,"est_local":8000,"act_local":7600},"stays":[{"name":"The Lake View Toya Nonokaze Resort（乃の風リゾート）","verdict":"revisit","note":"全室面湖＋頂樓天空露天風呂視野無敵，已預約札幌站北口往返雙人接駁巴士"}],"memories":[{"cat":"住宿","name":"乃の風頂樓無邊際天空露天風呂","tag":"revisit","note":"清晨泡湯看羊蹄山倒映洞爺湖，療癒指數破表"},{"cat":"交通","name":"飯店預約制接駁巴士","tag":"revisit","note":"從札幌輕鬆直達洞爺湖畔，省去冬季自駕壓力"},{"cat":"餐桌","name":"北海道海產與現煎帆立貝（避開牛肉與內臟料理）","tag":"revisit","note":"北海道海鮮與乳製品極鮮甜，選擇多完全不受飲食限制影響"},{"cat":"景點","name":"夏季煙火船／函館順遊線","tag":"next","note":"下次趁暑假或楓葉季再訪北海道，把洞爺湖接函館或富良野排進 6 日行程"}],"daily_logs":[{"day":"Day 1","title":"搭預約接駁巴士抵洞爺湖・入住乃の風","note":"辦理入住後直接上頂樓天空露天風呂看湖景，晚餐享用北海道鮮味料理。"},{"day":"Day 2","title":"清晨湖景晨湯・搭接駁車返程","note":"早起再泡一次晨湯看湖面晨光，從容退房搭接駁車離開。"}],"photos":[]},{"id":"trip_2025_08_tnn","title":"台南歷史博物館＆味全龍職棒輕旅","dates":"2025-08-16","days":1,"nights":0,"pax":2,"party_type":"國內家族行","theme":"heritage_craft","city_zh":"台南・安南區","route_keys":[],"region":"tw","flight_note":"國內輕旅（Klook 預訂國立臺灣歷史博物館門票＋8 月味全龍職棒觀賽）","album_url":"","thumbs":[],"photos":[],"summary":"結合室內人文展館與台灣職棒熱血的盛夏輕旅行！透過 Klook 預訂國立臺灣歷史博物館避暑看展，搭配 8 月味全龍球賽觀戰，知性與熱血兼顧。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"景點","name":"國立臺灣歷史博物館（台南）","tag":"revisit","note":"展館寬敞且全室內冷氣舒適，盛夏避暑兼深度認識台灣歷史"},{"cat":"景點","name":"味全龍職棒賽事現場觀戰","tag":"revisit","note":"國內看球同樣熱血，隨時補充棒球能量"}],"daily_logs":[{"day":"Day 1 (08/16)","title":"國立臺灣歷史博物館看展・台南輕旅","note":"憑 Klook 電子票入館吹冷氣參觀常設展與特展，享受府城慢旅。"}]},{"id":"trip_2024_10_tyo","title":"東京神樂坂・橫濱「日本一」總冠軍賽雙人行","dates":"2024-10-25 ~ 2024-10-28","days":4,"nights":3,"pax":2,"party_type":"雙人慢旅","theme":"heritage_craft","city_zh":"東京神樂坂・橫濱","route_keys":["NRT","TPE_NRT","TPE_HND"],"region":"jp","flight_note":"2024 日本大賽總冠軍賽朝聖（入住神樂坂公寓＋10/26 橫濱球場雙人觀戰）","album_url":"","thumbs":[],"photos":[],"summary":"棒球迷夢寐以求的「日本一」總冠軍賽現場朝聖之旅！落腳充滿法式小巷韻味的東京神樂坂公寓，專程前往橫濱球場（Yokohama Stadium）見證 2024 年軟銀鷹對戰橫濱 DeNA 的巔峰對決。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"FL Residence Kagura Futei II（東京神樂坂公寓）","verdict":"revisit","note":"神樂坂地段優雅安靜、鄰近飯田橋與牛込神樂坂站，機能與生活感兼具"}],"memories":[{"cat":"景點","name":"2024/10/26 橫濱球場・SMBC 日本大賽總冠軍賽（雙人門票）","tag":"revisit","note":"日本職棒最高殿堂「日本一」首戰現場氣氛沸騰，一生難忘的看球里程碑"},{"cat":"住宿","name":"東京神樂坂巷弄氛圍","tag":"revisit","note":"避開新宿澀谷喧囂，充滿質感小酒館與和風坂道"}],"daily_logs":[{"day":"Day 1","title":"抵達東京・入住神樂坂 FL Residence","note":"辦理公寓入住後漫步神樂坂石板巷弄覓食暖身。"},{"day":"Day 2 (10/26)","title":"重頭戲！橫濱球場「日本一」總冠軍賽觀戰","note":"移動至橫濱港未來與關內，進場見證 2024 日本大賽現場熱血對決。"},{"day":"Day 3–4","title":"東京市區慢逛採買・滿載返台","note":"神樂坂與市區補貨後搭機返台（可點「編輯基本資料」補入實際航班與天數）。"}]},{"id":"trip_2024_2025_ktn","title":"墾丁中油招待所・7 次海岸慢旅合輯","dates":"2024-06-29 ~ 2025-10-11","days":8,"nights":8,"pax":5,"party_type":"國內家族行","theme":"tropical_resort","city_zh":"屏東・墾丁","route_keys":[],"region":"tw","flight_note":"台灣中油員工休閒住宿系統・墾丁站 7 次過夜紀錄彙整","album_url":"","thumbs":[],"photos":[],"summary":"2024 至 2025 年間高達 7 次造訪中油墾丁站員工招待所的國境之南足跡合輯！涵蓋雙十連假與多次週末度假，是全家最熟悉自在的後花園避寒看海基地。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"中油墾丁站員工休閒招待所（共入住 7 梯次）","verdict":"revisit","note":"位置絕佳、CP 值無敵的專屬員工福利，連假與夏秋週末皆搶房成功"}],"memories":[{"cat":"住宿","name":"2025 年度 3 梯次入住紀錄","tag":"revisit","note":"2025/05/24（1晚）、2025/06/21（1晚）、2025/10/10–10/11 雙十連假（2晚）"},{"cat":"住宿","name":"2024 年度 4 梯次入住紀錄","tag":"revisit","note":"2024/06/29、2024/07/27、2024/08/24、2024/10/19（共 4 趟週末海岸充電）"}],"daily_logs":[{"day":"2025 雙十","title":"2025/10/10–10/11 墾丁站 2 晚連假慢旅","note":"入秋微涼最舒服的墾丁連假，連住兩晚徹底放空。"},{"day":"2025 初夏","title":"2025/05/24 ＆ 2025/06/21 墾丁站週末看海","note":"梅雨季前後連兩月南下享受碧海藍天。"},{"day":"2024 夏秋","title":"2024/06/29・07/27・08/24・10/19 四度入住","note":"2024 年橫跨盛夏到十月共四次入駐墾丁招待所，堪稱家族年度秘密基地。"}]},{"id":"trip_2024_04_jp","title":"2024 春季日本 7 日自由行（待補城市）","dates":"2024-04-16 ~ 2024-04-22","days":7,"nights":6,"pax":2,"party_type":"雙人慢旅","theme":"onsen_zen","city_zh":"日本（待補城市）","route_keys":[],"region":"jp","flight_note":"信箱確認：2024/04/16 購買 WaySim 日本 7 天 eSIM（可點「編輯基本資料」補入城市與航班）","album_url":"","thumbs":[],"photos":[],"summary":"2024 年 4 月中旬春季 7 日日本行程（由信箱 WaySim 7 天 eSIM 訂單建檔）。隨時可點右上角「編輯基本資料」補上城市、飯店與相片。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"交通","name":"WaySim 日本 7 天 eSIM（2024/04/16 訂單）","tag":"revisit","note":"信箱留有網卡購買紀錄，確認 2024 年 4 月赴日 7 日"}],"daily_logs":[{"day":"Day 1–7","title":"2024/04/16 起 7 日日本春季行程","note":"可點下方「＋ 新增每日足跡」或右上「編輯基本資料」補完這趟回憶。"}]},{"id":"trip_2023_12_jp","title":"2023 歲末日本 5 日冬旅（待補城市）","dates":"2023-12-11 ~ 2023-12-15","days":5,"nights":4,"pax":2,"party_type":"雙人慢旅","theme":"onsen_zen","city_zh":"日本（待補城市）","route_keys":[],"region":"jp","flight_note":"信箱確認：2023/12/11 購買 WaySim 日本 5 天 eSIM（可點「編輯基本資料」補入城市與航班）","album_url":"","thumbs":[],"photos":[],"summary":"2023 年 12 月歲末 5 日日本行程（由信箱 WaySim 5 天 eSIM 訂單建檔）。隨時可點「編輯基本資料」補上城市、點燈景點與相片。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"交通","name":"WaySim 日本 5 天 eSIM（2023/12/11 訂單）","tag":"revisit","note":"信箱留有網卡購買紀錄，確認 2023 年 12 月赴日 5 日"}],"daily_logs":[{"day":"Day 1–5","title":"2023/12/11 起 5 日日本冬季行程","note":"可點下方「＋ 新增每日足跡」或右上「編輯基本資料」補完這趟回憶。"}]},{"id":"trip_2023_07_fuk","title":"福岡 7 日全家暑期行＋軟銀鷹 PayPay 巨蛋觀戰","dates":"2023-07-23 ~ 2023-07-29","days":7,"nights":6,"pax":5,"party_type":"全家5人行","theme":"storybook","city_zh":"福岡","route_keys":["TPE_FUK","TPE_KKJ"],"region":"jp","flight_note":"2023 暑假全家 5 人福岡行（7/23 7天 eSIM ＋ 7/28 PayPay 巨蛋外野席 5 張）","album_url":"","thumbs":[],"photos":[],"summary":"疫情解封後全家 5 人首度暑假重返九州福岡！7 月 28 日一家五口齊聚福岡 PayPay 巨蛋外野應援席為軟銀鷹吶喊加油，充滿盛夏熱血與親子歡笑。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"景點","name":"2023/07/28 福岡 PayPay 巨蛋・軟銀鷹例行賽外野席 5 人同樂","tag":"revisit","note":"全家五口一起在主場外野感受軟銀鷹震撼應援，室內巨蛋吹冷氣看球超舒服"},{"cat":"交通","name":"WaySim 日本 7 天 eSIM（2023/07/23 啟用）","tag":"revisit","note":"暑假 7 日行程上網流暢穩定"}],"daily_logs":[{"day":"Day 1–5 (07/23–27)","title":"抵達福岡・暑假九州親子慢旅","note":"展開疫情後首度全家 5 人暑假九州行（可隨時點「編輯基本資料」補入住宿與景點）。"},{"day":"Day 6 (07/28)","title":"全家 5 人攻佔 PayPay 巨蛋・軟銀鷹主場應援","note":"5 張外野席門票進場為福岡軟銀鷹加油，體驗巨蛋勝利煙火！"},{"day":"Day 7 (07/29)","title":"博多市區採買・滿載返台","note":"整理戰利品搭機返抵台灣。"}]},{"id":"trip_2023_06_jp","title":"2023 初夏日本 5 日雙人行（待補城市）","dates":"2023-06-06 ~ 2023-06-10","days":5,"nights":4,"pax":2,"party_type":"雙人慢旅","theme":"onsen_zen","city_zh":"日本（待補城市）","route_keys":[],"region":"jp","flight_note":"信箱確認：2023/06/06 購買 2 張 WaySim 日本 5 天 eSIM（雙人行）","album_url":"","thumbs":[],"photos":[],"summary":"2023 年 6 月初雙人 5 日日本小旅行（由信箱 2 張 WaySim 5 天 eSIM 訂單建檔）。隨時可點「編輯基本資料」補上城市、飯店與相片。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"交通","name":"WaySim 日本 5 天 eSIM × 2 張（2023/06/06 訂單）","tag":"revisit","note":"信箱留有雙人網卡訂單，確認 2023 年 6 月雙人赴日 5 日"}],"daily_logs":[{"day":"Day 1–5","title":"2023/06/06 起 5 日日本雙人行程","note":"可點下方「＋ 新增每日足跡」或右上「編輯基本資料」補完這趟回憶。"}]},{"id":"trip_2023_04_fuk","title":"福岡・北九州 5 日雙人行（華航＋SUNQ PASS）","dates":"2023-04-26 ~ 2023-04-30","days":5,"nights":4,"pax":2,"party_type":"雙人慢旅","theme":"heritage_craft","city_zh":"福岡・北九州","route_keys":["TPE_FUK","TPE_KKJ","TPE_OIT"],"region":"jp","flight_note":"中華航空 CI0110 / CI0117（桃園 TPE 往返福岡 FUK・雙人）＋ KKday SUNQ PASS 北部九州 3 日券","album_url":"","thumbs":[],"photos":[],"summary":"疫情解封後重返日本九州的雙人復出首發！搭乘華航 CI0110 / CI0117 桃園往返福岡，搭配 4/27 啟用的 SUNQ PASS 北部九州 3 日高速巴士券，自在穿梭北九州溫泉鄉與港町。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"交通","name":"KKday SUNQ PASS 北部九州 3 日券（4/27–4/29 啟用）","tag":"revisit","note":"高速巴士直達由布院、別府、黑川或小倉等地免轉乘，雙人慢旅超方便"},{"cat":"交通","name":"中華航空 CI0110 / CI0117 桃園往返福岡","tag":"revisit","note":"傳統航空含行李與餐點，解封後第一趟飛九州從容又舒心"}],"daily_logs":[{"day":"Day 1 (04/26)","title":"華航 CI0110 桃園飛福岡・久違九州夜色","note":"抵達福岡機場進市區入住，兌換並確認隔日啟用的 SUNQ PASS。"},{"day":"Day 2–4 (04/27–29)","title":"SUNQ PASS 北部九州 3 日高速巴士暢遊","note":"連三日運用 SUNQ PASS 暢搭北部九州高速巴士與市區公車慢旅。"},{"day":"Day 5 (04/30)","title":"福岡採買補貨・華航 CI0117 返台","note":"博多市區最後巡禮後搭華航晚班機返抵桃園。"}]},{"id":"trip_2019_04_ila","title":"宜蘭礁溪・長榮鳳凰酒店一泊二食溫泉行","dates":"2019-04-26 ~ 2019-04-27","days":2,"nights":1,"pax":2,"party_type":"溫泉度假","theme":"onsen_zen","city_zh":"宜蘭・礁溪","route_keys":[],"region":"tw","flight_note":"宜蘭礁溪高質感溫泉度假（長榮鳳凰酒店一泊二食）","album_url":"","thumbs":[],"photos":[],"summary":"不趕行程的純粹泡湯放空兩天一夜！入住礁溪頂級指標溫泉飯店「長榮鳳凰酒店」，享受房內美人湯池、露天 SPA 慢活區與豐盛一泊二食饗宴。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"礁溪 長榮鳳凰酒店（Evergreen Resort Hotel Jiaosi）","verdict":"revisit","note":"一泊二食餐點豐盛、千坪慢活 SPA 設施與美人湯泉質俱佳"}],"memories":[{"cat":"住宿","name":"長榮鳳凰酒店 一泊二食＆房內泡湯","tag":"revisit","note":"進飯店就不用出門的頂級微度假節奏"}],"daily_logs":[{"day":"Day 1 (04/26)","title":"入住礁溪長榮鳳凰酒店・慢活 SPA 與晚餐","note":"辦理入住後暢享館內溫泉 SPA 與豐盛晚餐，夜晚於房內泡美人湯。"},{"day":"Day 2 (04/27)","title":"晨湯早餐・礁溪伴手禮後賦歸","note":"享用自助早餐與晨間泡湯，悠閒退房買伴手禮回台中。"}]},{"id":"trip_2019_01_okj","title":"中國・四國 11 日冬旅自駕","dates":"2019-01-12 ~ 2019-01-22","days":11,"nights":10,"pax":5,"party_type":"全家5人行","theme":"onsen_zen","city_zh":"岡山・高松・松山・境港","route_keys":["TAK","TPE_OKJ","TPE_YGJ"],"region":"jp","flight_note":"台灣虎航 IT214（桃園 TPE ➔ 岡山 OKJ）＋ ORIX 租車自駕","album_url":"","thumbs":[],"photos":[],"summary":"橫跨瀨戶內海與山陰山陽的 11 天全家大縱走！從鳴門漩渦、德島阿波舞、大步危與祖谷藤蔓橋，一路開進道後松山與境港夕凪之湯御宿野乃，最後回到岡山連住四晚順遊小豆島與倉敷美觀。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"境港 夕凪之湯 御宿野乃（Onyado Nono Sakaiminato）","verdict":"revisit","note":"全館榻榻米＋天然溫泉與澎湃海鮮朝食，是愛上御宿野乃系列的起點"},{"name":"高松 大和魯內飯店（Daiwa Roynet Takamatsu）","verdict":"revisit","note":"瓦町商圈機能極佳，房間寬敞舒適"},{"name":"岡山站前 大和魯內飯店（Daiwa Roynet Okayama-Ekimae）","verdict":"revisit","note":"連住 4 晚當輻射基地免搬行李，逛倉敷與小豆島超順"},{"name":"Hotel MYSTAYS 松山","verdict":"revisit","note":"松山城視野佳，自駕進出便利"}],"memories":[{"cat":"餐桌","name":"長門活イカ本家（活透抽刺身料理）","tag":"revisit","note":"透明脆甜的現撈活透抽，山陰海岸必吃名物"},{"cat":"景點","name":"鳴門渦之道・德島阿波舞・大步危峽谷＆祖谷藤蔓橋","tag":"revisit","note":"四國秘境峽谷與震撼海流，冬日遊客少更有氛圍"},{"cat":"景點","name":"小豆島・倉敷美觀地區","tag":"revisit","note":"瀨戶內海慢步調代表，白壁運河與橄欖海景百看不膩"},{"cat":"住宿","name":"御宿野乃系列（境港夕凪之湯）","tag":"revisit","note":"自此確立全家旅行優先鎖定大浴場＋榻榻米質感溫泉宿的標準"}],"daily_logs":[{"day":"Day 1–2","title":"桃園虎航 IT214 抵岡山・取車南下高松","note":"ORIX 取車經瀨戶大橋入四國，入住高松大和 Roynet，展開讚岐與鳴門渦之道巡禮。"},{"day":"Day 3–4","title":"德島阿波舞・大步危與祖谷藤蔓橋秘境","note":"深入四國山谷走訪大步危與祖谷藤蔓橋，西進愛媛入住 MYSTAYS 松山。"},{"day":"Day 5–6","title":"北上山陰海岸・長門活イカ本家與境港御宿野乃","note":"大啖活透抽料理，入住境港夕凪之湯御宿野乃泡湯享海鮮早餐。"},{"day":"Day 7–11","title":"岡山大和 Roynet 連住 4 晚・小豆島與倉敷美觀返台","note":"定點慢遊小豆島與倉敷美觀老街，從容採買後搭機返台。"}]},{"id":"trip_2018_11_oka","title":"沖繩 4 日全家輕旅（大榮超值計畫票）","dates":"2018-11-30 ~ 2018-12-03","days":4,"nights":3,"pax":5,"party_type":"全家5人行","theme":"tropical_resort","city_zh":"沖繩・那霸","route_keys":["OKA"],"region":"jp","flight_note":"大榮旅遊 11/30 沖繩 4 日計畫票 5 位（含稅 NT$ 3,300/人・機票實付 $16,500）","album_url":"","thumbs":[],"photos":[],"summary":"神級清倉價代表作！透過大榮旅遊搶到含稅每人僅 $3,300 的沖繩 4 日計畫機票，一家五口機票總價僅 $16,500，在初冬 22°C 舒爽氣溫下輕鬆快閃沖繩。","budget":{"est_flight":16500,"act_flight":16500,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"交通","name":"大榮旅遊沖繩 4 日計畫票（含稅 $3,300/人 × 5 人 = $16,500）","tag":"revisit","note":"超狂神價紀錄！驗證旅行社即期清倉／計畫票對全家 5 人省錢威力驚人"},{"cat":"景點","name":"11 月底～12 月初沖繩暖冬氣候","tag":"revisit","note":"沒有酷暑與颱風，氣溫約 20–24°C 超適合帶全家慢逛"}],"daily_logs":[{"day":"Day 1–4 (11/30–12/03)","title":"全家 5 人 $3,300/人超值飛沖繩 4 日暖冬慢旅","note":"運用大榮旅遊計畫票快閃那霸與沖繩本島，四天三夜輕鬆充飽電返台。"}]},{"id":"trip_2018_06_tpe","title":"台北南港 3 日城市輕旅","dates":"2018-06-09 ~ 2018-06-11","days":3,"nights":2,"pax":5,"party_type":"國內家族行","theme":"storybook","city_zh":"台北・南港","route_keys":[],"region":"tw","flight_note":"國內 3 日城市小旅行（入住台北南港洛碁大飯店 2 晚）","album_url":"","thumbs":[],"photos":[],"summary":"初夏北上台北的三天兩夜城市輕旅，入住交通四通八達的南港洛碁大飯店，搭捷運與三鐵共構逛遍台北景點與美食。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"洛碁大飯店 南港館（Green World Nangang）","verdict":"revisit","note":"鄰近南港車站三鐵共構與 CITYLINK，停車與捷運移動都便利"}],"memories":[{"cat":"住宿","name":"南港洛碁大飯店 2 晚住宿","tag":"revisit","note":"北上出遊高機能落腳點"}],"daily_logs":[{"day":"Day 1–3 (06/09–06/11)","title":"入住南港洛碁大飯店・大台北 3 日輕鬆行","note":"以南港為基地暢遊大台北都會景點與美食。"}]},{"id":"trip_2017_08_hkd","title":"北海道・東北 12 日鐵道親子行","dates":"2017-08-28 ~ 2017-09-08","days":12,"nights":11,"pax":5,"party_type":"全家5人行","theme":"onsen_zen","city_zh":"函館・旭川・札幌・青森","route_keys":["CTS","TPE_CTS","TPE_HKD","TPE_AKJ","TPE_SDJ"],"region":"jp","flight_note":"台灣虎航 IT236（桃園 TPE ➔ 函館 HKD）＋ JR 東日本・南北海道 PASS","album_url":"","thumbs":[],"photos":[],"summary":"一張 JR PASS 暢遊北海道與青森的經典 12 日鐵道壯遊！串聯旭川球場日職觀戰、富田農場花海、星野奧入瀨溪流飯店與青森屋雙名宿，一次收齊北國鐵道、溪流森林與祭典溫泉。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"星野集團 奧入瀨溪流飯店（Oirase Keiryu Hotel）","verdict":"revisit","note":"緊鄰奧入瀨溪流的森林建築名宿，清晨溪畔散步無可取代"},{"name":"星野集團 青森屋（Aomoriya）","verdict":"revisit","note":"浮湯露天風呂配青森睡魔祭典演出，全家大小都超難忘"},{"name":"JR INN 旭川（連住 3 晚）＆ JR Inn 札幌（連住 3 晚）","verdict":"revisit","note":"車站直結或步行圈、附枕頭挑選區與大浴場，鐵道親子移動超省力"},{"name":"函館 Hotel Paco（連住 2 晚）","verdict":"revisit","note":"函館進出落腳點，附溫泉設施與寬敞房型"}],"memories":[{"cat":"景點","name":"旭川球場・日職例行賽現場觀戰","tag":"revisit","note":"地方球場近距離看球氛圍極佳，延續家族日職朝聖傳統"},{"cat":"景點","name":"富良野 富田農場＆奧入瀨溪流健行","tag":"revisit","note":"夏末初秋北國最舒爽的氣候，花田與溪谷綠意滿分"},{"cat":"住宿","name":"星野雙名宿（奧入瀨溪流飯店＋青森屋）","tag":"revisit","note":"值得專程安排兩晚慢享飯店設施與在地青森蘋果美食"},{"cat":"交通","name":"JR 東日本・南北海道 PASS 跨海鐵道","tag":"revisit","note":"青函隧道跨北海道與東北超值，適合長天數定點串聯"}],"daily_logs":[{"day":"Day 1–3","title":"虎航 IT236 抵函館・北上旭川 JR INN 連住 3 晚","note":"函館入境後轉乘鐵道北上旭川，走訪富田農場並進場朝聖旭川球場日職賽事。"},{"day":"Day 4–6","title":"札幌 JR Inn 連住 3 晚・市區美食與散策","note":"以札幌為基地輕鬆逛街覓食，享受北國初秋涼爽氣候。"},{"day":"Day 7–9","title":"跨越青函隧道進青森・星野奧入瀨溪流＆青森屋","note":"連住星野兩大夢幻名宿，清晨漫步奧入瀨溪流、夜晚感受青森屋祭典與浮湯。"},{"day":"Day 10–12","title":"返回函館 Paco 連住 2 晚・百萬夜景後返台","note":"收尾函館港町散策與採買伴手禮，搭機返台。"}]},{"id":"trip_2016_11_oka","title":"沖繩 5 日包車家族行（鈦美規劃）","dates":"2016-11-16 ~ 2016-11-20","days":5,"nights":4,"pax":5,"party_type":"全家5人行","theme":"tropical_resort","city_zh":"沖繩・那霸","route_keys":["OKA"],"region":"jp","flight_note":"鈦美旅行社沖繩 5 日專屬包車規劃 ＋ 11/15 昇恆昌免稅預購","album_url":"","thumbs":[],"photos":[],"summary":"帶家人免自駕勞累的沖繩 5 日專屬包車之旅！由鈦美旅行社客製規劃五天路線，出發前也先做好昇恆昌免稅預購，秋末沖繩氣候宜人舒適。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"交通","name":"鈦美旅行社・沖繩 5 日專屬包車","tag":"revisit","note":"家族人數多時包車免找停車位與右駕壓力，長輩小孩都能在車上補眠"},{"cat":"採買選物","name":"昇恆昌免稅線上預購（出發前一日確認）","tag":"revisit","note":"先網購好免稅品到機場直接提領省時間"}],"daily_logs":[{"day":"Day 1–5 (11/16–11/20)","title":"沖繩 5 日客製包車慢遊","note":"五天四夜包車暢遊沖繩本島北中南經典海景與美食，滿載伴手禮返台。"}]},{"id":"trip_2016_06_fuk","title":"九州鐵道 6 日＋軟銀鷹交流賽","dates":"2016-06-06 ~ 2016-06-11","days":6,"nights":5,"pax":5,"party_type":"全家5人行","theme":"heritage_craft","city_zh":"福岡・熊本・由布院・小倉","route_keys":["TPE_FUK","KMJ","TPE_KKJ","TPE_OIT"],"region":"jp","flight_note":"台灣虎航 IT240 / IT241（桃園 TPE 往返福岡 FUK）＋ 北九州 JR PASS","album_url":"","thumbs":[],"photos":[],"summary":"全家 5 人鐵道迷與棒球迷的雙重夢幻行程！以博多車站旁 Airbnb（5 晚實付 $16,821）為基地，搭遍九州新幹線、由布院之森、音速號與阿蘇男孩號，壓軸 6/10 進場看軟銀鷹 vs 讀賣巨人交流戰熱血收尾。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":16821,"est_local":0,"act_local":0},"stays":[{"name":"博多站周邊 Airbnb 公寓","verdict":"revisit","note":"全家 5 人連住 5 晚（實付 NT$ 16,821），每天搭 JR 放射狀玩遍北九州最有效率"}],"memories":[{"cat":"景點","name":"6/10 福岡巨蛋・軟銀鷹 vs 讀賣巨人跨聯盟交流戰","tag":"revisit","note":"成為軟銀鷹忠實鐵粉的關鍵一戰！交流賽應援氣勢無敵"},{"cat":"交通","name":"九州特色觀光列車全制霸（由布院之森・阿蘇男孩號・音速號・新幹線）","tag":"revisit","note":"北九州 JR PASS 發揮到極致，每班列車內裝都像移動藝品"},{"cat":"景點","name":"熊本・豪斯登堡・長崎・小倉＆門司港","tag":"revisit","note":"6 天精準踩點九州經典大城，也替 2026 重訪北九州小倉打下好印象"}],"daily_logs":[{"day":"Day 1 (06/06)","title":"虎航 IT240 飛福岡・博多入住啟用北九州 PASS","note":"抵達福岡後先劃妥特色觀光列車座位，入住博多站旁 Airbnb。"},{"day":"Day 2–3","title":"新幹線衝熊本・豪斯登堡與長崎港町","note":"放射狀搭新幹線與特急走訪熊本、豪斯登堡與長崎異國風情。"},{"day":"Day 4","title":"由布院之森・音速號與小倉門司港散策","note":"搭人氣觀光列車「由布院之森」與阿蘇男孩號，順遊小倉與門司港。"},{"day":"Day 5 (06/10)","title":"壓軸大戰！軟銀鷹 vs 讀賣巨人交流賽","note":"進場為福岡軟銀鷹加油，體驗滿場黃色氣球雨的熱血氣氛。"},{"day":"Day 6 (06/11)","title":"博多車站最後採買・虎航 IT241 返台","note":"博多站周邊補齊伴手禮後搭機返台。"}]},{"id":"trip_2015_09_kix","title":"京阪神 10 日＋甲子園連看兩戰","dates":"2015-09-03 ~ 2015-09-12","days":10,"nights":9,"pax":5,"party_type":"全家5人行","theme":"heritage_craft","city_zh":"京都・大阪・神戶・奈良","route_keys":["TPE_KIX"],"region":"jp","flight_note":"台灣虎航 IT284（高雄 KHH ➔ 大阪關西 KIX・機票實付 $20,152）","album_url":"","thumbs":[],"photos":[],"summary":"關西古都文化與棒球聖地的 10 天深度之旅！京都四條連住 4 晚暢遊嵐山小火車、天龍寺、宇治與奈良，後半段轉進神戶大阪並兩度朝聖阪神甲子園球場（阪神 vs 巨人、阪神 vs 廣島）。","budget":{"est_flight":0,"act_flight":20152,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"Hotel MyStays 京都四條（連住 4 晚）","verdict":"revisit","note":"京都核心四條烏丸交通超方便，樓下就有超市與餐飲"}],"memories":[{"cat":"景點","name":"阪神甲子園球場・連看兩場經典對決（9/10 阪神vs巨人・9/12 阪神vs廣島）","tag":"revisit","note":"一生必訪的日本棒球聖地，全場六甲颪大合唱震撼無比"},{"cat":"景點","name":"嵐山嵯峨野小火車・天龍寺・宇治茶鄉・奈良公園","tag":"revisit","note":"關西最經典的古都慢旅組合，全家老小步調舒適"},{"cat":"交通","name":"虎航高雄飛關西超甜機票（$20,152）","tag":"revisit","note":"提早鎖定廉航特惠就能把預算大幅留給住宿與美食體驗"},{"cat":"交通","name":"同期信箱備查：2015/09/19–10/02 復興航空 GE602/GE601 大阪 4 人訂位（$35,138）","tag":"next","note":"信箱另留有 9/19–10/02 大阪機票確認紀錄，若有異動出發日可點上方「編輯基本資料」微調"}],"daily_logs":[{"day":"Day 1–4","title":"高雄虎航 IT284 抵關西・京都四條連住 4 晚","note":"入住 MyStays 京都四條，漫遊嵐山小火車、天龍寺與京都古剎。"},{"day":"Day 5–7","title":"宇治抹茶・奈良小鹿與神戶港灣散策","note":"走訪宇治、奈良與神戶異人館港區，體驗關西三城不同風貌。"},{"day":"Day 8–10","title":"甲子園雙戰朝聖（9/10 巨人戰・9/12 廣島戰）後返台","note":"連看兩場甲子園現場賽事熱血滿點，大阪採買後搭機返台。"}]},{"id":"trip_2015_05_lax","title":"美國・洛杉磯（LAX）跨太平洋飛行紀錄","dates":"2015-05-09","days":5,"nights":4,"pax":1,"party_type":"單人／商務考察","theme":"heritage_craft","city_zh":"美國・洛杉磯","route_keys":[],"region":"overseas","flight_note":"長榮航空 BR11（2015/05/09 洛杉磯 LAX ➔ 桃園 TPE・單人搭乘）","album_url":"","thumbs":[],"photos":[],"summary":"跨太平洋飛往美國西岸洛杉磯的珍貴長程飛行紀錄（信箱確認 5/9 搭乘長榮 BR11 由 LAX 返抵桃園；若為公務出差想歸檔或移除，可隨時點「編輯基本資料」調整）。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"交通","name":"長榮航空 BR11（LAX ➔ TPE）","tag":"revisit","note":"跨太平洋長程航班紀錄"}],"daily_logs":[{"day":"2015/05/09","title":"搭乘長榮 BR11 由洛杉磯 LAX 返抵桃園","note":"結束美國洛杉磯行程搭機返台（可點右上「編輯基本資料」補充去程日期與心得）。"}]},{"id":"trip_2014_05_cts","title":"北海道道南・道東 12 日自駕冒險","dates":"2014-05-27 ~ 2014-06-07","days":12,"nights":11,"pax":2,"party_type":"雙人慢旅","theme":"onsen_zen","city_zh":"札幌・函館・富良野・道東","route_keys":["CTS","TPE_CTS","TPE_HKD","TPE_AKJ"],"region":"jp","flight_note":"復興航空 GE670 / GE671（桃園 TPE 往返新千歲 CTS）＋ ORIX 自駕","album_url":"","thumbs":[],"photos":[],"summary":"12 天環繞北海道道南、道央與道東的傳奇自駕長征！從函館、登別玉乃湯、上富良野 Mr. GNU，一路開到帶廣、釧路與北見常呂傳奇海鮮民宿「船長の家」，6/4 還坐進札幌巨蛋陽岱鋼席觀戰火腿 vs 廣島。","budget":{"est_flight":48000,"act_flight":48000,"est_hotel":35000,"act_hotel":35000,"est_local":17700,"act_local":17700},"stays":[{"name":"北見常呂・船長の家（海鮮料理名宿）","verdict":"revisit","note":"道東傳說級海鮮民宿，滿滿毛蟹與鄂霍次克海味吃到扶牆"},{"name":"登別 滝乃家別館 玉乃湯","verdict":"revisit","note":"幽靜精緻的登別秘湯旅館，泉質與和食水準極高"},{"name":"上富良野 ペンション Mr. GNU","verdict":"revisit","note":"美瑛富良野丘陵間溫馨歐風民宿，自駕氛圍滿分"},{"name":"函館 Smile Hotel","verdict":"revisit","note":"道南起點高 CP 值落腳處"}],"memories":[{"cat":"景點","name":"6/4 札幌巨蛋・陽岱鋼席（日本火腿 vs 廣島鯉魚）","tag":"revisit","note":"在札幌巨蛋為台灣球星陽岱鋼加油，熱血難忘的海外看球起點"},{"cat":"餐桌","name":"船長の家・鄂霍次克海極致海鮮宴","tag":"revisit","note":"螃蟹、干貝與各式海產滿桌，北海道海鮮控一生必朝聖一次"},{"cat":"交通","name":"ORIX 北海道 12 日環島自駕（租車 $17,700）","tag":"revisit","note":"道東地廣路直好開，帶廣➔釧路➔北見➔旭川風景壯闊"}],"daily_logs":[{"day":"Day 1–3","title":"飛抵新千歲取車・函館與登別玉乃湯名泉","note":"ORIX 取車南下函館，接著入住登別滝乃家別館玉乃湯享硫磺溫泉。"},{"day":"Day 4–6","title":"上富良野 Mr. GNU・帶廣與釧路道東行","note":"穿越富良野丘陵一路向東，深入帶廣平原與釧路濕原。"},{"day":"Day 7–8","title":"北見常呂「船長の家」海鮮盛宴・轉往旭川","note":"入住傳奇海鮮民宿船長の家大啖毛蟹干貝，經層雲峽返旭川。"},{"day":"Day 9–12","title":"札幌市區・6/4 札幌巨蛋陽岱鋼席觀戰後返台","note":"6/4 進場札幌巨蛋看火腿 vs 廣島，市區採買後由新千歲搭機返台。"}]},{"id":"trip_2014_03_ila","title":"宜蘭 3 日家族團・龜山島賞鯨行","dates":"2014-03-07 ~ 2014-03-09","days":3,"nights":2,"pax":5,"party_type":"國內家族行","theme":"tropical_resort","city_zh":"新北・宜蘭礁溪羅東","route_keys":[],"region":"tw","flight_note":"台灣國內自駕／家族 3 日遊（木柵・平溪・羅東・礁溪・龜山島）","album_url":"","thumbs":[],"photos":[],"summary":"春初全家 3 日北宜輕旅行！首日先玩木柵動物園、深坑老街與平溪十分天燈，接著穿雪隧進宜蘭走新寮瀑布、梅花湖、傳藝中心，最後出海龜山島賞鯨滿載笑聲而歸。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"羅東同榮＆礁溪皇泰溫泉住宿","verdict":"revisit","note":"羅東夜市與礁溪泡湯雙點安排，親子輕鬆不趕路"}],"memories":[{"cat":"景點","name":"龜山島出海賞鯨・梅花湖＆新寮瀑布","tag":"revisit","note":"宜蘭山海一次滿足，出海看到海豚全家超嗨"},{"cat":"景點","name":"木柵動物園・平溪十分天燈・宜蘭傳藝中心","tag":"revisit","note":"適合各年齡層的經典家族親子路線"}],"daily_logs":[{"day":"Day 1 (03/07)","title":"木柵動物園・深坑老街・平溪十分赴羅東","note":"白天逛動物園與深坑十分放天燈，傍晚入宜蘭住羅東同榮。"},{"day":"Day 2 (03/08)","title":"新寮瀑布・梅花湖・傳藝中心與礁溪泡湯","note":"走訪瀑布湖景與傳藝中心，晚間入住礁溪皇泰享溫泉。"},{"day":"Day 3 (03/09)","title":"烏石港出海・龜山島賞鯨後賦歸","note":"搭船出海繞島賞鯨，午餐後順暢返回台中。"}]},{"id":"trip_2012_07_tpe_ila","title":"台北・宜蘭 4 日盛夏親子行","dates":"2012-07-11 ~ 2012-07-14","days":4,"nights":3,"pax":5,"party_type":"國內家族行","theme":"storybook","city_zh":"台北天母・宜蘭冬山","route_keys":[],"region":"tw","flight_note":"台灣國內盛夏 4 日親子行（桃園・台北・宜蘭）","album_url":"","thumbs":[],"photos":[],"summary":"盛夏專屬的家族美食與玩水回憶！從中壢夜市、上引水產海鮮、天母丹迪旅店，一路玩進宜蘭冬山河童玩節戲水，再大啖宜蘭人氣饗宴互動式鐵板燒與黑店古早味冰品。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"天母丹迪旅店（Dandy Hotel Tianmu）","verdict":"revisit","note":"設計清爽乾淨、天母生活圈安靜好逛"}],"memories":[{"cat":"餐桌","name":"宜蘭 饗宴互動式鐵板燒＆上引水產＆黑店冰品","tag":"revisit","note":"饗宴主廚現場創意料理配在地海鮮超驚艷，黑店綿綿冰消暑必吃"},{"cat":"景點","name":"冬山河國際童玩節＆中壢夜市","tag":"revisit","note":"盛夏孩子最愛的玩水行程，放電指數 100%"}],"daily_logs":[{"day":"Day 1–2","title":"中壢夜市暖身・上引水產海鮮與天母丹迪旅店","note":"北上大啖立吞水產與夜市美食，入住天母丹迪旅店。"},{"day":"Day 3–4","title":"宜蘭冬山河童玩節・饗宴鐵板燒與黑店冰品","note":"全天冬山河玩水消暑，品嚐饗宴鐵板燒與黑店冰品後返家。"}]},{"id":"trip_2009_10_gum","title":"關島 6 日海外婚禮之旅（11 人親友團）","dates":"2009-10-27 ~ 2009-11-01","days":6,"nights":5,"pax":11,"party_type":"親友11人團","theme":"tropical_resort","city_zh":"關島・杜夢灣","route_keys":[],"region":"overseas","flight_note":"中華航空 CI26 / CI25（桃園 TPE 往返關島 GUM・親友共 11 人同行）","album_url":"","thumbs":[],"photos":[],"summary":"人生最珍貴的起點與里程碑！2009 年攜手 11 位至親好友搭乘華航 CI26 / CI25 飛往關島，入住關島喜來登度假酒店（Sheraton Laguna Guam Resort），在太平洋湛藍海景與夕陽見證下完成夢幻海外婚禮。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"關島喜來登度假酒店（Sheraton Laguna Guam Resort）","verdict":"revisit","note":"無敵太平洋懸崖海景與無邊際泳池，承載海外婚禮與親友相聚的最美記憶"}],"memories":[{"cat":"景點","name":"關島海外婚禮典禮＆喜來登無邊際海景夕陽","tag":"revisit","note":"11 位至親好友跨海同行祝福，家族相簿裡永遠的第一篇章"},{"cat":"交通","name":"中華航空 CI26 / CI25 桃園直飛關島","tag":"revisit","note":"紅眼去程換取整整多天海島慢活時光"}],"daily_logs":[{"day":"Day 1 (10/27)","title":"華航 CI26 飛抵關島・11 人親友團入住喜來登","note":"抵達亞加納海灣入住關島喜來登，迎接湛藍太平洋海風。"},{"day":"Day 2–5 (10/28–31)","title":"浪漫海外婚禮典禮・杜夢灣海灘與親友慢旅","note":"舉辦人生重要海外婚禮典禮，與 11 位親友同遊關島海灣、教堂與免稅商圈。"},{"day":"Day 6 (11/01)","title":"滿載祝福・華航 CI25 返抵桃園","note":"帶著滿滿幸福回憶與親友搭機返台。"}]}];
+    const FALLBACK_TRAVELOGUES = [{"id":"trip_2026_10_kkj","title":"北九州・小倉・別府 6 日秋季慢旅","dates":"2026-10-18 ~ 2026-10-23","days":6,"nights":5,"pax":5,"party_type":"全家5人行","theme":"heritage_craft","city_zh":"北九州・小倉・別府","route_keys":["TPE_KKJ","TPE_OIT","TPE_FUK"],"region":"jp","flight_note":"中華航空 CI7380 / CI7381（台中清泉崗 RMQ 直飛北九州 KKJ）","album_url":"","thumbs":[],"summary":"台中清泉崗直飛北九州的秋季慢旅！全程不頻繁拉行李，以小倉與別府為雙核心，串聯音速號特急、鐵輪地獄蒸、御宿野乃天然溫泉、門司港懷舊區、和布刈神社與旦過市場，兼顧神社交錯靜心與 Bic Camera／AEON 採買。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"Hotel Reference Kokura Station Front（小倉站前 Reference 飯店）","verdict":"revisit","note":"10/18–10/20 連住 2 晚，小倉站前交通位置極佳，搭新幹線與音速號省時省力"},{"name":"御宿野乃別府（Onyado Nono Beppu）","verdict":"revisit","note":"10/20–10/22 連住 2 晚（參考房價 ¥40,500），全館榻榻米、天然溫泉大浴場配免費夜鳴拉麵超療癒"},{"name":"Comfort Hotel Kokura（小倉康福飯店）","verdict":"revisit","note":"10/22–10/23 最後 1 晚（參考房價 ¥14,900），近小倉站與空港直達巴士站，返程搭 17:25 巴士從容無壓力"}],"memories":[{"cat":"餐桌","name":"小倉魚町元祖鐵板燒烏龍＆炭烤地雞","tag":"revisit","note":"抵達北九州首晚必吃小倉名物，香氣十足且符合不吃牛／內臟偏好"},{"cat":"餐桌","name":"別府 とよ常（Toyotsune）特大蝦天丼＆鐵輪地獄蒸海鮮","tag":"revisit","note":"別府雙重味蕾記憶：自蒸地熱海鮮原味清甜，とよ常天丼份量霸氣酥脆"},{"cat":"餐桌","name":"門司港燒咖哩＆博多 Daiton 非牛雞肉午間套餐","tag":"revisit","note":"避開牛肉的安心美味選擇，配天神藍瓶咖啡玻璃屋步調剛剛好"},{"cat":"景點","name":"警固神社・大濠公園・別府海地獄・八幡朝見神社・和布刈神社","tag":"revisit","note":"串聯海峽景觀、溫泉地熱與靜謐神社的經典北九州動線"},{"cat":"採買選物","name":"小倉 Bic Camera 預約廚具・別府 TOKIWA 在地調味料・AEON Mall 八幡東","tag":"revisit","note":"先預約家電廚具再到店取貨超省時，TOKIWA 買大分在地調味伴手禮很齊全"},{"cat":"景點","name":"下關唐戶市場＆舊松本家住宅百年洋館預約午宴","tag":"next","note":"下次再飛北九州 KKJ 時優先排入跨海峽壽司與百年國寶洋館導覽"}],"daily_logs":[{"day":"Day 1 (10/18)","title":"台中華航 CI7380 直飛北九州・小倉燒烏龍夜色","note":"台中清泉崗出發直飛 KKJ ➔ 利木津巴士抵小倉入住 Hotel Reference ➔ 魚町品嚐小倉元祖燒烏龍與炭烤地雞。"},{"day":"Day 2 (10/19)","title":"新幹線往博多天神・警固神社與藍瓶玻璃屋","note":"搭新幹線赴博多 ➔ Daiton 享用非牛雞肉午間套餐 ➔ 參拜警固神社、造訪天神 Blue Bottle 玻璃屋 ➔ 大濠公園悠閒散策。"},{"day":"Day 3 (10/20)","title":"音速號特急往別府・地獄蒸海鮮與御宿野乃名湯","note":"搭 Sonic 音速號赴別府 ➔ 鐵輪地獄蒸工房體驗地熱料理 ➔ 遊海地獄 ➔ 入住御宿野乃別府泡天然溫泉配免費夜鳴拉麵。"},{"day":"Day 4 (10/21)","title":"別府慢早晨・とよ常特大蝦天丼與八幡朝見神社","note":"悠閒泡晨湯後午餐吃 とよ常大蝦天丼 ➔ 參拜八幡朝見神社 ➔ 逛 TOKIWA 百貨採買大分在地調味料。"},{"day":"Day 5 (10/22)","title":"返小倉領 Bic Camera 廚具・門司港懷舊與和布刈神社","note":"搭音速號返小倉入住 Comfort Hotel ➔ Bic Camera 領取預約廚具 ➔ 赴門司港吃燒咖哩並參拜關門海峽和布刈神社。"},{"day":"Day 6 (10/23)","title":"旦過市場早市・AEON 八幡東採買與 CI7381 返台中","note":"上午逛旦過市場品嚐小吃 ➔ AEON Mall 八幡東最後補貨 ➔ 17:25 直達巴士往北九州機場搭華航 CI7381 直飛回台中。"}],"photos":[]},{"id":"trip_2026_09_ngo","title":"名古屋・犬山 5 日雙人慢旅","dates":"2026-09-07 ~ 2026-09-11","days":5,"nights":4,"pax":2,"party_type":"雙人慢旅","theme":"heritage_craft","city_zh":"名古屋・犬山","route_keys":["NGO"],"region":"jp","flight_note":"台灣虎航 IT778 / IT779（台中 RMQ 往返名古屋 NGO）","album_url":"","thumbs":[],"summary":"台中虎航直飛中部最輕鬆的一趟雙人小旅行，從榮町精品街與丸善文具，一路住進犬山英迪格感受木曾川晨霧與白帝之湯，最後在中部機場收編山崎煙燻威士忌滿載回台。","budget":{"est_flight":18500,"act_flight":17800,"est_hotel":18000,"act_hotel":19600,"est_local":15000,"act_local":16200},"stays":[{"name":"犬山英迪格酒店（Hotel Indigo Inuyama Urakuen Garden）","verdict":"revisit","note":"木曾川與國寶犬山城視野極佳，白帝之湯溫泉質感滿分"},{"name":"西鐵 Hotel Croom 名古屋","verdict":"revisit","note":"位置方便且附頂樓大浴場，逛完榮町直接泡湯解疲勞"},{"name":"Hotel MYSTAYS 名古屋榮","verdict":"next","note":"首晚過渡經濟實惠，下次可全程集中大浴場或設計房型"}],"memories":[{"cat":"餐桌","name":"鰻と釜めし 九","tag":"revisit","note":"炭烤鰻魚飯與釜飯清爽無負擔，太太超喜歡"},{"cat":"餐桌","name":"新八食堂 / HARBS Lachic / Blue Bottle 中日大廈 / 客美多","tag":"revisit","note":"榮町步行圈的完美正餐與午茶動線"},{"cat":"採買選物","name":"丸善文具名古屋本店（OHTO CR01 / CR02 鋼珠筆與筆芯）","tag":"revisit","note":"樓層完整好試寫，下次去中部固定補筆芯"},{"cat":"採買選物","name":"中部國際機場免稅・山崎煙燻風味 第4批次（Smoky Batch）","tag":"revisit","note":"提早入關巡櫃撿到寶，假日搭伊比利豬小酌絕配"},{"cat":"景點","name":"犬山城下町・大須商店街・Hermès 名古屋榮店","tag":"revisit","note":"步調比東京大阪舒服許多，適合雙人慢逛"},{"cat":"景點","name":"覺王山「揚輝莊・聽松閣」＆有松絞染老街","tag":"next","note":"這趟時間留給犬山與榮町，下次直飛名古屋優先補完"}],"daily_logs":[{"day":"Day 1","title":"台中虎航 IT778 飛名古屋・榮町暖身","note":"抵達入住 MYSTAYS 名古屋榮，逛榮町與品嚐晚餐。"},{"day":"Day 2","title":"犬山城下町・入住犬山英迪格溫泉","note":"移動至犬山漫步城下町，入住英迪格享受白帝之湯露天風呂。"},{"day":"Day 3","title":"返榮町・丸善文具與精品巡禮","note":"退房回名古屋入住西鐵 Croom，逛 Hermès 榮店、丸善買 OHTO 筆具與 HARBS 午茶。"},{"day":"Day 4","title":"大須商店街・Blue Bottle 與鰻魚釜飯","note":"中日大廈藍瓶咖啡、大須散步與大啖鰻と釜めし 九。"},{"day":"Day 5","title":"中部機場免稅尋寶・虎航 IT779 回台中","note":"機場免稅入手山崎 Smoky Batch 第4批次，直飛返抵台中。"}],"photos":[]},{"id":"trip_2026_08_koj","title":"鹿兒島・指宿 8 日全家五口療癒之旅","dates":"2026-08-20 ~ 2026-08-27","days":8,"nights":7,"pax":5,"party_type":"全家5人行","theme":"onsen_zen","city_zh":"鹿兒島・指宿・霧島","route_keys":["KMJ","TPE_KMI","TPE_KKJ","TPE_OIT"],"region":"jp","flight_note":"鹿兒島機場進出（爸爸、媽媽、高二哥哥、國三姐姐、小六弟弟｜CUTE 2DAY PASS・City View Bus・指宿 1 Day Pass）","album_url":"","thumbs":[],"photos":[],"photo_total_hint":0,"summary":"全家五口（爸媽＋高二哥哥＋國三姐姐＋小六弟弟）8 天 7 夜的鹿兒島與指宿療癒之旅！連住 STAYTUS 買 Aeon 食材自煮兩晚溫馨壽喜燒，串聯櫻島湯之平展望所、水族館、仙巖園、平川動物園、霧島神宮九面土鈴、指宿池田湖・長崎鼻・唐船峽流水素麵，再加上 JINS 配鏡、Workman Plus、Nishimuta、AEON MALL 與機場模擬機，返台以竹北青花驕麻辣鍋畫下圓滿句點。","budget":{"est_flight":52000,"act_flight":50500,"est_hotel":32000,"act_hotel":30800,"est_local":36000,"act_local":34500},"stays":[{"name":"STAYTUS（斯泰圖斯酒店・主力連住基地）","verdict":"revisit","note":"8/20–22、8/23–27 全家五口主力落腳處，空間自在且能自己買 Aeon 新鮮食材料理壽喜燒晚餐，超有家的溫度"},{"name":"Quintessa Hotel 鹿児島天文館（昆特薩酒店）","verdict":"revisit","note":"8/22 入住並提供前後寄放行李，出門就是天文館商圈、Sukiya、山形屋、Loft 與小金太拉麵，生活機能滿分"}],"memories":[{"cat":"餐桌","name":"とんかつ 黒田 炸豬排・珍満食堂・ラーメン小金太・直球カルビ・幸拉麵・月よみ鶏そば","tag":"revisit","note":"從抵達鹿兒島第一餐吃到機場雞白湯拉麵，每餐都對味；返台後直奔竹北「青花驕」麻辣鍋圓滿收尾"},{"cat":"餐桌","name":"唐船峽流水素麵＆STAYTUS 自煮 Aeon 壽喜燒（連吃兩晚）","tag":"revisit","note":"盛夏吃冰涼流水素麵超消暑；連兩晚逛 Aeon 買菜回 STAYTUS 親手煮壽喜燒，是最溫馨的家族回憶"},{"cat":"景點","name":"櫻島湯之平展望所・鹿兒島水族館・仙巖園・平川動物園・池田湖＆長崎鼻","tag":"revisit","note":"活用 CUTE 2DAY PASS、City View Bus 與指宿 1 Day Pass，完全免自駕就順暢玩遍海陸火山與動物園"},{"cat":"景點","name":"霧島神宮祈福（御守＆九面土鈴）＆鹿兒島國內線展望台模擬機","tag":"revisit","note":"搭 JR 普通車至國分站轉巴士參拜霧島神宮收經典九面土鈴；返程帶高二哥哥與小六弟弟操作機場模擬機超開心"},{"cat":"採買選物","name":"JINS 配鏡・Workman Plus（卸本町＆指宿）・Nishimuta N’sCITY・AEON MALL・業務超市・唐吉訶德・福砂屋","tag":"revisit","note":"首日幫哥哥姐姐配好 JINS 眼鏡，後續橫掃鹿兒島與指宿 Workman Plus、Nishimuta 與超市，機場必收福砂屋長崎蛋糕"},{"cat":"交通","name":"指宿鐵道精準銜接（14:33 指宿➔14:42 田口田・16:43 二月田返鹿兒島中央）","tag":"revisit","note":"神級時刻表銜接！下午順利連逛麥當勞、Workman Plus² 指宿店與 UNIQLO 指宿店，從容搭車回市區"}],"daily_logs":[{"day":"Day 1 (08/20 四)","title":"啟程與鹿兒島市區初探・黒田炸豬排＆JINS 配鏡","note":"抵達鹿兒島機場進市區 ➔ 午餐享用 とんかつ 黒田 炸豬排 ➔ 下午高二哥哥與國三姐姐於 JINS 配鏡 ➔ 傍晚逛 Aeon 買新鮮食材，回 STAYTUS 親手料理溫馨壽喜燒晚餐。"},{"day":"Day 2 (08/21 五)","title":"CUTE 2DAY PASS・櫻島火山絕景＆水族館探索","note":"啟用 CUTE 2DAY PASS 搭渡輪赴櫻島 ➔ 湯之平展望所眺望壯闊火山 ➔ 午餐 珍満食堂（味の里 珍満）➔ 下午陪小六弟弟逛鹿兒島水族館 ➔ 晚上續逛 Aeon 採購，回 STAYTUS 享第二晚壽喜燒。"},{"day":"Day 3 (08/22 六)","title":"仙巖園歷史巡禮・山形屋特產展＆小金太拉麵","note":"早晨寄放行李於 Quintessa Hotel 鹿兒島天文館 ➔ すき家（Sukiya）早午餐 ➔ 搭 City View Bus 遊仙巖園 ➔ 回天文館逛山形屋 6F 鹿兒島特產展（漢堡與拉麵）＆ Loft ➔ 晚餐人氣名店 ラーメン小金太。"},{"day":"Day 4 (08/23 日)","title":"平川動物園・Workman Plus 與 Nishimuta 大採買","note":"續寄行李搭車遊平川動物園 ➔ 回程於松崎站下車逛 Workman Plus 鹿兒島卸本町店 ➔ 步行至 ニシムタ（Nishimuta）N’sCITY 谷山店深度大採買 ➔ 谷山電停站返天文館領行李，入住 STAYTUS。"},{"day":"Day 5 (08/24 一)","title":"AEON MALL KAGOSHIMA BAY 專屬購物日","note":"全家自鹿兒島中央站出發前往永旺購物中心鹿兒島店（AEON MALL KAGOSHIMA BAY）盡情血拚，悠閒挑選服飾、生活雜貨並享用商場美食，傍晚返回飯店休息。"},{"day":"Day 6 (08/25 二)","title":"霧島神宮九面土鈴祈福・直球カルビ＆業務超市","note":"搭 JR 普通車至國分站轉巴士參拜霧島神宮，採買御守與代表性九面土鈴 ➔ 返回鹿兒島中央站享用 直球カルビ 中央駅西口店 燒肉晚餐 ➔ 飯後逛業務超市 あけぼの 中央駅前店 ➔ 宿 STAYTUS。"},{"day":"Day 7 (08/26 三)","title":"指宿鐵道 1 Day Pass・唐船峽流水素麵＆指宿採買接力","note":"買 1 Day Pass 搭 JR 赴指宿遊池田湖與長崎鼻 ➔ 中午唐船峽吃消暑流水素麵 ➔ 14:33 指宿站發車➔14:42 抵田口田，連逛麥當勞、Workman Plus² 指宿店、UNIQLO 指宿店 ➔ 16:43 二月田返鹿兒島中央 ➔ 晚餐幸拉麵＋壓軸 Aeon 超市＆唐吉訶德。"},{"day":"Day 8 (08/27 四)","title":"國內線展望台模擬機・月よみ鶏そば・福砂屋＆竹北青花驕收尾","note":"09:00 搭專車巴士赴機場完成報到托運 ➔ 帶高二哥哥與小六弟弟至國內線展望台體驗飛行模擬機 ➔ 午餐 月よみ鶏そば 雞白湯拉麵＋採買福砂屋長崎蛋糕 ➔ 搭機返國後於竹北享用 青花驕 麻辣鍋圓滿收尾。"}]},{"id":"trip_2026_06_ktn","title":"台中➔墾丁・無行李快閃公路旅行","dates":"2026-06-19","days":1,"nights":0,"pax":2,"party_type":"雙人慢旅","theme":"tropical_resort","city_zh":"屏東・墾丁南灣","route_keys":[],"region":"tw","flight_note":"台中出發無行李說走就走自駕一日快閃（南灣海灘）","album_url":"","thumbs":[],"photos":[],"summary":"徹底貫徹「說走就走」精神的一趟公路快閃！不帶行李直接從台中一路南下墾丁南灣海灘看海吹風，享受最純粹無拘束的夏日海岸線。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[],"memories":[{"cat":"景點","name":"墾丁南灣海灘・無行李公路快閃","tag":"revisit","note":"想看海就直接出發的爽快感，偶爾來趟零包袱自駕超紓壓"}],"daily_logs":[{"day":"Day 1 (06/19)","title":"台中出發南下墾丁・南灣海灘看海快閃","note":"輕裝無行李自駕直奔南灣海灘吹海風放空，當日輕鬆返程。"}]},{"id":"trip_2026_03_toya","title":"北海道・洞爺湖乃の風 溫泉慢旅","dates":"2026-03-30 ~ 2026-03-31","days":2,"nights":1,"pax":2,"party_type":"溫泉度假","theme":"onsen_zen","city_zh":"北海道・洞爺湖","route_keys":["CTS","TPE_CTS","TPE_HKD"],"region":"jp","flight_note":"北海道湖景溫泉渡假（預約札幌站北口往返雙人直達接駁巴士）","album_url":"","thumbs":[],"summary":"春末雪融之際入住洞爺湖畔首選溫泉飯店「乃の風リゾート」，頂樓無邊際天空露天風呂直面羊蹄山與洞爺湖景，接駁巴士直達省去拉車辛勞。","budget":{"est_flight":26000,"act_flight":25200,"est_hotel":12000,"act_hotel":12800,"est_local":8000,"act_local":7600},"stays":[{"name":"The Lake View Toya Nonokaze Resort（乃の風リゾート）","verdict":"revisit","note":"全室面湖＋頂樓天空露天風呂視野無敵，已預約札幌站北口往返雙人接駁巴士"}],"memories":[{"cat":"住宿","name":"乃の風頂樓無邊際天空露天風呂","tag":"revisit","note":"清晨泡湯看羊蹄山倒映洞爺湖，療癒指數破表"},{"cat":"交通","name":"飯店預約制接駁巴士","tag":"revisit","note":"從札幌輕鬆直達洞爺湖畔，省去冬季自駕壓力"},{"cat":"餐桌","name":"北海道海產與現煎帆立貝（避開牛肉與內臟料理）","tag":"revisit","note":"北海道海鮮與乳製品極鮮甜，選擇多完全不受飲食限制影響"},{"cat":"景點","name":"夏季煙火船／函館順遊線","tag":"next","note":"下次趁暑假或楓葉季再訪北海道，把洞爺湖接函館或富良野排進 6 日行程"}],"daily_logs":[{"day":"Day 1","title":"搭預約接駁巴士抵洞爺湖・入住乃の風","note":"辦理入住後直接上頂樓天空露天風呂看湖景，晚餐享用北海道鮮味料理。"},{"day":"Day 2","title":"清晨湖景晨湯・搭接駁車返程","note":"早起再泡一次晨湯看湖面晨光，從容退房搭接駁車離開。"}],"photos":[]}];
     let TRAVELOGUES = [];
     let ACTIVE_JOURNAL_ID = null;
     let JOURNAL_MEM_FILTER = "ALL";
@@ -6606,24 +6754,43 @@
       return copy;
     }
 
-    async function initTravelogues(remoteList) {
+    const JOURNAL_REMOTE_VER_KEY = "rmq_travelogues_remote_ver_v72";
+    async function initTravelogues(remoteList, remoteUpdatedAt = "") {
       let localList = await idbLoadTravelogues();
       if (!localList) {
         try { localList = JSON.parse(localStorage.getItem(JOURNAL_STORAGE_KEY) || "null"); } catch (_) { localList = null; }
       }
-      const base = (Array.isArray(remoteList) && remoteList.length ? remoteList : FALLBACK_TRAVELOGUES).map(normalizeTripPhotos);
+      const hasRemote = Array.isArray(remoteList) && remoteList.length > 0;
+      const prevRemoteVer = localStorage.getItem(JOURNAL_REMOTE_VER_KEY) || "";
+      const remoteIsNewer = hasRemote && !!remoteUpdatedAt && remoteUpdatedAt !== prevRemoteVer;
+      const base = (hasRemote ? remoteList : FALLBACK_TRAVELOGUES).map(normalizeTripPhotos);
+
       if (Array.isArray(localList) && localList.length) {
         const map = new Map();
         base.forEach(t => map.set(t.id, t));
         localList.map(normalizeTripPhotos).forEach(lt => {
           const bt = map.get(lt.id);
           if (bt) {
-            const mergedPhotos = (lt.photos && lt.photos.length) ? lt.photos : (bt.photos || []);
-            const mergedAlbum = lt.album_url || bt.album_url || "";
-            if (lt._userEdited) {
-              map.set(lt.id, { ...bt, ...lt, photos: mergedPhotos, album_url: mergedAlbum });
+            let mergedPhotos;
+            if (lt._photosCleared) {
+              // User explicitly cleared all photos on this device — never resurrect old photos
+              mergedPhotos = [];
+            } else if (remoteIsNewer) {
+              // Remote travelogues.json updated on GitHub: purge stale external ./photos/ paths, keep inline data:image/ uploads + remote truth
+              const localInline = (lt.photos || []).filter(p => String(p.src || "").startsWith("data:image/"));
+              const remotePhotos = bt.photos || [];
+              mergedPhotos = [...remotePhotos, ...localInline];
             } else {
-              map.set(lt.id, { ...lt, ...bt, photos: mergedPhotos, album_url: mergedAlbum });
+              mergedPhotos = (lt.photos && lt.photos.length) ? lt.photos : (bt.photos || []);
+            }
+            const mergedAlbum = remoteIsNewer && !bt.album_url && String(lt.album_url || "").startsWith("./photos")
+              ? ""
+              : (lt.album_url || bt.album_url || "");
+            const mergedHint = remoteIsNewer ? (bt.photo_total_hint || 0) : (lt._photosCleared ? 0 : (lt.photo_total_hint ?? bt.photo_total_hint ?? 0));
+            if (lt._userEdited) {
+              map.set(lt.id, { ...bt, ...lt, photos: mergedPhotos, album_url: mergedAlbum, photo_total_hint: mergedHint });
+            } else {
+              map.set(lt.id, { ...lt, ...bt, photos: mergedPhotos, album_url: mergedAlbum, photo_total_hint: mergedHint });
             }
           } else {
             map.set(lt.id, lt);
@@ -6632,6 +6799,9 @@
         TRAVELOGUES = [...map.values()];
       } else {
         TRAVELOGUES = JSON.parse(JSON.stringify(base));
+      }
+      if (hasRemote && remoteUpdatedAt) {
+        try { localStorage.setItem(JOURNAL_REMOTE_VER_KEY, remoteUpdatedAt); } catch (_) {}
       }
       TRAVELOGUES.sort((a, b) => String(b.dates || "").localeCompare(String(a.dates || "")));
       if (!ACTIVE_JOURNAL_ID && TRAVELOGUES.length) ACTIVE_JOURNAL_ID = TRAVELOGUES[0].id;
@@ -6803,6 +6973,10 @@
       const t = TRAVELOGUES.find(x => x.id === LIGHTBOX_STATE.tripId);
       if (!t || !t.photos) return;
       t.photos.splice(LIGHTBOX_STATE.idx, 1);
+      t._userEdited = true;
+      t._editTs = Date.now();
+      t._photosCleared = t.photos.length === 0;
+      if (t._photosCleared) t.photo_total_hint = 0;
       saveTraveloguesLocal();
       closePhotoLightbox();
       renderJournalReader();
@@ -7421,9 +7595,14 @@
       (st.expenses || []).forEach(e => {
         const twd = Math.round(Number(e.amount || 0) * getStudioFxToTwd(e.curr));
         if (e.cat === "住宿") actHotel += twd;
-        else if (e.cat === "交通" && /機票|航空/.test(e.title || "")) actFlight += twd;
+        else if (e.cat === "交通" && /機票|航空|虎航|星宇|華航|長榮|星悅|越捷|flight/i.test(e.title || "")) actFlight += twd;
         else actLocal += twd;
       });
+      const rMatch = (DASH?.routes || []).find(x => x.key === STUDIO_CITY);
+      const rPkg = rMatch ? calcRoutePackage(rMatch, true) : null;
+      const estFlight = rPkg ? Math.round(rPkg.flightTotal) : 0;
+      const estHotel = rPkg ? Math.round(rPkg.hotelTotal) : 0;
+      const estLocal = rPkg ? Math.round(rPkg.local.total) : 0;
       const staysSeen = [...new Set(days.map(d => d.stay).filter(s => s && !s.includes("溫暖的家")))];
       const trip = {
         id: "trip_arc_" + Date.now(),
@@ -7436,13 +7615,13 @@
         theme: st.theme || "onsen_zen",
         city_zh: city?.city_zh || STUDIO_CITY,
         route_keys: [STUDIO_CITY],
-        region: "jp",
+        region: rMatch?.region === "sea" ? "overseas" : "jp",
         flight_note: city?.studio?.flight_note || "",
         album_url: "",
         thumbs: [],
         photos: [],
-        summary: st.tripSub || "由 5 分頁互動行程手冊一鍵封存轉入，可繼續上傳精選相片與補充實住評價。",
-        budget: { est_flight: 0, act_flight: actFlight, est_hotel: 0, act_hotel: actHotel, est_local: 0, act_local: actLocal },
+        summary: st.tripSub || "由 5 分頁互動行程手冊一鍵封存轉入，已自動回填行前預估 vs 實際花費，可繼續上傳精選相片與補充實住評價。",
+        budget: { est_flight: estFlight, act_flight: actFlight, est_hotel: estHotel, act_hotel: actHotel, est_local: estLocal, act_local: actLocal },
         stays: staysSeen.map(s => ({ name: s, verdict: "revisit", note: "由行程手冊自動帶入" })),
         memories: (st.wishlist || []).slice(0, 6).map(w => ({ cat: w.cat || "景點", name: w.title, tag: "revisit", note: w.note || "" })),
         daily_logs: days.map(d => ({
@@ -7503,7 +7682,7 @@
       ).join("");
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v7.1</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v7.2</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${t.title}</h1>
           <div style="font-size:9.5pt;color:#444;">${t.dates} ・ ${t.pax} 人 ${t.days} 天 ・ ${t.flight_note || ""}</div>
           <div style="font-size:9pt;color:#245953;margin-top:6px;font-weight:700;">總實花：${actTot ? fmt(actTot) : "未填"}（機 ${fmt(b.act_flight)}｜宿 ${fmt(b.act_hotel)}｜當地 ${fmt(b.act_local)}）</div>
@@ -7559,9 +7738,10 @@
         const tRes = await fetch("./travelogues.json?t=" + Date.now());
         if (tRes.ok) {
           const tData = await tRes.json();
-          await initTravelogues(Array.isArray(tData) ? tData : tData?.trips);
+          const tVer = (!Array.isArray(tData) && tData?.updated_at) ? String(tData.updated_at) : "";
+          await initTravelogues(Array.isArray(tData) ? tData : tData?.trips, tVer);
         } else {
-          await initTravelogues(null);
+          await initTravelogues(null, "");
         }
       } catch (_) {
         await initTravelogues(null);
@@ -7575,7 +7755,7 @@
     checkLock();
 
     // ==========================================
-    // v7.1 FLAGSHIP TRAVEL OS ENGINE
+    // v7.2 FLAGSHIP TRAVEL OS ENGINE
     //   1) 4-Stage Router (radar / atlas / studio / journal)
     //   2) Today's 3-Second Decision Studio (Brief vs Commander depth + Memory Legacy Backfeed)
     //   3) 1-Map 3-Layer Japan Atlas (42 Curated Sakes + Live Flight Glow + Family Conquest)
@@ -7592,7 +7772,7 @@
     let SAKE_BAG = [];
     try { SAKE_BAG = JSON.parse(localStorage.getItem(V7_BAG_KEY) || "[]") || []; } catch (_) { SAKE_BAG = []; }
 
-    const SAKE_ATLAS_REGIONS = [
+    let SAKE_ATLAS_REGIONS = [
       { id: "kyushu", label: "九州・沖繩", sub: "熊本・大分・福岡・佐賀・鹿兒島・沖繩", routes: ["KMJ", "TPE_KKJ", "TPE_OIT", "TPE_FUK", "TPE_HSG", "TPE_KMI", "OKA", "TPE_ISG"], fpKeys: ["鹿兒島", "指宿", "九州", "福岡", "熊本", "北九州", "小倉", "別府", "由布院", "沖繩", "那霸"] },
       { id: "chugoku", label: "中國地區", sub: "山口・廣島・島根・岡山・鳥取", routes: ["TPE_OKJ", "TPE_YGJ"], fpKeys: ["岡山", "境港", "倉敷", "山口", "廣島"] },
       { id: "shikoku", label: "四國地區", sub: "香川・高知・愛媛・德島", routes: ["TAK", "TPE_KCZ"], fpKeys: ["高松", "松山", "四國", "小豆島", "德島", "香川"] },
@@ -7603,65 +7783,7 @@
       { id: "hokkaido", label: "北海道", sub: "旭川・札幌・函館・帶廣・洞爺湖", routes: ["CTS", "TPE_CTS", "TPE_HKD", "TPE_AKJ"], fpKeys: ["北海道", "洞爺湖", "函館", "旭川", "札幌", "富良野", "道東"] }
     ];
 
-    const SAKE_ATLAS_ITEMS = [
-      // --- 九州・沖繩 (8) ---
-      { id: "sk_ubusuna", reg: "kyushu", pref: "熊本", brand: "産土（うぶすな）", brewery: "花の香酒造", style: "2025 穗增四農釀／山田錦二農釀", flavor: "香蕉柑橘・檸檬牛奶糖・充沛微氣泡", bucket: "AROMATIC", rankTag: "SAKETIME #8", surv: "local", survText: "⚠️ 建議當地現喝（活生酒氣泡強）", jpy: 2900, pairing: "九州生魚片・白身魚（無牛）", storage: "市區地酒專賣店／鶴屋百貨（未殺菌生酒易噴瓶，託運須雙層密封保冷）", routeKeys: ["KMJ"] },
-      { id: "sk_torikai", reg: "kyushu", pref: "熊本", brand: "鳥飼", brewery: "鳥飼酒造", style: "純米吟釀 球磨米燒酎", flavor: "華麗哈密瓜與花果清香・極順口", bucket: "SHOCHU", rankTag: "世界地理標誌", surv: "ambient", survText: "🟢 可常溫托運", jpy: 2400, pairing: "阿蘇赤豚鹽烤・炸物清爽解膩", storage: "鶴屋百貨 B1／熊本機場免稅常備", routeKeys: ["KMJ"] },
-      { id: "sk_bishonen", reg: "kyushu", pref: "熊本", brand: "美少年／瑞鷹", brewery: "美少年／瑞鷹酒造", style: "純米吟釀・芳醇辛口", flavor: "米旨溫潤・産土缺貨時的穩定地酒備案", bucket: "UMAMI", rankTag: "同縣好入手", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 2100, pairing: "天草鮮魚・太平燕清爽湯品", storage: "熊本市區酒專／櫻町物產館", routeKeys: ["KMJ"] },
-      { id: "sk_kanehachi", reg: "kyushu", pref: "大分", brand: "兼八／二階堂 吉四六", brewery: "四ッ谷酒造／二階堂", style: "本格麥燒酎", flavor: "烘焙麥茶焦香（兼八）／醇淨雅香（吉四六）", bucket: "SHOCHU", rankTag: "大分雙璧", surv: "ambient", survText: "🟢 可常溫托運", jpy: 3500, pairing: "大分雞天婦羅・地獄蒸海鮮", storage: "大分站／別府北濱酒專／大分機場", routeKeys: ["TPE_OIT"] },
-      { id: "sk_nishinoseki", reg: "kyushu", pref: "大分", brand: "西之關／智恵美人", brewery: "萱島酒造／中野酒造", style: "手造純米／純米吟釀", flavor: "芳醇圓潤微甜（西之關）／花果清甜（智恵美人）", bucket: "UMAMI", rankTag: "溫泉鄉名酒", surv: "chill", survText: "🧊 建議陰涼或保冷防漏", jpy: 2200, pairing: "關鯖魚刺身・由布院蕎麥麵", storage: "別府地酒專賣店／由布院酒舖", routeKeys: ["TPE_OIT"] },
-      { id: "sk_tanaka65", reg: "kyushu", pref: "福岡", brand: "田中六五／庭のうぐいす", brewery: "白糸酒造／山口酒造場", style: "糸島山田錦 純米", flavor: "清冽乾淨、酸旨平衡的現代博多餐酒", bucket: "UMAMI", rankTag: "博多必收", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2300, pairing: "博多雞肉鍋（水炊き）・炙燒海鮮", storage: "博多站住吉酒販／小倉井筒屋", routeKeys: ["TPE_KKJ", "TPE_FUK"] },
-      { id: "sk_nabeshima", reg: "kyushu", pref: "佐賀", brand: "鍋島／七田", brewery: "富久千代酒造／天山酒造", style: "純米吟釀／雄町", flavor: "蜜瓜梨香・酒體飽滿優雅，IWC 冠軍酒造", bucket: "AROMATIC", rankTag: "九州旗艦", surv: "chill", survText: "🧊 須保冷袋防漏", jpy: 2800, pairing: "唐戶市場壽司・關門河豚刺身", storage: "佐賀／福岡・小倉大型地酒專賣店", routeKeys: ["TPE_KKJ", "TPE_HSG", "TPE_FUK"] },
-      { id: "sk_maou", reg: "kyushu", pref: "鹿兒島", brand: "魔王／森伊藏・泡盛古酒", brewery: "白玉釀造／沖繩酒造", style: "本格芋燒酎／琉球古酒", flavor: "顛覆芋燒酎印象的柑橘花香，清爽高雅", bucket: "SHOCHU", rankTag: "南國名作", surv: "ambient", survText: "🟢 可常溫托運", jpy: 4200, pairing: "鹿兒島黑豚原味涮涮鍋・烤雞", storage: "山形屋百貨／鹿兒島＆那霸機場免稅", routeKeys: ["KMJ", "OKA"] },
-
-      // --- 中國地區 (5) ---
-      { id: "sk_kinsuzume", reg: "chugoku", pref: "山口", brand: "金雀（きんすずめ）", brewery: "堀江酒場", style: "純米吟釀 しぼりたて生", flavor: "濃郁西洋梨、鳳梨果香・芳醇微稠、後味俐落", bucket: "AROMATIC", rankTag: "SAKETIME #4", surv: "local", survText: "⚠️ 建議當地現喝（生酒）", jpy: 3200, pairing: "關門海峽海鮮・白身魚刺身", storage: "山口／下關／北九州特約酒專（生酒需全程冷藏）", routeKeys: ["TPE_KKJ", "TPE_OKJ"] },
-      { id: "sk_dassai", reg: "chugoku", pref: "山口", brand: "獺祭 磨之先驅／東洋美人", brewery: "旭酒造／澄川酒造場", style: "純米大吟釀 二割三分／壹番纏", flavor: "極致透明白桃花香・純淨絲滑零雜味", bucket: "AROMATIC", rankTag: "機場免稅穩收", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 5800, pairing: "清蒸鮮魚・海鮮冷盤", storage: "各大國際機場出境免稅店與百貨穩定供貨", routeKeys: ["TPE_KKJ", "TPE_OKJ"] },
-      { id: "sk_kamokinshu", reg: "chugoku", pref: "廣島", brand: "賀茂金秀／寶劍", brewery: "金光酒造／寶劍酒造", style: "特別純米／純米吟釀", flavor: "軟水釀造柔和甘甜與透明辛口尾韻", bucket: "UMAMI", rankTag: "瀨戶內名藏", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2200, pairing: "廣島現烤牡蠣・瀨戶內旬魚", storage: "廣島站／岡山酒專", routeKeys: ["TPE_OKJ"] },
-      { id: "sk_gozenshu", reg: "chugoku", pref: "岡山", brand: "御前酒 1859／十八盛", brewery: "辻本店／十八盛酒造", style: "雄町米 菩提酛純米", flavor: "岡山原生「雄町米」飽滿旨味與清爽酸度", bucket: "UMAMI", rankTag: "晴天之國代表", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 2100, pairing: "岡山散壽司・清爽烤雞", storage: "岡山站物產館／倉敷美觀酒舖", routeKeys: ["TPE_OKJ"] },
-      { id: "sk_rihaku", reg: "chugoku", pref: "島根", brand: "李白／王祿", brewery: "李白酒造／王祿酒造", style: "超特撰純米吟釀", flavor: "山陰海風孕育的沉穩甘醇與立體米香", bucket: "UMAMI", rankTag: "山陰秘藏", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2600, pairing: "境港活透抽・松葉蟹", storage: "松江／境港／米子機場選物店", routeKeys: ["TPE_YGJ"] },
-
-      // --- 四國地區 (4) ---
-      { id: "sk_etsukaijin", reg: "shikoku", pref: "香川", brand: "悅凱陣／川鶴", brewery: "丸尾本店／川鶴酒造", style: "山廢純米吟釀／讚岐クラウディ", flavor: "悅凱陣厚實旨味耐溫飲；川鶴清爽果香易飲", bucket: "UMAMI", rankTag: "高松必收", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 2400, pairing: "香川嫩雞骨付鳥・瀨戶內真鯛釜飯", storage: "高松三越 B1／栗林庵物產館", routeKeys: ["TAK"] },
-      { id: "sk_olivegin", reg: "shikoku", pref: "香川", brand: "小豆島橄欖琴酒（Olive Gin）", brewery: "瀨戶內工藝蒸餾", style: "小豆島草本工藝琴酒", flavor: "橄欖葉與瀨戶內柑橘清香，加氣泡水超迷人", bucket: "SHOCHU", rankTag: "免稅亮點", surv: "ambient", survText: "🟢 可常溫托運", jpy: 4200, pairing: "假日餐前酒・伊比利豬原味", storage: "高松港栗林庵／高松機場免稅", routeKeys: ["TAK"] },
-      { id: "sk_kameizumi", reg: "shikoku", pref: "高知", brand: "龜泉 CEL-24／美丈夫", brewery: "龜泉酒造／濱川商店", style: "純米吟釀原酒（高知酵母）", flavor: "宛如白葡萄酒般的鳳梨與柑橘明亮酸甜", bucket: "AROMATIC", rankTag: "土佐超人氣", surv: "chill", survText: "🧊 須保冷袋防漏", jpy: 2300, pairing: "炙燒鰹魚（鰹のたたき）・炸海鮮", storage: "高知市區／高松酒專", routeKeys: ["TPE_KCZ", "TAK"] },
-      { id: "sk_ishizuchi", reg: "shikoku", pref: "愛媛", brand: "石鎚（いしづち）", brewery: "石鎚酒造", style: "純米吟釀 綠標", flavor: "食中酒典範！優雅澄澈不搶戲", bucket: "UMAMI", rankTag: "ANA 頭等艙選酒", surv: "ambient", survText: "🟢 可常溫托運", jpy: 2200, pairing: "宇和島鯛魚飯・白身魚料理", storage: "松山道後／四國百貨酒專", routeKeys: ["TAK"] },
-
-      // --- 關西地區 (6) ---
-      { id: "sk_jikon", reg: "kansai", pref: "三重", brand: "而今（じこん）", brewery: "木屋正酒造", style: "純米吟釀（八反錦／千本錦）", flavor: "八反錦鳳梨香・千本錦莓果香，果酸與米旨精準平衡", bucket: "AROMATIC", rankTag: "SAKETIME #5", surv: "chill", survText: "🧊 須保冷袋防漏", jpy: 3500, pairing: "海鮮握壽司・炭烤地雞", storage: "關西／名古屋特約酒專（極稀有，看到定價果斷收）", routeKeys: ["NGO", "TPE_KIX"] },
-      { id: "sk_zaku", reg: "kansai", pref: "三重", brand: "作（ZAKU）惠乃智／雅乃智", brewery: "清水清三郎商店", style: "純米吟釀／純米大吟釀", flavor: "如絲綢般透明的花果甜香，G7 峰會指定乾杯酒", bucket: "AROMATIC", rankTag: "好買又高水準", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 2600, pairing: "名古屋交趾雞・海鮮釜飯", storage: "名古屋高島屋／大阪伊勢丹常設", routeKeys: ["NGO", "TPE_KIX"] },
-      { id: "sk_kazenomori", reg: "kansai", pref: "奈良", brand: "風の森（かぜのもり）", brewery: "油長酒造", style: "ALPHA Type 1／露葉風", flavor: "新鮮青蘋果氣泡感、低酒精俐落爽脆", bucket: "AROMATIC", rankTag: "奈良神作", surv: "local", survText: "⚠️ 建議當地現喝（微氣泡生酒）", jpy: 1900, pairing: "清爽前菜・白身魚刺身", storage: "奈良／大阪酒專（全系列皆為無濾過生原酒）", routeKeys: ["TPE_KIX"] },
-      { id: "sk_mimurosugi", reg: "kansai", pref: "奈良", brand: "みむろ杉（三諸杉）", brewery: "今西酒造", style: "純米吟釀 露葉風", flavor: "酒神之鄉「三輪」湧泉釀造，清澈多汁甘醇", bucket: "AROMATIC", rankTag: "酒神聖地", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2200, pairing: "和食烤魚・清爽豬肉料理", storage: "奈良／關西特約酒專", routeKeys: ["TPE_KIX"] },
-      { id: "sk_matsumoto", reg: "kansai", pref: "京都", brand: "澤屋まつもと 守破離／玉乃光", brewery: "松本酒造／玉乃光酒造", style: "純米大吟釀 五百萬石", flavor: "伏見軟水細膩甘滑、微氣泡收口極耐飲", bucket: "UMAMI", rankTag: "京酒美學", surv: "chill", survText: "🧊 建議保冷防漏", jpy: 2400, pairing: "京懷石・豆腐魚料理・原味豬排", storage: "京都站伊勢丹／伏見酒藏通", routeKeys: ["TPE_KIX"] },
-      { id: "sk_akishika", reg: "kansai", pref: "兵庫・大阪", brand: "仙介／秋鹿", brewery: "泉酒造／秋鹿酒造", style: "特別純米・無濾過原酒", flavor: "神戶灘區細緻米旨與爽朗酸度", bucket: "UMAMI", rankTag: "關西老饕推", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2100, pairing: "明石章魚・神戶海鮮料理", storage: "神戶／大阪百貨酒專", routeKeys: ["TPE_KIX"] },
-
-      // --- 中部・北陸 (7) ---
-      { id: "sk_kirei", reg: "chubu", pref: "長野", brand: "信州亀齡（しんしゅうきれい）", brewery: "岡崎酒造", style: "ひとごこち 純米吟釀", flavor: "青蘋果、梨、白桃與白葡萄香，滑順清澈超耐飲", bucket: "AROMATIC", rankTag: "SAKETIME #3", surv: "chill", survText: "🧊 須保冷袋防漏", jpy: 2600, pairing: "白身魚・伊比利豬原味（百搭神酒）", storage: "長野上田酒造／中部特約酒專（極搶手）", routeKeys: ["NGO", "TPE_KMQ"] },
-      { id: "sk_noguchi", reg: "chubu", pref: "石川", brand: "農口尚彥研究所", brewery: "農口尚彥研究所", style: "山廢純米大吟釀／五百萬石", flavor: "現代釀酒之神出品！絲綢般深邃旨味層次", bucket: "UMAMI", rankTag: "小松必朝聖", surv: "chill", survText: "🧊 須保冷防漏", jpy: 4800, pairing: "北陸喉黑魚炙燒・鴨肉治部煮", storage: "小松市酒造直營（距機場 20 分）／金澤站百番街", routeKeys: ["TPE_KMQ"] },
-      { id: "sk_kagaume", reg: "chubu", pref: "石川", brand: "萬歲樂「加賀梅酒」五年熟成", brewery: "小堀酒造店", style: "北陸紅映梅 熟成梅酒", flavor: "酸甜濃郁帶優雅杏仁核香，太太與長輩最愛", bucket: "SHOCHU", rankTag: "皇室獻上款", surv: "ambient", survText: "🟢 可常溫托運", jpy: 2600, pairing: "飯後微醺小酌・加氣泡水", storage: "金澤站 Anto 酒專／小松機場免稅", routeKeys: ["TPE_KMQ"] },
-      { id: "sk_houraisen", reg: "chubu", pref: "愛知", brand: "蓬萊泉「空／美」", brewery: "關谷釀造", style: "純米大吟釀 山田錦", flavor: "熟水蜜桃般高雅吟釀香與絲滑甘甜", bucket: "AROMATIC", rankTag: "名古屋夢幻酒", surv: "chill", survText: "🧊 須保冷防漏", jpy: 4400, pairing: "鰻魚飯三吃・鯛魚釜飯", storage: "名古屋站 JR 高島屋 B2／榮三越", routeKeys: ["NGO"] },
-      { id: "sk_yamazaki_ngo", reg: "chubu", pref: "愛知・中部機場", brand: "山崎 Smoky Batch／白州工藝版", brewery: "Suntory（免稅限定）", style: "機場限定單一麥芽威士忌", flavor: "柔雅泥煤煙燻與熟成木桶果香，週末小酌極品", bucket: "SHOCHU", rankTag: "機場必巡櫃", surv: "ambient", survText: "🟢 可常溫托運／手提免稅袋", jpy: 18000, pairing: "假日伊比利豬排・堅果起司", storage: "中部國際機場／成田出境免稅區（提早入關巡貨）", routeKeys: ["NGO", "NRT"] },
-      { id: "sk_kokuryu", reg: "chubu", pref: "福井", brand: "黑龍／梵（ぼん）", brewery: "黑龍酒造／加藤吉平商店", style: "純米吟釀・大吟釀", flavor: "優雅花果與零負擔乾淨尾韻，北陸經典名門", bucket: "UMAMI", rankTag: "北陸名門", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 3200, pairing: "北陸甜蝦・白蝦天婦羅", storage: "金澤站／北陸百貨酒窖", routeKeys: ["TPE_KMQ"] },
-      { id: "sk_haneya", reg: "chubu", pref: "富山", brand: "羽根屋／滿壽泉", brewery: "富美菊酒造／桝田酒造店", style: "煌火 純米吟釀／橡木桶熟成", flavor: "羽根屋如翅膀般輕盈多汁；滿壽泉熟成風味獨特", bucket: "AROMATIC", rankTag: "富山雙傑", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2400, pairing: "富山灣白蝦・鰤魚刺身", storage: "富山／金澤百貨與酒專", routeKeys: ["TPE_KMQ"] },
-
-      // --- 關東地區 (5) ---
-      { id: "sk_denshogiku", reg: "kanto", pref: "千葉", brand: "電照菊（でんしょうぎく）", brewery: "寒菊銘醸", style: "純米大吟釀 山田錦50 無濾過生原酒", flavor: "乳酸清香為主體，背景帶鳳梨、西洋梨與哈密瓜鮮活甜潤", bucket: "AROMATIC", rankTag: "SAKETIME #6 並列", surv: "local", survText: "⚠️ 建議當地現喝（無濾過生原酒）", jpy: 2600, pairing: "清爽海鮮・壽司冷盤", storage: "千葉／東京特約酒專（成田周邊可順找）", routeKeys: ["NRT", "TPE_NRT"] },
-      { id: "sk_hanaabi", reg: "kanto", pref: "埼玉", brand: "花陽浴（はなあび）", brewery: "南陽酒造", style: "純米大吟釀 おりがらみ THE PREMIUM", flavor: "高雅鳳梨熱帶果香，入口如花蜜般甜美多汁但不膩", bucket: "AROMATIC", rankTag: "SAKETIME #10", surv: "local", survText: "⚠️ 建議當地現喝（生原酒）", jpy: 3300, pairing: "飯後微醺・水果甜點小酌", storage: "埼玉／東京特約酒專（配額極緊）", routeKeys: ["NRT", "TPE_NRT"] },
-      { id: "sk_sawanoi", reg: "kanto", pref: "東京", brand: "澤乃井（さわのい）", brewery: "小澤酒造", style: "奧多摩 純米大吟釀 凰", flavor: "東京山林湧泉釀造，酒體俐落乾淨微辛口", bucket: "UMAMI", rankTag: "東京代表地酒", surv: "ambient", survText: "🟢 可常溫托運", jpy: 3100, pairing: "銀座江戶前握壽司・清爽烤雞", storage: "銀座松屋／三越 B1 和酒專區", routeKeys: ["NRT", "TPE_NRT", "TPE_HND"] },
-      { id: "sk_senkin", reg: "kanto", pref: "栃木", brand: "仙禽（せんきん）Modern", brewery: "株式會社せんきん", style: "現代生酛・無濾過原酒", flavor: "白葡萄酒般的清新酸度與甘甜，新手與老饕都愛", bucket: "AROMATIC", rankTag: "關東新世代", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2200, pairing: "日式炸雞・清爽義式海鮮", storage: "東京站 Hasegawa 酒專／新宿伊勢丹", routeKeys: ["NRT", "TPE_NRT"] },
-      { id: "sk_mizubasho", reg: "kanto", pref: "群馬", brand: "水芭蕉 Pure（瓶內二次發酵）", brewery: "永井酒造", style: "氣泡清酒 AWA SAKE", flavor: "香檳級綿密氣泡與青蘋果清香，慶祝旅行超有儀式感", bucket: "AROMATIC", rankTag: "慶祝氣泡清酒", surv: "chill", survText: "🧊 須直立保冷防漏", jpy: 4800, pairing: "開胃餐前酒・海鮮前菜", storage: "銀座百貨／成田機場免稅常見", routeKeys: ["NRT", "TPE_NRT"] },
-
-      // --- 東北地區 (5) ---
-      { id: "sk_juyondai", reg: "tohoku", pref: "山形", brand: "十四代（じゅうよんだい）", brewery: "高木酒造", style: "本丸 秘伝玉返し", flavor: "蘋果、和梨、哈密瓜優雅內斂香，「芳醇旨口」最高指標", bucket: "UMAMI", rankTag: "SAKETIME #1", surv: "chill", survText: "🧊 須嚴格保冷（極珍稀）", jpy: 12000, pairing: "清爽禽肉・高級割烹料理", storage: "全國流通極少（居酒屋單杯品飲最划算，瓶裝留意合理價）", routeKeys: ["TPE_SDJ", "TPE_AXT"] },
-      { id: "sk_hinotori", reg: "tohoku", pref: "秋田", brand: "新政 陽乃鳥（ひのとり）", brewery: "新政酒造", style: "貴釀酒（以清酒代水釀造）", flavor: "葡萄、熟果與淡雅木桶氣息，芒果鳳梨般濃甜酸甜不膩", bucket: "AROMATIC", rankTag: "SAKETIME #2", surv: "local", survText: "⚠️ 建議當地現喝（嚴格冷鏈）", jpy: 4500, pairing: "起司堅果・飯後微醺甜點酒", storage: "秋田／東京特約店配額制（強烈建議於當地清酒吧品味）", routeKeys: ["TPE_AXT", "TPE_SDJ"] },
-      { id: "sk_no6", reg: "tohoku", pref: "秋田", brand: "新政 No.6（R-type / S-type）", brewery: "新政酒造", style: "六號酵母 無殺菌生酒", flavor: "白桃、乳製品與溫潤穀物香，生酒微氣泡配俐落尾韻", bucket: "AROMATIC", rankTag: "SAKETIME #6 並列", surv: "local", survText: "⚠️ 建議當地現喝（-5°C 生酒）", jpy: 3800, pairing: "白身魚冷盤・輕食小酌", storage: "需全程低溫保存，開封後盡快品飲", routeKeys: ["TPE_AXT", "TPE_SDJ"] },
-      { id: "sk_miyakanbai", reg: "tohoku", pref: "宮城", brand: "宮寒梅（みやかんばい）", brewery: "寒梅酒造", style: "純米吟釀 おりがらみ", flavor: "新鮮清爽青蘋果香，酒體輕盈易飲、清澈或搖勻皆平衡", bucket: "AROMATIC", rankTag: "SAKETIME #9", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2100, pairing: "仙台炙烤魚・清爽炸豬排（沾鹽）", storage: "仙台站／宮城地酒專賣店（相對容易原價入手！）", routeKeys: ["TPE_SDJ"] },
-      { id: "sk_hiroki", reg: "tohoku", pref: "福島", brand: "飛露喜／寫樂（しゃらく）", brewery: "廣木酒造／宮泉銘醸", style: "特別純米／純米吟釀", flavor: "會津雙璧！果香與米旨完美通透平衡，搭餐零死角", bucket: "UMAMI", rankTag: "東北必收雙璧", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2600, pairing: "炭火烤雞・海鮮炊飯", storage: "福島／仙台／東京酒專", routeKeys: ["TPE_FKS", "TPE_SDJ"] },
-
-      // --- 北海道 (2) ---
-      { id: "sk_kamikawa", reg: "hokkaido", pref: "北海道", brand: "上川大雪／三千櫻", brewery: "上川大雪酒造／三千櫻酒造", style: "純米大吟釀（北海道彗星／吟風米）", flavor: "大雪山雪融伏流水釀造，清冽透明帶淡雅瓜果香", bucket: "UMAMI", rankTag: "北國新銳王牌", surv: "chill", survText: "🧊 建議保冷防漏", jpy: 2700, pairing: "北海道帆立貝・海膽・甜蝦", storage: "新千歲機場物產館／札幌大丸酒窖易入手", routeKeys: ["CTS", "TPE_CTS", "TPE_AKJ"] },
-      { id: "sk_otokoyama", reg: "hokkaido", pref: "北海道", brand: "國士無雙／男山 純米大吟釀", brewery: "高砂酒造／男山酒造", style: "旭川淡麗辛口經典", flavor: "銳利爽朗、極搭鮮甜北海道螃蟹與海鮮的雪國名酒", bucket: "UMAMI", rankTag: "機場免稅常備", surv: "ambient", survText: "🟢 可常溫托運", jpy: 3200, pairing: "毛蟹・烤花魚・成吉思汗以外海鮮餐", storage: "旭川酒造／新千歲＆函館機場免稅", routeKeys: ["CTS", "TPE_CTS", "TPE_HKD", "TPE_AKJ"] }
-    ];
+    let SAKE_ATLAS_ITEMS = [];
 
     // --- 1. Upgrade 4-Stage switchAppMode (radar / atlas / studio / journal) ---
     const _origSwitchAppModeV7 = switchAppMode;
@@ -8271,7 +8393,7 @@
 
 
     // ==========================================
-    // v7.1 全家雙軌興趣圖釘（精品退稅／日職球場賽季／文具扭蛋尋寶）＋ PWA 離線安裝引擎
+    // v7.2 全家雙軌興趣圖釘（精品退稅／日職球場賽季／文具扭蛋尋寶）＋ PWA 離線安裝引擎
     // ==========================================
     let INTEREST_TRACK = "ALL"; // ALL | NATIONWIDE | luxury | npb | treasure
 
@@ -8281,47 +8403,7 @@
       shikoku: [115, 240], kyushu: [49, 238]
     };
 
-    const INTEREST_PINS = [
-      // --- 九州・沖繩 (5) ---
-      { id: "ip_fuk_hawks", reg: "kyushu", track: "npb", pref: "福岡", cityKey: "TPE_KKJ", title: "瑞穗 PayPay Dome 福岡（軟銀鷹一軍主場）", badge: "軟銀鷹主場", season: "3–10月例行賽", desc: "福岡軟銀鷹主場巨蛋，全室內空調免日曬；建議持 club HAWKS 會員先於 Taka Ticket 預售搶位，順逛 BOSS E・ZO FUKUOKA。", tip: "博多／天神搭地鐵至「唐人町站」步行 15 分鐘，球賽日可搭直達接駁巴士。", query: "Mizuho PayPay Dome Fukuoka", routeKeys: ["TPE_KKJ", "TPE_FUK"] },
-      { id: "ip_chikugo_farm", reg: "kyushu", track: "npb", pref: "福岡・鹿兒島", cityKey: "KMJ", title: "HAWKS Baseball Park 筑後 ＆ 鹿兒島平和リース球場", badge: "軟銀二軍／地方戰", season: "3–9月二軍賽季", desc: "追軟銀鷹二軍必收雙聖地！筑後基地緊鄰新幹線「筑後船小屋站」，距離草皮超近；鹿兒島平和リース球場則可重溫地方熱血氛圍。", tip: "二軍賽事多在日間 13:00 開打，適合排進熊本／北九州／鹿兒島自駕或新幹線動線。", query: "HAWKS Baseball Park Chikugo", routeKeys: ["KMJ", "TPE_KKJ"] },
-      { id: "ip_fuk_lux", reg: "kyushu", track: "luxury", pref: "福岡・天神", cityKey: "TPE_KKJ", title: "福岡天神 岩田屋・大丸百貨（精品退稅一條街）", badge: "Hermès／Chanel／Miu Miu", season: "全年退稅", desc: "九州精品密度最高街區！岩田屋本館＆新館、福岡大丸與天神路面店步行 5 分鐘串聯，免去東京排隊人龍。", tip: "帶護照正本於百貨退稅櫃位統一辦退稅（留意約 1.55% 百貨手續費），建議平日上午 10:30 巡櫃貨色最齊。", query: "岩田屋本店 福岡天神", routeKeys: ["TPE_KKJ", "TPE_FUK"] },
-      { id: "ip_fuk_stat", reg: "kyushu", track: "treasure", pref: "福岡・博多", cityKey: "TPE_KKJ", title: "博多站丸善（JR 博多城 8F）＆ 天神 #C-pla 扭蛋大本營", badge: "文具＋鐵道扭蛋", season: "全年室內", desc: "博多站樓上丸善文具品項齊全可找日系鋼珠筆與筆芯；天神 Loft ＆ #C-pla 扭蛋專賣常出 Toycabin 交通／鐵道主題機台。", tip: "從北九州小倉搭新幹線 15 分鐘即可快閃博多站，室內吹冷氣一次收齊文具與扭蛋。", query: "丸善 博多店 JR博多シティ", routeKeys: ["TPE_KKJ", "TPE_FUK"] },
-      { id: "ip_kmj_tsuruya", reg: "kyushu", track: "luxury", pref: "熊本", cityKey: "KMJ", title: "熊本鶴屋百貨（精品專櫃・B1 酒窖・和風選物）", badge: "熊本核心退稅點", season: "全年室內", desc: "熊本最指標老牌百貨，樓上可逛精品與生活雜貨、地下酒窖順找熊本産土與鳥飼燒酎，一站解決大人採買。", tip: "就位在市電「通町筋」站前，搭機場巴士直達超順路。", query: "鶴屋百貨店 熊本", routeKeys: ["KMJ"] },
-
-      // --- 中部・北陸 (5) ---
-      { id: "ip_ngo_lux", reg: "chubu", track: "luxury", pref: "愛知・名古屋榮", cityKey: "NGO", title: "名古屋榮町精品軸線（松坂屋・三越・Hermès 名古屋榮）", badge: "Hermès／Chanel／Miu Miu", season: "全年退稅", desc: "榮站步行 5 分鐘內集結 Hermès 名古屋榮店、松坂屋與三越精品專櫃，順道吃 HARBS LACHIC 與中日大樓 Blue Bottle。", tip: "名站 JR 高島屋偏重日常精品，榮町則適合鎖定 Hermès／Chanel 悠閒巡櫃。", query: "Hermes Nagoya Sakae", routeKeys: ["NGO"] },
-      { id: "ip_ngo_maruzen", reg: "chubu", track: "treasure", pref: "愛知・名古屋榮", cityKey: "NGO", title: "丸善名古屋本店（OHTO 筆款聖地）＆ 大須扭蛋商店街", badge: "OHTO CR01/02 熱點", season: "全年室內", desc: "多樓層旗艦書店與文具殿堂，試寫區極友善，是補貨 OHTO CR01/CR02 筆芯與日系手帳首選；步行轉往大須商店街掃 Toycabin 與鐵道扭蛋。", tip: "丸善就在榮町精品街旁，夫妻可分頭 40 分鐘各自逛完再會合吃鰻魚飯。", query: "丸善 名古屋本店", routeKeys: ["NGO"] },
-      { id: "ip_ngo_dome", reg: "chubu", track: "npb", pref: "愛知・名古屋", cityKey: "NGO", title: "萬特力巨蛋名古屋（中日龍一軍主場）", badge: "全空調巨蛋", season: "3–10月例行賽", desc: "名城線直達「名古屋巨蛋前矢田站」，旁邊就是超大型 AEON Mall，賽前採買點心與逛扭蛋牆極方便，夏天看球不怕熱。", tip: "週二～週日例行賽多於 18:00 或 14:00 開打，交流戰期間有機會遇到軟銀鷹作客！", query: "Vantelin Dome Nagoya", routeKeys: ["NGO"] },
-      { id: "ip_ngo_airport", reg: "chubu", track: "treasure", pref: "愛知・中部機場", cityKey: "NGO", title: "中部國際機場免稅酒櫃 ＆ Flight of Dreams 波音 787 館", badge: "山崎免稅＋航空迷", season: "出境必巡", desc: "返台前重頭戲！先逛免費波音 787 展館與展望風呂，出境後直衝免稅酒櫃尋寶山崎 Smoky Batch 等機場限定威士忌。", tip: "台中虎航回程建議提早 2.5 小時抵機場，安檢過關後留足 40 分鐘巡酒櫃與伴手禮。", query: "中部國際機場 Flight of Dreams", routeKeys: ["NGO"] },
-      { id: "ip_kmq_lux", reg: "chubu", track: "luxury", pref: "石川・金澤", cityKey: "TPE_KMQ", title: "金澤香林坊大和百貨 ＆ 金澤站百番街工藝選物", badge: "北陸退稅＋九谷燒", season: "全年室內", desc: "北陸最具代表性的精品百貨與車站選物走廊，香林坊可逛精品退稅，百番街則能一次買齊九谷燒、加賀棒茶與農口尚彥清酒。", tip: "香林坊距兼六園與 21 世紀美術館步行僅 5–8 分鐘，排入雨天備案極佳。", query: "香林坊大和 金澤", routeKeys: ["TPE_KMQ"] },
-
-      // --- 關東地區 (4) ---
-      { id: "ip_tyo_lux", reg: "kanto", track: "luxury", pref: "東京・銀座／表參道", cityKey: "NRT", title: "銀座中央通＆表參道（旗艦級精品退稅走廊）", badge: "Hermès 銀座之家／Chanel／Miu Miu", season: "全年退稅", desc: "Hermès 銀座玻璃磚旗艦店、Chanel、Miu Miu 青山旗艦店與 GINZA SIX 一次看齊；多數旗艦店現場即辦免稅免百貨手續費。", tip: "週六日 12:00–17:00 銀座中央通為步行者天國；表參道可與根津美術館串成同日下午線。", query: "Hermes Ginza Tokyo", routeKeys: ["NRT", "TPE_NRT", "TPE_HND"] },
-      { id: "ip_tyo_itoya", reg: "kanto", track: "treasure", pref: "東京・銀座／東京站", cityKey: "NRT", title: "銀座 G.Itoya 伊東屋 12 層旗艦 ＆ 東京車站一番街扭蛋", badge: "文具天花板＋鐵道扭蛋", season: "全年室內", desc: "百年文具殿堂 G.Itoya 收藏最全高階筆具與 OHTO 系列；轉戰東京車站八重洲地下街可尋寶新幹線／JR 鐵道扭蛋與角色專賣店。", tip: "母女檔 5/19 週三逛完澀谷 Tower Records 與根津美術館後，傍晚直切銀座最順路。", query: "G.Itoya 銀座伊東屋", routeKeys: ["NRT", "TPE_NRT"] },
-      { id: "ip_tyo_dome", reg: "kanto", track: "npb", pref: "東京・文京／明治神宮", cityKey: "NRT", title: "東京巨蛋（巨人）＆ 明治神宮球場（養樂多）", badge: "東京雙棒球聖地", season: "3–10月例行賽", desc: "東京巨蛋看球免受天候影響且交通無敵；明治神宮球場保留百年露天夜風與滿場傘舞氛圍，5 月下旬傍晚看球氣溫最迷人。", tip: "若 5/16 考後檔剛好遇上東京主場賽事，可排一晚夜場感受日職應援震撼。", query: "Tokyo Dome", routeKeys: ["NRT", "TPE_NRT", "TPE_HND"] },
-      { id: "ip_tyo_akiba", reg: "kanto", track: "treasure", pref: "東京・秋葉原／池袋", cityKey: "NRT", title: "秋葉原扭蛋會館 ＆ 池袋太陽城世界最大扭蛋百貨", badge: "Toycabin ＆ 鐵道扭蛋天堂", season: "全年室內", desc: "超過 3,000 台機台的扭蛋迷終極聖地，Toycabin 精密模型車、寫實鐵道與微縮職人小物幾乎同步上新。", tip: "建議先換好 ¥100 硬幣與準備小夾鏈袋分類戰利品，避免行李箱壓碎蛋殼。", query: "秋葉原ガチャポン会館", routeKeys: ["NRT", "TPE_NRT"] },
-
-      // --- 關西地區 (3) ---
-      { id: "ip_kix_lux", reg: "kansai", track: "luxury", pref: "大阪・心齋橋／梅田", cityKey: "TPE_KIX", title: "大阪御堂筋精品大道 ＆ 阪急梅田總店退稅動線", badge: "全品牌路面旗艦", season: "全年退稅", desc: "心齋橋御堂筋兩側雲集 Hermès、Chanel、Miu Miu 路面旗艦店；阪急梅田則有超強地下甜點與 B1 酒專可同步採買。", tip: "路面店多為現場直接免稅，阪急梅田退稅櫃位建議避開 18:00 後尖峰。", query: "心齋橋 御堂筋 精品", routeKeys: ["TPE_KIX"] },
-      { id: "ip_kix_npb", reg: "kansai", track: "npb", pref: "大阪・兵庫", cityKey: "TPE_KIX", title: "阪神甲子園球場（百週年聖地）＆ 京瓷巨蛋大阪（歐力士）", badge: "甲子園＋歐力士主場", season: "3–10月例行賽", desc: "棒球迷一生必訪的甲子園歷史館與滿場黃黑應援；雨天或盛夏首選歐力士主場京瓷巨蛋，交通直結地鐵極輕鬆。", tip: "就算非賽季日，甲子園歷史館仍開放參觀並可預約球場導覽。", query: "阪神甲子園球場", routeKeys: ["TPE_KIX"] },
-      { id: "ip_kix_stat", reg: "kansai", track: "treasure", pref: "大阪・梅田", cityKey: "TPE_KIX", title: "MARUZEN＆ジュンク堂書店 梅田店 ＆ 日本橋扭蛋街", badge: "關西最大丸善文具", season: "全年室內", desc: "關西規模頂尖的丸善大型據點，筆具與設計雜貨極齊全；轉往難波／日本橋可集中掃 Toycabin 與鐵道主題扭蛋。", tip: "梅田茶屋町一帶文具店與精品百貨步行可串聯，動線俐落。", query: "MARUZEN ジュンク堂書店 梅田店", routeKeys: ["TPE_KIX"] },
-
-      // --- 四國地區 (2) ---
-      { id: "ip_tak_lux", reg: "shikoku", track: "luxury", pref: "香川・高松", cityKey: "TAK", title: "高松三越 ＆ 丸龜町商店街・北濱 Alley 選物動線", badge: "高松免稅＋職人選物", season: "全年室內", desc: "高松三越可辦免稅與採買百貨選物及 B1 香川地酒；延伸至全長日本第一的丸龜町有頂拱廊，雨天逛街完全不撐傘。", tip: "丸龜町文具雜貨與北濱 Alley 獨立選物店節奏極舒緩，適合雙人慢逛。", query: "高松三越", routeKeys: ["TAK"] },
-      { id: "ip_tak_gacha", reg: "shikoku", track: "treasure", pref: "香川・高松", cityKey: "TAK", title: "高松站 Orne 商場 ＆ 琴電鐵道周邊尋寶", badge: "四國鐵道迷必逛", season: "全年室內", desc: "全新開幕的高松站直結商場 Orne 集合四國物產、文具雜貨與特色扭蛋，順便收集 JR 四國麵包超人列車與琴電復古車廂限定小物。", tip: "就位在高松港與車站出口，搭船往直島前或返台前都能順手補貨。", query: "TAKAMATSU ORNE 高松", routeKeys: ["TAK"] },
-
-      // --- 中國地區 (2) ---
-      { id: "ip_okj_npb", reg: "chugoku", track: "npb", pref: "廣島", cityKey: "TPE_OKJ", title: "MAZDA Zoom-Zoom 球場廣島（鯉魚隊主場）", badge: "紅潮熱血戶外球場", season: "3–10月例行賽", desc: "離 JR 廣島站步行僅 10 分鐘，全天然草皮配多樣特色看台（派對區、寢臥席），是日職體驗感排名前三的經典球場。", tip: "球票極搶手須開賣即搶，從岡山搭新幹線至廣島僅 40 分鐘。", query: "MAZDA Zoom-Zoom Stadium Hiroshima", routeKeys: ["TPE_OKJ"] },
-      { id: "ip_okj_stat", reg: "chugoku", track: "treasure", pref: "岡山・倉敷", cityKey: "TPE_OKJ", title: "岡山站丸善 ＆ 倉敷美觀地區 mt 紙膠帶工藝尋寶", badge: "文具紙品聖地", season: "全年", desc: "岡山站旁大型丸善搭配倉敷 mt 紙膠帶發源地老街，文具控與母女檔逛到忘記時間。", tip: "倉敷如竹堂可免費體驗紙膠帶拼貼並挑選限定款設計文具。", query: "倉敷 如竹堂 mt", routeKeys: ["TPE_OKJ"] },
-
-      // --- 東北地區 (1) ---
-      { id: "ip_sdj_npb", reg: "tohoku", track: "npb", pref: "宮城・仙台", cityKey: "TPE_SDJ", title: "樂天 Mobile 球場宮城 ＆ 仙台站前 Loft／丸善", badge: "摩天輪球場＋東北選物", season: "3–10月例行賽", desc: "外野居然直接附設摩天輪與草坪野餐區的夢幻球場！親子或夫妻都很適合，回仙台站前順逛丸善與地下宮城地酒（宮寒梅）。", tip: "從仙台站搭 JR 仙石線 4 分鐘到「宮城野原站」步行 5 分鐘即達球場。", query: "Rakuten Mobile Park Miyagi", routeKeys: ["TPE_SDJ"] },
-
-      // --- 北海道 (2) ---
-      { id: "ip_cts_escon", reg: "hokkaido", track: "npb", pref: "北海道・北廣島", cityKey: "CTS", title: "ES CON FIELD HOKKAIDO（日本火腿超人氣新球場）", badge: "全球矚目溫泉球場", season: "3–10月／全年園區", desc: "2023 啟用的亞洲最狂棒球村！可邊泡天然溫泉＆喝球場自釀精釀啤酒邊看日本火腿賽事，休賽季園區餐廳與博物館也照常開放。", tip: "位在札幌與新千歲機場正中間（JR 北廣島站），暑假避暑必排！", query: "ES CON FIELD HOKKAIDO", routeKeys: ["CTS", "TPE_CTS"] },
-      { id: "ip_cts_lux", reg: "hokkaido", track: "luxury", pref: "北海道・札幌", cityKey: "CTS", title: "札幌大丸百貨精品退稅 ＆ JR Tower 文具扭蛋走廊", badge: "札幌站直結免吹雪", season: "全年室內", desc: "札幌車站地下全連通！大丸百貨集結精品專櫃與統一退稅，隔壁 Stellar Place ＆ 大丸藤井 Central（北海道最強 7 層文具大樓）一次逛滿。", tip: "冬天大雪完全不用走到戶外，全家分頭逛精品與文具超從容。", query: "大丸藤井セントラル 札幌", routeKeys: ["CTS", "TPE_CTS"] }
-    ];
+    let INTEREST_PINS = [];
 
     function setInterestTrackFilter(track) {
       INTEREST_TRACK = track;
@@ -8466,7 +8548,7 @@
     };
 
     // ==========================================
-    // v7.1 PWA 離線安裝與連線狀態管理
+    // v7.2 PWA 離線安裝與連線狀態管理
     // ==========================================
     let DEFERRED_PWA_PROMPT = null;
 
@@ -8576,15 +8658,677 @@
       if (_qPocketBoot === "diet" || _qPocketBoot === "tax") openPocketToolsModal(_qPocketBoot);
     } catch (_) {}
 
+
+    // ==========================================
+    // v7.2 FLAGSHIP ENGINE:
+    //   M1: LINE One-Click Sync Link + Offline Cache Self-Healing Center
+    //   M2: Japanese Taxi Hotel Card + Tax-Free 1-Sec Expense Log + Budget Quota & Category Bar
+    //   M3: Modular atlas_data.json Loader + Auto-Focused Trip Treasure Kit
+    // ==========================================
+    let TAXI_HOTEL_DIRECTORY = [];
+    let ATLAS_DATA_LOADED = false;
+    let ATLAS_USER_PICKED_REG = false;
+    const CUSTOM_TAXI_KEY = "rmq_custom_taxi_hotel_v72";
+    const BUDGET_TARGET_KEY = "rmq_studio_budget_targets_v72";
+    let CUSTOM_BUDGET_TARGETS = {};
+    try { CUSTOM_BUDGET_TARGETS = JSON.parse(localStorage.getItem(BUDGET_TARGET_KEY) || "{}") || {}; } catch (_) { CUSTOM_BUDGET_TARGETS = {}; }
+
+    const CITY_TO_ATLAS_REG = {
+      NRT: "kanto", TPE_NRT: "kanto", TPE_HND: "kanto", TPE_IBR: "kanto",
+      NGO: "chubu", TPE_KMQ: "chubu", TPE_KIJ: "chubu",
+      TAK: "shikoku", TPE_KCZ: "shikoku",
+      KMJ: "kyushu", TPE_KKJ: "kyushu", TPE_OIT: "kyushu", TPE_FUK: "kyushu", TPE_HSG: "kyushu", TPE_KMI: "kyushu", OKA: "kyushu", TPE_ISG: "kyushu",
+      TPE_KIX: "kansai",
+      TPE_OKJ: "chugoku", TPE_YGJ: "chugoku",
+      TPE_SDJ: "tohoku", TPE_AXT: "tohoku", TPE_HNA: "tohoku", TPE_FKS: "tohoku",
+      CTS: "hokkaido", TPE_CTS: "hokkaido", TPE_HKD: "hokkaido", TPE_AKJ: "hokkaido"
+    };
+
+    const ATLAS_REG_DEFAULT_CITY = {
+      kanto: "NRT", chubu: "NGO", shikoku: "TAK", kyushu: "KMJ",
+      kansai: "NRT", chugoku: "TAK", tohoku: "NRT", hokkaido: "NRT"
+    };
+
+    // --- M3: Load Modular atlas_data.json (cached offline by sw.js) ---
+    async function loadAtlasDataModule() {
+      if (ATLAS_DATA_LOADED) return;
+      try {
+        const res = await fetch("./atlas_data.json?t=" + Date.now());
+        if (res.ok) {
+          const ad = await res.json();
+          if (Array.isArray(ad.regions) && ad.regions.length) SAKE_ATLAS_REGIONS = ad.regions;
+          if (Array.isArray(ad.sakes) && ad.sakes.length) SAKE_ATLAS_ITEMS = ad.sakes;
+          if (Array.isArray(ad.interest_pins) && ad.interest_pins.length) INTEREST_PINS = ad.interest_pins;
+          if (Array.isArray(ad.taxi_hotels) && ad.taxi_hotels.length) TAXI_HOTEL_DIRECTORY = ad.taxi_hotels;
+          ATLAS_DATA_LOADED = true;
+          renderSakeAtlas();
+          populateTaxiHotelSelect();
+        }
+      } catch (_) {}
+    }
+
+    // --- M1-A: LINE One-Click Sync Link (gzip + base64url, zero backend!) ---
+    function bytesToBase64Url(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    function base64UrlToBytes(b64u) {
+      let b64 = b64u.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    async function encodeSyncPayload(obj) {
+      const jsonBytes = new TextEncoder().encode(JSON.stringify(obj));
+      if (typeof CompressionStream !== "undefined") {
+        try {
+          const cs = new CompressionStream("gzip");
+          const w = cs.writable.getWriter();
+          w.write(jsonBytes);
+          w.close();
+          const compBuf = await new Response(cs.readable).arrayBuffer();
+          return "z_" + bytesToBase64Url(new Uint8Array(compBuf));
+        } catch (_) {}
+      }
+      return "u_" + bytesToBase64Url(jsonBytes);
+    }
+    async function decodeSyncPayload(token) {
+      if (!token || token.length < 4) return null;
+      const prefix = token.slice(0, 2);
+      const body = token.slice(2);
+      const bytes = base64UrlToBytes(body);
+      if (prefix === "z_" && typeof DecompressionStream !== "undefined") {
+        const ds = new DecompressionStream("gzip");
+        const w = ds.writable.getWriter();
+        w.write(bytes);
+        w.close();
+        const plainBuf = await new Response(ds.readable).arrayBuffer();
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      }
+      if (prefix === "u_") {
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+      return null;
+    }
+
+    async function createStudioSyncLink() {
+      if (!STUDIO_STATE) loadStudioCity(SELECTED_KEY && CURATION?.cities?.[SELECTED_KEY] ? SELECTED_KEY : "NRT");
+      const payload = {
+        v: 72,
+        city: STUDIO_CITY,
+        ts: new Date().toISOString().slice(0, 16).replace("T", " "),
+        st: STUDIO_STATE,
+        bag: SAKE_BAG || []
+      };
+      try {
+        const token = await encodeSyncPayload(payload);
+        const baseUrl = location.origin + location.pathname;
+        const shareUrl = `${baseUrl}#sync=${token}`;
+        const cityZh = CURATION?.cities?.[STUDIO_CITY]?.city_zh || STUDIO_CITY;
+        const msg = `✈️ 【${cityZh} 行程＆記帳同步連結】\n點擊即可一鍵同步行程、待辦、記帳與清酒行李清單：\n${shareUrl}`;
+        try {
+          await navigator.clipboard.writeText(msg);
+          openStudioModal(`LINE 同步連結已複製 ✓（${cityZh}）`, `
+            <div style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
+              <p style="margin-top:0;">已複製可直接貼進 LINE 的同步訊息（壓縮後僅 <strong>${token.length} 字元</strong>，零伺服器即點即同步）！</p>
+              <div style="background:var(--surface-warm);border:1px solid var(--border);border-radius:10px;padding:9px;font-size:0.74rem;word-break:break-all;max-height:100px;overflow:auto;">${shareUrl}</div>
+              <div style="margin-top:8px;font-size:0.73rem;color:var(--teal);font-weight:700;">對方在手機點開連結後，可自由選擇「完整覆蓋」或「僅合併記帳與願望＋酒單」。</div>
+            </div>
+          `);
+        } catch (_) {
+          prompt("請手動複製下方同步連結貼到 LINE：", shareUrl);
+        }
+      } catch (err) {
+        alert("產生同步連結失敗，請改用「匯出 JSON 備份檔」。");
+      }
+    }
+
+    let PENDING_SYNC_DATA = null;
+    async function checkIncomingSyncHash() {
+      const h = location.hash || "";
+      if (!h.startsWith("#sync=")) return;
+      const token = h.slice(6).trim();
+      if (!token) return;
+      try {
+        const parsed = await decodeSyncPayload(token);
+        if (!parsed || !parsed.st || !parsed.city) return;
+        PENDING_SYNC_DATA = parsed;
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+        const cityZh = CURATION?.cities?.[parsed.city]?.city_zh || parsed.city;
+        const expCnt = (parsed.st.expenses || []).length;
+        const wishCnt = (parsed.st.wishlist || []).length;
+        const todoDone = (parsed.st.todos || []).filter(t => t.done).length;
+        const todoCnt = (parsed.st.todos || []).length;
+        const bagBottles = (parsed.bag || []).reduce((s, b) => s + (b.qty || 1), 0);
+
+        openStudioModal(`收到家人同步包｜${cityZh}`, `
+          <div style="font-size:0.8rem;color:var(--ink-soft);">
+            <div>同步產生時間：<strong class="nums">${parsed.ts || "剛剛"}</strong></div>
+            <div class="sync-card-grid">
+              <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">行程天數</div><strong>${(parsed.st.days || []).length} 天</strong></div>
+              <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">行前待辦</div><strong>${todoDone} / ${todoCnt} 完成</strong></div>
+              <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">記帳筆數</div><strong>${expCnt} 筆</strong></div>
+              <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">願望／清酒單</div><strong>${wishCnt} 項 / ${bagBottles} 瓶</strong></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+              <button class="st-btn-main" onclick="applyIncomingSync('replace')">完整覆蓋同步（套用對方最新整套行程＋酒單）</button>
+              <button class="st-btn-main sec" onclick="applyIncomingSync('merge')">僅合併記帳・願望・清酒單（保留我本機時間軸）</button>
+              <button class="st-m-btn" style="padding:7px;" onclick="PENDING_SYNC_DATA=null;closeStudioModal()">暫不同步</button>
+            </div>
+          </div>
+        `);
+      } catch (_) {}
+    }
+
+    function applyIncomingSync(mode) {
+      const p = PENDING_SYNC_DATA;
+      if (!p) return;
+      const cityKey = CURATION?.cities?.[p.city] ? p.city : "NRT";
+      if (mode === "replace") {
+        STUDIO_CITY = cityKey;
+        STUDIO_STATE = p.st;
+        saveStudioState();
+        if (Array.isArray(p.bag)) { SAKE_BAG = p.bag; saveSakeBag(); }
+      } else {
+        loadStudioCity(cityKey);
+        const curExpIds = new Set((STUDIO_STATE.expenses || []).map(e => e.id));
+        (p.st.expenses || []).forEach(e => { if (!curExpIds.has(e.id)) STUDIO_STATE.expenses.unshift(e); });
+        const curWishTitles = new Set((STUDIO_STATE.wishlist || []).map(w => w.title));
+        (p.st.wishlist || []).forEach(w => { if (!curWishTitles.has(w.title)) STUDIO_STATE.wishlist.unshift(w); });
+        saveStudioState();
+        if (Array.isArray(p.bag)) {
+          p.bag.forEach(nb => {
+            const ex = SAKE_BAG.find(b => b.id === nb.id);
+            if (ex) ex.qty = Math.max(ex.qty, nb.qty || 1);
+            else SAKE_BAG.push(nb);
+          });
+          saveSakeBag();
+        }
+      }
+      PENDING_SYNC_DATA = null;
+      closeStudioModal();
+      applyStudioTheme(STUDIO_STATE.theme || "storybook");
+      renderStudioAll();
+      renderDutyFreeBar();
+      switchAppMode("studio");
+      alert(mode === "replace" ? "已完成整套行程與酒單覆蓋同步 ✓" : "已合併對方新增的記帳、願望與清酒清單 ✓");
+    }
+
+    // Hook LINE Sync button inside Export Center Modal too
+    const _origOpenExportV72 = openExportCenterModal;
+    openExportCenterModal = function() {
+      _origOpenExportV72();
+      const box = document.querySelector("#stModalContent > div");
+      if (box) {
+        const btn = document.createElement("button");
+        btn.className = "st-btn-main";
+        btn.style.background = "linear-gradient(135deg, #245953, #3B7D75)";
+        btn.style.color = "#FFFFFF";
+        btn.textContent = "0. 產生 LINE 一鍵同步連結（夫妻雙機免傳檔互同步）";
+        btn.onclick = () => { closeStudioModal(); createStudioSyncLink(); };
+        box.insertBefore(btn, box.firstChild);
+      }
+    };
+
+    // --- M1-B: Offline Cache & Self-Healing Sync Center ---
+    function openOfflineSyncCenter() {
+      const isOnline = navigator.onLine;
+      const swReady = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+      const photoCnt = (typeof TRAVELOGUES !== "undefined" ? TRAVELOGUES : []).reduce((s, t) => s + (t.photos || []).length, 0);
+      openStudioModal("離線快取與同步自癒中心（v7.2）", `
+        <div style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
+          <div class="sync-card-grid">
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">目前連線</div><strong>${isOnline ? "🟢 線上連線中" : "✈ 離線模式"}</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v7.2 就緒" : "尚未啟動"}</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">圖鑑模組</div><strong>${SAKE_ATLAS_ITEMS.length} 酒 / ${INTEREST_PINS.length} 釘</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">本機遊記相片</div><strong>${photoCnt} 張</strong></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+            <button class="st-btn-main" onclick="forceRefreshPwaCache()">↻ 強制更新最新版網頁與報價（保留本機行程 edits）</button>
+            <button class="st-btn-main sec" onclick="resetJournalCacheFromGitHub()">🔄 以 GitHub 最新 travelogues.json 重載遊記（清掉殘留舊圖）</button>
+            <button class="st-btn-main tri" onclick="closeStudioModal();createStudioSyncLink()">📲 產生 LINE 同步連結給家人</button>
+          </div>
+          <div style="font-size:0.71rem;color:var(--muted);margin-top:8px;">手機沒有 F12 時，點上方按鈕即可立即清除舊版 Service Worker 快取並抓回 GitHub 最新資料。</div>
+        </div>
+      `);
+    }
+
+    async function forceRefreshPwaCache() {
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update().catch(() => {})));
+        }
+      } catch (_) {}
+      location.reload();
+    }
+
+    async function resetJournalCacheFromGitHub() {
+      if (!confirm("確定要清空本機遊記快取，直接從 GitHub 最新 travelogues.json 重新同步嗎？（不影響 5 分頁行程手冊）")) return;
+      try {
+        localStorage.removeItem(JOURNAL_STORAGE_KEY);
+        localStorage.removeItem(JOURNAL_REMOTE_VER_KEY);
+        if (window.indexedDB) indexedDB.deleteDatabase(JOURNAL_IDB_NAME);
+      } catch (_) {}
+      await forceRefreshPwaCache();
+    }
+
+    // --- M2-A: Japanese Taxi Hotel Address Card ---
+    function loadCustomTaxiHotel() {
+      try { return JSON.parse(localStorage.getItem(CUSTOM_TAXI_KEY) || "null"); } catch (_) { return null; }
+    }
+
+    function populateTaxiHotelSelect() {
+      const sel = document.getElementById("taxiHotelSelect");
+      if (!sel) return;
+      const custom = loadCustomTaxiHotel();
+      const activeCity = (APP_MODE === "studio" && STUDIO_CITY) ? STUDIO_CITY : (SELECTED_KEY || "NRT");
+      const studioStay = STUDIO_STATE?.days?.[STUDIO_DAY]?.stay || "";
+
+      const opts = [];
+      if (custom && custom.name_jp) {
+        opts.push({ id: "__custom__", label: `★ 我的自訂飯店｜${custom.name_jp}`, data: custom });
+      }
+      // Put active city's hotels first
+      const sorted = [...TAXI_HOTEL_DIRECTORY].sort((a, b) => (b.cityKey === activeCity ? 1 : 0) - (a.cityKey === activeCity ? 1 : 0));
+      sorted.forEach(h => {
+        const isToday = studioStay && (studioStay.includes(h.name_zh.slice(0, 4)) || h.cityKey === activeCity);
+        opts.push({ id: h.id, label: `${isToday ? "✦ " : ""}[${h.city}] ${h.name_zh}`, data: h });
+      });
+
+      if (!opts.length) {
+        opts.push({
+          id: "fallback_prana",
+          label: "[東京・新浦安] 三井花園飯店 PRANA 東京灣",
+          data: { name_jp: "三井ガーデンホテルプラナ東京ベイ", addr_jp: "〒279-0014 千葉県浦安市明海6-2-1", tel: "047-382-3331", note: "新浦安エリア" }
+        });
+      }
+      sel.innerHTML = opts.map(o => `<option value="${o.id}">${o.label}</option>`).join("");
+      sel._map = Object.fromEntries(opts.map(o => [o.id, o.data]));
+      onSelectTaxiHotel();
+    }
+
+    function onSelectTaxiHotel() {
+      const sel = document.getElementById("taxiHotelSelect");
+      if (!sel || !sel._map) return;
+      const h = sel._map[sel.value] || Object.values(sel._map)[0];
+      if (!h) return;
+      document.getElementById("txJpName").textContent = h.name_jp || h.name_zh || "";
+      document.getElementById("txJpAddr").textContent = h.addr_jp || "";
+      document.getElementById("txJpTel").textContent = h.tel ? `TEL: ${h.tel}` : "";
+      document.getElementById("txJpNote").textContent = h.note || "";
+      document.getElementById("txGmapLink").href = gmapUrl(`${h.name_jp || ""} ${h.addr_jp || ""}`);
+    }
+
+    function toggleTaxiFontSize() {
+      const card = document.getElementById("taxiCardJp");
+      const isXl = card.classList.toggle("is-xl");
+      document.getElementById("taxiSizeBtn").textContent = isXl ? "標準字體" : "放大字體";
+    }
+
+    function toggleCustomTaxiEditor() {
+      const ed = document.getElementById("customTaxiEditor");
+      const show = ed.style.display === "none";
+      ed.style.display = show ? "block" : "none";
+      if (show) {
+        const cur = loadCustomTaxiHotel() || {};
+        document.getElementById("txCustomName").value = cur.name_jp || (STUDIO_STATE?.days?.[STUDIO_DAY]?.stay || "");
+        document.getElementById("txCustomAddr").value = cur.addr_jp || "";
+        document.getElementById("txCustomTel").value = cur.tel || "";
+        document.getElementById("txCustomNote").value = cur.note || "";
+      }
+    }
+
+    function saveCustomTaxiHotel() {
+      const name_jp = document.getElementById("txCustomName").value.trim();
+      const addr_jp = document.getElementById("txCustomAddr").value.trim();
+      if (!name_jp) { alert("請填寫飯店名稱"); return; }
+      const obj = {
+        name_jp,
+        addr_jp: addr_jp || "（尚未填寫地址，可點下方開啟地圖導航）",
+        tel: document.getElementById("txCustomTel").value.trim(),
+        note: document.getElementById("txCustomNote").value.trim()
+      };
+      try { localStorage.setItem(CUSTOM_TAXI_KEY, JSON.stringify(obj)); } catch (_) {}
+      document.getElementById("customTaxiEditor").style.display = "none";
+      populateTaxiHotelSelect();
+      document.getElementById("taxiHotelSelect").value = "__custom__";
+      onSelectTaxiHotel();
+    }
+
+    // Hook switchPocketTab to support 'taxi' & update quick-log city badge
+    const _origSwitchPocketTabV72 = switchPocketTab;
+    switchPocketTab = function(tab) {
+      _origSwitchPocketTabV72(tab === "taxi" ? "diet" : tab);
+      document.getElementById("ptTabDiet")?.classList.toggle("active", tab === "diet");
+      document.getElementById("ptTabTaxi")?.classList.toggle("active", tab === "taxi");
+      document.getElementById("ptTabTax")?.classList.toggle("active", tab === "tax");
+      document.getElementById("ptPaneDiet").style.display = tab === "diet" ? "block" : "none";
+      document.getElementById("ptPaneTaxi").style.display = tab === "taxi" ? "block" : "none";
+      document.getElementById("ptPaneTax").style.display = tab === "tax" ? "block" : "none";
+      if (tab === "taxi") populateTaxiHotelSelect();
+      if (tab === "tax") {
+        const targetCity = getActiveTargetCityKey();
+        const cityZh = CURATION?.cities?.[targetCity]?.city_zh || targetCity;
+        const badge = document.getElementById("ptLogCityBadge");
+        if (badge) badge.textContent = `計入【${cityZh}】`;
+        calcPocketTax();
+      }
+    };
+
+    // --- M2-B: Tax-Free 1-Sec Direct Expense Log ---
+    function getActiveTargetCityKey() {
+      if (APP_MODE === "studio" && STUDIO_CITY && CURATION?.cities?.[STUDIO_CITY]) return STUDIO_CITY;
+      if (SELECTED_KEY && CURATION?.cities?.[SELECTED_KEY]) return SELECTED_KEY;
+      return "NRT";
+    }
+
+    function quickLogTaxToExpense() {
+      const jpy = Number(document.getElementById("ptJpyInput")?.value) || 0;
+      if (jpy <= 0) { alert("請先輸入日幣金額！"); return; }
+      const basis = document.getElementById("ptLogBasis").value;
+      const amt = basis === "free" ? Math.round(jpy / 1.1) : Math.round(jpy);
+      const title = (document.getElementById("ptLogTitle").value || "").trim() || (basis === "free" ? "免稅採買" : "日本消費");
+      const cat = document.getElementById("ptLogCat").value || "購物";
+      const payer = document.getElementById("ptLogPayer").value || "媽媽";
+      const targetCity = getActiveTargetCityKey();
+
+      if (!STUDIO_STATE || STUDIO_CITY !== targetCity) loadStudioCity(targetCity);
+      const todayStr = new Date().toISOString().slice(0, 10);
+      STUDIO_STATE.expenses.unshift({
+        id: "e_tax_" + Date.now(),
+        date: todayStr,
+        cat,
+        title: `${title}${basis === "free" ? "（免稅）" : ""}`,
+        amount: amt,
+        curr: "JPY",
+        payer
+      });
+      saveStudioState();
+      renderStudioExpenses();
+
+      const twd = Math.round(amt * getStudioFxToTwd("JPY"));
+      const cityZh = CURATION?.cities?.[targetCity]?.city_zh || targetCity;
+      const stEl = document.getElementById("ptLogStatus");
+      if (stEl) {
+        stEl.textContent = `✓ 已 1 秒記入【${cityZh}】${cat}：¥${amt.toLocaleString()}（≈ NT$ ${twd.toLocaleString()}・${payer}付）`;
+      }
+      document.getElementById("ptLogTitle").value = "";
+    }
+
+    // --- M2-C: Studio Expense Budget Quota & Category Breakdown ---
+    function getStudioBudgetTarget() {
+      const custom = Number(CUSTOM_BUDGET_TARGETS[STUDIO_CITY]);
+      if (custom > 0) return custom;
+      const r = (DASH?.routes || []).find(x => x.key === STUDIO_CITY);
+      if (r) return calcRoutePackage(r, true).pkgTotal;
+      return 60000;
+    }
+
+    function editStudioBudgetTarget() {
+      const cur = getStudioBudgetTarget();
+      const val = prompt("設定本趟總預算目標（台幣 NT$，留空則自動參照戰情室機酒＋當地預估）：", String(cur));
+      if (val === null) return;
+      const num = Number(val.trim());
+      if (num > 0) CUSTOM_BUDGET_TARGETS[STUDIO_CITY] = num;
+      else delete CUSTOM_BUDGET_TARGETS[STUDIO_CITY];
+      try { localStorage.setItem(BUDGET_TARGET_KEY, JSON.stringify(CUSTOM_BUDGET_TARGETS)); } catch (_) {}
+      renderStudioBudgetHealth();
+    }
+
+    function renderStudioBudgetHealth() {
+      const st = STUDIO_STATE;
+      const card = document.getElementById("stBudgetHealthCard");
+      if (!st || !card) return;
+      const target = Math.max(getStudioBudgetTarget(), 1);
+      const cats = { "住宿": 0, "交通": 0, "餐飲": 0, "購物": 0, "門票": 0 };
+      const catColors = { "住宿": "#B85C38", "交通": "#245953", "餐飲": "#D9A441", "購物": "#584266", "門票": "#5B8C85" };
+      let totalTwd = 0;
+      (st.expenses || []).forEach(e => {
+        const twd = Number(e.amount || 0) * getStudioFxToTwd(e.curr);
+        totalTwd += twd;
+        const k = cats[e.cat] !== undefined ? e.cat : "購物";
+        cats[k] += twd;
+      });
+      const pct = Math.min(100, Math.round((totalTwd / target) * 100));
+      const over = totalTwd > target;
+      const diff = Math.round(Math.abs(target - totalTwd));
+
+      const fill = document.getElementById("stBudgetFill");
+      if (fill) { fill.style.width = pct + "%"; fill.classList.toggle("over", over); }
+      const pill = document.getElementById("stBudgetRemainPill");
+      if (pill) {
+        pill.textContent = over ? `超支 NT$ ${diff.toLocaleString()}` : `剩餘 NT$ ${diff.toLocaleString()}`;
+        pill.style.background = over ? "#FCECE5" : "var(--st-tri-soft)";
+        pill.style.color = over ? "#B85C38" : "var(--st-ink)";
+      }
+      document.getElementById("stBudgetUsedLbl").textContent = `已記 NT$ ${Math.round(totalTwd).toLocaleString()}（${pct}%）`;
+      document.getElementById("stBudgetTargetLbl").textContent = `預算目標 NT$ ${Math.round(target).toLocaleString()}`;
+
+      const denom = Math.max(totalTwd, 1);
+      document.getElementById("stCatStack").innerHTML = Object.entries(cats)
+        .filter(([, v]) => v > 0)
+        .map(([k, v]) => `<div style="width:${(v / denom * 100).toFixed(1)}%;background:${catColors[k]};" title="${k}: NT$${Math.round(v).toLocaleString()}"></div>`)
+        .join("");
+      document.getElementById("stCatLegend").innerHTML = Object.entries(cats)
+        .filter(([, v]) => v > 0)
+        .map(([k, v]) => `<span><i class="dot" style="background:${catColors[k]}"></i>${k} ${Math.round(v / denom * 100)}% (${fmtShort(v)})</span>`)
+        .join("") || `<span>尚無花費分類紀錄</span>`;
+    }
+
+    const _origRenderStudioExpV72 = renderStudioExpenses;
+    renderStudioExpenses = function() {
+      _origRenderStudioExpV72();
+      renderStudioBudgetHealth();
+    };
+
+    // Add "司機飯店卡" button right inside Studio Day Bar
+    const _origRenderStudioItinV72 = renderStudioItinerary;
+    renderStudioItinerary = function() {
+      _origRenderStudioItinV72();
+      const bar = document.getElementById("stDayBar");
+      if (bar && !bar.querySelector(".st-taxi-btn")) {
+        const editBtn = bar.querySelector("button[onclick='editStudioStay()']");
+        if (editBtn && editBtn.parentElement) {
+          const wrap = document.createElement("span");
+          wrap.style.display = "inline-flex";
+          wrap.style.gap = "4px";
+          const taxiBtn = document.createElement("button");
+          taxiBtn.className = "st-m-btn add st-taxi-btn";
+          taxiBtn.textContent = "司機地址卡";
+          taxiBtn.onclick = () => openPocketToolsModal("taxi");
+          editBtn.parentElement.insertBefore(wrap, editBtn);
+          wrap.appendChild(taxiBtn);
+          wrap.appendChild(editBtn);
+        }
+      }
+    };
+
+    // --- M3: Auto-Focused Trip Treasure Kit (Layer 'tripkit') ---
+    function openActiveRegionStudio() {
+      const targetCity = (SELECTED_KEY && CITY_TO_ATLAS_REG[SELECTED_KEY] === SAKE_REGION && CURATION?.cities?.[SELECTED_KEY])
+        ? SELECTED_KEY
+        : (ATLAS_REG_DEFAULT_CITY[SAKE_REGION] || "NRT");
+      openCityInStudio(targetCity);
+    }
+
+    function pushAllTripKitToWishlist() {
+      const targetCity = (SELECTED_KEY && CITY_TO_ATLAS_REG[SELECTED_KEY] === SAKE_REGION && CURATION?.cities?.[SELECTED_KEY])
+        ? SELECTED_KEY
+        : (ATLAS_REG_DEFAULT_CITY[SAKE_REGION] || "NRT");
+      if (!STUDIO_STATE || STUDIO_CITY !== targetCity) loadStudioCity(targetCity);
+      const regSakes = SAKE_ATLAS_ITEMS.filter(x => x.reg === SAKE_REGION).slice(0, 3);
+      const regPins = INTEREST_PINS.filter(x => x.reg === SAKE_REGION);
+      const existing = new Set((STUDIO_STATE.wishlist || []).map(w => w.title));
+      let added = 0;
+      regSakes.forEach(s => {
+        const t = `${s.brand}（${s.pref}清酒）`;
+        if (!existing.has(t)) {
+          STUDIO_STATE.wishlist.unshift({ id: "wtk_" + Date.now() + "_" + added, title: t, cat: "購物", area: s.pref, note: `${s.survText}｜${s.storage}` });
+          existing.add(t); added++;
+        }
+      });
+      regPins.forEach(p => {
+        if (!existing.has(p.title)) {
+          const cat = p.track === "npb" ? "景點" : "購物";
+          STUDIO_STATE.wishlist.unshift({ id: "wtk_" + Date.now() + "_" + added, title: p.title, cat, area: p.pref, note: `${p.badge}｜${p.tip}` });
+          existing.add(p.title); added++;
+        }
+      });
+      saveStudioState();
+      const cityZh = CURATION?.cities?.[targetCity]?.city_zh || targetCity;
+      alert(added ? `已將本區 ${added} 項尋寶亮點（地酒＋精品＋球場＋文具扭蛋）匯入【${cityZh}】願望清單 ✓` : `本區尋寶亮點皆已存在於【${cityZh}】願望清單中！`);
+    }
+
+    function renderAtlasTripkitPane(regObj) {
+      const body = document.getElementById("saTripkitBody");
+      if (!body || !regObj) return;
+      const activeCityName = (SELECTED_KEY && CITY_TO_ATLAS_REG[SELECTED_KEY] === regObj.id && CURATION?.cities?.[SELECTED_KEY])
+        ? CURATION.cities[SELECTED_KEY].city_zh
+        : regObj.label;
+
+      document.getElementById("tkHeaderTitle").textContent = `🎯 ${activeCityName}（${regObj.label}）本趟尋寶總覽`;
+      document.getElementById("tkHeaderSub").textContent = `自動彙整「${regObj.label}」必收地酒、精品退稅動線、NPB 球場賽況與文具扭蛋尋寶點。`;
+
+      const topSakes = SAKE_ATLAS_ITEMS.filter(x => x.reg === regObj.id).slice(0, 4);
+      const pins = INTEREST_PINS.filter(x => x.reg === regObj.id);
+      const npbSt = getNpbSeasonStatus();
+      const fxJpy = DASH?.fx_rates?.JPY || 0.212;
+
+      const sakeHtml = topSakes.length ? topSakes.map(item => {
+        const isTop = item.rankTag.includes("SAKETIME");
+        const survCls = item.surv === "ambient" ? "surv-ambient" : (item.surv === "local" ? "surv-local" : "surv-chill");
+        const inBagQty = SAKE_BAG.filter(b => b.id === item.id).reduce((s, b) => s + b.qty, 0);
+        return `<article class="sa-card ${isTop ? 'is-top10' : ''}">
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <strong class="serif">${item.brand}</strong>
+            <span class="badge ${isTop ? 'b-s' : 'b-a'}">${item.rankTag}</span>
+          </div>
+          <div style="font-size:0.73rem;color:var(--muted);">${item.pref}・參考 ¥${(item.jpy || 2500).toLocaleString()} (≈$${Math.round((item.jpy || 2500) * fxJpy)})</div>
+          <div><span class="badge ${survCls}">${item.survText}</span></div>
+          <div style="font-size:0.76rem;color:var(--ink-soft);">${item.flavor}</div>
+          <div class="sa-card-actions" style="margin-top:auto;">
+            <button class="btn ${inBagQty ? 'active' : ''}" style="flex:1;padding:4px 8px;font-size:0.72rem;" onclick="addSakeToBag('${item.id}');renderAtlasTripkitPane(SAKE_ATLAS_REGIONS.find(r=>r.id===SAKE_REGION))">${inBagQty ? `酒單 ×${inBagQty}（＋1）` : '＋ 酒單 (720ml)'}</button>
+            <a class="btn" style="padding:4px 8px;font-size:0.72rem;text-decoration:none;" href="${gmapUrl(item.brewery + ' ' + item.pref + ' 日本酒')}" target="_blank" rel="noopener">酒專</a>
+          </div>
+        </article>`;
+      }).join("") : `<div class="card">載入清酒資料中...</div>`;
+
+      const trackMeta = {
+        luxury: { label: "精品退稅", cls: "b-tr-luxury", cardCls: "is-luxury" },
+        npb: { label: "日職球場", cls: "b-tr-npb", cardCls: "is-npb" },
+        treasure: { label: "文具扭蛋", cls: "b-tr-treasure", cardCls: "is-treasure" }
+      };
+      const pinHtml = pins.length ? pins.map(p => {
+        const tm = trackMeta[p.track] || trackMeta.treasure;
+        return `<article class="sa-card ${tm.cardCls}">
+          <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <span class="badge ${tm.cls}">${tm.label}</span>
+            <span class="badge b-b">${p.badge}</span>
+          </div>
+          <strong class="serif" style="font-size:0.95rem;">${p.title}</strong>
+          <div style="font-size:0.76rem;color:var(--ink-soft);">${p.tip}</div>
+          <div class="sa-card-actions" style="margin-top:auto;">
+            <a class="btn" style="flex:1;text-align:center;text-decoration:none;padding:4px 8px;font-size:0.72rem;" href="${gmapUrl(p.query)}" target="_blank" rel="noopener">地圖</a>
+            <button class="btn active" style="flex:1;padding:4px 8px;font-size:0.72rem;" onclick="pushInterestPinToWishlist('${p.id}')">＋ 願望</button>
+          </div>
+        </article>`;
+      }).join("") : `<div class="card">載入興趣圖釘中...</div>`;
+
+      body.innerHTML = `
+        <div class="tk-section-h">
+          <span>🍶 本區必買代表地酒（Top ${topSakes.length}）</span>
+          <button class="btn" style="padding:2px 8px;font-size:0.7rem;" onclick="setAtlasLayer('sake')">看全區酒單＆1.5L精算 ➔</button>
+        </div>
+        <div class="sa-cards">${sakeHtml}</div>
+        <div class="tk-section-h" style="margin-top:16px;">
+          <span>✦ 精品退稅・⚾ 球場（${npbSt.badge}）・文具扭蛋（共 ${pins.length} 處）</span>
+          <button class="btn" style="padding:2px 8px;font-size:0.7rem;" onclick="setAtlasLayer('interest')">進圖層 D 篩選 ➔</button>
+        </div>
+        <div class="sa-cards">${pinHtml}</div>
+      `;
+    }
+
+    // Hook Layer 'tripkit' into setAtlasLayer, renderSakeAtlas & auto-focus on switchAppMode('atlas')
+    const _origSetAtlasLayerV72 = setAtlasLayer;
+    setAtlasLayer = function(layer) {
+      document.getElementById("alLayerTripkit")?.classList.toggle("active", layer === "tripkit");
+      const tkPane = document.getElementById("saLayerTripkitPane");
+      if (tkPane) tkPane.style.display = layer === "tripkit" ? "block" : "none";
+      _origSetAtlasLayerV72(layer);
+    };
+
+    const _origSelectSakeRegionV72 = selectSakeRegion;
+    selectSakeRegion = function(regId) {
+      ATLAS_USER_PICKED_REG = true;
+      _origSelectSakeRegionV72(regId);
+    };
+
+    const _origRenderSakeAtlasV72 = renderSakeAtlas;
+    renderSakeAtlas = function() {
+      _origRenderSakeAtlasV72();
+      if (ATLAS_LAYER !== "tripkit") return;
+      const regObj = SAKE_ATLAS_REGIONS.find(r => r.id === SAKE_REGION) || SAKE_ATLAS_REGIONS[0];
+      const mapTitle = document.getElementById("saMapTitle");
+      const mapLegend = document.getElementById("saMapLegend");
+      const topBadge = document.getElementById("alTopMetricBadge");
+      if (mapTitle) mapTitle.textContent = "日本 8 大產區・本趟尋寶自動對焦";
+      if (mapLegend) mapLegend.textContent = "已自動對焦您目前選中的航點產區；點任一區塊即可切換該區全套尋寶總覽。";
+      if (topBadge) topBadge.textContent = `🎯 尋寶焦點：${regObj.label}`;
+      renderAtlasTripkitPane(regObj);
+    };
+
+    const _origSwitchAppModeV72 = switchAppMode;
+    switchAppMode = function(mode) {
+      if (mode === "atlas" && !ATLAS_USER_PICKED_REG) {
+        const focusCity = (STUDIO_STATE && STUDIO_CITY) ? STUDIO_CITY : SELECTED_KEY;
+        if (focusCity && CITY_TO_ATLAS_REG[focusCity]) {
+          SAKE_REGION = CITY_TO_ATLAS_REG[focusCity];
+        }
+      }
+      _origSwitchAppModeV72(mode);
+      if (mode === "atlas" && !ATLAS_DATA_LOADED) loadAtlasDataModule();
+    };
+
+    // Extend URL shortcut boot for ?pocket=taxi & #sync=...
+    const _origHandlePwaUrlV72 = handlePwaUrlShortcuts;
+    handlePwaUrlShortcuts = function() {
+      _origHandlePwaUrlV72();
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const qPocket = (sp.get("pocket") || "").toLowerCase();
+        const qLayer = (sp.get("layer") || "").toLowerCase();
+        if (qPocket === "taxi") openPocketToolsModal("taxi");
+        if (qLayer === "tripkit") { switchAppMode("atlas"); setAtlasLayer("tripkit"); }
+      } catch (_) {}
+      checkIncomingSyncHash();
+    };
+
+    window.addEventListener("hashchange", checkIncomingSyncHash);
+    loadAtlasDataModule();
+    try {
+      const _qp72 = (new URLSearchParams(window.location.search).get("pocket") || "").toLowerCase();
+      if (_qp72 === "taxi") openPocketToolsModal("taxi");
+    } catch (_) {}
+    setTimeout(checkIncomingSyncHash, 600);
+
   </script>
     
-  <!-- v7.1 隨身工具箱（日文餐桌忌口卡 ＋ 現場免稅匯率快算器） -->
+  <!-- v7.2 隨身工具箱（日文餐桌忌口卡 ＋ 現場免稅匯率快算器） -->
   <div class="pocket-bg" id="pocketToolsBg" onclick="if(event.target===this) closePocketToolsModal()">
     <div class="pocket-box">
       <div class="pocket-head">
         <div style="display:flex;gap:6px;align-items:center;">
-          <button class="btn active" id="ptTabDiet" onclick="switchPocketTab('diet')">日文餐桌忌口卡</button>
-          <button class="btn" id="ptTabTax" onclick="switchPocketTab('tax')">現場免稅＆匯率快算</button>
+          <button class="btn active" id="ptTabDiet" onclick="switchPocketTab('diet')">日文忌口卡</button>
+          <button class="btn" id="ptTabTaxi" onclick="switchPocketTab('taxi')">司機飯店卡</button>
+          <button class="btn" id="ptTabTax" onclick="switchPocketTab('tax')">免稅快算記帳</button>
         </div>
         <button class="btn" style="background:rgba(255,255,255,0.14);color:#FFF;border-color:rgba(255,255,255,0.25);" onclick="closePocketToolsModal()">關閉 ✕</button>
       </div>
@@ -8645,6 +9389,67 @@
                 <strong id="ptTaxStatus" style="color:var(--muted);">請輸入金額</strong>
               </div>
               <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="ptCardNet">刷海外回饋 3% 卡扣 1.5% 手續費後，實際約再省 1.5%。</div>
+            </div>
+          </div>
+
+          <div class="tax-quicklog">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap;">
+              <strong style="font-size:0.8rem;color:var(--teal);">⚡ 算完 1 秒直接記進本趟花費</strong>
+              <span class="badge b-a" id="ptLogCityBadge">計入【東京】</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+              <input class="st-input" type="text" id="ptLogTitle" placeholder="項目（例：藥妝／清酒／伴手禮）" style="grid-column:1/-1;" />
+              <select class="st-input" id="ptLogCat">
+                <option value="購物" selected>類別：購物</option>
+                <option value="餐飲">類別：餐飲</option>
+                <option value="交通">類別：交通</option>
+                <option value="門票">類別：門票</option>
+                <option value="住宿">類別：住宿</option>
+              </select>
+              <select class="st-input" id="ptLogPayer">
+                <option value="爸爸">付款：爸爸</option>
+                <option value="媽媽" selected>付款：媽媽</option>
+                <option value="女兒">付款：女兒</option>
+                <option value="公費">付款：公費</option>
+              </select>
+              <select class="st-input" id="ptLogBasis" style="grid-column:1/-1;">
+                <option value="free">記帳基準：採用 10% 免稅後金額（JPY）</option>
+                <option value="incl">記帳基準：採用含稅原價金額（JPY）</option>
+              </select>
+            </div>
+            <button type="button" class="btn active" style="width:100%;margin-top:8px;padding:8px;" onclick="quickLogTaxToExpense()">＋ 1 秒記入本趟花費</button>
+            <div id="ptLogStatus" style="font-size:0.74rem;color:var(--teal);font-weight:700;margin-top:6px;min-height:16px;"></div>
+          </div>
+        </div>
+
+        <div id="ptPaneTaxi" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;">
+            <select class="st-input" id="taxiHotelSelect" onchange="onSelectTaxiHotel()" style="flex:1;min-width:190px;padding:6px 9px;"></select>
+            <button class="btn" id="taxiSizeBtn" onclick="toggleTaxiFontSize()">放大字體</button>
+          </div>
+          <div class="taxi-card-jp" id="taxiCardJp">
+            <div style="font-size:0.84em;color:#7C776F;font-weight:700;">タクシーの運転手さんへ（致計程車司機）</div>
+            <div style="font-size:1.18em;font-weight:800;margin:4px 0 8px;">こちらのホテルまでお願いします。</div>
+            <div class="taxi-hotel-main">
+              <div class="taxi-hotel-name" id="txJpName">三井ガーデンホテルプラナ東京ベイ</div>
+              <div class="taxi-hotel-addr" id="txJpAddr">〒279-0014 千葉県浦安市明海6-2-1</div>
+              <div class="taxi-hotel-tel nums" id="txJpTel">TEL: 047-382-3331</div>
+              <div style="font-size:0.82em;color:#4A4843;margin-top:4px;" id="txJpNote">新浦安エリア・大浴場付き</div>
+            </div>
+            <div style="font-size:0.78em;color:#7C776F;">※ 司機可使用上方電話號碼直接輸入車用導航（カーナビ）。</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <a class="btn active" id="txGmapLink" style="flex:1;text-align:center;text-decoration:none;" href="#" target="_blank" rel="noopener">開啟 Google 地圖導航</a>
+            <button class="btn" onclick="toggleCustomTaxiEditor()">自訂本趟飯店地址</button>
+          </div>
+          <div id="customTaxiEditor" style="display:none;margin-top:10px;padding:11px;border-radius:12px;background:var(--surface-warm);border:1px solid var(--border);">
+            <div style="font-size:0.75rem;font-weight:700;margin-bottom:6px;">儲存您的專屬下榻飯店（離線永久保留）</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <input class="st-input" id="txCustomName" placeholder="日文飯店名稱（例：ホテルリファレンス小倉駅前）" />
+              <input class="st-input" id="txCustomAddr" placeholder="日文完整地址（例：〒802-0001 福岡県北九州市...）" />
+              <input class="st-input" id="txCustomTel" placeholder="日本電話（供司機輸入車用導航）" />
+              <input class="st-input" id="txCustomNote" placeholder="備註地標（例：小倉駅新幹線口すぐ）" />
+              <button type="button" class="btn active" onclick="saveCustomTaxiHotel()">儲存並立即顯示</button>
             </div>
           </div>
         </div>

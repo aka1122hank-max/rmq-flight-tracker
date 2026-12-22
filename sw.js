@@ -1,8 +1,11 @@
-/* Taichung Travel Concierge v7.1 — Offline PWA Service Worker */
-const CACHE_NAME = "rmq-travel-os-v71";
+/* Taichung Travel Concierge v7.2 — Offline PWA Service Worker (Modular Atlas + Self-Healing) */
+const CACHE_NAME = "rmq-travel-os-v72";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./atlas_data.json",
+  "./travel_curation.json",
+  "./travelogues.json",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
@@ -11,7 +14,7 @@ const CORE_ASSETS = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
+      .then(cache => Promise.allSettled(CORE_ASSETS.map(u => cache.add(u))))
       .then(() => self.skipWaiting())
   );
 });

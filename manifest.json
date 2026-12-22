@@ -1,7 +1,7 @@
 {
   "name": "台中質感旅行戰情室｜Flagship Travel OS",
   "short_name": "台中旅誌",
-  "description": "台中出發精緻機酒戰情室、全國清酒與家族興趣地圖誌、5分頁離線行程手冊與日文忌口卡",
+  "description": "台中出發精緻機酒戰情室、全國清酒與雙軌興趣地圖誌、5分頁離線行程手冊、日文忌口卡與司機飯店地址卡",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -37,6 +37,18 @@
       ]
     },
     {
+      "name": "計程車飯店地址卡",
+      "short_name": "司機卡",
+      "description": "全螢幕日文飯店名稱、地址與車用導航電話",
+      "url": "./?pocket=taxi",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "5分頁互動行程",
       "short_name": "行程手冊",
       "description": "開啟每日時間軸、行前待辦、雙幣記帳與願望清單",
@@ -49,10 +61,10 @@
       ]
     },
     {
-      "name": "全國互動地圖誌",
-      "short_name": "全國地圖",
-      "description": "清酒地圖、機票熱度、制霸足跡與全家雙軌興趣圖釘",
-      "url": "./?mode=atlas",
+      "name": "本趟尋寶地圖誌",
+      "short_name": "尋寶地圖",
+      "description": "自動對焦本趟必買清酒、精品退稅、球場與文具扭蛋",
+      "url": "./?mode=atlas&layer=tripkit",
       "icons": [
         {
           "src": "./icon-192.png",

@@ -1,0 +1,1525 @@
+{
+  "schema_version": "7.2",
+  "updated_at": "2026-12-22",
+  "regions": [
+    {
+      "id": "kyushu",
+      "label": "九州・沖繩",
+      "sub": "熊本・大分・福岡・佐賀・鹿兒島・沖繩",
+      "routes": [
+        "KMJ",
+        "TPE_KKJ",
+        "TPE_OIT",
+        "TPE_FUK",
+        "TPE_HSG",
+        "TPE_KMI",
+        "OKA",
+        "TPE_ISG"
+      ],
+      "fpKeys": [
+        "鹿兒島",
+        "指宿",
+        "九州",
+        "福岡",
+        "熊本",
+        "北九州",
+        "小倉",
+        "別府",
+        "由布院",
+        "沖繩",
+        "那霸"
+      ]
+    },
+    {
+      "id": "chugoku",
+      "label": "中國地區",
+      "sub": "山口・廣島・島根・岡山・鳥取",
+      "routes": [
+        "TPE_OKJ",
+        "TPE_YGJ"
+      ],
+      "fpKeys": [
+        "岡山",
+        "境港",
+        "倉敷",
+        "山口",
+        "廣島"
+      ]
+    },
+    {
+      "id": "shikoku",
+      "label": "四國地區",
+      "sub": "香川・高知・愛媛・德島",
+      "routes": [
+        "TAK",
+        "TPE_KCZ"
+      ],
+      "fpKeys": [
+        "高松",
+        "松山",
+        "四國",
+        "小豆島",
+        "德島",
+        "香川"
+      ]
+    },
+    {
+      "id": "kansai",
+      "label": "關西地區",
+      "sub": "三重・京都・奈良・兵庫・大阪",
+      "routes": [
+        "TPE_KIX"
+      ],
+      "fpKeys": [
+        "京都",
+        "大阪",
+        "神戶",
+        "奈良",
+        "京阪神",
+        "甲子園"
+      ]
+    },
+    {
+      "id": "chubu",
+      "label": "中部・北陸",
+      "sub": "石川・長野・愛知・富山・福井・新潟",
+      "routes": [
+        "NGO",
+        "TPE_KMQ",
+        "TPE_KIJ"
+      ],
+      "fpKeys": [
+        "名古屋",
+        "犬山",
+        "金澤",
+        "小松",
+        "石川",
+        "北陸"
+      ]
+    },
+    {
+      "id": "kanto",
+      "label": "關東地區",
+      "sub": "埼玉・千葉・群馬・東京・栃木・茨城",
+      "routes": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND",
+        "TPE_IBR"
+      ],
+      "fpKeys": [
+        "東京",
+        "神樂坂",
+        "橫濱",
+        "舞濱",
+        "銀座",
+        "澀谷"
+      ]
+    },
+    {
+      "id": "tohoku",
+      "label": "東北地區",
+      "sub": "山形・秋田・宮城・福島・青森・岩手",
+      "routes": [
+        "TPE_SDJ",
+        "TPE_AXT",
+        "TPE_HNA",
+        "TPE_FKS"
+      ],
+      "fpKeys": [
+        "青森",
+        "奧入瀨",
+        "東北",
+        "仙台",
+        "秋田",
+        "山形"
+      ]
+    },
+    {
+      "id": "hokkaido",
+      "label": "北海道",
+      "sub": "旭川・札幌・函館・帶廣・洞爺湖",
+      "routes": [
+        "CTS",
+        "TPE_CTS",
+        "TPE_HKD",
+        "TPE_AKJ"
+      ],
+      "fpKeys": [
+        "北海道",
+        "洞爺湖",
+        "函館",
+        "旭川",
+        "札幌",
+        "富良野",
+        "道東"
+      ]
+    }
+  ],
+  "sakes": [
+    {
+      "id": "sk_ubusuna",
+      "reg": "kyushu",
+      "pref": "熊本",
+      "brand": "産土（うぶすな）",
+      "brewery": "花の香酒造",
+      "style": "2025 穗增四農釀／山田錦二農釀",
+      "flavor": "香蕉柑橘・檸檬牛奶糖・充沛微氣泡",
+      "bucket": "AROMATIC",
+      "rankTag": "SAKETIME #8",
+      "surv": "local",
+      "survText": "⚠️ 建議當地現喝（活生酒氣泡強）",
+      "jpy": 2900,
+      "pairing": "九州生魚片・白身魚（無牛）",
+      "storage": "市區地酒專賣店／鶴屋百貨（未殺菌生酒易噴瓶，託運須雙層密封保冷）",
+      "routeKeys": [
+        "KMJ"
+      ]
+    },
+    {
+      "id": "sk_torikai",
+      "reg": "kyushu",
+      "pref": "熊本",
+      "brand": "鳥飼",
+      "brewery": "鳥飼酒造",
+      "style": "純米吟釀 球磨米燒酎",
+      "flavor": "華麗哈密瓜與花果清香・極順口",
+      "bucket": "SHOCHU",
+      "rankTag": "世界地理標誌",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運",
+      "jpy": 2400,
+      "pairing": "阿蘇赤豚鹽烤・炸物清爽解膩",
+      "storage": "鶴屋百貨 B1／熊本機場免稅常備",
+      "routeKeys": [
+        "KMJ"
+      ]
+    },
+    {
+      "id": "sk_bishonen",
+      "reg": "kyushu",
+      "pref": "熊本",
+      "brand": "美少年／瑞鷹",
+      "brewery": "美少年／瑞鷹酒造",
+      "style": "純米吟釀・芳醇辛口",
+      "flavor": "米旨溫潤・産土缺貨時的穩定地酒備案",
+      "bucket": "UMAMI",
+      "rankTag": "同縣好入手",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運（火入版）",
+      "jpy": 2100,
+      "pairing": "天草鮮魚・太平燕清爽湯品",
+      "storage": "熊本市區酒專／櫻町物產館",
+      "routeKeys": [
+        "KMJ"
+      ]
+    },
+    {
+      "id": "sk_kanehachi",
+      "reg": "kyushu",
+      "pref": "大分",
+      "brand": "兼八／二階堂 吉四六",
+      "brewery": "四ッ谷酒造／二階堂",
+      "style": "本格麥燒酎",
+      "flavor": "烘焙麥茶焦香（兼八）／醇淨雅香（吉四六）",
+      "bucket": "SHOCHU",
+      "rankTag": "大分雙璧",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運",
+      "jpy": 3500,
+      "pairing": "大分雞天婦羅・地獄蒸海鮮",
+      "storage": "大分站／別府北濱酒專／大分機場",
+      "routeKeys": [
+        "TPE_OIT"
+      ]
+    },
+    {
+      "id": "sk_nishinoseki",
+      "reg": "kyushu",
+      "pref": "大分",
+      "brand": "西之關／智恵美人",
+      "brewery": "萱島酒造／中野酒造",
+      "style": "手造純米／純米吟釀",
+      "flavor": "芳醇圓潤微甜（西之關）／花果清甜（智恵美人）",
+      "bucket": "UMAMI",
+      "rankTag": "溫泉鄉名酒",
+      "surv": "chill",
+      "survText": "🧊 建議陰涼或保冷防漏",
+      "jpy": 2200,
+      "pairing": "關鯖魚刺身・由布院蕎麥麵",
+      "storage": "別府地酒專賣店／由布院酒舖",
+      "routeKeys": [
+        "TPE_OIT"
+      ]
+    },
+    {
+      "id": "sk_tanaka65",
+      "reg": "kyushu",
+      "pref": "福岡",
+      "brand": "田中六五／庭のうぐいす",
+      "brewery": "白糸酒造／山口酒造場",
+      "style": "糸島山田錦 純米",
+      "flavor": "清冽乾淨、酸旨平衡的現代博多餐酒",
+      "bucket": "UMAMI",
+      "rankTag": "博多必收",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 2300,
+      "pairing": "博多雞肉鍋（水炊き）・炙燒海鮮",
+      "storage": "博多站住吉酒販／小倉井筒屋",
+      "routeKeys": [
+        "TPE_KKJ",
+        "TPE_FUK"
+      ]
+    },
+    {
+      "id": "sk_nabeshima",
+      "reg": "kyushu",
+      "pref": "佐賀",
+      "brand": "鍋島／七田",
+      "brewery": "富久千代酒造／天山酒造",
+      "style": "純米吟釀／雄町",
+      "flavor": "蜜瓜梨香・酒體飽滿優雅，IWC 冠軍酒造",
+      "bucket": "AROMATIC",
+      "rankTag": "九州旗艦",
+      "surv": "chill",
+      "survText": "🧊 須保冷袋防漏",
+      "jpy": 2800,
+      "pairing": "唐戶市場壽司・關門河豚刺身",
+      "storage": "佐賀／福岡・小倉大型地酒專賣店",
+      "routeKeys": [
+        "TPE_KKJ",
+        "TPE_HSG",
+        "TPE_FUK"
+      ]
+    },
+    {
+      "id": "sk_maou",
+      "reg": "kyushu",
+      "pref": "鹿兒島",
+      "brand": "魔王／森伊藏・泡盛古酒",
+      "brewery": "白玉釀造／沖繩酒造",
+      "style": "本格芋燒酎／琉球古酒",
+      "flavor": "顛覆芋燒酎印象的柑橘花香，清爽高雅",
+      "bucket": "SHOCHU",
+      "rankTag": "南國名作",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運",
+      "jpy": 4200,
+      "pairing": "鹿兒島黑豚原味涮涮鍋・烤雞",
+      "storage": "山形屋百貨／鹿兒島＆那霸機場免稅",
+      "routeKeys": [
+        "KMJ",
+        "OKA"
+      ]
+    },
+    {
+      "id": "sk_kinsuzume",
+      "reg": "chugoku",
+      "pref": "山口",
+      "brand": "金雀（きんすずめ）",
+      "brewery": "堀江酒場",
+      "style": "純米吟釀 しぼりたて生",
+      "flavor": "濃郁西洋梨、鳳梨果香・芳醇微稠、後味俐落",
+      "bucket": "AROMATIC",
+      "rankTag": "SAKETIME #4",
+      "surv": "local",
+      "survText": "⚠️ 建議當地現喝（生酒）",
+      "jpy": 3200,
+      "pairing": "關門海峽海鮮・白身魚刺身",
+      "storage": "山口／下關／北九州特約酒專（生酒需全程冷藏）",
+      "routeKeys": [
+        "TPE_KKJ",
+        "TPE_OKJ"
+      ]
+    },
+    {
+      "id": "sk_dassai",
+      "reg": "chugoku",
+      "pref": "山口",
+      "brand": "獺祭 磨之先驅／東洋美人",
+      "brewery": "旭酒造／澄川酒造場",
+      "style": "純米大吟釀 二割三分／壹番纏",
+      "flavor": "極致透明白桃花香・純淨絲滑零雜味",
+      "bucket": "AROMATIC",
+      "rankTag": "機場免稅穩收",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運（火入版）",
+      "jpy": 5800,
+      "pairing": "清蒸鮮魚・海鮮冷盤",
+      "storage": "各大國際機場出境免稅店與百貨穩定供貨",
+      "routeKeys": [
+        "TPE_KKJ",
+        "TPE_OKJ"
+      ]
+    },
+    {
+      "id": "sk_kamokinshu",
+      "reg": "chugoku",
+      "pref": "廣島",
+      "brand": "賀茂金秀／寶劍",
+      "brewery": "金光酒造／寶劍酒造",
+      "style": "特別純米／純米吟釀",
+      "flavor": "軟水釀造柔和甘甜與透明辛口尾韻",
+      "bucket": "UMAMI",
+      "rankTag": "瀨戶內名藏",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 2200,
+      "pairing": "廣島現烤牡蠣・瀨戶內旬魚",
+      "storage": "廣島站／岡山酒專",
+      "routeKeys": [
+        "TPE_OKJ"
+      ]
+    },
+    {
+      "id": "sk_gozenshu",
+      "reg": "chugoku",
+      "pref": "岡山",
+      "brand": "御前酒 1859／十八盛",
+      "brewery": "辻本店／十八盛酒造",
+      "style": "雄町米 菩提酛純米",
+      "flavor": "岡山原生「雄町米」飽滿旨味與清爽酸度",
+      "bucket": "UMAMI",
+      "rankTag": "晴天之國代表",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運（火入版）",
+      "jpy": 2100,
+      "pairing": "岡山散壽司・清爽烤雞",
+      "storage": "岡山站物產館／倉敷美觀酒舖",
+      "routeKeys": [
+        "TPE_OKJ"
+      ]
+    },
+    {
+      "id": "sk_rihaku",
+      "reg": "chugoku",
+      "pref": "島根",
+      "brand": "李白／王祿",
+      "brewery": "李白酒造／王祿酒造",
+      "style": "超特撰純米吟釀",
+      "flavor": "山陰海風孕育的沉穩甘醇與立體米香",
+      "bucket": "UMAMI",
+      "rankTag": "山陰秘藏",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 2600,
+      "pairing": "境港活透抽・松葉蟹",
+      "storage": "松江／境港／米子機場選物店",
+      "routeKeys": [
+        "TPE_YGJ"
+      ]
+    },
+    {
+      "id": "sk_etsukaijin",
+      "reg": "shikoku",
+      "pref": "香川",
+      "brand": "悅凱陣／川鶴",
+      "brewery": "丸尾本店／川鶴酒造",
+      "style": "山廢純米吟釀／讚岐クラウディ",
+      "flavor": "悅凱陣厚實旨味耐溫飲；川鶴清爽果香易飲",
+      "bucket": "UMAMI",
+      "rankTag": "高松必收",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運（火入版）",
+      "jpy": 2400,
+      "pairing": "香川嫩雞骨付鳥・瀨戶內真鯛釜飯",
+      "storage": "高松三越 B1／栗林庵物產館",
+      "routeKeys": [
+        "TAK"
+      ]
+    },
+    {
+      "id": "sk_olivegin",
+      "reg": "shikoku",
+      "pref": "香川",
+      "brand": "小豆島橄欖琴酒（Olive Gin）",
+      "brewery": "瀨戶內工藝蒸餾",
+      "style": "小豆島草本工藝琴酒",
+      "flavor": "橄欖葉與瀨戶內柑橘清香，加氣泡水超迷人",
+      "bucket": "SHOCHU",
+      "rankTag": "免稅亮點",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運",
+      "jpy": 4200,
+      "pairing": "假日餐前酒・伊比利豬原味",
+      "storage": "高松港栗林庵／高松機場免稅",
+      "routeKeys": [
+        "TAK"
+      ]
+    },
+    {
+      "id": "sk_kameizumi",
+      "reg": "shikoku",
+      "pref": "高知",
+      "brand": "龜泉 CEL-24／美丈夫",
+      "brewery": "龜泉酒造／濱川商店",
+      "style": "純米吟釀原酒（高知酵母）",
+      "flavor": "宛如白葡萄酒般的鳳梨與柑橘明亮酸甜",
+      "bucket": "AROMATIC",
+      "rankTag": "土佐超人氣",
+      "surv": "chill",
+      "survText": "🧊 須保冷袋防漏",
+      "jpy": 2300,
+      "pairing": "炙燒鰹魚（鰹のたたき）・炸海鮮",
+      "storage": "高知市區／高松酒專",
+      "routeKeys": [
+        "TPE_KCZ",
+        "TAK"
+      ]
+    },
+    {
+      "id": "sk_ishizuchi",
+      "reg": "shikoku",
+      "pref": "愛媛",
+      "brand": "石鎚（いしづち）",
+      "brewery": "石鎚酒造",
+      "style": "純米吟釀 綠標",
+      "flavor": "食中酒典範！優雅澄澈不搶戲",
+      "bucket": "UMAMI",
+      "rankTag": "ANA 頭等艙選酒",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運",
+      "jpy": 2200,
+      "pairing": "宇和島鯛魚飯・白身魚料理",
+      "storage": "松山道後／四國百貨酒專",
+      "routeKeys": [
+        "TAK"
+      ]
+    },
+    {
+      "id": "sk_jikon",
+      "reg": "kansai",
+      "pref": "三重",
+      "brand": "而今（じこん）",
+      "brewery": "木屋正酒造",
+      "style": "純米吟釀（八反錦／千本錦）",
+      "flavor": "八反錦鳳梨香・千本錦莓果香，果酸與米旨精準平衡",
+      "bucket": "AROMATIC",
+      "rankTag": "SAKETIME #5",
+      "surv": "chill",
+      "survText": "🧊 須保冷袋防漏",
+      "jpy": 3500,
+      "pairing": "海鮮握壽司・炭烤地雞",
+      "storage": "關西／名古屋特約酒專（極稀有，看到定價果斷收）",
+      "routeKeys": [
+        "NGO",
+        "TPE_KIX"
+      ]
+    },
+    {
+      "id": "sk_zaku",
+      "reg": "kansai",
+      "pref": "三重",
+      "brand": "作（ZAKU）惠乃智／雅乃智",
+      "brewery": "清水清三郎商店",
+      "style": "純米吟釀／純米大吟釀",
+      "flavor": "如絲綢般透明的花果甜香，G7 峰會指定乾杯酒",
+      "bucket": "AROMATIC",
+      "rankTag": "好買又高水準",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運（火入版）",
+      "jpy": 2600,
+      "pairing": "名古屋交趾雞・海鮮釜飯",
+      "storage": "名古屋高島屋／大阪伊勢丹常設",
+      "routeKeys": [
+        "NGO",
+        "TPE_KIX"
+      ]
+    },
+    {
+      "id": "sk_kazenomori",
+      "reg": "kansai",
+      "pref": "奈良",
+      "brand": "風の森（かぜのもり）",
+      "brewery": "油長酒造",
+      "style": "ALPHA Type 1／露葉風",
+      "flavor": "新鮮青蘋果氣泡感、低酒精俐落爽脆",
+      "bucket": "AROMATIC",
+      "rankTag": "奈良神作",
+      "surv": "local",
+      "survText": "⚠️ 建議當地現喝（微氣泡生酒）",
+      "jpy": 1900,
+      "pairing": "清爽前菜・白身魚刺身",
+      "storage": "奈良／大阪酒專（全系列皆為無濾過生原酒）",
+      "routeKeys": [
+        "TPE_KIX"
+      ]
+    },
+    {
+      "id": "sk_mimurosugi",
+      "reg": "kansai",
+      "pref": "奈良",
+      "brand": "みむろ杉（三諸杉）",
+      "brewery": "今西酒造",
+      "style": "純米吟釀 露葉風",
+      "flavor": "酒神之鄉「三輪」湧泉釀造，清澈多汁甘醇",
+      "bucket": "AROMATIC",
+      "rankTag": "酒神聖地",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 2200,
+      "pairing": "和食烤魚・清爽豬肉料理",
+      "storage": "奈良／關西特約酒專",
+      "routeKeys": [
+        "TPE_KIX"
+      ]
+    },
+    {
+      "id": "sk_matsumoto",
+      "reg": "kansai",
+      "pref": "京都",
+      "brand": "澤屋まつもと 守破離／玉乃光",
+      "brewery": "松本酒造／玉乃光酒造",
+      "style": "純米大吟釀 五百萬石",
+      "flavor": "伏見軟水細膩甘滑、微氣泡收口極耐飲",
+      "bucket": "UMAMI",
+      "rankTag": "京酒美學",
+      "surv": "chill",
+      "survText": "🧊 建議保冷防漏",
+      "jpy": 2400,
+      "pairing": "京懷石・豆腐魚料理・原味豬排",
+      "storage": "京都站伊勢丹／伏見酒藏通",
+      "routeKeys": [
+        "TPE_KIX"
+      ]
+    },
+    {
+      "id": "sk_akishika",
+      "reg": "kansai",
+      "pref": "兵庫・大阪",
+      "brand": "仙介／秋鹿",
+      "brewery": "泉酒造／秋鹿酒造",
+      "style": "特別純米・無濾過原酒",
+      "flavor": "神戶灘區細緻米旨與爽朗酸度",
+      "bucket": "UMAMI",
+      "rankTag": "關西老饕推",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 2100,
+      "pairing": "明石章魚・神戶海鮮料理",
+      "storage": "神戶／大阪百貨酒專",
+      "routeKeys": [
+        "TPE_KIX"
+      ]
+    },
+    {
+      "id": "sk_kirei",
+      "reg": "chubu",
+      "pref": "長野",
+      "brand": "信州亀齡（しんしゅうきれい）",
+      "brewery": "岡崎酒造",
+      "style": "ひとごこち 純米吟釀",
+      "flavor": "青蘋果、梨、白桃與白葡萄香，滑順清澈超耐飲",
+      "bucket": "AROMATIC",
+      "rankTag": "SAKETIME #3",
+      "surv": "chill",
+      "survText": "🧊 須保冷袋防漏",
+      "jpy": 2600,
+      "pairing": "白身魚・伊比利豬原味（百搭神酒）",
+      "storage": "長野上田酒造／中部特約酒專（極搶手）",
+      "routeKeys": [
+        "NGO",
+        "TPE_KMQ"
+      ]
+    },
+    {
+      "id": "sk_noguchi",
+      "reg": "chubu",
+      "pref": "石川",
+      "brand": "農口尚彥研究所",
+      "brewery": "農口尚彥研究所",
+      "style": "山廢純米大吟釀／五百萬石",
+      "flavor": "現代釀酒之神出品！絲綢般深邃旨味層次",
+      "bucket": "UMAMI",
+      "rankTag": "小松必朝聖",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 4800,
+      "pairing": "北陸喉黑魚炙燒・鴨肉治部煮",
+      "storage": "小松市酒造直營（距機場 20 分）／金澤站百番街",
+      "routeKeys": [
+        "TPE_KMQ"
+      ]
+    },
+    {
+      "id": "sk_kagaume",
+      "reg": "chubu",
+      "pref": "石川",
+      "brand": "萬歲樂「加賀梅酒」五年熟成",
+      "brewery": "小堀酒造店",
+      "style": "北陸紅映梅 熟成梅酒",
+      "flavor": "酸甜濃郁帶優雅杏仁核香，太太與長輩最愛",
+      "bucket": "SHOCHU",
+      "rankTag": "皇室獻上款",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運",
+      "jpy": 2600,
+      "pairing": "飯後微醺小酌・加氣泡水",
+      "storage": "金澤站 Anto 酒專／小松機場免稅",
+      "routeKeys": [
+        "TPE_KMQ"
+      ]
+    },
+    {
+      "id": "sk_houraisen",
+      "reg": "chubu",
+      "pref": "愛知",
+      "brand": "蓬萊泉「空／美」",
+      "brewery": "關谷釀造",
+      "style": "純米大吟釀 山田錦",
+      "flavor": "熟水蜜桃般高雅吟釀香與絲滑甘甜",
+      "bucket": "AROMATIC",
+      "rankTag": "名古屋夢幻酒",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 4400,
+      "pairing": "鰻魚飯三吃・鯛魚釜飯",
+      "storage": "名古屋站 JR 高島屋 B2／榮三越",
+      "routeKeys": [
+        "NGO"
+      ]
+    },
+    {
+      "id": "sk_yamazaki_ngo",
+      "reg": "chubu",
+      "pref": "愛知・中部機場",
+      "brand": "山崎 Smoky Batch／白州工藝版",
+      "brewery": "Suntory（免稅限定）",
+      "style": "機場限定單一麥芽威士忌",
+      "flavor": "柔雅泥煤煙燻與熟成木桶果香，週末小酌極品",
+      "bucket": "SHOCHU",
+      "rankTag": "機場必巡櫃",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運／手提免稅袋",
+      "jpy": 18000,
+      "pairing": "假日伊比利豬排・堅果起司",
+      "storage": "中部國際機場／成田出境免稅區（提早入關巡貨）",
+      "routeKeys": [
+        "NGO",
+        "NRT"
+      ]
+    },
+    {
+      "id": "sk_kokuryu",
+      "reg": "chubu",
+      "pref": "福井",
+      "brand": "黑龍／梵（ぼん）",
+      "brewery": "黑龍酒造／加藤吉平商店",
+      "style": "純米吟釀・大吟釀",
+      "flavor": "優雅花果與零負擔乾淨尾韻，北陸經典名門",
+      "bucket": "UMAMI",
+      "rankTag": "北陸名門",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運（火入版）",
+      "jpy": 3200,
+      "pairing": "北陸甜蝦・白蝦天婦羅",
+      "storage": "金澤站／北陸百貨酒窖",
+      "routeKeys": [
+        "TPE_KMQ"
+      ]
+    },
+    {
+      "id": "sk_haneya",
+      "reg": "chubu",
+      "pref": "富山",
+      "brand": "羽根屋／滿壽泉",
+      "brewery": "富美菊酒造／桝田酒造店",
+      "style": "煌火 純米吟釀／橡木桶熟成",
+      "flavor": "羽根屋如翅膀般輕盈多汁；滿壽泉熟成風味獨特",
+      "bucket": "AROMATIC",
+      "rankTag": "富山雙傑",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 2400,
+      "pairing": "富山灣白蝦・鰤魚刺身",
+      "storage": "富山／金澤百貨與酒專",
+      "routeKeys": [
+        "TPE_KMQ"
+      ]
+    },
+    {
+      "id": "sk_denshogiku",
+      "reg": "kanto",
+      "pref": "千葉",
+      "brand": "電照菊（でんしょうぎく）",
+      "brewery": "寒菊銘醸",
+      "style": "純米大吟釀 山田錦50 無濾過生原酒",
+      "flavor": "乳酸清香為主體，背景帶鳳梨、西洋梨與哈密瓜鮮活甜潤",
+      "bucket": "AROMATIC",
+      "rankTag": "SAKETIME #6 並列",
+      "surv": "local",
+      "survText": "⚠️ 建議當地現喝（無濾過生原酒）",
+      "jpy": 2600,
+      "pairing": "清爽海鮮・壽司冷盤",
+      "storage": "千葉／東京特約酒專（成田周邊可順找）",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT"
+      ]
+    },
+    {
+      "id": "sk_hanaabi",
+      "reg": "kanto",
+      "pref": "埼玉",
+      "brand": "花陽浴（はなあび）",
+      "brewery": "南陽酒造",
+      "style": "純米大吟釀 おりがらみ THE PREMIUM",
+      "flavor": "高雅鳳梨熱帶果香，入口如花蜜般甜美多汁但不膩",
+      "bucket": "AROMATIC",
+      "rankTag": "SAKETIME #10",
+      "surv": "local",
+      "survText": "⚠️ 建議當地現喝（生原酒）",
+      "jpy": 3300,
+      "pairing": "飯後微醺・水果甜點小酌",
+      "storage": "埼玉／東京特約酒專（配額極緊）",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT"
+      ]
+    },
+    {
+      "id": "sk_sawanoi",
+      "reg": "kanto",
+      "pref": "東京",
+      "brand": "澤乃井（さわのい）",
+      "brewery": "小澤酒造",
+      "style": "奧多摩 純米大吟釀 凰",
+      "flavor": "東京山林湧泉釀造，酒體俐落乾淨微辛口",
+      "bucket": "UMAMI",
+      "rankTag": "東京代表地酒",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運",
+      "jpy": 3100,
+      "pairing": "銀座江戶前握壽司・清爽烤雞",
+      "storage": "銀座松屋／三越 B1 和酒專區",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND"
+      ]
+    },
+    {
+      "id": "sk_senkin",
+      "reg": "kanto",
+      "pref": "栃木",
+      "brand": "仙禽（せんきん）Modern",
+      "brewery": "株式會社せんきん",
+      "style": "現代生酛・無濾過原酒",
+      "flavor": "白葡萄酒般的清新酸度與甘甜，新手與老饕都愛",
+      "bucket": "AROMATIC",
+      "rankTag": "關東新世代",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 2200,
+      "pairing": "日式炸雞・清爽義式海鮮",
+      "storage": "東京站 Hasegawa 酒專／新宿伊勢丹",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT"
+      ]
+    },
+    {
+      "id": "sk_mizubasho",
+      "reg": "kanto",
+      "pref": "群馬",
+      "brand": "水芭蕉 Pure（瓶內二次發酵）",
+      "brewery": "永井酒造",
+      "style": "氣泡清酒 AWA SAKE",
+      "flavor": "香檳級綿密氣泡與青蘋果清香，慶祝旅行超有儀式感",
+      "bucket": "AROMATIC",
+      "rankTag": "慶祝氣泡清酒",
+      "surv": "chill",
+      "survText": "🧊 須直立保冷防漏",
+      "jpy": 4800,
+      "pairing": "開胃餐前酒・海鮮前菜",
+      "storage": "銀座百貨／成田機場免稅常見",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT"
+      ]
+    },
+    {
+      "id": "sk_juyondai",
+      "reg": "tohoku",
+      "pref": "山形",
+      "brand": "十四代（じゅうよんだい）",
+      "brewery": "高木酒造",
+      "style": "本丸 秘伝玉返し",
+      "flavor": "蘋果、和梨、哈密瓜優雅內斂香，「芳醇旨口」最高指標",
+      "bucket": "UMAMI",
+      "rankTag": "SAKETIME #1",
+      "surv": "chill",
+      "survText": "🧊 須嚴格保冷（極珍稀）",
+      "jpy": 12000,
+      "pairing": "清爽禽肉・高級割烹料理",
+      "storage": "全國流通極少（居酒屋單杯品飲最划算，瓶裝留意合理價）",
+      "routeKeys": [
+        "TPE_SDJ",
+        "TPE_AXT"
+      ]
+    },
+    {
+      "id": "sk_hinotori",
+      "reg": "tohoku",
+      "pref": "秋田",
+      "brand": "新政 陽乃鳥（ひのとり）",
+      "brewery": "新政酒造",
+      "style": "貴釀酒（以清酒代水釀造）",
+      "flavor": "葡萄、熟果與淡雅木桶氣息，芒果鳳梨般濃甜酸甜不膩",
+      "bucket": "AROMATIC",
+      "rankTag": "SAKETIME #2",
+      "surv": "local",
+      "survText": "⚠️ 建議當地現喝（嚴格冷鏈）",
+      "jpy": 4500,
+      "pairing": "起司堅果・飯後微醺甜點酒",
+      "storage": "秋田／東京特約店配額制（強烈建議於當地清酒吧品味）",
+      "routeKeys": [
+        "TPE_AXT",
+        "TPE_SDJ"
+      ]
+    },
+    {
+      "id": "sk_no6",
+      "reg": "tohoku",
+      "pref": "秋田",
+      "brand": "新政 No.6（R-type / S-type）",
+      "brewery": "新政酒造",
+      "style": "六號酵母 無殺菌生酒",
+      "flavor": "白桃、乳製品與溫潤穀物香，生酒微氣泡配俐落尾韻",
+      "bucket": "AROMATIC",
+      "rankTag": "SAKETIME #6 並列",
+      "surv": "local",
+      "survText": "⚠️ 建議當地現喝（-5°C 生酒）",
+      "jpy": 3800,
+      "pairing": "白身魚冷盤・輕食小酌",
+      "storage": "需全程低溫保存，開封後盡快品飲",
+      "routeKeys": [
+        "TPE_AXT",
+        "TPE_SDJ"
+      ]
+    },
+    {
+      "id": "sk_miyakanbai",
+      "reg": "tohoku",
+      "pref": "宮城",
+      "brand": "宮寒梅（みやかんばい）",
+      "brewery": "寒梅酒造",
+      "style": "純米吟釀 おりがらみ",
+      "flavor": "新鮮清爽青蘋果香，酒體輕盈易飲、清澈或搖勻皆平衡",
+      "bucket": "AROMATIC",
+      "rankTag": "SAKETIME #9",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 2100,
+      "pairing": "仙台炙烤魚・清爽炸豬排（沾鹽）",
+      "storage": "仙台站／宮城地酒專賣店（相對容易原價入手！）",
+      "routeKeys": [
+        "TPE_SDJ"
+      ]
+    },
+    {
+      "id": "sk_hiroki",
+      "reg": "tohoku",
+      "pref": "福島",
+      "brand": "飛露喜／寫樂（しゃらく）",
+      "brewery": "廣木酒造／宮泉銘醸",
+      "style": "特別純米／純米吟釀",
+      "flavor": "會津雙璧！果香與米旨完美通透平衡，搭餐零死角",
+      "bucket": "UMAMI",
+      "rankTag": "東北必收雙璧",
+      "surv": "chill",
+      "survText": "🧊 須保冷防漏",
+      "jpy": 2600,
+      "pairing": "炭火烤雞・海鮮炊飯",
+      "storage": "福島／仙台／東京酒專",
+      "routeKeys": [
+        "TPE_FKS",
+        "TPE_SDJ"
+      ]
+    },
+    {
+      "id": "sk_kamikawa",
+      "reg": "hokkaido",
+      "pref": "北海道",
+      "brand": "上川大雪／三千櫻",
+      "brewery": "上川大雪酒造／三千櫻酒造",
+      "style": "純米大吟釀（北海道彗星／吟風米）",
+      "flavor": "大雪山雪融伏流水釀造，清冽透明帶淡雅瓜果香",
+      "bucket": "UMAMI",
+      "rankTag": "北國新銳王牌",
+      "surv": "chill",
+      "survText": "🧊 建議保冷防漏",
+      "jpy": 2700,
+      "pairing": "北海道帆立貝・海膽・甜蝦",
+      "storage": "新千歲機場物產館／札幌大丸酒窖易入手",
+      "routeKeys": [
+        "CTS",
+        "TPE_CTS",
+        "TPE_AKJ"
+      ]
+    },
+    {
+      "id": "sk_otokoyama",
+      "reg": "hokkaido",
+      "pref": "北海道",
+      "brand": "國士無雙／男山 純米大吟釀",
+      "brewery": "高砂酒造／男山酒造",
+      "style": "旭川淡麗辛口經典",
+      "flavor": "銳利爽朗、極搭鮮甜北海道螃蟹與海鮮的雪國名酒",
+      "bucket": "UMAMI",
+      "rankTag": "機場免稅常備",
+      "surv": "ambient",
+      "survText": "🟢 可常溫托運",
+      "jpy": 3200,
+      "pairing": "毛蟹・烤花魚・成吉思汗以外海鮮餐",
+      "storage": "旭川酒造／新千歲＆函館機場免稅",
+      "routeKeys": [
+        "CTS",
+        "TPE_CTS",
+        "TPE_HKD",
+        "TPE_AKJ"
+      ]
+    }
+  ],
+  "interest_pins": [
+    {
+      "id": "ip_fuk_hawks",
+      "reg": "kyushu",
+      "track": "npb",
+      "pref": "福岡",
+      "cityKey": "TPE_KKJ",
+      "title": "瑞穗 PayPay Dome 福岡（軟銀鷹一軍主場）",
+      "badge": "軟銀鷹主場",
+      "season": "3–10月例行賽",
+      "desc": "福岡軟銀鷹主場巨蛋，全室內空調免日曬；建議持 club HAWKS 會員先於 Taka Ticket 預售搶位，順逛 BOSS E・ZO FUKUOKA。",
+      "tip": "博多／天神搭地鐵至「唐人町站」步行 15 分鐘，球賽日可搭直達接駁巴士。",
+      "query": "Mizuho PayPay Dome Fukuoka",
+      "routeKeys": [
+        "TPE_KKJ",
+        "TPE_FUK"
+      ]
+    },
+    {
+      "id": "ip_chikugo_farm",
+      "reg": "kyushu",
+      "track": "npb",
+      "pref": "福岡・鹿兒島",
+      "cityKey": "KMJ",
+      "title": "HAWKS Baseball Park 筑後 ＆ 鹿兒島平和リース球場",
+      "badge": "軟銀二軍／地方戰",
+      "season": "3–9月二軍賽季",
+      "desc": "追軟銀鷹二軍必收雙聖地！筑後基地緊鄰新幹線「筑後船小屋站」，距離草皮超近；鹿兒島平和リース球場則可重溫地方熱血氛圍。",
+      "tip": "二軍賽事多在日間 13:00 開打，適合排進熊本／北九州／鹿兒島自駕或新幹線動線。",
+      "query": "HAWKS Baseball Park Chikugo",
+      "routeKeys": [
+        "KMJ",
+        "TPE_KKJ"
+      ]
+    },
+    {
+      "id": "ip_fuk_lux",
+      "reg": "kyushu",
+      "track": "luxury",
+      "pref": "福岡・天神",
+      "cityKey": "TPE_KKJ",
+      "title": "福岡天神 岩田屋・大丸百貨（精品退稅一條街）",
+      "badge": "Hermès／Chanel／Miu Miu",
+      "season": "全年退稅",
+      "desc": "九州精品密度最高街區！岩田屋本館＆新館、福岡大丸與天神路面店步行 5 分鐘串聯，免去東京排隊人龍。",
+      "tip": "帶護照正本於百貨退稅櫃位統一辦退稅（留意約 1.55% 百貨手續費），建議平日上午 10:30 巡櫃貨色最齊。",
+      "query": "岩田屋本店 福岡天神",
+      "routeKeys": [
+        "TPE_KKJ",
+        "TPE_FUK"
+      ]
+    },
+    {
+      "id": "ip_fuk_stat",
+      "reg": "kyushu",
+      "track": "treasure",
+      "pref": "福岡・博多",
+      "cityKey": "TPE_KKJ",
+      "title": "博多站丸善（JR 博多城 8F）＆ 天神 #C-pla 扭蛋大本營",
+      "badge": "文具＋鐵道扭蛋",
+      "season": "全年室內",
+      "desc": "博多站樓上丸善文具品項齊全可找日系鋼珠筆與筆芯；天神 Loft ＆ #C-pla 扭蛋專賣常出 Toycabin 交通／鐵道主題機台。",
+      "tip": "從北九州小倉搭新幹線 15 分鐘即可快閃博多站，室內吹冷氣一次收齊文具與扭蛋。",
+      "query": "丸善 博多店 JR博多シティ",
+      "routeKeys": [
+        "TPE_KKJ",
+        "TPE_FUK"
+      ]
+    },
+    {
+      "id": "ip_kmj_tsuruya",
+      "reg": "kyushu",
+      "track": "luxury",
+      "pref": "熊本",
+      "cityKey": "KMJ",
+      "title": "熊本鶴屋百貨（精品專櫃・B1 酒窖・和風選物）",
+      "badge": "熊本核心退稅點",
+      "season": "全年室內",
+      "desc": "熊本最指標老牌百貨，樓上可逛精品與生活雜貨、地下酒窖順找熊本産土與鳥飼燒酎，一站解決大人採買。",
+      "tip": "就位在市電「通町筋」站前，搭機場巴士直達超順路。",
+      "query": "鶴屋百貨店 熊本",
+      "routeKeys": [
+        "KMJ"
+      ]
+    },
+    {
+      "id": "ip_ngo_lux",
+      "reg": "chubu",
+      "track": "luxury",
+      "pref": "愛知・名古屋榮",
+      "cityKey": "NGO",
+      "title": "名古屋榮町精品軸線（松坂屋・三越・Hermès 名古屋榮）",
+      "badge": "Hermès／Chanel／Miu Miu",
+      "season": "全年退稅",
+      "desc": "榮站步行 5 分鐘內集結 Hermès 名古屋榮店、松坂屋與三越精品專櫃，順道吃 HARBS LACHIC 與中日大樓 Blue Bottle。",
+      "tip": "名站 JR 高島屋偏重日常精品，榮町則適合鎖定 Hermès／Chanel 悠閒巡櫃。",
+      "query": "Hermes Nagoya Sakae",
+      "routeKeys": [
+        "NGO"
+      ]
+    },
+    {
+      "id": "ip_ngo_maruzen",
+      "reg": "chubu",
+      "track": "treasure",
+      "pref": "愛知・名古屋榮",
+      "cityKey": "NGO",
+      "title": "丸善名古屋本店（OHTO 筆款聖地）＆ 大須扭蛋商店街",
+      "badge": "OHTO CR01/02 熱點",
+      "season": "全年室內",
+      "desc": "多樓層旗艦書店與文具殿堂，試寫區極友善，是補貨 OHTO CR01/CR02 筆芯與日系手帳首選；步行轉往大須商店街掃 Toycabin 與鐵道扭蛋。",
+      "tip": "丸善就在榮町精品街旁，夫妻可分頭 40 分鐘各自逛完再會合吃鰻魚飯。",
+      "query": "丸善 名古屋本店",
+      "routeKeys": [
+        "NGO"
+      ]
+    },
+    {
+      "id": "ip_ngo_dome",
+      "reg": "chubu",
+      "track": "npb",
+      "pref": "愛知・名古屋",
+      "cityKey": "NGO",
+      "title": "萬特力巨蛋名古屋（中日龍一軍主場）",
+      "badge": "全空調巨蛋",
+      "season": "3–10月例行賽",
+      "desc": "名城線直達「名古屋巨蛋前矢田站」，旁邊就是超大型 AEON Mall，賽前採買點心與逛扭蛋牆極方便，夏天看球不怕熱。",
+      "tip": "週二～週日例行賽多於 18:00 或 14:00 開打，交流戰期間有機會遇到軟銀鷹作客！",
+      "query": "Vantelin Dome Nagoya",
+      "routeKeys": [
+        "NGO"
+      ]
+    },
+    {
+      "id": "ip_ngo_airport",
+      "reg": "chubu",
+      "track": "treasure",
+      "pref": "愛知・中部機場",
+      "cityKey": "NGO",
+      "title": "中部國際機場免稅酒櫃 ＆ Flight of Dreams 波音 787 館",
+      "badge": "山崎免稅＋航空迷",
+      "season": "出境必巡",
+      "desc": "返台前重頭戲！先逛免費波音 787 展館與展望風呂，出境後直衝免稅酒櫃尋寶山崎 Smoky Batch 等機場限定威士忌。",
+      "tip": "台中虎航回程建議提早 2.5 小時抵機場，安檢過關後留足 40 分鐘巡酒櫃與伴手禮。",
+      "query": "中部國際機場 Flight of Dreams",
+      "routeKeys": [
+        "NGO"
+      ]
+    },
+    {
+      "id": "ip_kmq_lux",
+      "reg": "chubu",
+      "track": "luxury",
+      "pref": "石川・金澤",
+      "cityKey": "TPE_KMQ",
+      "title": "金澤香林坊大和百貨 ＆ 金澤站百番街工藝選物",
+      "badge": "北陸退稅＋九谷燒",
+      "season": "全年室內",
+      "desc": "北陸最具代表性的精品百貨與車站選物走廊，香林坊可逛精品退稅，百番街則能一次買齊九谷燒、加賀棒茶與農口尚彥清酒。",
+      "tip": "香林坊距兼六園與 21 世紀美術館步行僅 5–8 分鐘，排入雨天備案極佳。",
+      "query": "香林坊大和 金澤",
+      "routeKeys": [
+        "TPE_KMQ"
+      ]
+    },
+    {
+      "id": "ip_tyo_lux",
+      "reg": "kanto",
+      "track": "luxury",
+      "pref": "東京・銀座／表參道",
+      "cityKey": "NRT",
+      "title": "銀座中央通＆表參道（旗艦級精品退稅走廊）",
+      "badge": "Hermès 銀座之家／Chanel／Miu Miu",
+      "season": "全年退稅",
+      "desc": "Hermès 銀座玻璃磚旗艦店、Chanel、Miu Miu 青山旗艦店與 GINZA SIX 一次看齊；多數旗艦店現場即辦免稅免百貨手續費。",
+      "tip": "週六日 12:00–17:00 銀座中央通為步行者天國；表參道可與根津美術館串成同日下午線。",
+      "query": "Hermes Ginza Tokyo",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND"
+      ]
+    },
+    {
+      "id": "ip_tyo_itoya",
+      "reg": "kanto",
+      "track": "treasure",
+      "pref": "東京・銀座／東京站",
+      "cityKey": "NRT",
+      "title": "銀座 G.Itoya 伊東屋 12 層旗艦 ＆ 東京車站一番街扭蛋",
+      "badge": "文具天花板＋鐵道扭蛋",
+      "season": "全年室內",
+      "desc": "百年文具殿堂 G.Itoya 收藏最全高階筆具與 OHTO 系列；轉戰東京車站八重洲地下街可尋寶新幹線／JR 鐵道扭蛋與角色專賣店。",
+      "tip": "母女檔 5/19 週三逛完澀谷 Tower Records 與根津美術館後，傍晚直切銀座最順路。",
+      "query": "G.Itoya 銀座伊東屋",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT"
+      ]
+    },
+    {
+      "id": "ip_tyo_dome",
+      "reg": "kanto",
+      "track": "npb",
+      "pref": "東京・文京／明治神宮",
+      "cityKey": "NRT",
+      "title": "東京巨蛋（巨人）＆ 明治神宮球場（養樂多）",
+      "badge": "東京雙棒球聖地",
+      "season": "3–10月例行賽",
+      "desc": "東京巨蛋看球免受天候影響且交通無敵；明治神宮球場保留百年露天夜風與滿場傘舞氛圍，5 月下旬傍晚看球氣溫最迷人。",
+      "tip": "若 5/16 考後檔剛好遇上東京主場賽事，可排一晚夜場感受日職應援震撼。",
+      "query": "Tokyo Dome",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND"
+      ]
+    },
+    {
+      "id": "ip_tyo_akiba",
+      "reg": "kanto",
+      "track": "treasure",
+      "pref": "東京・秋葉原／池袋",
+      "cityKey": "NRT",
+      "title": "秋葉原扭蛋會館 ＆ 池袋太陽城世界最大扭蛋百貨",
+      "badge": "Toycabin ＆ 鐵道扭蛋天堂",
+      "season": "全年室內",
+      "desc": "超過 3,000 台機台的扭蛋迷終極聖地，Toycabin 精密模型車、寫實鐵道與微縮職人小物幾乎同步上新。",
+      "tip": "建議先換好 ¥100 硬幣與準備小夾鏈袋分類戰利品，避免行李箱壓碎蛋殼。",
+      "query": "秋葉原ガチャポン会館",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT"
+      ]
+    },
+    {
+      "id": "ip_kix_lux",
+      "reg": "kansai",
+      "track": "luxury",
+      "pref": "大阪・心齋橋／梅田",
+      "cityKey": "TPE_KIX",
+      "title": "大阪御堂筋精品大道 ＆ 阪急梅田總店退稅動線",
+      "badge": "全品牌路面旗艦",
+      "season": "全年退稅",
+      "desc": "心齋橋御堂筋兩側雲集 Hermès、Chanel、Miu Miu 路面旗艦店；阪急梅田則有超強地下甜點與 B1 酒專可同步採買。",
+      "tip": "路面店多為現場直接免稅，阪急梅田退稅櫃位建議避開 18:00 後尖峰。",
+      "query": "心齋橋 御堂筋 精品",
+      "routeKeys": [
+        "TPE_KIX"
+      ]
+    },
+    {
+      "id": "ip_kix_npb",
+      "reg": "kansai",
+      "track": "npb",
+      "pref": "大阪・兵庫",
+      "cityKey": "TPE_KIX",
+      "title": "阪神甲子園球場（百週年聖地）＆ 京瓷巨蛋大阪（歐力士）",
+      "badge": "甲子園＋歐力士主場",
+      "season": "3–10月例行賽",
+      "desc": "棒球迷一生必訪的甲子園歷史館與滿場黃黑應援；雨天或盛夏首選歐力士主場京瓷巨蛋，交通直結地鐵極輕鬆。",
+      "tip": "就算非賽季日，甲子園歷史館仍開放參觀並可預約球場導覽。",
+      "query": "阪神甲子園球場",
+      "routeKeys": [
+        "TPE_KIX"
+      ]
+    },
+    {
+      "id": "ip_kix_stat",
+      "reg": "kansai",
+      "track": "treasure",
+      "pref": "大阪・梅田",
+      "cityKey": "TPE_KIX",
+      "title": "MARUZEN＆ジュンク堂書店 梅田店 ＆ 日本橋扭蛋街",
+      "badge": "關西最大丸善文具",
+      "season": "全年室內",
+      "desc": "關西規模頂尖的丸善大型據點，筆具與設計雜貨極齊全；轉往難波／日本橋可集中掃 Toycabin 與鐵道主題扭蛋。",
+      "tip": "梅田茶屋町一帶文具店與精品百貨步行可串聯，動線俐落。",
+      "query": "MARUZEN ジュンク堂書店 梅田店",
+      "routeKeys": [
+        "TPE_KIX"
+      ]
+    },
+    {
+      "id": "ip_tak_lux",
+      "reg": "shikoku",
+      "track": "luxury",
+      "pref": "香川・高松",
+      "cityKey": "TAK",
+      "title": "高松三越 ＆ 丸龜町商店街・北濱 Alley 選物動線",
+      "badge": "高松免稅＋職人選物",
+      "season": "全年室內",
+      "desc": "高松三越可辦免稅與採買百貨選物及 B1 香川地酒；延伸至全長日本第一的丸龜町有頂拱廊，雨天逛街完全不撐傘。",
+      "tip": "丸龜町文具雜貨與北濱 Alley 獨立選物店節奏極舒緩，適合雙人慢逛。",
+      "query": "高松三越",
+      "routeKeys": [
+        "TAK"
+      ]
+    },
+    {
+      "id": "ip_tak_gacha",
+      "reg": "shikoku",
+      "track": "treasure",
+      "pref": "香川・高松",
+      "cityKey": "TAK",
+      "title": "高松站 Orne 商場 ＆ 琴電鐵道周邊尋寶",
+      "badge": "四國鐵道迷必逛",
+      "season": "全年室內",
+      "desc": "全新開幕的高松站直結商場 Orne 集合四國物產、文具雜貨與特色扭蛋，順便收集 JR 四國麵包超人列車與琴電復古車廂限定小物。",
+      "tip": "就位在高松港與車站出口，搭船往直島前或返台前都能順手補貨。",
+      "query": "TAKAMATSU ORNE 高松",
+      "routeKeys": [
+        "TAK"
+      ]
+    },
+    {
+      "id": "ip_okj_npb",
+      "reg": "chugoku",
+      "track": "npb",
+      "pref": "廣島",
+      "cityKey": "TPE_OKJ",
+      "title": "MAZDA Zoom-Zoom 球場廣島（鯉魚隊主場）",
+      "badge": "紅潮熱血戶外球場",
+      "season": "3–10月例行賽",
+      "desc": "離 JR 廣島站步行僅 10 分鐘，全天然草皮配多樣特色看台（派對區、寢臥席），是日職體驗感排名前三的經典球場。",
+      "tip": "球票極搶手須開賣即搶，從岡山搭新幹線至廣島僅 40 分鐘。",
+      "query": "MAZDA Zoom-Zoom Stadium Hiroshima",
+      "routeKeys": [
+        "TPE_OKJ"
+      ]
+    },
+    {
+      "id": "ip_okj_stat",
+      "reg": "chugoku",
+      "track": "treasure",
+      "pref": "岡山・倉敷",
+      "cityKey": "TPE_OKJ",
+      "title": "岡山站丸善 ＆ 倉敷美觀地區 mt 紙膠帶工藝尋寶",
+      "badge": "文具紙品聖地",
+      "season": "全年",
+      "desc": "岡山站旁大型丸善搭配倉敷 mt 紙膠帶發源地老街，文具控與母女檔逛到忘記時間。",
+      "tip": "倉敷如竹堂可免費體驗紙膠帶拼貼並挑選限定款設計文具。",
+      "query": "倉敷 如竹堂 mt",
+      "routeKeys": [
+        "TPE_OKJ"
+      ]
+    },
+    {
+      "id": "ip_sdj_npb",
+      "reg": "tohoku",
+      "track": "npb",
+      "pref": "宮城・仙台",
+      "cityKey": "TPE_SDJ",
+      "title": "樂天 Mobile 球場宮城 ＆ 仙台站前 Loft／丸善",
+      "badge": "摩天輪球場＋東北選物",
+      "season": "3–10月例行賽",
+      "desc": "外野居然直接附設摩天輪與草坪野餐區的夢幻球場！親子或夫妻都很適合，回仙台站前順逛丸善與地下宮城地酒（宮寒梅）。",
+      "tip": "從仙台站搭 JR 仙石線 4 分鐘到「宮城野原站」步行 5 分鐘即達球場。",
+      "query": "Rakuten Mobile Park Miyagi",
+      "routeKeys": [
+        "TPE_SDJ"
+      ]
+    },
+    {
+      "id": "ip_cts_escon",
+      "reg": "hokkaido",
+      "track": "npb",
+      "pref": "北海道・北廣島",
+      "cityKey": "CTS",
+      "title": "ES CON FIELD HOKKAIDO（日本火腿超人氣新球場）",
+      "badge": "全球矚目溫泉球場",
+      "season": "3–10月／全年園區",
+      "desc": "2023 啟用的亞洲最狂棒球村！可邊泡天然溫泉＆喝球場自釀精釀啤酒邊看日本火腿賽事，休賽季園區餐廳與博物館也照常開放。",
+      "tip": "位在札幌與新千歲機場正中間（JR 北廣島站），暑假避暑必排！",
+      "query": "ES CON FIELD HOKKAIDO",
+      "routeKeys": [
+        "CTS",
+        "TPE_CTS"
+      ]
+    },
+    {
+      "id": "ip_cts_lux",
+      "reg": "hokkaido",
+      "track": "luxury",
+      "pref": "北海道・札幌",
+      "cityKey": "CTS",
+      "title": "札幌大丸百貨精品退稅 ＆ JR Tower 文具扭蛋走廊",
+      "badge": "札幌站直結免吹雪",
+      "season": "全年室內",
+      "desc": "札幌車站地下全連通！大丸百貨集結精品專櫃與統一退稅，隔壁 Stellar Place ＆ 大丸藤井 Central（北海道最強 7 層文具大樓）一次逛滿。",
+      "tip": "冬天大雪完全不用走到戶外，全家分頭逛精品與文具超從容。",
+      "query": "大丸藤井セントラル 札幌",
+      "routeKeys": [
+        "CTS",
+        "TPE_CTS"
+      ]
+    }
+  ],
+  "taxi_hotels": [
+    {
+      "id": "ht_nrt_prana",
+      "cityKey": "NRT",
+      "city": "東京・新浦安",
+      "name_zh": "三井花園飯店 PRANA 東京灣",
+      "name_jp": "三井ガーデンホテルプラナ東京ベイ",
+      "addr_jp": "〒279-0014 千葉県浦安市明海6-2-1",
+      "tel": "047-382-3331",
+      "note": "新浦安エリア・大浴場付き"
+    },
+    {
+      "id": "ht_nrt_emion",
+      "cityKey": "NRT",
+      "city": "東京・新浦安",
+      "name_zh": "東京灣伊夢飯店（Hotel Emion）",
+      "name_jp": "ホテル エミオン 東京ベイ",
+      "addr_jp": "〒279-0013 千葉県浦安市日の出1-1-1",
+      "tel": "047-304-2727",
+      "note": "新浦安駅近く・天然温泉付き"
+    },
+    {
+      "id": "ht_ngo_indigo",
+      "cityKey": "NGO",
+      "city": "愛知・犬山",
+      "name_zh": "犬山英迪格酒店（Hotel Indigo）",
+      "name_jp": "ホテルインディゴ犬山有楽苑",
+      "addr_jp": "〒484-0082 愛知県犬山市犬山北古券103-1",
+      "tel": "0568-61-2211",
+      "note": "国宝犬山城・有楽苑隣接"
+    },
+    {
+      "id": "ht_ngo_croom",
+      "cityKey": "NGO",
+      "city": "名古屋・榮",
+      "name_zh": "西鐵 Hotel Croom 名古屋",
+      "name_jp": "西鉄ホテル クルーム 名古屋",
+      "addr_jp": "〒460-0003 愛知県名古屋市中区錦3-4-3",
+      "tel": "052-962-5959",
+      "note": "久屋大通駅4番出口すぐ"
+    },
+    {
+      "id": "ht_tak_clement",
+      "cityKey": "TAK",
+      "city": "香川・高松",
+      "name_zh": "JR Clement Inn 高松",
+      "name_jp": "JRクレメントイン高松",
+      "addr_jp": "〒760-0011 香川県高松市浜ノ町1-3",
+      "tel": "087-822-7777",
+      "note": "JR高松駅・高松港目の前"
+    },
+    {
+      "id": "ht_tak_dormy",
+      "cityKey": "TAK",
+      "city": "香川・高松",
+      "name_zh": "Dormy Inn 高松（玉藻之湯）",
+      "name_jp": "天然温泉 玉藻の湯 ドーミーイン高松中央公園前",
+      "addr_jp": "〒760-0018 香川県高松市天神前1-3",
+      "tel": "087-832-5489",
+      "note": "高松中央公園前・瓦町エリア"
+    },
+    {
+      "id": "ht_kmj_dormy",
+      "cityKey": "KMJ",
+      "city": "熊本・辛島町",
+      "name_zh": "Dormy Inn 熊本（六花之湯）",
+      "name_jp": "天然温泉 六花の湯 ドーミーイン熊本",
+      "addr_jp": "〒860-0804 熊本県熊本市中央区辛島町3-1",
+      "tel": "096-311-5489",
+      "note": "サクラマチクマモト（桜町バスターミナル）すぐ"
+    },
+    {
+      "id": "ht_kmj_fav",
+      "cityKey": "KMJ",
+      "city": "熊本市區",
+      "name_zh": "FAV HOTEL KUMAMOTO（全家公寓房）",
+      "name_jp": "FAV HOTEL KUMAMOTO",
+      "addr_jp": "〒860-0026 熊本県熊本市中央区鍛冶屋町9-1",
+      "tel": "096-326-7720",
+      "note": "呉服町電停すぐ"
+    },
+    {
+      "id": "ht_kkj_ref",
+      "cityKey": "TPE_KKJ",
+      "city": "北九州・小倉",
+      "name_zh": "小倉站前 Reference 飯店",
+      "name_jp": "ホテルリファレンス小倉駅前",
+      "addr_jp": "〒802-0001 福岡県北九州市小倉北区浅野2-13-22",
+      "tel": "093-551-7755",
+      "note": "JR小倉駅 新幹線口（北口）側"
+    },
+    {
+      "id": "ht_kkj_mojiko",
+      "cityKey": "TPE_KKJ",
+      "city": "北九州・門司港",
+      "name_zh": "門司港 Premier 海景飯店",
+      "name_jp": "プレミアホテル門司港",
+      "addr_jp": "〒801-8503 福岡県北九州市門司区港町9-11",
+      "tel": "093-321-1111",
+      "note": "門司港レトロ地区・関門海峡沿い"
+    },
+    {
+      "id": "ht_oit_nono",
+      "cityKey": "TPE_OIT",
+      "city": "大分・別府",
+      "name_zh": "御宿野乃別府（Onyado Nono）",
+      "name_jp": "天然温泉 別府八湯 御宿 野乃別府",
+      "addr_jp": "〒874-0934 大分県別府市駅前本町2-6",
+      "tel": "0977-21-5489",
+      "note": "JR別府駅すぐ"
+    },
+    {
+      "id": "ht_oit_amanek",
+      "cityKey": "TPE_OIT",
+      "city": "大分・別府",
+      "name_zh": "AMANEK 別府 YULA-RE",
+      "name_jp": "アマネク別府ゆらり",
+      "addr_jp": "〒874-0934 大分県別府市駅前本町6-35",
+      "tel": "0977-76-5566",
+      "note": "別府駅徒歩3分"
+    },
+    {
+      "id": "ht_kmq_nono",
+      "cityKey": "TPE_KMQ",
+      "city": "石川・金澤",
+      "name_zh": "御宿野乃金澤（Onyado Nono）",
+      "name_jp": "天然温泉 加賀の宝泉 御宿 野乃金沢",
+      "addr_jp": "〒920-0917 石川県金沢市下堤町1-1",
+      "tel": "076-223-5489",
+      "note": "近江町市場すぐ"
+    },
+    {
+      "id": "ht_cts_nonokaze",
+      "cityKey": "CTS",
+      "city": "北海道・洞爺湖",
+      "name_zh": "洞爺湖乃の風度假酒店",
+      "name_jp": "ザ レイクビューTOYA 乃の風リゾート",
+      "addr_jp": "〒049-5721 北海道虻田郡洞爺湖町洞爺湖温泉29-1",
+      "tel": "0142-75-2600",
+      "note": "洞爺湖温泉湖畔"
+    }
+  ]
+}
