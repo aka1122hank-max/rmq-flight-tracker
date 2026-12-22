@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行戰情室 v7.0 ｜ Flagship Travel OS</title>
+  <title>台中質感旅行戰情室 v7.1 ｜ Flagship Travel OS</title>
+  <meta name="theme-color" content="#1C232B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="台中旅誌" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -585,7 +591,7 @@
     }
   
     /* ==========================================
-       v7.0 精品三層行程策展誌（Editorial Curation Atelier）
+       v7.1 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +777,7 @@
 
   
     /* ==========================================
-       v7.0 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v7.1 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -961,7 +967,7 @@
 
   
     /* ==========================================
-       v7.0 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v7.1 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1265,7 +1271,7 @@
 
   
     /* ==========================================
-       v7.0 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v7.1 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1360,7 +1366,7 @@
 
 
     /* ==========================================
-       v7.0 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
+       v7.1 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
        ========================================== */
     .cal-view-wrap {
       display: none;
@@ -1550,7 +1556,7 @@
     }
 
     /* ==========================================
-       v7.0 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
+       v7.1 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
        ========================================== */
     .plan-deals-wrap {
       margin-top: 12px;
@@ -1705,7 +1711,7 @@
 
 
     /* ==========================================
-       v7.0 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
+       v7.1 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
        ========================================== */
     .jn-photo-sec {
       margin: 12px 0 14px;
@@ -1826,7 +1832,7 @@
 
 
     /* ==========================================
-       v7.0 S 級溫潤鎏金提示（低調呼吸光暈・尊重 prefers-reduced-motion）
+       v7.1 S 級溫潤鎏金提示（低調呼吸光暈・尊重 prefers-reduced-motion）
        ========================================== */
     :root, [data-theme="ivory"] {
       --gold-accent: #B47B1E;
@@ -1873,7 +1879,7 @@
 
 
     /* ==========================================
-       v7.0 全國清酒地圖誌（Interactive Japan Sake Atlas）
+       v7.1 全國清酒地圖誌（Interactive Japan Sake Atlas）
        ========================================== */
     .sake-atlas {
       margin-top: 22px;
@@ -2001,7 +2007,7 @@
 
 
     /* ==========================================
-       v7.0 FLAGSHIP TRAVEL OS — 今日 3 秒決策首屏・一圖三層全國地圖誌・隨身工具箱
+       v7.1 FLAGSHIP TRAVEL OS — 今日 3 秒決策首屏・一圖三層全國地圖誌・隨身工具箱
        ========================================== */
     .v7-decision-studio {
       margin-bottom: 18px;
@@ -2322,6 +2328,83 @@
       .v7-pick-card.is-s-tier { animation: none; }
     }
 
+
+    /* ==========================================
+       v7.1 PWA 離線就緒徽章 ＋ 全家雙軌興趣圖釘（精品退稅／日職球場／文具扭蛋）
+       ========================================== */
+    .pwa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-warm);
+      color: var(--teal);
+    }
+    .pwa-pill.is-offline {
+      background: var(--terra-soft);
+      color: var(--terra);
+      border-color: var(--terra);
+    }
+    .btn.pwa-install-btn {
+      border-color: var(--gold-border);
+      color: var(--gold-accent);
+      background: var(--gold-soft);
+    }
+    .btn.pwa-install-btn:hover {
+      background: var(--gold-accent);
+      color: #FFFFFF;
+    }
+    .lock-diet-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-warm);
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lock-diet-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* Layer D: Interest Map Zones & Track Badges */
+    .sa-map-svg .map-zone.layer-int-hot path { fill: #EFE5F5 !important; stroke: #584266 !important; stroke-width: 2.2; }
+    .sa-map-svg .map-zone.layer-int-std path { fill: #E7F0EE !important; stroke: #245953 !important; stroke-width: 1.7; }
+    .b-tr-luxury { background: #F6ECE6; color: #9C4F2F; border: 1px solid rgba(184, 92, 56, 0.35); }
+    .b-tr-npb { background: var(--teal-soft); color: var(--teal); border: 1px solid rgba(36, 89, 83, 0.35); }
+    .b-tr-treasure { background: var(--plum-soft); color: var(--plum); border: 1px solid rgba(88, 66, 102, 0.35); }
+    .npb-season-bar {
+      background: linear-gradient(135deg, var(--teal-soft), var(--surface-warm));
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 0.77rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sa-card.is-luxury { border-top: 3px solid var(--terra); }
+    .sa-card.is-npb { border-top: 3px solid var(--teal); }
+    .sa-card.is-treasure { border-top: 3px solid var(--plum); }
+    .int-tip-box {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      line-height: 1.48;
+    }
+
   </style>
 </head>
 <body>
@@ -2340,6 +2423,7 @@
         </form>
         <div class="lock-err" id="lockErr"></div>
         <div style="margin-top:10px;font-size:0.72rem;color:var(--muted);">驗證成功後將於本機記住；LINE 戰情圖表不受影響</div>
+        <button type="button" class="lock-diet-btn" onclick="openPocketToolsModal('diet')">餐桌急用・免解鎖直開日文忌口卡</button>
       </div>
     </div>
   </div>
@@ -2349,7 +2433,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v7.0</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v7.1</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
@@ -2360,13 +2444,15 @@
           <button class="mode-tab" id="modeJournalBtn" onclick="switchAppMode('journal')">足跡遊記</button>
         </div>
         <div id="fxChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        <span class="pwa-pill" id="pwaStatusBadge" title="離線快取狀態">⚡ 離線同步中</span>
+        <button class="btn pwa-install-btn" id="pwaInstallBtn" onclick="triggerPwaInstall()">安裝離線 App</button>
         <button class="btn" id="pocketBtn" onclick="openPocketToolsModal('diet')" style="border-color:var(--teal);color:var(--teal);">隨身工具</button>
         <button class="btn" id="themeBtn" onclick="toggleTheme()">夜航艙</button>
         <button class="btn" onclick="lockNow()">鎖定</button>
       </div>
     </header>
     <div id="radarShell">
-    <!-- v7.0 今日 3 秒決策首屏（預設簡約決策模式，一鍵展開指揮官完整戰情） -->
+    <!-- v7.1 今日 3 秒決策首屏（預設簡約決策模式，一鍵展開指揮官完整戰情） -->
     <section class="v7-decision-studio" id="v7DecisionStudio">
       <div class="v7-decision-top">
         <div>
@@ -2530,7 +2616,7 @@
           <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
           <button class="btn" id="parserToggleBtn" onclick="toggleClearanceParser()" style="border-color:var(--terra);color:var(--terra);">＋ 貼上清倉文秒算</button>
         </div>
-        <!-- v7.0 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
+        <!-- v7.1 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
         <div class="parser-panel" id="clearanceParserPanel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <div>
@@ -2827,18 +2913,19 @@
     </div><!-- /#commanderWorkspace -->
     </div><!-- /#radarShell -->
 
-    <!-- ==================== v7.0 全國互動地圖誌（一圖三層：清酒風土 × 機票金光 × 家族足跡制霸） ==================== -->
+    <!-- ==================== v7.1 全國互動地圖誌（一圖三層：清酒風土 × 機票金光 × 家族足跡制霸） ==================== -->
     <section id="atlasShell">
       <section class="sake-atlas" id="sakeAtlasSection" style="margin-top:0;">
         <div class="sa-banner">
           <div>
-            <div class="atelier-kicker" style="color:#E5C17A;">Japan National Travel &amp; Sake Atlas・一圖三層全日本互動誌</div>
-            <h2 class="atelier-title serif" style="margin:4px 0 4px;">全日本互動地圖誌（42 款產地清酒 × 機票鎏金熱度 × 家族制霸成就）</h2>
-            <p class="atelier-quote" style="margin:0;">不只收錄 SAKETIME TOP 10，更完整涵蓋日本 8 大產區代表地酒、生酒存活指數、1.5L 免稅行李精算，並可一鍵切換當日機票熱度與家族 26 趟制霸拼圖。</p>
+            <div class="atelier-kicker" style="color:#E5C17A;">Japan National Travel &amp; Sake Atlas・一圖四層全日本互動誌</div>
+            <h2 class="atelier-title serif" style="margin:4px 0 4px;">全日本互動地圖誌（42 款清酒 × 機票鎏金 × 制霸拼圖 × 全家雙軌興趣）</h2>
+            <p class="atelier-quote" style="margin:0;">整合全國 8 大產區清酒與 1.5L 免稅行李精算、當日機票金光熱度、家族 26 趟制霸成就，以及精品退稅動線・日職球場賽季・文具扭蛋尋寶圖釘。</p>
             <div class="atlas-layer-bar" role="tablist">
-              <button class="atlas-layer-btn active" id="alLayerSake" onclick="setAtlasLayer('sake')">圖層 A・全國清酒風土（42 款）</button>
-              <button class="atlas-layer-btn" id="alLayerFlight" onclick="setAtlasLayer('flight')">圖層 B・當日機票鎏金熱度</button>
-              <button class="atlas-layer-btn" id="alLayerFootprint" onclick="setAtlasLayer('footprint')">圖層 C・家族日本制霸成就</button>
+              <button class="atlas-layer-btn active" id="alLayerSake" onclick="setAtlasLayer('sake')">圖層 A・全國清酒（42 款）</button>
+              <button class="atlas-layer-btn" id="alLayerFlight" onclick="setAtlasLayer('flight')">圖層 B・機票鎏金熱度</button>
+              <button class="atlas-layer-btn" id="alLayerFootprint" onclick="setAtlasLayer('footprint')">圖層 C・家族制霸成就</button>
+              <button class="atlas-layer-btn" id="alLayerInterest" onclick="setAtlasLayer('interest')">圖層 D・全家雙軌興趣（24 釘）</button>
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -2912,6 +2999,7 @@
                 <path d="M34 48 L56 38 L72 34 L62 46 L38 54 Z" fill="#FDF0D5" stroke="#B47B1E" stroke-width="1.5"/>
                 <text x="56" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="#1C232B">沖繩離島</text>
               </g>
+              <g id="saMapPinOverlay" pointer-events="none"></g>
             </svg>
             <div style="font-size:0.72rem;color:var(--muted);margin-top:8px;" id="saMapLegend">點擊任一產區切換酒單；鎏金標記代表入選 SAKETIME 全國榜。</div>
             <div class="sa-region-grid" id="saRegionGrid"></div>
@@ -3007,6 +3095,26 @@
                 <div style="font-size:0.75rem;color:var(--ink-soft);" id="fpSummaryText">自動同步 26 趟家族歷史足跡，點亮已踏足產區！</div>
               </div>
               <div class="sa-cards" id="saFootprintCards"></div>
+            </div>
+
+            <!-- Layer D: Family Dual-Track Interest Pins (Luxury Tax-Free / NPB Ballparks / Stationery & Gachapon) -->
+            <div id="saLayerInterestPane" style="display:none;">
+              <div class="npb-season-bar" id="npbSeasonBar">
+                <div>
+                  <strong class="serif" style="color:var(--teal);" id="npbSeasonTitle">⚾ NPB 日職賽季雷達</strong>
+                  <div style="color:var(--ink-soft);margin-top:2px;" id="npbSeasonDesc">載入賽季判斷中...</div>
+                </div>
+                <span class="badge b-a" id="npbSeasonBadge">3–10月賽季</span>
+              </div>
+              <div class="sa-toolbar" id="saInterestToolbar">
+                <button class="btn active" data-if="ALL" onclick="setInterestTrackFilter('ALL')">本區全部</button>
+                <button class="btn" data-if="NATIONWIDE" onclick="setInterestTrackFilter('NATIONWIDE')">全國 24 釘總覽</button>
+                <button class="btn" data-if="luxury" onclick="setInterestTrackFilter('luxury')">精品＆退稅動線</button>
+                <button class="btn" data-if="npb" onclick="setInterestTrackFilter('npb')">日職球場＆二軍</button>
+                <button class="btn" data-if="treasure" onclick="setInterestTrackFilter('treasure')">文具＆扭蛋尋寶</button>
+                <input class="filter-input" type="text" id="saIntSearch" placeholder="搜尋 Hermès / 軟銀 / OHTO / 扭蛋..." style="width:185px;" oninput="renderAtlasInterestCards()" />
+              </div>
+              <div class="sa-cards" id="saInterestCards"></div>
             </div>
           </div>
         </div>
@@ -3219,7 +3327,7 @@
       </div>
     </section>
 
-    <!-- ==================== v7.0 家族足跡遊記典藏館 ==================== -->
+    <!-- ==================== v7.1 家族足跡遊記典藏館 ==================== -->
     <section id="journalShell">
       <div class="jn-topbar">
         <div>
@@ -3269,7 +3377,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v7.0 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v7.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -4563,7 +4671,7 @@
 
 
     // ==========================================
-    // v7.0 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v7.1 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -5429,7 +5537,7 @@
 
 
     // ==========================================
-    // v7.0 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v7.1 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -5676,7 +5784,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v7.0 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v7.1 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -5730,7 +5838,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v7.0//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v7.1//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;
@@ -5825,7 +5933,7 @@
 
 
     // ==========================================
-    // v7.0 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
+    // v7.1 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
     // ==========================================
     let CAL_VIEW_ON = false;
     let CAL_YEAR = 2026;
@@ -6426,7 +6534,7 @@
       renderPromoDrawer();
     };
     // ==========================================
-    // v7.0 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
+    // v7.1 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
     // ==========================================
     const JOURNAL_STORAGE_KEY = "rmq_travelogues_v61";
     const JOURNAL_IDB_NAME = "rmq_travelogues_db_v62";
@@ -7395,7 +7503,7 @@
       ).join("");
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v7.0</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v7.1</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${t.title}</h1>
           <div style="font-size:9.5pt;color:#444;">${t.dates} ・ ${t.pax} 人 ${t.days} 天 ・ ${t.flight_note || ""}</div>
           <div style="font-size:9pt;color:#245953;margin-top:6px;font-weight:700;">總實花：${actTot ? fmt(actTot) : "未填"}（機 ${fmt(b.act_flight)}｜宿 ${fmt(b.act_hotel)}｜當地 ${fmt(b.act_local)}）</div>
@@ -7467,7 +7575,7 @@
     checkLock();
 
     // ==========================================
-    // v7.0 FLAGSHIP TRAVEL OS ENGINE
+    // v7.1 FLAGSHIP TRAVEL OS ENGINE
     //   1) 4-Stage Router (radar / atlas / studio / journal)
     //   2) Today's 3-Second Decision Studio (Brief vs Commander depth + Memory Legacy Backfeed)
     //   3) 1-Map 3-Layer Japan Atlas (42 Curated Sakes + Live Flight Glow + Family Conquest)
@@ -8161,9 +8269,316 @@
     applyRadarDepthUI();
     renderSakeAtlas();
 
+
+    // ==========================================
+    // v7.1 全家雙軌興趣圖釘（精品退稅／日職球場賽季／文具扭蛋尋寶）＋ PWA 離線安裝引擎
+    // ==========================================
+    let INTEREST_TRACK = "ALL"; // ALL | NATIONWIDE | luxury | npb | treasure
+
+    const REGION_PIN_COORDS = {
+      hokkaido: [278, 36], tohoku: [262, 110], kanto: [258, 174],
+      chubu: [202, 174], kansai: [154, 198], chugoku: [106, 196],
+      shikoku: [115, 240], kyushu: [49, 238]
+    };
+
+    const INTEREST_PINS = [
+      // --- 九州・沖繩 (5) ---
+      { id: "ip_fuk_hawks", reg: "kyushu", track: "npb", pref: "福岡", cityKey: "TPE_KKJ", title: "瑞穗 PayPay Dome 福岡（軟銀鷹一軍主場）", badge: "軟銀鷹主場", season: "3–10月例行賽", desc: "福岡軟銀鷹主場巨蛋，全室內空調免日曬；建議持 club HAWKS 會員先於 Taka Ticket 預售搶位，順逛 BOSS E・ZO FUKUOKA。", tip: "博多／天神搭地鐵至「唐人町站」步行 15 分鐘，球賽日可搭直達接駁巴士。", query: "Mizuho PayPay Dome Fukuoka", routeKeys: ["TPE_KKJ", "TPE_FUK"] },
+      { id: "ip_chikugo_farm", reg: "kyushu", track: "npb", pref: "福岡・鹿兒島", cityKey: "KMJ", title: "HAWKS Baseball Park 筑後 ＆ 鹿兒島平和リース球場", badge: "軟銀二軍／地方戰", season: "3–9月二軍賽季", desc: "追軟銀鷹二軍必收雙聖地！筑後基地緊鄰新幹線「筑後船小屋站」，距離草皮超近；鹿兒島平和リース球場則可重溫地方熱血氛圍。", tip: "二軍賽事多在日間 13:00 開打，適合排進熊本／北九州／鹿兒島自駕或新幹線動線。", query: "HAWKS Baseball Park Chikugo", routeKeys: ["KMJ", "TPE_KKJ"] },
+      { id: "ip_fuk_lux", reg: "kyushu", track: "luxury", pref: "福岡・天神", cityKey: "TPE_KKJ", title: "福岡天神 岩田屋・大丸百貨（精品退稅一條街）", badge: "Hermès／Chanel／Miu Miu", season: "全年退稅", desc: "九州精品密度最高街區！岩田屋本館＆新館、福岡大丸與天神路面店步行 5 分鐘串聯，免去東京排隊人龍。", tip: "帶護照正本於百貨退稅櫃位統一辦退稅（留意約 1.55% 百貨手續費），建議平日上午 10:30 巡櫃貨色最齊。", query: "岩田屋本店 福岡天神", routeKeys: ["TPE_KKJ", "TPE_FUK"] },
+      { id: "ip_fuk_stat", reg: "kyushu", track: "treasure", pref: "福岡・博多", cityKey: "TPE_KKJ", title: "博多站丸善（JR 博多城 8F）＆ 天神 #C-pla 扭蛋大本營", badge: "文具＋鐵道扭蛋", season: "全年室內", desc: "博多站樓上丸善文具品項齊全可找日系鋼珠筆與筆芯；天神 Loft ＆ #C-pla 扭蛋專賣常出 Toycabin 交通／鐵道主題機台。", tip: "從北九州小倉搭新幹線 15 分鐘即可快閃博多站，室內吹冷氣一次收齊文具與扭蛋。", query: "丸善 博多店 JR博多シティ", routeKeys: ["TPE_KKJ", "TPE_FUK"] },
+      { id: "ip_kmj_tsuruya", reg: "kyushu", track: "luxury", pref: "熊本", cityKey: "KMJ", title: "熊本鶴屋百貨（精品專櫃・B1 酒窖・和風選物）", badge: "熊本核心退稅點", season: "全年室內", desc: "熊本最指標老牌百貨，樓上可逛精品與生活雜貨、地下酒窖順找熊本産土與鳥飼燒酎，一站解決大人採買。", tip: "就位在市電「通町筋」站前，搭機場巴士直達超順路。", query: "鶴屋百貨店 熊本", routeKeys: ["KMJ"] },
+
+      // --- 中部・北陸 (5) ---
+      { id: "ip_ngo_lux", reg: "chubu", track: "luxury", pref: "愛知・名古屋榮", cityKey: "NGO", title: "名古屋榮町精品軸線（松坂屋・三越・Hermès 名古屋榮）", badge: "Hermès／Chanel／Miu Miu", season: "全年退稅", desc: "榮站步行 5 分鐘內集結 Hermès 名古屋榮店、松坂屋與三越精品專櫃，順道吃 HARBS LACHIC 與中日大樓 Blue Bottle。", tip: "名站 JR 高島屋偏重日常精品，榮町則適合鎖定 Hermès／Chanel 悠閒巡櫃。", query: "Hermes Nagoya Sakae", routeKeys: ["NGO"] },
+      { id: "ip_ngo_maruzen", reg: "chubu", track: "treasure", pref: "愛知・名古屋榮", cityKey: "NGO", title: "丸善名古屋本店（OHTO 筆款聖地）＆ 大須扭蛋商店街", badge: "OHTO CR01/02 熱點", season: "全年室內", desc: "多樓層旗艦書店與文具殿堂，試寫區極友善，是補貨 OHTO CR01/CR02 筆芯與日系手帳首選；步行轉往大須商店街掃 Toycabin 與鐵道扭蛋。", tip: "丸善就在榮町精品街旁，夫妻可分頭 40 分鐘各自逛完再會合吃鰻魚飯。", query: "丸善 名古屋本店", routeKeys: ["NGO"] },
+      { id: "ip_ngo_dome", reg: "chubu", track: "npb", pref: "愛知・名古屋", cityKey: "NGO", title: "萬特力巨蛋名古屋（中日龍一軍主場）", badge: "全空調巨蛋", season: "3–10月例行賽", desc: "名城線直達「名古屋巨蛋前矢田站」，旁邊就是超大型 AEON Mall，賽前採買點心與逛扭蛋牆極方便，夏天看球不怕熱。", tip: "週二～週日例行賽多於 18:00 或 14:00 開打，交流戰期間有機會遇到軟銀鷹作客！", query: "Vantelin Dome Nagoya", routeKeys: ["NGO"] },
+      { id: "ip_ngo_airport", reg: "chubu", track: "treasure", pref: "愛知・中部機場", cityKey: "NGO", title: "中部國際機場免稅酒櫃 ＆ Flight of Dreams 波音 787 館", badge: "山崎免稅＋航空迷", season: "出境必巡", desc: "返台前重頭戲！先逛免費波音 787 展館與展望風呂，出境後直衝免稅酒櫃尋寶山崎 Smoky Batch 等機場限定威士忌。", tip: "台中虎航回程建議提早 2.5 小時抵機場，安檢過關後留足 40 分鐘巡酒櫃與伴手禮。", query: "中部國際機場 Flight of Dreams", routeKeys: ["NGO"] },
+      { id: "ip_kmq_lux", reg: "chubu", track: "luxury", pref: "石川・金澤", cityKey: "TPE_KMQ", title: "金澤香林坊大和百貨 ＆ 金澤站百番街工藝選物", badge: "北陸退稅＋九谷燒", season: "全年室內", desc: "北陸最具代表性的精品百貨與車站選物走廊，香林坊可逛精品退稅，百番街則能一次買齊九谷燒、加賀棒茶與農口尚彥清酒。", tip: "香林坊距兼六園與 21 世紀美術館步行僅 5–8 分鐘，排入雨天備案極佳。", query: "香林坊大和 金澤", routeKeys: ["TPE_KMQ"] },
+
+      // --- 關東地區 (4) ---
+      { id: "ip_tyo_lux", reg: "kanto", track: "luxury", pref: "東京・銀座／表參道", cityKey: "NRT", title: "銀座中央通＆表參道（旗艦級精品退稅走廊）", badge: "Hermès 銀座之家／Chanel／Miu Miu", season: "全年退稅", desc: "Hermès 銀座玻璃磚旗艦店、Chanel、Miu Miu 青山旗艦店與 GINZA SIX 一次看齊；多數旗艦店現場即辦免稅免百貨手續費。", tip: "週六日 12:00–17:00 銀座中央通為步行者天國；表參道可與根津美術館串成同日下午線。", query: "Hermes Ginza Tokyo", routeKeys: ["NRT", "TPE_NRT", "TPE_HND"] },
+      { id: "ip_tyo_itoya", reg: "kanto", track: "treasure", pref: "東京・銀座／東京站", cityKey: "NRT", title: "銀座 G.Itoya 伊東屋 12 層旗艦 ＆ 東京車站一番街扭蛋", badge: "文具天花板＋鐵道扭蛋", season: "全年室內", desc: "百年文具殿堂 G.Itoya 收藏最全高階筆具與 OHTO 系列；轉戰東京車站八重洲地下街可尋寶新幹線／JR 鐵道扭蛋與角色專賣店。", tip: "母女檔 5/19 週三逛完澀谷 Tower Records 與根津美術館後，傍晚直切銀座最順路。", query: "G.Itoya 銀座伊東屋", routeKeys: ["NRT", "TPE_NRT"] },
+      { id: "ip_tyo_dome", reg: "kanto", track: "npb", pref: "東京・文京／明治神宮", cityKey: "NRT", title: "東京巨蛋（巨人）＆ 明治神宮球場（養樂多）", badge: "東京雙棒球聖地", season: "3–10月例行賽", desc: "東京巨蛋看球免受天候影響且交通無敵；明治神宮球場保留百年露天夜風與滿場傘舞氛圍，5 月下旬傍晚看球氣溫最迷人。", tip: "若 5/16 考後檔剛好遇上東京主場賽事，可排一晚夜場感受日職應援震撼。", query: "Tokyo Dome", routeKeys: ["NRT", "TPE_NRT", "TPE_HND"] },
+      { id: "ip_tyo_akiba", reg: "kanto", track: "treasure", pref: "東京・秋葉原／池袋", cityKey: "NRT", title: "秋葉原扭蛋會館 ＆ 池袋太陽城世界最大扭蛋百貨", badge: "Toycabin ＆ 鐵道扭蛋天堂", season: "全年室內", desc: "超過 3,000 台機台的扭蛋迷終極聖地，Toycabin 精密模型車、寫實鐵道與微縮職人小物幾乎同步上新。", tip: "建議先換好 ¥100 硬幣與準備小夾鏈袋分類戰利品，避免行李箱壓碎蛋殼。", query: "秋葉原ガチャポン会館", routeKeys: ["NRT", "TPE_NRT"] },
+
+      // --- 關西地區 (3) ---
+      { id: "ip_kix_lux", reg: "kansai", track: "luxury", pref: "大阪・心齋橋／梅田", cityKey: "TPE_KIX", title: "大阪御堂筋精品大道 ＆ 阪急梅田總店退稅動線", badge: "全品牌路面旗艦", season: "全年退稅", desc: "心齋橋御堂筋兩側雲集 Hermès、Chanel、Miu Miu 路面旗艦店；阪急梅田則有超強地下甜點與 B1 酒專可同步採買。", tip: "路面店多為現場直接免稅，阪急梅田退稅櫃位建議避開 18:00 後尖峰。", query: "心齋橋 御堂筋 精品", routeKeys: ["TPE_KIX"] },
+      { id: "ip_kix_npb", reg: "kansai", track: "npb", pref: "大阪・兵庫", cityKey: "TPE_KIX", title: "阪神甲子園球場（百週年聖地）＆ 京瓷巨蛋大阪（歐力士）", badge: "甲子園＋歐力士主場", season: "3–10月例行賽", desc: "棒球迷一生必訪的甲子園歷史館與滿場黃黑應援；雨天或盛夏首選歐力士主場京瓷巨蛋，交通直結地鐵極輕鬆。", tip: "就算非賽季日，甲子園歷史館仍開放參觀並可預約球場導覽。", query: "阪神甲子園球場", routeKeys: ["TPE_KIX"] },
+      { id: "ip_kix_stat", reg: "kansai", track: "treasure", pref: "大阪・梅田", cityKey: "TPE_KIX", title: "MARUZEN＆ジュンク堂書店 梅田店 ＆ 日本橋扭蛋街", badge: "關西最大丸善文具", season: "全年室內", desc: "關西規模頂尖的丸善大型據點，筆具與設計雜貨極齊全；轉往難波／日本橋可集中掃 Toycabin 與鐵道主題扭蛋。", tip: "梅田茶屋町一帶文具店與精品百貨步行可串聯，動線俐落。", query: "MARUZEN ジュンク堂書店 梅田店", routeKeys: ["TPE_KIX"] },
+
+      // --- 四國地區 (2) ---
+      { id: "ip_tak_lux", reg: "shikoku", track: "luxury", pref: "香川・高松", cityKey: "TAK", title: "高松三越 ＆ 丸龜町商店街・北濱 Alley 選物動線", badge: "高松免稅＋職人選物", season: "全年室內", desc: "高松三越可辦免稅與採買百貨選物及 B1 香川地酒；延伸至全長日本第一的丸龜町有頂拱廊，雨天逛街完全不撐傘。", tip: "丸龜町文具雜貨與北濱 Alley 獨立選物店節奏極舒緩，適合雙人慢逛。", query: "高松三越", routeKeys: ["TAK"] },
+      { id: "ip_tak_gacha", reg: "shikoku", track: "treasure", pref: "香川・高松", cityKey: "TAK", title: "高松站 Orne 商場 ＆ 琴電鐵道周邊尋寶", badge: "四國鐵道迷必逛", season: "全年室內", desc: "全新開幕的高松站直結商場 Orne 集合四國物產、文具雜貨與特色扭蛋，順便收集 JR 四國麵包超人列車與琴電復古車廂限定小物。", tip: "就位在高松港與車站出口，搭船往直島前或返台前都能順手補貨。", query: "TAKAMATSU ORNE 高松", routeKeys: ["TAK"] },
+
+      // --- 中國地區 (2) ---
+      { id: "ip_okj_npb", reg: "chugoku", track: "npb", pref: "廣島", cityKey: "TPE_OKJ", title: "MAZDA Zoom-Zoom 球場廣島（鯉魚隊主場）", badge: "紅潮熱血戶外球場", season: "3–10月例行賽", desc: "離 JR 廣島站步行僅 10 分鐘，全天然草皮配多樣特色看台（派對區、寢臥席），是日職體驗感排名前三的經典球場。", tip: "球票極搶手須開賣即搶，從岡山搭新幹線至廣島僅 40 分鐘。", query: "MAZDA Zoom-Zoom Stadium Hiroshima", routeKeys: ["TPE_OKJ"] },
+      { id: "ip_okj_stat", reg: "chugoku", track: "treasure", pref: "岡山・倉敷", cityKey: "TPE_OKJ", title: "岡山站丸善 ＆ 倉敷美觀地區 mt 紙膠帶工藝尋寶", badge: "文具紙品聖地", season: "全年", desc: "岡山站旁大型丸善搭配倉敷 mt 紙膠帶發源地老街，文具控與母女檔逛到忘記時間。", tip: "倉敷如竹堂可免費體驗紙膠帶拼貼並挑選限定款設計文具。", query: "倉敷 如竹堂 mt", routeKeys: ["TPE_OKJ"] },
+
+      // --- 東北地區 (1) ---
+      { id: "ip_sdj_npb", reg: "tohoku", track: "npb", pref: "宮城・仙台", cityKey: "TPE_SDJ", title: "樂天 Mobile 球場宮城 ＆ 仙台站前 Loft／丸善", badge: "摩天輪球場＋東北選物", season: "3–10月例行賽", desc: "外野居然直接附設摩天輪與草坪野餐區的夢幻球場！親子或夫妻都很適合，回仙台站前順逛丸善與地下宮城地酒（宮寒梅）。", tip: "從仙台站搭 JR 仙石線 4 分鐘到「宮城野原站」步行 5 分鐘即達球場。", query: "Rakuten Mobile Park Miyagi", routeKeys: ["TPE_SDJ"] },
+
+      // --- 北海道 (2) ---
+      { id: "ip_cts_escon", reg: "hokkaido", track: "npb", pref: "北海道・北廣島", cityKey: "CTS", title: "ES CON FIELD HOKKAIDO（日本火腿超人氣新球場）", badge: "全球矚目溫泉球場", season: "3–10月／全年園區", desc: "2023 啟用的亞洲最狂棒球村！可邊泡天然溫泉＆喝球場自釀精釀啤酒邊看日本火腿賽事，休賽季園區餐廳與博物館也照常開放。", tip: "位在札幌與新千歲機場正中間（JR 北廣島站），暑假避暑必排！", query: "ES CON FIELD HOKKAIDO", routeKeys: ["CTS", "TPE_CTS"] },
+      { id: "ip_cts_lux", reg: "hokkaido", track: "luxury", pref: "北海道・札幌", cityKey: "CTS", title: "札幌大丸百貨精品退稅 ＆ JR Tower 文具扭蛋走廊", badge: "札幌站直結免吹雪", season: "全年室內", desc: "札幌車站地下全連通！大丸百貨集結精品專櫃與統一退稅，隔壁 Stellar Place ＆ 大丸藤井 Central（北海道最強 7 層文具大樓）一次逛滿。", tip: "冬天大雪完全不用走到戶外，全家分頭逛精品與文具超從容。", query: "大丸藤井セントラル 札幌", routeKeys: ["CTS", "TPE_CTS"] }
+    ];
+
+    function setInterestTrackFilter(track) {
+      INTEREST_TRACK = track;
+      document.querySelectorAll("#saInterestToolbar .btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.if === track);
+      });
+      renderAtlasInterestCards();
+    }
+
+    function getNpbSeasonStatus() {
+      const m = new Date().getMonth() + 1;
+      if (m === 2) return { title: "⚾ NPB 2 月春訓熱身期（宮崎／沖繩基地）", desc: "福岡軟銀鷹 2 月於宮崎生目之杜春訓，沖繩亦有多隊熱身賽；3 月下旬正式開季！", badge: "春訓期間", cls: "b-b" };
+      if (m === 3) return { title: "⚾ NPB 3 月官辦熱身賽 ➔ 例行賽開幕！", desc: "3 月下旬一軍與二軍同步開打，九州軟銀、東京巨蛋與北海道 Es Con Field 開始進入看球黃金窗。", badge: "即將開季", cls: "b-s" };
+      if (m >= 4 && m <= 10) return { title: `⚾ NPB 球季正熱（${m} 月例行賽／季後賽）`, desc: "現在就是 3–10 月日職黃金賽季！出發前可直接查軟銀鷹 Taka Ticket 預售或各巨蛋場次。", badge: "賽季熱戰中", cls: "b-s" };
+      return { title: `⚾ NPB 休賽季（${m} 月・建議超前鎖定明年 3–10 月賽程）`, desc: "目前為休賽季（11–1 月），但北海道 Es Con Field 園區、甲子園歷史館與球團商店仍全年開放參觀。", badge: "休賽季規劃", cls: "b-a" };
+    }
+
+    function pushInterestPinToWishlist(pinId) {
+      const p = INTEREST_PINS.find(x => x.id === pinId);
+      if (!p) return;
+      const targetKey = CURATION?.cities?.[p.cityKey] ? p.cityKey : "NRT";
+      const catMap = { luxury: "購物", npb: "景點", treasure: "購物" };
+      quickAddTreasureToStudio(targetKey, "wish", p.title, catMap[p.track] || "景點", p.pref, `${p.badge}｜${p.tip}`);
+    }
+
+    function renderAtlasInterestCards() {
+      const st = getNpbSeasonStatus();
+      const tEl = document.getElementById("npbSeasonTitle");
+      const dEl = document.getElementById("npbSeasonDesc");
+      const bEl = document.getElementById("npbSeasonBadge");
+      if (tEl) tEl.textContent = st.title;
+      if (dEl) dEl.textContent = st.desc;
+      if (bEl) { bEl.textContent = st.badge; bEl.className = "badge " + st.cls; }
+
+      const box = document.getElementById("saInterestCards");
+      if (!box) return;
+      const q = (document.getElementById("saIntSearch")?.value || "").trim().toLowerCase();
+      const crossRegion = !!q || INTEREST_TRACK === "NATIONWIDE";
+
+      const rows = INTEREST_PINS.filter(p => {
+        if (!crossRegion && p.reg !== SAKE_REGION) return false;
+        if (["luxury", "npb", "treasure"].includes(INTEREST_TRACK) && p.track !== INTEREST_TRACK) return false;
+        if (q && !`${p.pref}${p.title}${p.badge}${p.desc}${p.tip}${p.season}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const trackMeta = {
+        luxury: { label: "精品退稅", cls: "b-tr-luxury", cardCls: "is-luxury" },
+        npb: { label: "日職球場", cls: "b-tr-npb", cardCls: "is-npb" },
+        treasure: { label: "文具扭蛋", cls: "b-tr-treasure", cardCls: "is-treasure" }
+      };
+
+      box.innerHTML = rows.length ? rows.map(p => {
+        const tm = trackMeta[p.track] || trackMeta.treasure;
+        const bestR = findBestRouteForSake(p.routeKeys);
+        return `<article class="sa-card ${tm.cardCls}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap;">
+            <div>
+              <span class="badge ${tm.cls}">${tm.label}</span>
+              <span class="badge b-window" style="margin-left:3px;">${p.pref}</span>
+            </div>
+            <span class="badge b-b">${p.badge}</span>
+          </div>
+          <strong class="serif" style="font-size:0.98rem;margin-top:2px;">${p.title}</strong>
+          <div style="font-size:0.78rem;color:var(--ink-soft);">${p.desc}</div>
+          <div class="int-tip-box"><strong>實戰動線：</strong>${p.tip}</div>
+          ${bestR ? `<div class="sa-flight-link">
+            <span>✈ 最近航點：<strong>${bestR.origin_name}➔${bestR.name}</strong> <span class="nums">${fmtShort(bestR.real_cost)}</span></span>
+            <button class="btn" style="padding:2px 7px;font-size:0.68rem;" onclick="switchAppMode('radar');jumpToCommanderRoute('${bestR.key}')">看機票</button>
+          </div>` : ""}
+          <div class="sa-card-actions" style="margin-top:auto;">
+            <a class="btn" style="flex:1;text-align:center;text-decoration:none;padding:5px 8px;font-size:0.74rem;" href="${gmapUrl(p.query)}" target="_blank" rel="noopener">Google 地圖</a>
+            <button class="btn active" style="flex:1;padding:5px 8px;font-size:0.74rem;" onclick="pushInterestPinToWishlist('${p.id}')">＋ 收進願望清單</button>
+          </div>
+        </article>`;
+      }).join("") : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">此區目前無對應類別圖釘，可點「全國 24 釘總覽」或切換其他產區。</div>`;
+    }
+
+    // Hook Layer D into setAtlasLayer & renderSakeAtlas
+    const _origSetAtlasLayerV71 = setAtlasLayer;
+    setAtlasLayer = function(layer) {
+      document.getElementById("alLayerInterest")?.classList.toggle("active", layer === "interest");
+      const intPane = document.getElementById("saLayerInterestPane");
+      if (intPane) intPane.style.display = layer === "interest" ? "block" : "none";
+      _origSetAtlasLayerV71(layer);
+    };
+
+    const _origSelectSakeRegionV71 = selectSakeRegion;
+    selectSakeRegion = function(regId) {
+      if (ATLAS_LAYER === "interest" && INTEREST_TRACK === "NATIONWIDE") setInterestTrackFilter("ALL");
+      _origSelectSakeRegionV71(regId);
+    };
+
+    const _origRenderSakeAtlasV71 = renderSakeAtlas;
+    renderSakeAtlas = function() {
+      _origRenderSakeAtlasV71();
+      const overlay = document.getElementById("saMapPinOverlay");
+      if (overlay) overlay.innerHTML = "";
+      SAKE_ATLAS_REGIONS.forEach(r => {
+        const z = document.getElementById("mz-" + r.id);
+        if (z) z.classList.remove("layer-int-hot", "layer-int-std");
+      });
+
+      if (ATLAS_LAYER !== "interest") return;
+
+      const mapTitle = document.getElementById("saMapTitle");
+      const mapLegend = document.getElementById("saMapLegend");
+      const topBadge = document.getElementById("alTopMetricBadge");
+      if (mapTitle) mapTitle.textContent = "日本 8 大產區・全家雙軌興趣圖釘";
+      if (mapLegend) mapLegend.textContent = "紫色區塊＝同時集結精品退稅、日職球場與文具扭蛋熱點；點選區塊檢視實戰動線。";
+      if (topBadge) topBadge.textContent = `✦ 全國 ${INTEREST_PINS.length} 處全家興趣圖釘`;
+
+      let pinSvg = "";
+      SAKE_ATLAS_REGIONS.forEach(r => {
+        const cnt = INTEREST_PINS.filter(p => p.reg === r.id).length;
+        const z = document.getElementById("mz-" + r.id);
+        if (z) z.classList.add(cnt >= 3 ? "layer-int-hot" : "layer-int-std");
+        const pt = REGION_PIN_COORDS[r.id];
+        if (pt && cnt > 0) {
+          pinSvg += `<g transform="translate(${pt[0]},${pt[1]})"><circle r="8.5" fill="#B47B1E" stroke="#FFFCF6" stroke-width="1.8"/><text y="3" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">${cnt}</text></g>`;
+        }
+      });
+      if (overlay) overlay.innerHTML = pinSvg;
+
+      const grid = document.getElementById("saRegionGrid");
+      if (grid) {
+        grid.innerHTML = SAKE_ATLAS_REGIONS.map(r => {
+          const items = INTEREST_PINS.filter(p => p.reg === r.id);
+          const hasLux = items.some(x => x.track === "luxury");
+          const hasNpb = items.some(x => x.track === "npb");
+          const hasTr = items.some(x => x.track === "treasure");
+          const tagStr = [hasLux ? "精品" : "", hasNpb ? "球場" : "", hasTr ? "尋寶" : ""].filter(Boolean).join("・");
+          return `<button class="sa-reg-btn ${r.id === SAKE_REGION ? 'active' : ''}" onclick="selectSakeRegion('${r.id}')">
+            <span class="sa-reg-k">${items.length} 釘 · ${tagStr}</span>
+            <span class="sa-reg-n">${r.label}</span>
+            <span class="sa-reg-c">${r.sub}</span>
+          </button>`;
+        }).join("");
+      }
+
+      renderAtlasInterestCards();
+    };
+
+    // ==========================================
+    // v7.1 PWA 離線安裝與連線狀態管理
+    // ==========================================
+    let DEFERRED_PWA_PROMPT = null;
+
+    function updatePwaConnectionBadge() {
+      const el = document.getElementById("pwaStatusBadge");
+      if (!el) return;
+      if (!navigator.onLine) {
+        el.textContent = "✈ 離線模式・行程/忌口卡可用";
+        el.classList.add("is-offline");
+      } else {
+        const swReady = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+        el.textContent = swReady ? "⚡ 離線已就緒" : "⚡ 線上同步中";
+        el.classList.remove("is-offline");
+      }
+    }
+
+    function initPwaOfflineEngine() {
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const btn = document.getElementById("pwaInstallBtn");
+      if (isStandalone && btn) btn.style.display = "none";
+
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        DEFERRED_PWA_PROMPT = e;
+        if (btn) {
+          btn.style.display = "inline-block";
+          btn.textContent = "📲 一鍵安裝 App";
+        }
+      });
+
+      window.addEventListener("appinstalled", () => {
+        DEFERRED_PWA_PROMPT = null;
+        if (btn) btn.style.display = "none";
+        updatePwaConnectionBadge();
+      });
+
+      window.addEventListener("online", updatePwaConnectionBadge);
+      window.addEventListener("offline", updatePwaConnectionBadge);
+
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" })
+          .then(() => setTimeout(updatePwaConnectionBadge, 500))
+          .catch(() => updatePwaConnectionBadge());
+      }
+      updatePwaConnectionBadge();
+    }
+
+    async function triggerPwaInstall() {
+      if (DEFERRED_PWA_PROMPT) {
+        DEFERRED_PWA_PROMPT.prompt();
+        const choice = await DEFERRED_PWA_PROMPT.userChoice;
+        DEFERRED_PWA_PROMPT = null;
+        if (choice?.outcome === "accepted") {
+          const btn = document.getElementById("pwaInstallBtn");
+          if (btn) btn.style.display = "none";
+        }
+        return;
+      }
+      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      openStudioModal("將「台中旅誌」安裝到手機主畫面（離線秒開）", `
+        <div style="font-size:0.82rem;color:var(--ink-soft);line-height:1.65;">
+          <p style="margin-top:0;">安裝為離線 App 後，在飛機上、地下室或無網路餐廳，一樣能秒開 <strong>5 分頁行程手冊、日文餐桌忌口卡、清酒行李精算與 26 趟遊記</strong>。</p>
+          ${isIos
+            ? `<div style="background:var(--surface-warm);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin:10px 0;">
+                <strong>iPhone / iPad（Safari）安裝 3 步驟：</strong><br/>
+                1. 點擊底部工具列的 <strong>「分享」</strong> 圖示（方框＋向上箭頭）<br/>
+                2. 往下滑點選 <strong>「加入主畫面」</strong><br/>
+                3. 按右上角 <strong>「新增」</strong>，桌面就會出現專屬羅盤圖示！
+              </div>`
+            : `<div style="background:var(--surface-warm);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin:10px 0;">
+                <strong>Android Chrome / 桌機 Edge・Chrome 安裝方式：</strong><br/>
+                • 點擊瀏覽器右上角選單（⋮）➔ <strong>「安裝應用程式」</strong> 或 <strong>「加到主畫面」</strong>。<br/>
+                • 若使用 iPhone，請改用 Safari 開啟並選「分享 ➔ 加入主畫面」。
+              </div>`
+          }
+          <div style="font-size:0.73rem;color:var(--teal);font-weight:700;">提示：請確認 GitHub Pages 根目錄已同步放入 index.html、manifest.json、sw.js 與兩張 icon PNG。</div>
+        </div>
+      `);
+    }
+
+    // URL Deep Links for PWA shortcuts (?pocket=diet | ?pocket=tax | ?layer=interest)
+    function handlePwaUrlShortcuts() {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const qPocket = (sp.get("pocket") || "").toLowerCase();
+        const qLayer = (sp.get("layer") || "").toLowerCase();
+        if (qLayer && ["sake", "flight", "footprint", "interest"].includes(qLayer)) {
+          switchAppMode("atlas");
+          setAtlasLayer(qLayer);
+        }
+        if (qPocket === "diet" || qPocket === "tax") {
+          openPocketToolsModal(qPocket);
+        }
+      } catch (_) {}
+    }
+
+    const _origHandleDeepV71 = handleUrlDeepLink;
+    handleUrlDeepLink = function() {
+      _origHandleDeepV71();
+      handlePwaUrlShortcuts();
+    };
+
+    initPwaOfflineEngine();
+    // Handle ?pocket=diet even before unlock if launched from PWA shortcut!
+    try {
+      const _qPocketBoot = (new URLSearchParams(window.location.search).get("pocket") || "").toLowerCase();
+      if (_qPocketBoot === "diet" || _qPocketBoot === "tax") openPocketToolsModal(_qPocketBoot);
+    } catch (_) {}
+
   </script>
     
-  <!-- v7.0 隨身工具箱（日文餐桌忌口卡 ＋ 現場免稅匯率快算器） -->
+  <!-- v7.1 隨身工具箱（日文餐桌忌口卡 ＋ 現場免稅匯率快算器） -->
   <div class="pocket-bg" id="pocketToolsBg" onclick="if(event.target===this) closePocketToolsModal()">
     <div class="pocket-box">
       <div class="pocket-head">
