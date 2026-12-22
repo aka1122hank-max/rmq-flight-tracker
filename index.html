@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v6.6 ｜ Travel Concierge</title>
+  <title>台中質感旅行機酒戰情室 v6.7 ｜ Travel Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -585,7 +585,7 @@
     }
   
     /* ==========================================
-       v6.6 精品三層行程策展誌（Editorial Curation Atelier）
+       v6.7 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +771,7 @@
 
   
     /* ==========================================
-       v6.6 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v6.7 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -961,7 +961,7 @@
 
   
     /* ==========================================
-       v6.6 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v6.7 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1265,7 +1265,7 @@
 
   
     /* ==========================================
-       v6.6 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v6.7 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1360,7 +1360,7 @@
 
 
     /* ==========================================
-       v6.6 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
+       v6.7 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
        ========================================== */
     .cal-view-wrap {
       display: none;
@@ -1550,7 +1550,7 @@
     }
 
     /* ==========================================
-       v6.6 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
+       v6.7 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
        ========================================== */
     .plan-deals-wrap {
       margin-top: 12px;
@@ -1705,7 +1705,7 @@
 
 
     /* ==========================================
-       v6.6 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
+       v6.7 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
        ========================================== */
     .jn-photo-sec {
       margin: 12px 0 14px;
@@ -1824,6 +1824,53 @@
       border: 1px solid #C8BFB0;
     }
 
+
+    /* ==========================================
+       v6.7 S 級溫潤鎏金提示（低調呼吸光暈・尊重 prefers-reduced-motion）
+       ========================================== */
+    :root, [data-theme="ivory"] {
+      --gold-accent: #B47B1E;
+      --gold-soft: rgba(180, 123, 30, 0.13);
+      --gold-border: rgba(180, 123, 30, 0.55);
+      --gold-glow: rgba(217, 164, 65, 0.28);
+    }
+    [data-theme="cabin"] {
+      --gold-accent: #D9A441;
+      --gold-soft: rgba(217, 164, 65, 0.16);
+      --gold-border: rgba(217, 164, 65, 0.58);
+      --gold-glow: rgba(217, 164, 65, 0.24);
+    }
+    @keyframes goldShimmer {
+      0%, 100% { box-shadow: 0 0 0 1px var(--gold-border), 0 6px 18px var(--gold-glow); }
+      50% { box-shadow: 0 0 0 1.5px var(--gold-accent), 0 10px 26px var(--gold-glow); }
+    }
+    .b-s {
+      background: linear-gradient(135deg, var(--gold-soft), var(--surface-warm));
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-border);
+    }
+    .route-item.is-s-tier {
+      border-color: var(--gold-border);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-warm) 100%);
+      animation: goldShimmer 4.6s ease-in-out infinite;
+    }
+    .route-item.is-s-tier.selected {
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 2px var(--gold-soft), 0 10px 26px var(--gold-glow);
+    }
+    .vip-card.is-s-tier, .inspector.is-s-tier {
+      border-color: var(--gold-border);
+      animation: goldShimmer 4.6s ease-in-out infinite;
+    }
+    .btn.s-filter-btn.active {
+      background: linear-gradient(135deg, #B47B1E, #D9A441);
+      color: #FFFFFF;
+      border-color: #B47B1E;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .route-item.is-s-tier, .vip-card.is-s-tier, .inspector.is-s-tier { animation: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1851,7 +1898,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.6</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.7</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
@@ -1996,11 +2043,12 @@
             <option value="leave_days">排序：請假天數最少</option>
           </select>
           <input class="filter-input" type="text" id="fSearch" placeholder="搜尋城市 / 航空..." style="width:140px;" oninput="renderList()" />
+          <button class="btn s-filter-btn" id="sGradeOnlyBtn" onclick="toggleSGradeOnly()">✦ 只看 S 臻選</button>
           <button class="btn" id="curatedOnlyBtn" onclick="toggleCuratedOnly()">✦ 僅看策展 9 城</button>
           <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
           <button class="btn" id="parserToggleBtn" onclick="toggleClearanceParser()" style="border-color:var(--terra);color:var(--terra);">＋ 貼上清倉文秒算</button>
         </div>
-        <!-- v6.6 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
+        <!-- v6.7 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
         <div class="parser-panel" id="clearanceParserPanel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <div>
@@ -2526,7 +2574,7 @@
       </div>
     </section>
 
-    <!-- ==================== v6.6 家族足跡遊記典藏館 ==================== -->
+    <!-- ==================== v6.7 家族足跡遊記典藏館 ==================== -->
     <section id="journalShell">
       <div class="jn-topbar">
         <div>
@@ -2576,7 +2624,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v6.6 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v6.7 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -2640,6 +2688,7 @@
     let CURATION = null;
     let ACTIVE_CURATION_KEY = "TAK";
     let CURATED_ONLY = false;
+    let S_GRADE_ONLY = false;
     let STAY_TYPE = "hotel";
     let INCLUDE_LOCAL = false;
     let PINNED_KEYS = [];
@@ -3084,10 +3133,10 @@
         }
         const pkg = calcRoutePackage(r);
         const gCls = "b-" + r.grade.toLowerCase();
-        return `<div class="card vip-card" onclick="selectRoute('${r.key}')">
+        return `<div class="card vip-card ${r.grade === 'S' ? 'is-s-tier' : ''}" onclick="selectRoute('${r.key}')">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span class="route-iata">${r.origin} ✈ ${r.dest}</span>
-            <span class="badge ${gCls}">${r.grade}級 ${r.score}</span>
+            <span class="badge ${gCls}">${r.grade === 'S' ? '✦ S 臻選' : r.grade + '級'} ${r.score}</span>
           </div>
           <div class="route-city serif" style="margin:3px 0 6px;">${r.origin_name} ➔ ${r.name}
             <span class="badge ${r.travel_window.code === 'grad_mother_daughter' ? 'b-grad' : 'b-window'}">${r.travel_window.short}</span>
@@ -3140,6 +3189,7 @@
         if (fGrade === "A" && !["S", "A"].includes(r.grade)) return false;
         if (fGrade === "B" && !["S", "A", "B"].includes(r.grade)) return false;
         if (CURATED_ONLY && !CURATION?.cities?.[r.key]) return false;
+        if (S_GRADE_ONLY && r.grade !== "S") return false;
         if (fSearch && !`${r.origin_name}${r.name}${r.airline}${r.dest}`.toLowerCase().includes(fSearch)) return false;
         return true;
       });
@@ -3182,12 +3232,12 @@
         const cNote = CUSTOM_NOTES[r.key] || {};
         const customHit = cNote.target && Number(cNote.target) > 0 && r.real_cost <= Number(cNote.target);
 
-        return `<article class="route-item ${isSel ? 'selected' : ''}" onclick="selectRoute('${r.key}')">
+        return `<article class="route-item ${r.grade === 'S' ? 'is-s-tier' : ''} ${isSel ? 'selected' : ''}" onclick="selectRoute('${r.key}')">
           <div class="route-head-cell">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                 <span class="route-iata">${r.origin} ✈ ${r.dest}</span>
-                <span class="badge ${gCls}">${r.grade}級</span>
+                <span class="badge ${gCls}">${r.grade === 'S' ? '✦ S 臻選' : r.grade + '級'}</span>
                 <span class="badge ${cliCls}">${cli.short}</span>
                 <span class="badge ${twCls}">${r.travel_window.short}</span>
                 ${r.school_conflict ? `<span class="badge b-s">⚠ ${r.school_conflict}</span>` : ''}
@@ -3250,7 +3300,8 @@
       document.getElementById("bpCodes").textContent = `${r.origin} ✈ ${r.dest}`;
       const badgeEl = document.getElementById("bpGradeBadge");
       badgeEl.className = "badge " + gCls;
-      badgeEl.textContent = `${r.grade}級・${r.score}分`;
+      badgeEl.textContent = `${r.grade === "S" ? "✦ S 臻選" : r.grade + "級"}・${r.score}分`;
+      document.getElementById("inspectorPanel").classList.toggle("is-s-tier", r.grade === "S");
       document.getElementById("bpCityName").textContent = `${r.origin_name} ➔ ${r.name}${r.priority ? "（VIP 航點）" : ""}`;
       document.getElementById("bpWindowTag").textContent = r.travel_window.badge;
 
@@ -3471,6 +3522,13 @@
         : '<span class="badge b-a">本次主動掃描零漏網</span>';
     }
 
+
+    function toggleSGradeOnly() {
+      S_GRADE_ONLY = !S_GRADE_ONLY;
+      document.getElementById("sGradeOnlyBtn").classList.toggle("active", S_GRADE_ONLY);
+      renderList();
+      renderInspector();
+    }
 
     function toggleCuratedOnly() {
       CURATED_ONLY = !CURATED_ONLY;
@@ -3860,7 +3918,7 @@
 
 
     // ==========================================
-    // v6.6 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v6.7 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -4726,7 +4784,7 @@
 
 
     // ==========================================
-    // v6.6 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v6.7 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -4973,7 +5031,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.6 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.7 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -5027,7 +5085,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.6//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.7//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;
@@ -5122,7 +5180,7 @@
 
 
     // ==========================================
-    // v6.6 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
+    // v6.7 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
     // ==========================================
     let CAL_VIEW_ON = false;
     let CAL_YEAR = 2026;
@@ -5723,7 +5781,7 @@
       renderPromoDrawer();
     };
     // ==========================================
-    // v6.6 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
+    // v6.7 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
     // ==========================================
     const JOURNAL_STORAGE_KEY = "rmq_travelogues_v61";
     const JOURNAL_IDB_NAME = "rmq_travelogues_db_v62";
@@ -6692,7 +6750,7 @@
       ).join("");
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v6.6</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v6.7</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${t.title}</h1>
           <div style="font-size:9.5pt;color:#444;">${t.dates} ・ ${t.pax} 人 ${t.days} 天 ・ ${t.flight_note || ""}</div>
           <div style="font-size:9pt;color:#245953;margin-top:6px;font-weight:700;">總實花：${actTot ? fmt(actTot) : "未填"}（機 ${fmt(b.act_flight)}｜宿 ${fmt(b.act_hotel)}｜當地 ${fmt(b.act_local)}）</div>
