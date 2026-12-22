@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "last_run": "2026-12-21 09:15",
+  "last_run": "2026-12-22 09:15",
   "sent": {
     "KMJ_2027-01-02_2027-01-08": {
       "price": 10070,
@@ -61,6 +61,21 @@
       "price": 10070,
       "real_cost": 10070,
       "sent_at": "2026-12-21T01:15:22.013251+00:00"
+    },
+    "OKA_2027-01-02_2027-01-07": {
+      "price": 7884,
+      "real_cost": 7884,
+      "sent_at": "2026-12-22T01:15:19.814096+00:00"
+    },
+    "KMJ_2027-01-19_2027-01-24": {
+      "price": 10070,
+      "real_cost": 10070,
+      "sent_at": "2026-12-22T01:15:19.814936+00:00"
+    },
+    "TPE_FUK_2027-01-05_2027-01-10": {
+      "price": 7398,
+      "real_cost": 11798,
+      "sent_at": "2026-12-22T01:15:19.818192+00:00"
     }
   },
   "stats": {
@@ -69,7 +84,7 @@
       "dep_date": "2027-01-11",
       "ret_date": "2027-01-19",
       "recorded_at": "2026-12-06",
-      "tp_last_probe": "2026-12-21",
+      "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 0
     },
     "NGO": {
@@ -77,8 +92,8 @@
       "dep_date": "2026-12-07",
       "ret_date": "2026-12-16",
       "recorded_at": "2026-12-06",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 0
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 1
     },
     "KMJ": {
       "min_price": 9680,
@@ -86,17 +101,17 @@
       "ret_date": "2027-01-14",
       "recorded_at": "2026-12-17",
       "last_sniped": "2026-12-20",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "NRT": {
       "min_price": 16434,
       "dep_date": "2026-12-31",
       "ret_date": "2027-01-07",
       "recorded_at": "2026-12-15",
-      "last_sniped": "2026-12-21",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2,
+      "last_sniped": "2026-12-22",
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3,
       "high_price_streak": 0
     },
     "CTS": {
@@ -104,16 +119,16 @@
       "dep_date": "2026-12-31",
       "ret_date": "2027-01-07",
       "recorded_at": "2026-12-11",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "ICN": {
       "min_price": 5550,
       "dep_date": "2027-01-07",
       "ret_date": "2027-01-16",
       "recorded_at": "2026-12-15",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "HAN": {
       "min_price": 5706,
@@ -121,16 +136,16 @@
       "ret_date": "2026-12-19",
       "recorded_at": "2026-12-06",
       "last_sniped": "2026-12-20",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_HKD": {
       "min_price": 12208,
       "dep_date": "2026-12-07",
       "ret_date": "2026-12-15",
       "recorded_at": "2026-12-06",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_AOJ": {
       "min_price": 18322,
@@ -143,16 +158,16 @@
       "dep_date": "2026-12-31",
       "ret_date": "2027-01-07",
       "recorded_at": "2026-12-17",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_AXT": {
       "min_price": 12462,
       "dep_date": "2026-12-31",
       "ret_date": "2027-01-07",
       "recorded_at": "2026-12-12",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_FKS": {
       "min_price": 13462,
@@ -160,8 +175,8 @@
       "ret_date": "2027-02-19",
       "recorded_at": "2026-12-20",
       "min_real_cost": 17862,
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_KIJ": {
       "min_price": 11909,
@@ -169,8 +184,8 @@
       "ret_date": "2027-02-26",
       "recorded_at": "2026-12-20",
       "min_real_cost": 16309,
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_UKB": {
       "min_price": 16043,
@@ -183,8 +198,8 @@
       "dep_date": "2026-12-31",
       "ret_date": "2027-01-07",
       "recorded_at": "2026-12-15",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_KCZ": {
       "min_price": 9962,
@@ -192,8 +207,8 @@
       "ret_date": "2027-02-20",
       "recorded_at": "2026-12-20",
       "min_real_cost": 14362,
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_MYJ": {
       "min_price": 16207,
@@ -206,71 +221,72 @@
       "dep_date": "2026-12-28",
       "ret_date": "2027-01-06",
       "recorded_at": "2026-12-10",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_HSG": {
       "min_price": 5962,
       "dep_date": "2026-12-13",
       "ret_date": "2026-12-22",
       "recorded_at": "2026-12-08",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_OIT": {
       "min_price": 6362,
       "dep_date": "2027-01-02",
       "ret_date": "2027-01-09",
       "recorded_at": "2026-12-15",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_KMI": {
       "min_price": 6109,
       "dep_date": "2027-01-11",
       "ret_date": "2027-01-18",
       "recorded_at": "2026-12-17",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_ISG": {
       "min_price": 5362,
       "dep_date": "2027-01-02",
       "ret_date": "2027-01-08",
       "recorded_at": "2026-12-06",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TAK": {
       "min_price": 10342,
       "dep_date": "2027-01-07",
       "ret_date": "2027-01-14",
       "recorded_at": "2026-12-14",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_CTS": {
       "min_price": 10147,
       "dep_date": "2026-12-31",
       "ret_date": "2027-01-07",
       "recorded_at": "2026-12-09",
-      "tp_last_probe": "2026-12-21",
+      "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 0
     },
     "TPE_FUK": {
-      "min_price": 7540,
-      "dep_date": "2027-01-04",
+      "min_price": 7398,
+      "dep_date": "2027-01-05",
       "ret_date": "2027-01-10",
-      "recorded_at": "2026-12-17",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 0
+      "recorded_at": "2026-12-22",
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 0,
+      "min_real_cost": 11798
     },
     "TPE_NRT": {
       "min_price": 8154,
       "dep_date": "2026-12-31",
       "ret_date": "2027-01-07",
       "recorded_at": "2026-12-08",
-      "tp_last_probe": "2026-12-21",
+      "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 0
     },
     "TPE_KIX": {
@@ -279,7 +295,7 @@
       "ret_date": "2027-02-24",
       "recorded_at": "2026-12-20",
       "min_real_cost": 9847,
-      "tp_last_probe": "2026-12-21",
+      "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 0
     },
     "TPE_HND": {
@@ -287,18 +303,18 @@
       "dep_date": "2026-12-31",
       "ret_date": "2027-01-06",
       "recorded_at": "2026-12-17",
-      "tp_last_probe": "2026-12-21",
+      "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 0
     },
     "DAD": {
       "last_sniped": "2026-12-20",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "PQC": {
       "last_sniped": "2026-12-20",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_BKK": {
       "last_sniped": "2026-12-20",
@@ -307,7 +323,7 @@
       "dep_date": "2027-01-07",
       "ret_date": "2027-01-10",
       "recorded_at": "2026-12-20",
-      "tp_last_probe": "2026-12-21",
+      "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 0
     },
     "TPE_CNX": {
@@ -317,33 +333,33 @@
       "dep_date": "2027-02-18",
       "ret_date": "2027-02-25",
       "recorded_at": "2026-12-20",
-      "tp_last_probe": "2026-12-21",
+      "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 0
     },
     "TPE_KMQ": {
       "last_sniped": "2026-12-20",
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "CNX": {
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_AKJ": {
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_HNA": {
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_IBR": {
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     },
     "TPE_YGJ": {
-      "tp_last_probe": "2026-12-21",
-      "tp_miss_streak": 2
+      "tp_last_probe": "2026-12-22",
+      "tp_miss_streak": 3
     }
   },
   "series": {
@@ -365,6 +381,15 @@
         "ld": 16,
         "h": 4600,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 7884,
+        "r": 7884,
+        "src": "travelpayouts",
+        "ld": 11,
+        "h": 5350,
+        "hs": "model"
       }
     ],
     "NGO": [
@@ -382,6 +407,15 @@
         "ld": 66,
         "h": 4750,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 27102,
+        "r": 29302,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 4750,
+        "hs": "live"
       }
     ],
     "TAK": [
@@ -399,6 +433,15 @@
         "ld": 28,
         "h": 3700,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 10347,
+        "r": 10347,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3700,
+        "hs": "live"
       }
     ],
     "KMJ": [
@@ -416,6 +459,15 @@
         "ld": 28,
         "h": 3800,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 10070,
+        "r": 10070,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3800,
+        "hs": "live"
       }
     ],
     "NRT": [
@@ -431,6 +483,15 @@
         "r": 23568,
         "src": "sniper",
         "ld": 15,
+        "h": 5150,
+        "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 34205,
+        "r": 34205,
+        "src": "sniper",
+        "ld": 28,
         "h": 5150,
         "hs": "model"
       }
@@ -450,6 +511,15 @@
         "ld": 28,
         "h": 4550,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 19938,
+        "r": 19938,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 4550,
+        "hs": "live"
       }
     ],
     "HAN": [
@@ -468,6 +538,15 @@
         "ld": 28,
         "h": 3400,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 18425,
+        "r": 20625,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3400,
+        "hs": "live"
       }
     ],
     "ICN": [
@@ -485,6 +564,15 @@
         "ld": 28,
         "h": 4150,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 8760,
+        "r": 10960,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 4150,
+        "hs": "live"
       }
     ],
     "TPE_KKJ": [
@@ -502,6 +590,15 @@
         "ld": 28,
         "h": 3500,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 8169,
+        "r": 10369,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3500,
+        "hs": "live"
       }
     ],
     "TPE_OIT": [
@@ -519,6 +616,15 @@
         "ld": 28,
         "h": 4150,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 6862,
+        "r": 11262,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 4150,
+        "hs": "live"
       }
     ],
     "TPE_CTS": [
@@ -534,6 +640,15 @@
         "r": 16588,
         "src": "travelpayouts",
         "ld": 11,
+        "h": 5850,
+        "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 10173,
+        "r": 14573,
+        "src": "travelpayouts",
+        "ld": 10,
         "h": 5850,
         "hs": "model"
       }
@@ -553,6 +668,15 @@
         "ld": 28,
         "h": 4050,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 14108,
+        "r": 18508,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 4050,
+        "hs": "live"
       }
     ],
     "TPE_SDJ": [
@@ -570,6 +694,15 @@
         "ld": 28,
         "h": 3800,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 14454,
+        "r": 18854,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3800,
+        "hs": "live"
       }
     ],
     "TPE_AXT": [
@@ -587,6 +720,15 @@
         "ld": 28,
         "h": 3500,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 13462,
+        "r": 17862,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3500,
+        "hs": "live"
       }
     ],
     "TPE_FKS": [
@@ -604,6 +746,15 @@
         "ld": 28,
         "h": 3400,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 13462,
+        "r": 17862,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3400,
+        "hs": "live"
       }
     ],
     "TPE_KIJ": [
@@ -621,6 +772,15 @@
         "ld": 28,
         "h": 3600,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 11909,
+        "r": 16309,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3600,
+        "hs": "live"
       }
     ],
     "TPE_NRT": [
@@ -636,6 +796,15 @@
         "r": 13670,
         "src": "travelpayouts",
         "ld": 60,
+        "h": 5150,
+        "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 9270,
+        "r": 13670,
+        "src": "travelpayouts",
+        "ld": 59,
         "h": 5150,
         "hs": "model"
       }
@@ -655,6 +824,15 @@
         "ld": 18,
         "h": 4700,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 11196,
+        "r": 15596,
+        "src": "travelpayouts",
+        "ld": 48,
+        "h": 5100,
+        "hs": "model"
       }
     ],
     "TPE_OKJ": [
@@ -672,6 +850,15 @@
         "ld": 28,
         "h": 3600,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 7962,
+        "r": 12362,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3600,
+        "hs": "live"
       }
     ],
     "TPE_KCZ": [
@@ -689,6 +876,15 @@
         "ld": 28,
         "h": 3600,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 9962,
+        "r": 14362,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3600,
+        "hs": "live"
       }
     ],
     "TPE_FUK": [
@@ -704,6 +900,15 @@
         "r": 12614,
         "src": "travelpayouts",
         "ld": 15,
+        "h": 4600,
+        "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 7398,
+        "r": 11798,
+        "src": "travelpayouts",
+        "ld": 14,
         "h": 4600,
         "hs": "model"
       }
@@ -723,6 +928,15 @@
         "ld": 28,
         "h": 3500,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 7062,
+        "r": 11462,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3500,
+        "hs": "live"
       }
     ],
     "TPE_KMI": [
@@ -740,6 +954,15 @@
         "ld": 28,
         "h": 3600,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 6909,
+        "r": 11309,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 3600,
+        "hs": "live"
       }
     ],
     "TPE_ISG": [
@@ -757,6 +980,15 @@
         "ld": 28,
         "h": 4750,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 6062,
+        "r": 10462,
+        "src": "stale_cache",
+        "ld": 28,
+        "h": 4750,
+        "hs": "live"
       }
     ],
     "TPE_BKK": [
@@ -775,6 +1007,15 @@
         "r": 11588,
         "src": "travelpayouts",
         "ld": 17,
+        "h": 4050,
+        "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 7188,
+        "r": 11588,
+        "src": "travelpayouts",
+        "ld": 16,
         "h": 4050,
         "hs": "model"
       }
@@ -797,6 +1038,15 @@
         "ld": 59,
         "h": 3700,
         "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 10236,
+        "r": 14636,
+        "src": "travelpayouts",
+        "ld": 58,
+        "h": 3700,
+        "hs": "model"
       }
     ],
     "TPE_HND": [
@@ -815,6 +1065,15 @@
         "r": 14572,
         "src": "travelpayouts",
         "ld": 60,
+        "h": 5400,
+        "hs": "model"
+      },
+      {
+        "d": "2026-12-22",
+        "p": 10172,
+        "r": 14572,
+        "src": "travelpayouts",
+        "ld": 59,
         "h": 5400,
         "hs": "model"
       }

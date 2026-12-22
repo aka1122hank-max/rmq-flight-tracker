@@ -1,26 +1,26 @@
 {
-  "timestamp": "2026-12-21 09:15:16",
+  "timestamp": "2026-12-22 09:15:08",
   "mode": "alert",
   "circuit_breaker": {
-    "level": 2,
-    "label": "省電巡航",
+    "level": 1,
+    "label": "節流巡航",
     "sniper_cap": 0,
-    "windows": 1,
-    "run_rmq_global": false,
-    "projected_end": 40,
+    "windows": 2,
+    "run_rmq_global": true,
+    "projected_end": 4,
     "next_renewal": "2027-01-06",
-    "days_left": 16
+    "days_left": 15
   },
-  "duration_sec": 9.1,
+  "duration_sec": 15.5,
   "api_calls": 1,
   "retries": 0,
   "engines_used": [
-    "Travelpayouts免費廣掃(9城)",
+    "Travelpayouts免費廣掃(8城)",
     "SerpApi精準核價(1次)"
   ],
   "serpapi_pool_size": 1,
-  "serpapi_left": 80,
-  "line_quota": "71/200",
+  "serpapi_left": 78,
+  "line_quota": "73/200",
   "windows": [
     "1月規劃",
     "2月規劃"
@@ -31,14 +31,14 @@
   "coverage_pct": 77.1,
   "sniper": {
     "attempted": [
-      "台中➔東京成田(2027-01-05)"
+      "台中➔東京成田(2027-01-19)"
     ],
     "hits": [
       "台中➔東京成田"
     ]
   },
   "tiered_health": {
-    "tp_live_count": 9,
+    "tp_live_count": 8,
     "core_fresh_count": 7,
     "core_total": 9,
     "abnormal": false
