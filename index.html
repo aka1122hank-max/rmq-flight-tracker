@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v6.1 ｜ Travel Concierge</title>
+  <title>台中質感旅行機酒戰情室 v6.2 ｜ Travel Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -585,7 +585,7 @@
     }
   
     /* ==========================================
-       v6.1 精品三層行程策展誌（Editorial Curation Atelier）
+       v6.2 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +771,7 @@
 
   
     /* ==========================================
-       v6.1 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v6.2 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -961,7 +961,7 @@
 
   
     /* ==========================================
-       v6.1 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v6.2 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1265,7 +1265,7 @@
 
   
     /* ==========================================
-       v6.1 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v6.2 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1341,7 +1341,7 @@
     @media print {
       body { background: #FFFFFF !important; color: #1C232B !important; }
       .lock-overlay, .masthead, #radarShell, #studioShell, #journalShell, .st-bottom-nav-wrap,
-      .st-modal-bg, .compare-dock, .pk-modal-backdrop, footer { display: none !important; }
+      .st-modal-bg, .jn-lightbox-bg, .compare-dock, .pk-modal-backdrop, footer { display: none !important; }
       #printZineSheet { display: block !important; max-width: 100%; padding: 0; font-family: "Noto Sans TC", sans-serif; }
       .pz-cover {
         border: 2px solid #1C232B; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
@@ -1360,7 +1360,7 @@
 
 
     /* ==========================================
-       v6.1 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
+       v6.2 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
        ========================================== */
     .cal-view-wrap {
       display: none;
@@ -1550,7 +1550,7 @@
     }
 
     /* ==========================================
-       v6.1 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
+       v6.2 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
        ========================================== */
     .plan-deals-wrap {
       margin-top: 12px;
@@ -1694,6 +1694,127 @@
       .jn-workspace { grid-template-columns: 1fr; }
     }
 
+
+    /* ==========================================
+       v6.2 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
+       ========================================== */
+    .jn-photo-sec {
+      margin: 12px 0 14px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .jn-photo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .jn-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 9px;
+    }
+    .jn-photo-card {
+      position: relative;
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .jn-photo-card:hover { transform: translateY(-2px); border-color: var(--teal); }
+    .jn-photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .jn-photo-cap {
+      padding: 5px 7px;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .jn-photo-kb {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(28, 35, 43, 0.74);
+      color: #F7F4EF;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .jn-photo-empty {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 11px;
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 0.77rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .jn-photo-empty:hover { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+    .jn-photo-status {
+      font-size: 0.72rem;
+      color: var(--teal);
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+    .jn-lightbox-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 9700;
+      background: rgba(13, 19, 29, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .jn-lightbox-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+    }
+    .jn-lightbox-img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #0D131D;
+      display: block;
+    }
+    .pz-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .pz-photo-grid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #C8BFB0;
+    }
+
   </style>
 </head>
 <body>
@@ -1721,7 +1842,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.1</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.2</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
@@ -1870,7 +1991,7 @@
           <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
           <button class="btn" id="parserToggleBtn" onclick="toggleClearanceParser()" style="border-color:var(--terra);color:var(--terra);">＋ 貼上清倉文秒算</button>
         </div>
-        <!-- v6.1 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
+        <!-- v6.2 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
         <div class="parser-panel" id="clearanceParserPanel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <div>
@@ -2368,24 +2489,32 @@
       </div>
     </section>
 
-    <!-- ==================== v6.1 家族足跡遊記典藏館 ==================== -->
+    <!-- ==================== v6.2 家族足跡遊記典藏館 ==================== -->
     <section id="journalShell">
       <div class="jn-topbar">
         <div>
-          <div class="brand-kicker">Family Travelogue Archive・家族足跡與回訪記憶庫</div>
-          <h2 class="serif" style="margin:2px 0 0;font-size:1.25rem;">歷史遊記典藏館（實花校正 × 回訪防雷 × 零膨脹圖庫）</h2>
+          <div class="brand-kicker">Family Travelogue Archive・家族足跡與內建相簿典藏館</div>
+          <h2 class="serif" style="margin:2px 0 0;font-size:1.25rem;">歷史遊記典藏館（11 趟完整足跡 × 免外掛 WebP 內建相簿）</h2>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+          <span class="badge b-a nums" id="jnStorageMeter">內建相片 0 張</span>
+          <select class="filter-input" id="jnFilterRegion" onchange="renderJournalAll()">
+            <option value="ALL">全部區域</option>
+            <option value="jp">日本自由行</option>
+            <option value="tw">台灣國內行</option>
+          </select>
           <select class="filter-input" id="jnFilterParty" onchange="renderJournalAll()">
             <option value="ALL">全部同行型態</option>
             <option value="雙人">雙人／夫妻慢旅</option>
             <option value="全家">全家親子行</option>
             <option value="溫泉">溫泉度假</option>
+            <option value="國內">國內家族行</option>
           </select>
           <button class="btn active" onclick="openAddJournalModal()">＋ 新增遊記</button>
-          <button class="btn" onclick="exportTraveloguesJson()">匯出 travelogues.json</button>
+          <button class="btn" onclick="exportTraveloguesJson()">匯出同步檔</button>
           <button class="btn" onclick="document.getElementById('jnImportFile').click()">匯入</button>
           <input type="file" id="jnImportFile" accept=".json" style="display:none;" onchange="importTraveloguesJson(event)" />
+          <input type="file" id="jnPhotoUploadInput" accept="image/*" multiple style="display:none;" onchange="handleJournalPhotoFiles(event)" />
         </div>
       </div>
 
@@ -2407,7 +2536,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v6.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v6.2 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -3691,7 +3820,7 @@
 
 
     // ==========================================
-    // v6.1 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v6.2 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -4557,7 +4686,7 @@
 
 
     // ==========================================
-    // v6.1 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v6.2 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -4804,7 +4933,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.1 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.2 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -4858,7 +4987,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.1//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.2//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;
@@ -4953,7 +5082,7 @@
 
 
     // ==========================================
-    // v6.1 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
+    // v6.2 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
     // ==========================================
     let CAL_VIEW_ON = false;
     let CAL_YEAR = 2026;
@@ -5554,33 +5683,250 @@
       renderPromoDrawer();
     };
     // ==========================================
-    // v6.1 電商計畫票渲染 ＋ 家族足跡遊記典藏館 ＋ 雙向閉環連動
+    // v6.2 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
     // ==========================================
     const JOURNAL_STORAGE_KEY = "rmq_travelogues_v61";
-    const FALLBACK_TRAVELOGUES = [{"id":"trip_2026_10_kkj","title":"北九州・小倉・別府 6 日秋季慢旅","dates":"2026-10-18 ~ 2026-10-23","days":6,"nights":5,"pax":5,"party_type":"全家5人行","theme":"heritage_craft","city_zh":"北九州・小倉・別府","route_keys":["TPE_KKJ","TPE_OIT","TPE_FUK"],"region":"jp","flight_note":"中華航空 CI7380 / CI7381（台中清泉崗 RMQ 直飛北九州 KKJ）","album_url":"","thumbs":[],"summary":"台中清泉崗直飛北九州的秋季慢旅！全程不頻繁拉行李，以小倉與別府為雙核心，串聯音速號特急、鐵輪地獄蒸、御宿野乃天然溫泉、門司港懷舊區、和布刈神社與旦過市場，兼顧神社交錯靜心與 Bic Camera／AEON 採買。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"Hotel Reference Kokura Station Front（小倉站前 Reference 飯店）","verdict":"revisit","note":"10/18–10/20 連住 2 晚，小倉站前交通位置極佳，搭新幹線與音速號省時省力"},{"name":"御宿野乃別府（Onyado Nono Beppu）","verdict":"revisit","note":"10/20–10/22 連住 2 晚（參考房價 ¥40,500），全館榻榻米、天然溫泉大浴場配免費夜鳴拉麵超療癒"},{"name":"Comfort Hotel Kokura（小倉康福飯店）","verdict":"revisit","note":"10/22–10/23 最後 1 晚（參考房價 ¥14,900），近小倉站與空港直達巴士站，返程搭 17:25 巴士從容無壓力"}],"memories":[{"cat":"餐桌","name":"小倉魚町元祖鐵板燒烏龍＆炭烤地雞","tag":"revisit","note":"抵達北九州首晚必吃小倉名物，香氣十足且符合不吃牛／內臟偏好"},{"cat":"餐桌","name":"別府 とよ常（Toyotsune）特大蝦天丼＆鐵輪地獄蒸海鮮","tag":"revisit","note":"別府雙重味蕾記憶：自蒸地熱海鮮原味清甜，とよ常天丼份量霸氣酥脆"},{"cat":"餐桌","name":"門司港燒咖哩＆博多 Daiton 非牛雞肉午間套餐","tag":"revisit","note":"避開牛肉的安心美味選擇，配天神藍瓶咖啡玻璃屋步調剛剛好"},{"cat":"景點","name":"警固神社・大濠公園・別府海地獄・八幡朝見神社・和布刈神社","tag":"revisit","note":"串聯海峽景觀、溫泉地熱與靜謐神社的經典北九州動線"},{"cat":"採買選物","name":"小倉 Bic Camera 預約廚具・別府 TOKIWA 在地調味料・AEON Mall 八幡東","tag":"revisit","note":"先預約家電廚具再到店取貨超省時，TOKIWA 買大分在地調味伴手禮很齊全"},{"cat":"景點","name":"下關唐戶市場＆舊松本家住宅百年洋館預約午宴","tag":"next","note":"下次再飛北九州 KKJ 時優先排入跨海峽壽司與百年國寶洋館導覽"}],"daily_logs":[{"day":"Day 1 (10/18)","title":"台中華航 CI7380 直飛北九州・小倉燒烏龍夜色","note":"台中清泉崗出發直飛 KKJ ➔ 利木津巴士抵小倉入住 Hotel Reference ➔ 魚町品嚐小倉元祖燒烏龍與炭烤地雞。"},{"day":"Day 2 (10/19)","title":"新幹線往博多天神・警固神社與藍瓶玻璃屋","note":"搭新幹線赴博多 ➔ Daiton 享用非牛雞肉午間套餐 ➔ 參拜警固神社、造訪天神 Blue Bottle 玻璃屋 ➔ 大濠公園悠閒散策。"},{"day":"Day 3 (10/20)","title":"音速號特急往別府・地獄蒸海鮮與御宿野乃名湯","note":"搭 Sonic 音速號赴別府 ➔ 鐵輪地獄蒸工房體驗地熱料理 ➔ 遊海地獄 ➔ 入住御宿野乃別府泡天然溫泉配免費夜鳴拉麵。"},{"day":"Day 4 (10/21)","title":"別府慢早晨・とよ常特大蝦天丼與八幡朝見神社","note":"悠閒泡晨湯後午餐吃 とよ常大蝦天丼 ➔ 參拜八幡朝見神社 ➔ 逛 TOKIWA 百貨採買大分在地調味料。"},{"day":"Day 5 (10/22)","title":"返小倉領 Bic Camera 廚具・門司港懷舊與和布刈神社","note":"搭音速號返小倉入住 Comfort Hotel ➔ Bic Camera 領取預約廚具 ➔ 赴門司港吃燒咖哩並參拜關門海峽和布刈神社。"},{"day":"Day 6 (10/23)","title":"旦過市場早市・AEON 八幡東採買與 CI7381 返台中","note":"上午逛旦過市場品嚐小吃 ➔ AEON Mall 八幡東最後補貨 ➔ 17:25 直達巴士往北九州機場搭華航 CI7381 直飛回台中。"}]},{"id":"trip_2026_09_ngo","title":"名古屋・犬山 5 日雙人慢旅","dates":"2026-09-07 ~ 2026-09-11","days":5,"nights":4,"pax":2,"party_type":"雙人慢旅","theme":"heritage_craft","city_zh":"名古屋・犬山","route_keys":["NGO"],"region":"jp","flight_note":"台灣虎航 IT778 / IT779（台中 RMQ 往返名古屋 NGO）","album_url":"","thumbs":[],"summary":"台中虎航直飛中部最輕鬆的一趟雙人小旅行，從榮町精品街與丸善文具，一路住進犬山英迪格感受木曾川晨霧與白帝之湯，最後在中部機場收編山崎煙燻威士忌滿載回台。","budget":{"est_flight":18500,"act_flight":17800,"est_hotel":18000,"act_hotel":19600,"est_local":15000,"act_local":16200},"stays":[{"name":"犬山英迪格酒店（Hotel Indigo Inuyama Urakuen Garden）","verdict":"revisit","note":"木曾川與國寶犬山城視野極佳，白帝之湯溫泉質感滿分"},{"name":"西鐵 Hotel Croom 名古屋","verdict":"revisit","note":"位置方便且附頂樓大浴場，逛完榮町直接泡湯解疲勞"},{"name":"Hotel MYSTAYS 名古屋榮","verdict":"next","note":"首晚過渡經濟實惠，下次可全程集中大浴場或設計房型"}],"memories":[{"cat":"餐桌","name":"鰻と釜めし 九","tag":"revisit","note":"炭烤鰻魚飯與釜飯清爽無負擔，太太超喜歡"},{"cat":"餐桌","name":"新八食堂 / HARBS Lachic / Blue Bottle 中日大廈 / 客美多","tag":"revisit","note":"榮町步行圈的完美正餐與午茶動線"},{"cat":"採買選物","name":"丸善文具名古屋本店（OHTO CR01 / CR02 鋼珠筆與筆芯）","tag":"revisit","note":"樓層完整好試寫，下次去中部固定補筆芯"},{"cat":"採買選物","name":"中部國際機場免稅・山崎煙燻風味 第4批次（Smoky Batch）","tag":"revisit","note":"提早入關巡櫃撿到寶，假日搭伊比利豬小酌絕配"},{"cat":"景點","name":"犬山城下町・大須商店街・Hermès 名古屋榮店","tag":"revisit","note":"步調比東京大阪舒服許多，適合雙人慢逛"},{"cat":"景點","name":"覺王山「揚輝莊・聽松閣」＆有松絞染老街","tag":"next","note":"這趟時間留給犬山與榮町，下次直飛名古屋優先補完"}],"daily_logs":[{"day":"Day 1","title":"台中虎航 IT778 飛名古屋・榮町暖身","note":"抵達入住 MYSTAYS 名古屋榮，逛榮町與品嚐晚餐。"},{"day":"Day 2","title":"犬山城下町・入住犬山英迪格溫泉","note":"移動至犬山漫步城下町，入住英迪格享受白帝之湯露天風呂。"},{"day":"Day 3","title":"返榮町・丸善文具與精品巡禮","note":"退房回名古屋入住西鐵 Croom，逛 Hermès 榮店、丸善買 OHTO 筆具與 HARBS 午茶。"},{"day":"Day 4","title":"大須商店街・Blue Bottle 與鰻魚釜飯","note":"中日大廈藍瓶咖啡、大須散步與大啖鰻と釜めし 九。"},{"day":"Day 5","title":"中部機場免稅尋寶・虎航 IT779 回台中","note":"機場免稅入手山崎 Smoky Batch 第4批次，直飛返抵台中。"}]},{"id":"trip_2026_08_koj","title":"鹿兒島・指宿 8 日全家親子行","dates":"2026-08-20 ~ 2026-08-27","days":8,"nights":7,"pax":5,"party_type":"全家5人行","theme":"onsen_zen","city_zh":"鹿兒島・指宿","route_keys":["KMJ","TPE_KMI","TPE_KKJ","TPE_OIT"],"region":"jp","flight_note":"九州南端深度親子之旅（指宿半島＋鹿兒島市區＋職棒觀戰）","album_url":"","thumbs":[],"summary":"帶三個孩子玩遍南九州！體驗指宿天然砂浴與唐船峽冰涼流水素麵，還特地安排平和リース球場朝聖日職軟銀鷹賽事，並深入當地超市體驗在地採買樂趣。","budget":{"est_flight":52000,"act_flight":50500,"est_hotel":32000,"act_hotel":30800,"est_local":36000,"act_local":34500},"stays":[{"name":"Hotel Staytus（斯泰圖斯酒店）","verdict":"revisit","note":"5 人家庭行程住宿舒適，下次全家出遊優先找單戶整層民宿或公寓"},{"name":"昆特薩酒店鹿兒島天文館（Quintessa）","verdict":"revisit","note":"天文館生活圈覓食採買超方便"}],"memories":[{"cat":"景點","name":"指宿砂むし會館（天然熱砂浴）","tag":"revisit","note":"南九州獨一無二的體驗，大人小孩都印象深刻"},{"cat":"餐桌","name":"唐船峽流水素麵（旋轉式流水素麵）","tag":"revisit","note":"夏天盛夏超消暑，搭鹽烤鱒魚清爽美味"},{"cat":"景點","name":"平和リース球場（日職／軟銀鷹觀賽）","tag":"revisit","note":"現場看日職氣氛超棒，下次去福岡／北九州可再排一軍或二軍賽程"},{"cat":"採買選物","name":"Taiyo 武町店・SHIROYAMA STORE・山形屋 AMU WE 超市","tag":"revisit","note":"逛在地超市買季節水果、炸雞與宵夜比餐廳更自在"},{"cat":"景點","name":"長崎鼻・池田湖","tag":"revisit","note":"開聞岳海景視野遼闊，自駕路線順暢"},{"cat":"住宿","name":"全家 5 人拆訂兩間飯店較不方便","tag":"avoid","note":"日後全家 5 人出遊一律優先找「單一戶整層民宿／公寓」且行程精簡至 5–7 天"}],"daily_logs":[{"day":"Day 1–2","title":"抵達鹿兒島・天文館散策與在地超市採買","note":"入住天文館周邊，逛 Taiyo 武町店與 SHIROYAMA STORE 體驗在地超市文化。"},{"day":"Day 3–4","title":"指宿半島自駕・天然砂浴與唐船峽流水素麵","note":"體驗指宿砂浴、唐船峽吃冰涼流水素麵，順遊長崎鼻與池田湖看開聞岳。"},{"day":"Day 5–6","title":"平和リース球場看球・市區慢遊","note":"進場感受日本職棒球賽熱血氛圍，晚上逛山形屋 AMU WE 採買。"},{"day":"Day 7–8","title":"收心伴手禮採買・滿載返台","note":"整理全家 8 天滿滿回憶返台（也確認下次 5–7 天節奏最剛好）。"}]},{"id":"trip_2026_03_toya","title":"北海道・洞爺湖乃の風 溫泉慢旅","dates":"2026-03-30 ~ 2026-03-31","days":2,"nights":1,"pax":2,"party_type":"溫泉度假","theme":"onsen_zen","city_zh":"北海道・洞爺湖","route_keys":["CTS","TPE_CTS","TPE_HKD"],"region":"jp","flight_note":"北海道湖景溫泉渡假（預約飯店直達接駁巴士往返）","album_url":"","thumbs":[],"summary":"春末雪融之際入住洞爺湖畔首選溫泉飯店「乃の風リゾート」，頂樓無邊際天空露天風呂直面羊蹄山與洞爺湖景，接駁巴士直達省去拉車辛勞。","budget":{"est_flight":26000,"act_flight":25200,"est_hotel":12000,"act_hotel":12800,"est_local":8000,"act_local":7600},"stays":[{"name":"The Lake View Toya Nonokaze Resort（乃の風リゾート）","verdict":"revisit","note":"全室面湖＋頂樓天空露天風呂視野無敵，接駁巴士務必提早預約"}],"memories":[{"cat":"住宿","name":"乃の風頂樓無邊際天空露天風呂","tag":"revisit","note":"清晨泡湯看羊蹄山倒映洞爺湖，療癒指數破表"},{"cat":"交通","name":"飯店預約制接駁巴士","tag":"revisit","note":"從札幌輕鬆直達洞爺湖畔，省去冬季自駕壓力"},{"cat":"餐桌","name":"北海道海產與現煎帆立貝（避開牛肉與內臟料理）","tag":"revisit","note":"北海道海鮮與乳製品極鮮甜，選擇多完全不受飲食限制影響"},{"cat":"景點","name":"夏季煙火船／函館順遊線","tag":"next","note":"下次趁暑假或楓葉季再訪北海道，把洞爺湖接函館或富良野排進 6 日行程"}],"daily_logs":[{"day":"Day 1","title":"搭預約接駁巴士抵洞爺湖・入住乃の風","note":"辦理入住後直接上頂樓天空露天風呂看湖景，晚餐享用北海道鮮味料理。"},{"day":"Day 2","title":"清晨湖景晨湯・搭接駁車返程","note":"早起再泡一次晨湯看湖面晨光，從容退房搭接駁車離開。"}]}];
+    const JOURNAL_IDB_NAME = "rmq_travelogues_db_v62";
+    const JOURNAL_IDB_STORE = "kv";
+    const MAX_PHOTOS_PER_TRIP = 12;
+    const FALLBACK_TRAVELOGUES = [{"id":"trip_2026_10_kkj","title":"北九州・小倉・別府 6 日秋季慢旅","dates":"2026-10-18 ~ 2026-10-23","days":6,"nights":5,"pax":5,"party_type":"全家5人行","theme":"heritage_craft","city_zh":"北九州・小倉・別府","route_keys":["TPE_KKJ","TPE_OIT","TPE_FUK"],"region":"jp","flight_note":"中華航空 CI7380 / CI7381（台中清泉崗 RMQ 直飛北九州 KKJ）","album_url":"","thumbs":[],"summary":"台中清泉崗直飛北九州的秋季慢旅！全程不頻繁拉行李，以小倉與別府為雙核心，串聯音速號特急、鐵輪地獄蒸、御宿野乃天然溫泉、門司港懷舊區、和布刈神社與旦過市場，兼顧神社交錯靜心與 Bic Camera／AEON 採買。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"Hotel Reference Kokura Station Front（小倉站前 Reference 飯店）","verdict":"revisit","note":"10/18–10/20 連住 2 晚，小倉站前交通位置極佳，搭新幹線與音速號省時省力"},{"name":"御宿野乃別府（Onyado Nono Beppu）","verdict":"revisit","note":"10/20–10/22 連住 2 晚（參考房價 ¥40,500），全館榻榻米、天然溫泉大浴場配免費夜鳴拉麵超療癒"},{"name":"Comfort Hotel Kokura（小倉康福飯店）","verdict":"revisit","note":"10/22–10/23 最後 1 晚（參考房價 ¥14,900），近小倉站與空港直達巴士站，返程搭 17:25 巴士從容無壓力"}],"memories":[{"cat":"餐桌","name":"小倉魚町元祖鐵板燒烏龍＆炭烤地雞","tag":"revisit","note":"抵達北九州首晚必吃小倉名物，香氣十足且符合不吃牛／內臟偏好"},{"cat":"餐桌","name":"別府 とよ常（Toyotsune）特大蝦天丼＆鐵輪地獄蒸海鮮","tag":"revisit","note":"別府雙重味蕾記憶：自蒸地熱海鮮原味清甜，とよ常天丼份量霸氣酥脆"},{"cat":"餐桌","name":"門司港燒咖哩＆博多 Daiton 非牛雞肉午間套餐","tag":"revisit","note":"避開牛肉的安心美味選擇，配天神藍瓶咖啡玻璃屋步調剛剛好"},{"cat":"景點","name":"警固神社・大濠公園・別府海地獄・八幡朝見神社・和布刈神社","tag":"revisit","note":"串聯海峽景觀、溫泉地熱與靜謐神社的經典北九州動線"},{"cat":"採買選物","name":"小倉 Bic Camera 預約廚具・別府 TOKIWA 在地調味料・AEON Mall 八幡東","tag":"revisit","note":"先預約家電廚具再到店取貨超省時，TOKIWA 買大分在地調味伴手禮很齊全"},{"cat":"景點","name":"下關唐戶市場＆舊松本家住宅百年洋館預約午宴","tag":"next","note":"下次再飛北九州 KKJ 時優先排入跨海峽壽司與百年國寶洋館導覽"}],"daily_logs":[{"day":"Day 1 (10/18)","title":"台中華航 CI7380 直飛北九州・小倉燒烏龍夜色","note":"台中清泉崗出發直飛 KKJ ➔ 利木津巴士抵小倉入住 Hotel Reference ➔ 魚町品嚐小倉元祖燒烏龍與炭烤地雞。"},{"day":"Day 2 (10/19)","title":"新幹線往博多天神・警固神社與藍瓶玻璃屋","note":"搭新幹線赴博多 ➔ Daiton 享用非牛雞肉午間套餐 ➔ 參拜警固神社、造訪天神 Blue Bottle 玻璃屋 ➔ 大濠公園悠閒散策。"},{"day":"Day 3 (10/20)","title":"音速號特急往別府・地獄蒸海鮮與御宿野乃名湯","note":"搭 Sonic 音速號赴別府 ➔ 鐵輪地獄蒸工房體驗地熱料理 ➔ 遊海地獄 ➔ 入住御宿野乃別府泡天然溫泉配免費夜鳴拉麵。"},{"day":"Day 4 (10/21)","title":"別府慢早晨・とよ常特大蝦天丼與八幡朝見神社","note":"悠閒泡晨湯後午餐吃 とよ常大蝦天丼 ➔ 參拜八幡朝見神社 ➔ 逛 TOKIWA 百貨採買大分在地調味料。"},{"day":"Day 5 (10/22)","title":"返小倉領 Bic Camera 廚具・門司港懷舊與和布刈神社","note":"搭音速號返小倉入住 Comfort Hotel ➔ Bic Camera 領取預約廚具 ➔ 赴門司港吃燒咖哩並參拜關門海峽和布刈神社。"},{"day":"Day 6 (10/23)","title":"旦過市場早市・AEON 八幡東採買與 CI7381 返台中","note":"上午逛旦過市場品嚐小吃 ➔ AEON Mall 八幡東最後補貨 ➔ 17:25 直達巴士往北九州機場搭華航 CI7381 直飛回台中。"}],"photos":[]},{"id":"trip_2026_09_ngo","title":"名古屋・犬山 5 日雙人慢旅","dates":"2026-09-07 ~ 2026-09-11","days":5,"nights":4,"pax":2,"party_type":"雙人慢旅","theme":"heritage_craft","city_zh":"名古屋・犬山","route_keys":["NGO"],"region":"jp","flight_note":"台灣虎航 IT778 / IT779（台中 RMQ 往返名古屋 NGO）","album_url":"","thumbs":[],"summary":"台中虎航直飛中部最輕鬆的一趟雙人小旅行，從榮町精品街與丸善文具，一路住進犬山英迪格感受木曾川晨霧與白帝之湯，最後在中部機場收編山崎煙燻威士忌滿載回台。","budget":{"est_flight":18500,"act_flight":17800,"est_hotel":18000,"act_hotel":19600,"est_local":15000,"act_local":16200},"stays":[{"name":"犬山英迪格酒店（Hotel Indigo Inuyama Urakuen Garden）","verdict":"revisit","note":"木曾川與國寶犬山城視野極佳，白帝之湯溫泉質感滿分"},{"name":"西鐵 Hotel Croom 名古屋","verdict":"revisit","note":"位置方便且附頂樓大浴場，逛完榮町直接泡湯解疲勞"},{"name":"Hotel MYSTAYS 名古屋榮","verdict":"next","note":"首晚過渡經濟實惠，下次可全程集中大浴場或設計房型"}],"memories":[{"cat":"餐桌","name":"鰻と釜めし 九","tag":"revisit","note":"炭烤鰻魚飯與釜飯清爽無負擔，太太超喜歡"},{"cat":"餐桌","name":"新八食堂 / HARBS Lachic / Blue Bottle 中日大廈 / 客美多","tag":"revisit","note":"榮町步行圈的完美正餐與午茶動線"},{"cat":"採買選物","name":"丸善文具名古屋本店（OHTO CR01 / CR02 鋼珠筆與筆芯）","tag":"revisit","note":"樓層完整好試寫，下次去中部固定補筆芯"},{"cat":"採買選物","name":"中部國際機場免稅・山崎煙燻風味 第4批次（Smoky Batch）","tag":"revisit","note":"提早入關巡櫃撿到寶，假日搭伊比利豬小酌絕配"},{"cat":"景點","name":"犬山城下町・大須商店街・Hermès 名古屋榮店","tag":"revisit","note":"步調比東京大阪舒服許多，適合雙人慢逛"},{"cat":"景點","name":"覺王山「揚輝莊・聽松閣」＆有松絞染老街","tag":"next","note":"這趟時間留給犬山與榮町，下次直飛名古屋優先補完"}],"daily_logs":[{"day":"Day 1","title":"台中虎航 IT778 飛名古屋・榮町暖身","note":"抵達入住 MYSTAYS 名古屋榮，逛榮町與品嚐晚餐。"},{"day":"Day 2","title":"犬山城下町・入住犬山英迪格溫泉","note":"移動至犬山漫步城下町，入住英迪格享受白帝之湯露天風呂。"},{"day":"Day 3","title":"返榮町・丸善文具與精品巡禮","note":"退房回名古屋入住西鐵 Croom，逛 Hermès 榮店、丸善買 OHTO 筆具與 HARBS 午茶。"},{"day":"Day 4","title":"大須商店街・Blue Bottle 與鰻魚釜飯","note":"中日大廈藍瓶咖啡、大須散步與大啖鰻と釜めし 九。"},{"day":"Day 5","title":"中部機場免稅尋寶・虎航 IT779 回台中","note":"機場免稅入手山崎 Smoky Batch 第4批次，直飛返抵台中。"}],"photos":[]},{"id":"trip_2026_08_koj","title":"鹿兒島・指宿 8 日全家親子行","dates":"2026-08-20 ~ 2026-08-27","days":8,"nights":7,"pax":5,"party_type":"全家5人行","theme":"onsen_zen","city_zh":"鹿兒島・指宿","route_keys":["KMJ","TPE_KMI","TPE_KKJ","TPE_OIT"],"region":"jp","flight_note":"九州南端深度親子之旅（指宿半島＋鹿兒島市區＋職棒觀戰）","album_url":"","thumbs":[],"summary":"帶三個孩子玩遍南九州！體驗指宿天然砂浴與唐船峽冰涼流水素麵，還特地安排平和リース球場朝聖日職軟銀鷹賽事，並深入當地超市體驗在地採買樂趣。","budget":{"est_flight":52000,"act_flight":50500,"est_hotel":32000,"act_hotel":30800,"est_local":36000,"act_local":34500},"stays":[{"name":"Hotel Staytus（斯泰圖斯酒店）","verdict":"revisit","note":"5 人家庭行程住宿舒適，下次全家出遊優先找單戶整層民宿或公寓"},{"name":"昆特薩酒店鹿兒島天文館（Quintessa）","verdict":"revisit","note":"天文館生活圈覓食採買超方便"}],"memories":[{"cat":"景點","name":"指宿砂むし會館（天然熱砂浴）","tag":"revisit","note":"南九州獨一無二的體驗，大人小孩都印象深刻"},{"cat":"餐桌","name":"唐船峽流水素麵（旋轉式流水素麵）","tag":"revisit","note":"夏天盛夏超消暑，搭鹽烤鱒魚清爽美味"},{"cat":"景點","name":"平和リース球場（日職／軟銀鷹觀賽）","tag":"revisit","note":"現場看日職氣氛超棒，下次去福岡／北九州可再排一軍或二軍賽程"},{"cat":"採買選物","name":"Taiyo 武町店・SHIROYAMA STORE・山形屋 AMU WE 超市","tag":"revisit","note":"逛在地超市買季節水果、炸雞與宵夜比餐廳更自在"},{"cat":"景點","name":"長崎鼻・池田湖","tag":"revisit","note":"開聞岳海景視野遼闊，自駕路線順暢"},{"cat":"住宿","name":"全家 5 人拆訂兩間飯店較不方便","tag":"avoid","note":"日後全家 5 人出遊一律優先找「單一戶整層民宿／公寓」且行程精簡至 5–7 天"}],"daily_logs":[{"day":"Day 1–2","title":"抵達鹿兒島・天文館散策與在地超市採買","note":"入住天文館周邊，逛 Taiyo 武町店與 SHIROYAMA STORE 體驗在地超市文化。"},{"day":"Day 3–4","title":"指宿半島自駕・天然砂浴與唐船峽流水素麵","note":"體驗指宿砂浴、唐船峽吃冰涼流水素麵，順遊長崎鼻與池田湖看開聞岳。"},{"day":"Day 5–6","title":"平和リース球場看球・市區慢遊","note":"進場感受日本職棒球賽熱血氛圍，晚上逛山形屋 AMU WE 採買。"},{"day":"Day 7–8","title":"收心伴手禮採買・滿載返台","note":"整理全家 8 天滿滿回憶返台（也確認下次 5–7 天節奏最剛好）。"}],"photos":[]},{"id":"trip_2026_03_toya","title":"北海道・洞爺湖乃の風 溫泉慢旅","dates":"2026-03-30 ~ 2026-03-31","days":2,"nights":1,"pax":2,"party_type":"溫泉度假","theme":"onsen_zen","city_zh":"北海道・洞爺湖","route_keys":["CTS","TPE_CTS","TPE_HKD"],"region":"jp","flight_note":"北海道湖景溫泉渡假（預約飯店直達接駁巴士往返）","album_url":"","thumbs":[],"summary":"春末雪融之際入住洞爺湖畔首選溫泉飯店「乃の風リゾート」，頂樓無邊際天空露天風呂直面羊蹄山與洞爺湖景，接駁巴士直達省去拉車辛勞。","budget":{"est_flight":26000,"act_flight":25200,"est_hotel":12000,"act_hotel":12800,"est_local":8000,"act_local":7600},"stays":[{"name":"The Lake View Toya Nonokaze Resort（乃の風リゾート）","verdict":"revisit","note":"全室面湖＋頂樓天空露天風呂視野無敵，接駁巴士務必提早預約"}],"memories":[{"cat":"住宿","name":"乃の風頂樓無邊際天空露天風呂","tag":"revisit","note":"清晨泡湯看羊蹄山倒映洞爺湖，療癒指數破表"},{"cat":"交通","name":"飯店預約制接駁巴士","tag":"revisit","note":"從札幌輕鬆直達洞爺湖畔，省去冬季自駕壓力"},{"cat":"餐桌","name":"北海道海產與現煎帆立貝（避開牛肉與內臟料理）","tag":"revisit","note":"北海道海鮮與乳製品極鮮甜，選擇多完全不受飲食限制影響"},{"cat":"景點","name":"夏季煙火船／函館順遊線","tag":"next","note":"下次趁暑假或楓葉季再訪北海道，把洞爺湖接函館或富良野排進 6 日行程"}],"daily_logs":[{"day":"Day 1","title":"搭預約接駁巴士抵洞爺湖・入住乃の風","note":"辦理入住後直接上頂樓天空露天風呂看湖景，晚餐享用北海道鮮味料理。"},{"day":"Day 2","title":"清晨湖景晨湯・搭接駁車返程","note":"早起再泡一次晨湯看湖面晨光，從容退房搭接駁車離開。"}],"photos":[]},{"id":"trip_2019_01_okj","title":"中國・四國 11 日冬旅自駕","dates":"2019-01-12 ~ 2019-01-22","days":11,"nights":10,"pax":5,"party_type":"全家5人行","theme":"onsen_zen","city_zh":"岡山・高松・松山・境港","route_keys":["TAK","TPE_OKJ","TPE_YGJ"],"region":"jp","flight_note":"台灣虎航 IT214（桃園 TPE ➔ 岡山 OKJ）＋ ORIX 租車自駕","album_url":"","thumbs":[],"photos":[],"summary":"橫跨瀨戶內海與山陰山陽的 11 天全家大縱走！從鳴門漩渦、德島阿波舞、大步危與祖谷藤蔓橋，一路開進道後松山與境港夕凪之湯御宿野乃，最後回到岡山連住四晚順遊小豆島與倉敷美觀。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"境港 夕凪之湯 御宿野乃（Onyado Nono Sakaiminato）","verdict":"revisit","note":"全館榻榻米＋天然溫泉與澎湃海鮮朝食，是愛上御宿野乃系列的起點"},{"name":"高松 大和魯內飯店（Daiwa Roynet Takamatsu）","verdict":"revisit","note":"瓦町商圈機能極佳，房間寬敞舒適"},{"name":"岡山站前 大和魯內飯店（Daiwa Roynet Okayama-Ekimae）","verdict":"revisit","note":"連住 4 晚當輻射基地免搬行李，逛倉敷與小豆島超順"},{"name":"Hotel MYSTAYS 松山","verdict":"revisit","note":"松山城視野佳，自駕進出便利"}],"memories":[{"cat":"餐桌","name":"長門活イカ本家（活透抽刺身料理）","tag":"revisit","note":"透明脆甜的現撈活透抽，山陰海岸必吃名物"},{"cat":"景點","name":"鳴門渦之道・德島阿波舞・大步危峽谷＆祖谷藤蔓橋","tag":"revisit","note":"四國秘境峽谷與震撼海流，冬日遊客少更有氛圍"},{"cat":"景點","name":"小豆島・倉敷美觀地區","tag":"revisit","note":"瀨戶內海慢步調代表，白壁運河與橄欖海景百看不膩"},{"cat":"住宿","name":"御宿野乃系列（境港夕凪之湯）","tag":"revisit","note":"自此確立全家旅行優先鎖定大浴場＋榻榻米質感溫泉宿的標準"}],"daily_logs":[{"day":"Day 1–2","title":"桃園虎航 IT214 抵岡山・取車南下高松","note":"ORIX 取車經瀨戶大橋入四國，入住高松大和 Roynet，展開讚岐與鳴門渦之道巡禮。"},{"day":"Day 3–4","title":"德島阿波舞・大步危與祖谷藤蔓橋秘境","note":"深入四國山谷走訪大步危與祖谷藤蔓橋，西進愛媛入住 MYSTAYS 松山。"},{"day":"Day 5–6","title":"北上山陰海岸・長門活イカ本家與境港御宿野乃","note":"大啖活透抽料理，入住境港夕凪之湯御宿野乃泡湯享海鮮早餐。"},{"day":"Day 7–11","title":"岡山大和 Roynet 連住 4 晚・小豆島與倉敷美觀返台","note":"定點慢遊小豆島與倉敷美觀老街，從容採買後搭機返台。"}]},{"id":"trip_2017_08_hkd","title":"北海道・東北 12 日鐵道親子行","dates":"2017-08-28 ~ 2017-09-08","days":12,"nights":11,"pax":5,"party_type":"全家5人行","theme":"onsen_zen","city_zh":"函館・旭川・札幌・青森","route_keys":["CTS","TPE_CTS","TPE_HKD","TPE_AKJ","TPE_SDJ"],"region":"jp","flight_note":"台灣虎航 IT236（桃園 TPE ➔ 函館 HKD）＋ JR 東日本・南北海道 PASS","album_url":"","thumbs":[],"photos":[],"summary":"一張 JR PASS 暢遊北海道與青森的經典 12 日鐵道壯遊！串聯旭川球場日職觀戰、富田農場花海、星野奧入瀨溪流飯店與青森屋雙名宿，一次收齊北國鐵道、溪流森林與祭典溫泉。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"星野集團 奧入瀨溪流飯店（Oirase Keiryu Hotel）","verdict":"revisit","note":"緊鄰奧入瀨溪流的森林建築名宿，清晨溪畔散步無可取代"},{"name":"星野集團 青森屋（Aomoriya）","verdict":"revisit","note":"浮湯露天風呂配青森睡魔祭典演出，全家大小都超難忘"},{"name":"JR INN 旭川（連住 3 晚）＆ JR Inn 札幌（連住 3 晚）","verdict":"revisit","note":"車站直結或步行圈、附枕頭挑選區與大浴場，鐵道親子移動超省力"},{"name":"函館 Hotel Paco（連住 2 晚）","verdict":"revisit","note":"函館進出落腳點，附溫泉設施與寬敞房型"}],"memories":[{"cat":"景點","name":"旭川球場・日職例行賽現場觀戰","tag":"revisit","note":"地方球場近距離看球氛圍極佳，延續家族日職朝聖傳統"},{"cat":"景點","name":"富良野 富田農場＆奧入瀨溪流健行","tag":"revisit","note":"夏末初秋北國最舒爽的氣候，花田與溪谷綠意滿分"},{"cat":"住宿","name":"星野雙名宿（奧入瀨溪流飯店＋青森屋）","tag":"revisit","note":"值得專程安排兩晚慢享飯店設施與在地青森蘋果美食"},{"cat":"交通","name":"JR 東日本・南北海道 PASS 跨海鐵道","tag":"revisit","note":"青函隧道跨北海道與東北超值，適合長天數定點串聯"}],"daily_logs":[{"day":"Day 1–3","title":"虎航 IT236 抵函館・北上旭川 JR INN 連住 3 晚","note":"函館入境後轉乘鐵道北上旭川，走訪富田農場並進場朝聖旭川球場日職賽事。"},{"day":"Day 4–6","title":"札幌 JR Inn 連住 3 晚・市區美食與散策","note":"以札幌為基地輕鬆逛街覓食，享受北國初秋涼爽氣候。"},{"day":"Day 7–9","title":"跨越青函隧道進青森・星野奧入瀨溪流＆青森屋","note":"連住星野兩大夢幻名宿，清晨漫步奧入瀨溪流、夜晚感受青森屋祭典與浮湯。"},{"day":"Day 10–12","title":"返回函館 Paco 連住 2 晚・百萬夜景後返台","note":"收尾函館港町散策與採買伴手禮，搭機返台。"}]},{"id":"trip_2016_06_fuk","title":"九州鐵道 6 日＋軟銀鷹交流賽","dates":"2016-06-06 ~ 2016-06-11","days":6,"nights":5,"pax":2,"party_type":"雙人慢旅","theme":"heritage_craft","city_zh":"福岡・熊本・由布院・小倉","route_keys":["TPE_FUK","KMJ","TPE_KKJ","TPE_OIT"],"region":"jp","flight_note":"台灣虎航 IT240 / IT241（桃園 TPE 往返福岡 FUK）＋ 北九州 JR PASS","album_url":"","thumbs":[],"photos":[],"summary":"鐵道迷與棒球迷的雙重夢幻行程！住博多車站旁 Airbnb 為基地，搭遍九州新幹線、由布院之森、音速號與阿蘇男孩號，壓軸 6/10 進場看軟銀鷹 vs 讀賣巨人交流戰熱血收尾。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"博多站周邊 Airbnb 公寓","verdict":"revisit","note":"連住免換房，每天早出晚歸搭 JR 放射狀玩遍北九州最有效率"}],"memories":[{"cat":"景點","name":"6/10 福岡巨蛋・軟銀鷹 vs 讀賣巨人跨聯盟交流戰","tag":"revisit","note":"成為軟銀鷹忠實鐵粉的關鍵一戰！交流賽應援氣勢無敵"},{"cat":"交通","name":"九州特色觀光列車全制霸（由布院之森・阿蘇男孩號・音速號・新幹線）","tag":"revisit","note":"北九州 JR PASS 發揮到極致，每班列車內裝都像移動藝品"},{"cat":"景點","name":"熊本・豪斯登堡・長崎・小倉＆門司港","tag":"revisit","note":"6 天精準踩點九州經典大城，也替 2026 重訪北九州小倉打下好印象"}],"daily_logs":[{"day":"Day 1 (06/06)","title":"虎航 IT240 飛福岡・博多入住啟用北九州 PASS","note":"抵達福岡後先劃妥特色觀光列車座位，入住博多站旁 Airbnb。"},{"day":"Day 2–3","title":"新幹線衝熊本・豪斯登堡與長崎港町","note":"放射狀搭新幹線與特急走訪熊本、豪斯登堡與長崎異國風情。"},{"day":"Day 4","title":"由布院之森・音速號與小倉門司港散策","note":"搭人氣觀光列車「由布院之森」與阿蘇男孩號，順遊小倉與門司港。"},{"day":"Day 5 (06/10)","title":"壓軸大戰！軟銀鷹 vs 讀賣巨人交流賽","note":"進場為福岡軟銀鷹加油，體驗滿場黃色氣球雨的熱血氣氛。"},{"day":"Day 6 (06/11)","title":"博多車站最後採買・虎航 IT241 返台","note":"博多站周邊補齊伴手禮後搭機返台。"}]},{"id":"trip_2015_09_kix","title":"京阪神 10 日＋甲子園連看兩戰","dates":"2015-09-03 ~ 2015-09-12","days":10,"nights":9,"pax":5,"party_type":"全家5人行","theme":"heritage_craft","city_zh":"京都・大阪・神戶・奈良","route_keys":["TPE_KIX"],"region":"jp","flight_note":"台灣虎航 IT284（高雄 KHH ➔ 大阪關西 KIX・機票實付 $20,152）","album_url":"","thumbs":[],"photos":[],"summary":"關西古都文化與棒球聖地的 10 天深度之旅！京都四條連住 4 晚暢遊嵐山小火車、天龍寺、宇治與奈良，後半段轉進神戶大阪並兩度朝聖阪神甲子園球場（阪神 vs 巨人、阪神 vs 廣島）。","budget":{"est_flight":0,"act_flight":20152,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"Hotel MyStays 京都四條（連住 4 晚）","verdict":"revisit","note":"京都核心四條烏丸交通超方便，樓下就有超市與餐飲"}],"memories":[{"cat":"景點","name":"阪神甲子園球場・連看兩場經典對決（9/10 阪神vs巨人・9/12 阪神vs廣島）","tag":"revisit","note":"一生必訪的日本棒球聖地，全場六甲颪大合唱震撼無比"},{"cat":"景點","name":"嵐山嵯峨野小火車・天龍寺・宇治茶鄉・奈良公園","tag":"revisit","note":"關西最經典的古都慢旅組合，全家老小步調舒適"},{"cat":"交通","name":"虎航高雄飛關西超甜機票（$20,152）","tag":"revisit","note":"提早鎖定廉航特惠就能把預算大幅留給住宿與美食體驗"}],"daily_logs":[{"day":"Day 1–4","title":"高雄虎航 IT284 抵關西・京都四條連住 4 晚","note":"入住 MyStays 京都四條，漫遊嵐山小火車、天龍寺與京都古剎。"},{"day":"Day 5–7","title":"宇治抹茶・奈良小鹿與神戶港灣散策","note":"走訪宇治、奈良與神戶異人館港區，體驗關西三城不同風貌。"},{"day":"Day 8–10","title":"甲子園雙戰朝聖（9/10 巨人戰・9/12 廣島戰）後返台","note":"連看兩場甲子園現場賽事熱血滿點，大阪採買後搭機返台。"}]},{"id":"trip_2014_05_cts","title":"北海道道南・道東 12 日自駕冒險","dates":"2014-05-27 ~ 2014-06-07","days":12,"nights":11,"pax":2,"party_type":"雙人慢旅","theme":"onsen_zen","city_zh":"札幌・函館・富良野・道東","route_keys":["CTS","TPE_CTS","TPE_HKD","TPE_AKJ"],"region":"jp","flight_note":"復興航空 GE670 / GE671（桃園 TPE 往返新千歲 CTS）＋ ORIX 自駕","album_url":"","thumbs":[],"photos":[],"summary":"12 天環繞北海道道南、道央與道東的傳奇自駕長征！從函館、登別玉乃湯、上富良野 Mr. GNU，一路開到帶廣、釧路與北見常呂傳奇海鮮民宿「船長の家」，6/4 還坐進札幌巨蛋陽岱鋼席觀戰火腿 vs 廣島。","budget":{"est_flight":48000,"act_flight":48000,"est_hotel":35000,"act_hotel":35000,"est_local":17700,"act_local":17700},"stays":[{"name":"北見常呂・船長の家（海鮮料理名宿）","verdict":"revisit","note":"道東傳說級海鮮民宿，滿滿毛蟹與鄂霍次克海味吃到扶牆"},{"name":"登別 滝乃家別館 玉乃湯","verdict":"revisit","note":"幽靜精緻的登別秘湯旅館，泉質與和食水準極高"},{"name":"上富良野 ペンション Mr. GNU","verdict":"revisit","note":"美瑛富良野丘陵間溫馨歐風民宿，自駕氛圍滿分"},{"name":"函館 Smile Hotel","verdict":"revisit","note":"道南起點高 CP 值落腳處"}],"memories":[{"cat":"景點","name":"6/4 札幌巨蛋・陽岱鋼席（日本火腿 vs 廣島鯉魚）","tag":"revisit","note":"在札幌巨蛋為台灣球星陽岱鋼加油，熱血難忘的海外看球起點"},{"cat":"餐桌","name":"船長の家・鄂霍次克海極致海鮮宴","tag":"revisit","note":"螃蟹、干貝與各式海產滿桌，北海道海鮮控一生必朝聖一次"},{"cat":"交通","name":"ORIX 北海道 12 日環島自駕（租車 $17,700）","tag":"revisit","note":"道東地廣路直好開，帶廣➔釧路➔北見➔旭川風景壯闊"}],"daily_logs":[{"day":"Day 1–3","title":"飛抵新千歲取車・函館與登別玉乃湯名泉","note":"ORIX 取車南下函館，接著入住登別滝乃家別館玉乃湯享硫磺溫泉。"},{"day":"Day 4–6","title":"上富良野 Mr. GNU・帶廣與釧路道東行","note":"穿越富良野丘陵一路向東，深入帶廣平原與釧路濕原。"},{"day":"Day 7–8","title":"北見常呂「船長の家」海鮮盛宴・轉往旭川","note":"入住傳奇海鮮民宿船長の家大啖毛蟹干貝，經層雲峽返旭川。"},{"day":"Day 9–12","title":"札幌市區・6/4 札幌巨蛋陽岱鋼席觀戰後返台","note":"6/4 進場札幌巨蛋看火腿 vs 廣島，市區採買後由新千歲搭機返台。"}]},{"id":"trip_2014_03_ila","title":"宜蘭 3 日家族團・龜山島賞鯨行","dates":"2014-03-07 ~ 2014-03-09","days":3,"nights":2,"pax":5,"party_type":"國內家族行","theme":"tropical_resort","city_zh":"新北・宜蘭礁溪羅東","route_keys":[],"region":"tw","flight_note":"台灣國內自駕／家族 3 日遊（木柵・平溪・羅東・礁溪・龜山島）","album_url":"","thumbs":[],"photos":[],"summary":"春初全家 3 日北宜輕旅行！首日先玩木柵動物園、深坑老街與平溪十分天燈，接著穿雪隧進宜蘭走新寮瀑布、梅花湖、傳藝中心，最後出海龜山島賞鯨滿載笑聲而歸。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"羅東同榮＆礁溪皇泰溫泉住宿","verdict":"revisit","note":"羅東夜市與礁溪泡湯雙點安排，親子輕鬆不趕路"}],"memories":[{"cat":"景點","name":"龜山島出海賞鯨・梅花湖＆新寮瀑布","tag":"revisit","note":"宜蘭山海一次滿足，出海看到海豚全家超嗨"},{"cat":"景點","name":"木柵動物園・平溪十分天燈・宜蘭傳藝中心","tag":"revisit","note":"適合各年齡層的經典家族親子路線"}],"daily_logs":[{"day":"Day 1 (03/07)","title":"木柵動物園・深坑老街・平溪十分赴羅東","note":"白天逛動物園與深坑十分放天燈，傍晚入宜蘭住羅東同榮。"},{"day":"Day 2 (03/08)","title":"新寮瀑布・梅花湖・傳藝中心與礁溪泡湯","note":"走訪瀑布湖景與傳藝中心，晚間入住礁溪皇泰享溫泉。"},{"day":"Day 3 (03/09)","title":"烏石港出海・龜山島賞鯨後賦歸","note":"搭船出海繞島賞鯨，午餐後順暢返回台中。"}]},{"id":"trip_2012_07_tpe_ila","title":"台北・宜蘭 4 日盛夏親子行","dates":"2012-07-11 ~ 2012-07-14","days":4,"nights":3,"pax":5,"party_type":"國內家族行","theme":"storybook","city_zh":"台北天母・宜蘭冬山","route_keys":[],"region":"tw","flight_note":"台灣國內盛夏 4 日親子行（桃園・台北・宜蘭）","album_url":"","thumbs":[],"photos":[],"summary":"盛夏專屬的家族美食與玩水回憶！從中壢夜市、上引水產海鮮、天母丹迪旅店，一路玩進宜蘭冬山河童玩節戲水，再大啖宜蘭人氣饗宴互動式鐵板燒與黑店古早味冰品。","budget":{"est_flight":0,"act_flight":0,"est_hotel":0,"act_hotel":0,"est_local":0,"act_local":0},"stays":[{"name":"天母丹迪旅店（Dandy Hotel Tianmu）","verdict":"revisit","note":"設計清爽乾淨、天母生活圈安靜好逛"}],"memories":[{"cat":"餐桌","name":"宜蘭 饗宴互動式鐵板燒＆上引水產＆黑店冰品","tag":"revisit","note":"饗宴主廚現場創意料理配在地海鮮超驚艷，黑店綿綿冰消暑必吃"},{"cat":"景點","name":"冬山河國際童玩節＆中壢夜市","tag":"revisit","note":"盛夏孩子最愛的玩水行程，放電指數 100%"}],"daily_logs":[{"day":"Day 1–2","title":"中壢夜市暖身・上引水產海鮮與天母丹迪旅店","note":"北上大啖立吞水產與夜市美食，入住天母丹迪旅店。"},{"day":"Day 3–4","title":"宜蘭冬山河童玩節・饗宴鐵板燒與黑店冰品","note":"全天冬山河玩水消暑，品嚐饗宴鐵板燒與黑店冰品後返家。"}]}];
     let TRAVELOGUES = [];
     let ACTIVE_JOURNAL_ID = null;
     let JOURNAL_MEM_FILTER = "ALL";
     let MATCHED_JOURNAL_ID = null;
+    let PHOTO_UPLOAD_TRIP_ID = null;
+    let LIGHTBOX_STATE = { tripId: null, idx: -1 };
 
-    function initTravelogues(remoteList) {
-      let localList = null;
-      try { localList = JSON.parse(localStorage.getItem(JOURNAL_STORAGE_KEY) || "null"); } catch (_) { localList = null; }
-      const base = Array.isArray(remoteList) && remoteList.length ? remoteList : FALLBACK_TRAVELOGUES;
+    function openJournalIdb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { reject(new Error("no-idb")); return; }
+        const req = indexedDB.open(JOURNAL_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(JOURNAL_IDB_STORE)) db.createObjectStore(JOURNAL_IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbLoadTravelogues() {
+      try {
+        const db = await openJournalIdb();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(JOURNAL_IDB_STORE, "readonly");
+          const req = tx.objectStore(JOURNAL_IDB_STORE).get("trips");
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function idbSaveTravelogues(trips) {
+      try {
+        const db = await openJournalIdb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(JOURNAL_IDB_STORE, "readwrite");
+          tx.objectStore(JOURNAL_IDB_STORE).put(trips, "trips");
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function normalizeTripPhotos(t) {
+      const copy = { ...t };
+      if (!Array.isArray(copy.photos)) copy.photos = [];
+      if (Array.isArray(copy.thumbs) && copy.thumbs.length && !copy.photos.length) {
+        copy.photos = copy.thumbs.filter(Boolean).map((u, i) => ({
+          id: `ph_leg_${i}`, src: u, caption: "", kb: 0
+        }));
+      }
+      copy.thumbs = copy.thumbs || [];
+      return copy;
+    }
+
+    async function initTravelogues(remoteList) {
+      let localList = await idbLoadTravelogues();
+      if (!localList) {
+        try { localList = JSON.parse(localStorage.getItem(JOURNAL_STORAGE_KEY) || "null"); } catch (_) { localList = null; }
+      }
+      const base = (Array.isArray(remoteList) && remoteList.length ? remoteList : FALLBACK_TRAVELOGUES).map(normalizeTripPhotos);
       if (Array.isArray(localList) && localList.length) {
         const map = new Map();
         base.forEach(t => map.set(t.id, t));
-        localList.forEach(t => map.set(t.id, t));
+        localList.map(normalizeTripPhotos).forEach(lt => {
+          const bt = map.get(lt.id);
+          if (bt) {
+            // Preserve locally uploaded photos & edits while keeping any newer base fields
+            const mergedPhotos = (lt.photos && lt.photos.length) ? lt.photos : (bt.photos || []);
+            map.set(lt.id, { ...bt, ...lt, photos: mergedPhotos });
+          } else {
+            map.set(lt.id, lt);
+          }
+        });
         TRAVELOGUES = [...map.values()];
       } else {
         TRAVELOGUES = JSON.parse(JSON.stringify(base));
       }
       TRAVELOGUES.sort((a, b) => String(b.dates || "").localeCompare(String(a.dates || "")));
       if (!ACTIVE_JOURNAL_ID && TRAVELOGUES.length) ACTIVE_JOURNAL_ID = TRAVELOGUES[0].id;
+      await idbSaveTravelogues(TRAVELOGUES);
     }
 
     function saveTraveloguesLocal() {
-      try { localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(TRAVELOGUES)); } catch (_) {}
+      idbSaveTravelogues(TRAVELOGUES);
+      // Lightweight mirror to localStorage only if small enough (< 2.5 MB)
+      try {
+        const s = JSON.stringify(TRAVELOGUES);
+        if (s.length < 2500000) localStorage.setItem(JOURNAL_STORAGE_KEY, s);
+      } catch (_) {}
+      updateJournalStorageMeter();
+    }
+
+    function updateJournalStorageMeter() {
+      const el = document.getElementById("jnStorageMeter");
+      if (!el) return;
+      let cnt = 0, totalKb = 0;
+      TRAVELOGUES.forEach(t => {
+        (t.photos || []).forEach(p => {
+          cnt += 1;
+          totalKb += Number(p.kb) || (String(p.src || "").startsWith("data:") ? Math.round(p.src.length * 0.75 / 1024) : 0);
+        });
+      });
+      const sizeStr = totalKb >= 1024 ? `${(totalKb / 1024).toFixed(2)} MB` : `${totalKb} KB`;
+      el.textContent = cnt ? `內建相片 ${cnt} 張・約 ${sizeStr}` : "內建相片 0 張（免外掛圖床）";
+    }
+
+    function compressImageFileToWebP(file, maxDim = 1080, quality = 0.76) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("讀取相片失敗"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("圖片格式不支援"));
+          img.onload = () => {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(w, 1);
+            canvas.height = Math.max(h, 1);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            let dataUrl = canvas.toDataURL("image/webp", quality);
+            if (!dataUrl.startsWith("data:image/webp")) {
+              dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            }
+            // Second pass if still > 160 KB
+            if (dataUrl.length * 0.75 > 160 * 1024) {
+              const mime = dataUrl.startsWith("data:image/webp") ? "image/webp" : "image/jpeg";
+              dataUrl = canvas.toDataURL(mime, 0.58);
+            }
+            const kb = Math.max(1, Math.round(dataUrl.length * 0.75 / 1024));
+            resolve({
+              id: "ph_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+              src: dataUrl,
+              caption: (file.name || "").replace(/\.[^.]+$/, "").slice(0, 26),
+              kb
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function triggerJournalPhotoUpload(tripId) {
+      PHOTO_UPLOAD_TRIP_ID = tripId;
+      const inp = document.getElementById("jnPhotoUploadInput");
+      if (inp) inp.click();
+    }
+
+    async function handleJournalPhotoFiles(ev) {
+      const files = [...(ev.target.files || [])];
+      ev.target.value = "";
+      if (!files.length || !PHOTO_UPLOAD_TRIP_ID) return;
+      const t = TRAVELOGUES.find(x => x.id === PHOTO_UPLOAD_TRIP_ID);
+      if (!t) return;
+      t.photos = t.photos || [];
+      const remain = MAX_PHOTOS_PER_TRIP - t.photos.length;
+      if (remain <= 0) {
+        alert(`單篇遊記最多內建 ${MAX_PHOTOS_PER_TRIP} 張精選相片，可先移除舊照或改綁 Google 相簿連結。`);
+        return;
+      }
+      const statusEl = document.getElementById("jnPhotoStatus");
+      if (statusEl) statusEl.textContent = `正在壓縮並內建 ${Math.min(files.length, remain)} 張相片...`;
+
+      let added = 0, kbSum = 0;
+      for (const f of files.slice(0, remain)) {
+        try {
+          const ph = await compressImageFileToWebP(f);
+          t.photos.push(ph);
+          added += 1;
+          kbSum += ph.kb;
+        } catch (_) {}
+      }
+      saveTraveloguesLocal();
+      renderJournalReader();
+      const s2 = document.getElementById("jnPhotoStatus");
+      if (s2 && added) {
+        s2.textContent = `✓ 已自動壓縮並內建 ${added} 張相片（平均 ${Math.round(kbSum / added)} KB/張・無須外部圖床；點上方「匯出同步檔」可推送至 GitHub 跨裝置同步）`;
+      }
+    }
+
+    function openPhotoLightbox(tripId, idx) {
+      const t = TRAVELOGUES.find(x => x.id === tripId);
+      const ph = t?.photos?.[idx];
+      if (!ph) return;
+      LIGHTBOX_STATE = { tripId, idx };
+      document.getElementById("jnLightboxImg").src = ph.src;
+      document.getElementById("jnLightboxCaption").value = ph.caption || "";
+      document.getElementById("jnLightboxBg").style.display = "flex";
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById("jnLightboxBg").style.display = "none";
+    }
+
+    function saveLightboxCaption() {
+      const t = TRAVELOGUES.find(x => x.id === LIGHTBOX_STATE.tripId);
+      const ph = t?.photos?.[LIGHTBOX_STATE.idx];
+      if (!ph) return;
+      ph.caption = document.getElementById("jnLightboxCaption").value.trim();
+      saveTraveloguesLocal();
+      renderJournalReader();
+      closePhotoLightbox();
+    }
+
+    function moveLightboxPhoto(dir) {
+      const t = TRAVELOGUES.find(x => x.id === LIGHTBOX_STATE.tripId);
+      if (!t || !t.photos) return;
+      const i = LIGHTBOX_STATE.idx, j = i + dir;
+      if (j < 0 || j >= t.photos.length) return;
+      [t.photos[i], t.photos[j]] = [t.photos[j], t.photos[i]];
+      LIGHTBOX_STATE.idx = j;
+      saveTraveloguesLocal();
+      renderJournalReader();
+      openPhotoLightbox(t.id, j);
+    }
+
+    function deleteLightboxPhoto() {
+      const t = TRAVELOGUES.find(x => x.id === LIGHTBOX_STATE.tripId);
+      if (!t || !t.photos) return;
+      t.photos.splice(LIGHTBOX_STATE.idx, 1);
+      saveTraveloguesLocal();
+      closePhotoLightbox();
+      renderJournalReader();
     }
 
     function renderPlanDealsStrip() {
@@ -5648,25 +5994,29 @@
     function renderJournalCalibration() {
       const bar = document.getElementById("jnCalibBar");
       if (!bar) return;
-      const valid = TRAVELOGUES.filter(t => t.budget && (t.budget.act_hotel > 0 || t.budget.act_local > 0));
-      const totalTrips = TRAVELOGUES.length;
+      const jpTrips = TRAVELOGUES.filter(t => t.region !== "tw");
+      const twTrips = TRAVELOGUES.filter(t => t.region === "tw");
+      const valid = jpTrips.filter(t => t.budget && (t.budget.act_hotel > 0 || t.budget.act_local > 0));
       const revisitCnt = TRAVELOGUES.reduce((s, t) => s + (t.memories || []).filter(m => m.tag === "revisit").length, 0);
       const nextCnt = TRAVELOGUES.reduce((s, t) => s + (t.memories || []).filter(m => m.tag === "next").length, 0);
       let avgHotelNight = 0, avgLocalPaxDay = 0;
       if (valid.length) {
-        const hNights = valid.reduce((s, t) => s + Math.max(t.nights || 1, 1), 0);
-        const hSum = valid.reduce((s, t) => s + Number(t.budget.act_hotel || 0), 0);
-        avgHotelNight = Math.round(hSum / Math.max(hNights, 1));
-        const pDays = valid.reduce((s, t) => s + Math.max((t.pax || 2) * (t.days || 5), 1), 0);
-        const lSum = valid.reduce((s, t) => s + Number(t.budget.act_local || 0), 0);
-        avgLocalPaxDay = Math.round(lSum / Math.max(pDays, 1));
+        const hValid = valid.filter(t => t.budget.act_hotel > 0);
+        const hNights = hValid.reduce((s, t) => s + Math.max(t.nights || 1, 1), 0);
+        const hSum = hValid.reduce((s, t) => s + Number(t.budget.act_hotel || 0), 0);
+        if (hNights) avgHotelNight = Math.round(hSum / hNights);
+        const lValid = valid.filter(t => t.budget.act_local > 0);
+        const pDays = lValid.reduce((s, t) => s + Math.max((t.pax || 2) * (t.days || 5), 1), 0);
+        const lSum = lValid.reduce((s, t) => s + Number(t.budget.act_local || 0), 0);
+        if (pDays) avgLocalPaxDay = Math.round(lSum / pDays);
       }
       bar.innerHTML = `
-        <div><div class="kpi-eyebrow">ARCHIVE・典藏旅程數</div><strong class="nums" style="font-size:1.05rem;">${totalTrips} 趟足跡</strong></div>
-        <div><div class="kpi-eyebrow">ACTUAL HOTEL・實付每晚均價</div><strong class="nums" style="font-size:1.05rem;color:var(--teal);">${avgHotelNight ? fmt(avgHotelNight) : "-"}</strong> <span style="color:var(--muted);font-size:0.7rem;">(基準 $3-5K)</span></div>
-        <div><div class="kpi-eyebrow">ACTUAL LOCAL・實花當地均/人/日</div><strong class="nums" style="font-size:1.05rem;color:var(--sand);">${avgLocalPaxDay ? fmt(avgLocalPaxDay) : "-"}</strong> <span style="color:var(--muted);font-size:0.7rem;">(日本估 $1,500)</span></div>
-        <div><div class="kpi-eyebrow">MEMORY BANK・回訪／待補完</div><strong class="nums" style="font-size:1.05rem;">★ ${revisitCnt} ・ ◎ ${nextCnt}</strong></div>
+        <div><div class="kpi-eyebrow">ARCHIVE・典藏旅程總覽</div><strong class="nums" style="font-size:1.02rem;">${TRAVELOGUES.length} 趟（日本 ${jpTrips.length}・國內 ${twTrips.length}）</strong></div>
+        <div><div class="kpi-eyebrow">JAPAN HOTEL・海外實付每晚均價</div><strong class="nums" style="font-size:1.02rem;color:var(--teal);">${avgHotelNight ? fmt(avgHotelNight) : "-"}</strong> <span style="color:var(--muted);font-size:0.7rem;">(基準 $3-5K)</span></div>
+        <div><div class="kpi-eyebrow">JAPAN LOCAL・海外當地均/人/日</div><strong class="nums" style="font-size:1.02rem;color:var(--sand);">${avgLocalPaxDay ? fmt(avgLocalPaxDay) : "-"}</strong> <span style="color:var(--muted);font-size:0.7rem;">(日本估 $1,500)</span></div>
+        <div><div class="kpi-eyebrow">MEMORY BANK・回訪／待補完</div><strong class="nums" style="font-size:1.02rem;">★ ${revisitCnt} ・ ◎ ${nextCnt}</strong></div>
       `;
+      updateJournalStorageMeter();
     }
 
     function selectJournalTrip(id) {
@@ -5682,11 +6032,15 @@
 
     function renderJournalAll() {
       renderJournalCalibration();
+      const fReg = document.getElementById("jnFilterRegion")?.value || "ALL";
       const fParty = document.getElementById("jnFilterParty")?.value || "ALL";
-      const list = TRAVELOGUES.filter(t => fParty === "ALL" || String(t.party_type || "").includes(fParty));
+      const list = TRAVELOGUES.filter(t =>
+        (fReg === "ALL" || (t.region || "jp") === fReg) &&
+        (fParty === "ALL" || String(t.party_type || "").includes(fParty))
+      );
       const listEl = document.getElementById("jnTripList");
       if (!list.length) {
-        listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">此條件下無遊記紀錄</div>`;
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">此篩選條件下無遊記紀錄</div>`;
         document.getElementById("jnReader").innerHTML = "";
         return;
       }
@@ -5695,16 +6049,21 @@
         const b = t.budget || {};
         const actTot = (b.act_flight || 0) + (b.act_hotel || 0) + (b.act_local || 0);
         const revN = (t.memories || []).filter(m => m.tag === "revisit").length;
+        const phN = (t.photos || []).length;
+        const regLbl = t.region === "tw" ? "台灣" : "日本";
         return `<div class="jn-trip-card th-${t.theme || 'onsen_zen'} ${t.id === ACTIVE_JOURNAL_ID ? 'active' : ''}" onclick="selectJournalTrip('${t.id}')">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <span class="badge b-window">${t.party_type || (t.pax + "人行")}</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <span class="badge ${t.region === 'tw' ? 'b-b' : 'b-a'}">${regLbl}</span>
+              <span class="badge b-window">${t.party_type || (t.pax + "人行")}</span>
+            </div>
             <span class="nums" style="font-size:0.73rem;color:var(--muted);">${t.dates}</span>
           </div>
-          <div class="serif" style="font-size:1.02rem;font-weight:700;margin:5px 0 3px;">${t.title}</div>
-          <div style="font-size:0.75rem;color:var(--ink-soft);">${t.flight_note || t.city_zh}</div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:0.74rem;">
-            <span class="nums" style="color:var(--teal);font-weight:700;">實花 ${actTot ? fmt(actTot) : "未填"}</span>
-            <span style="color:var(--muted);">★ ${revN} 必回訪・${t.days}天</span>
+          <div class="serif" style="font-size:1.0rem;font-weight:700;margin:5px 0 3px;">${t.title}</div>
+          <div style="font-size:0.74rem;color:var(--ink-soft);">${t.flight_note || t.city_zh}</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:0.73rem;">
+            <span class="nums" style="color:var(--teal);font-weight:700;">實花 ${actTot ? fmt(actTot) : "可補登"}</span>
+            <span style="color:var(--muted);">${phN ? `相片 ${phN} ・ ` : ""}★ ${revN} ・ ${t.days}天</span>
           </div>
         </div>`;
       }).join("");
@@ -5724,9 +6083,37 @@
       const mems = (t.memories || []).filter(m => JOURNAL_MEM_FILTER === "ALL" || m.tag === JOURNAL_MEM_FILTER);
       const tagMap = { revisit: ["★ 必回訪", "tag-revisit"], avoid: ["✕ 踩雷避開", "tag-avoid"], next: ["◎ 下次補完", "tag-next"] };
 
-      const thumbsHtml = (t.thumbs || []).filter(Boolean).slice(0, 3).length
-        ? `<div class="jn-thumbs">${t.thumbs.filter(Boolean).slice(0, 3).map(u => `<img src="${u}" alt="旅途縮圖" loading="lazy" />`).join("")}</div>`
-        : "";
+      const photos = t.photos || [];
+      const photoGalleryHtml = `
+        <div class="jn-photo-sec">
+          <div class="jn-photo-head">
+            <div>
+              <strong style="font-size:0.83rem;">旅途精選相簿（內建儲存・免外掛圖床）</strong>
+              <span class="badge b-window nums" style="margin-left:5px;">${photos.length} / ${MAX_PHOTOS_PER_TRIP} 張</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn active" style="padding:3px 10px;font-size:0.73rem;" onclick="triggerJournalPhotoUpload('${t.id}')">＋ 從裝置選相片（自動壓縮 WebP）</button>
+              <button class="btn" style="padding:3px 9px;font-size:0.73rem;" onclick="editJournalAlbum('${t.id}')">外部相簿／./photos/路徑</button>
+            </div>
+          </div>
+          ${photos.length ? `
+            <div class="jn-photo-grid">
+              ${photos.map((ph, pi) => `
+                <div class="jn-photo-card" onclick="openPhotoLightbox('${t.id}', ${pi})">
+                  <img src="${ph.src}" alt="${ph.caption || t.title}" loading="lazy" />
+                  ${ph.kb ? `<span class="jn-photo-kb nums">${ph.kb}KB</span>` : ""}
+                  <div class="jn-photo-cap">${ph.caption || `精選照片 #${pi + 1}`}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : `
+            <div class="jn-photo-empty" onclick="triggerJournalPhotoUpload('${t.id}')">
+              點擊直接從手機或電腦挑選相片（自動縮圖轉輕量 WebP 約 40–80 KB/張，內建存於 IndexedDB 並可隨 travelogues.json 同步）
+            </div>
+          `}
+          <div class="jn-photo-status" id="jnPhotoStatus"></div>
+        </div>
+      `;
 
       el.innerHTML = `
         <div class="jn-reader-head">
@@ -5737,14 +6124,14 @@
               <div style="font-size:0.8rem;color:#D8D2C7;">${t.flight_note || ""}</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${t.album_url ? `<a class="btn" style="text-decoration:none;" href="${t.album_url}" target="_blank" rel="noopener">開啟 Google 相簿 ↗</a>` : `<button class="btn" onclick="editJournalAlbum('${t.id}')">＋ 綁定相簿連結</button>`}
+              ${t.album_url ? `<a class="btn" style="text-decoration:none;" href="${t.album_url}" target="_blank" rel="noopener">Google 相簿 ↗</a>` : ""}
               <button class="btn" onclick="printJournalPdf('${t.id}')">列印遊記 PDF</button>
             </div>
           </div>
         </div>
         <div class="jn-reader-body">
-          <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ink-soft);">${t.summary || ""}</p>
-          ${thumbsHtml}
+          <p style="margin:0 0 10px;font-size:0.86rem;color:var(--ink-soft);">${t.summary || ""}</p>
+          ${photoGalleryHtml}
 
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
             <span style="font-size:0.8rem;font-weight:700;color:var(--ink);">行前預估 vs 實際花費對照（${actTot ? `人均實花 ${fmt(Math.round(actTot / Math.max(t.pax || 1, 1)))}` : "實花尚未填寫，可點右側補登"}）</span>
@@ -5753,9 +6140,9 @@
           <table class="jn-budget-table nums">
             <thead><tr><th>項目</th><th>行前預估</th><th>實際花費</th><th>差異</th></tr></thead>
             <tbody>
-              <tr><td>機票總額</td><td>${fmt(b.est_flight)}</td><td><strong>${fmt(b.act_flight)}</strong></td><td>${b.est_flight ? fmtShort((b.act_flight || 0) - b.est_flight) : "-"}</td></tr>
+              <tr><td>機票／交通總額</td><td>${fmt(b.est_flight)}</td><td><strong>${fmt(b.act_flight)}</strong></td><td>${b.est_flight ? fmtShort((b.act_flight || 0) - b.est_flight) : "-"}</td></tr>
               <tr><td>住宿總額 (${t.nights || 1}晚)</td><td>${fmt(b.est_hotel)}</td><td><strong>${fmt(b.act_hotel)}</strong></td><td>${b.est_hotel ? fmtShort((b.act_hotel || 0) - b.est_hotel) : "-"}</td></tr>
-              <tr><td>當地餐飲交通雜支</td><td>${fmt(b.est_local)}</td><td><strong>${fmt(b.act_local)}</strong></td><td>${b.est_local ? fmtShort((b.act_local || 0) - b.est_local) : "-"}</td></tr>
+              <tr><td>當地租車餐飲雜支</td><td>${fmt(b.est_local)}</td><td><strong>${fmt(b.act_local)}</strong></td><td>${b.est_local ? fmtShort((b.act_local || 0) - b.est_local) : "-"}</td></tr>
               <tr style="background:var(--bg-subtle);font-weight:700;"><td>整趟總計</td><td>${fmt(estTot)}</td><td style="color:var(--teal);">${fmt(actTot)}</td><td>${diffTxt}</td></tr>
             </tbody>
           </table>
@@ -5839,13 +6226,13 @@
     function editJournalAlbum(tripId) {
       const t = TRAVELOGUES.find(x => x.id === tripId);
       if (!t) return;
-      openStudioModal("綁定外部相簿與輕量縮圖", `
+      openStudioModal("外部相簿連結 ／ 專案 ./photos/ 路徑", `
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <input class="st-input" id="mJnAlb" placeholder="Google Photos 相簿分享連結（https://photos.app.goo.gl/...）" value="${t.album_url || ""}" />
-          <input class="st-input" id="mJnTh1" placeholder="選填：縮圖網址 1（建議 WebP 外部連結，不佔 Git 空間）" value="${(t.thumbs || [])[0] || ""}" />
-          <input class="st-input" id="mJnTh2" placeholder="選填：縮圖網址 2" value="${(t.thumbs || [])[1] || ""}" />
-          <input class="st-input" id="mJnTh3" placeholder="選填：縮圖網址 3" value="${(t.thumbs || [])[2] || ""}" />
-          <button class="st-btn-main" onclick="saveJournalAlbum('${tripId}')">儲存相簿連結</button>
+          <input class="st-input" id="mJnAlb" placeholder="選填：Google Photos 完整相簿連結" value="${t.album_url || ""}" />
+          <input class="st-input" id="mJnRelPath" placeholder="選填：新增專案相片路徑（例：./photos/2026_10_kkj/01.webp）" />
+          <input class="st-input" id="mJnRelCap" placeholder="選填：這張相片的簡短註解" />
+          <div style="font-size:0.71rem;color:var(--muted);">提示：日常新增相片直接點「＋從裝置選相片」最省事，會自動轉成輕量 WebP 內建儲存。</div>
+          <button class="st-btn-main" onclick="saveJournalAlbum('${tripId}')">儲存設定</button>
         </div>
       `);
     }
@@ -5854,11 +6241,16 @@
       const t = TRAVELOGUES.find(x => x.id === tripId);
       if (!t) return;
       t.album_url = document.getElementById("mJnAlb").value.trim();
-      t.thumbs = [
-        document.getElementById("mJnTh1").value.trim(),
-        document.getElementById("mJnTh2").value.trim(),
-        document.getElementById("mJnTh3").value.trim()
-      ].filter(Boolean);
+      const rel = document.getElementById("mJnRelPath").value.trim();
+      if (rel) {
+        t.photos = t.photos || [];
+        t.photos.push({
+          id: "ph_rel_" + Date.now(),
+          src: rel,
+          caption: document.getElementById("mJnRelCap").value.trim() || rel.split("/").pop(),
+          kb: 0
+        });
+      }
       saveTraveloguesLocal();
       closeStudioModal();
       renderJournalReader();
@@ -5903,14 +6295,15 @@
             <input class="st-input" id="mNJCity" placeholder="城市（例：東京）" />
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+            <select class="st-input" id="mNJReg"><option value="jp">日本自由行</option><option value="tw">台灣國內行</option></select>
             <input class="st-input" type="number" id="mNJPax" placeholder="人數" value="2" />
             <input class="st-input" type="number" id="mNJDays" placeholder="天數" value="5" />
-            <input class="st-input" id="mNJKeys" placeholder="航線碼(如 NRT)" value="NRT" />
           </div>
+          <input class="st-input" id="mNJKeys" placeholder="連動航線碼（選填，如 NRT, NGO）" value="NRT" />
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-            <input class="st-input" type="number" id="mNJFl" placeholder="實花機票$" value="20000" />
-            <input class="st-input" type="number" id="mNJHo" placeholder="實花住宿$" value="18000" />
-            <input class="st-input" type="number" id="mNJLo" placeholder="實花當地$" value="15000" />
+            <input class="st-input" type="number" id="mNJFl" placeholder="實花機票$" value="0" />
+            <input class="st-input" type="number" id="mNJHo" placeholder="實花住宿$" value="0" />
+            <input class="st-input" type="number" id="mNJLo" placeholder="實花當地$" value="0" />
           </div>
           <input class="st-input" id="mNJSum" placeholder="一句話旅程總結" />
           <button class="st-btn-main" onclick="saveNewJournal()">建立遊記</button>
@@ -5923,20 +6316,22 @@
       if (!title) return;
       const days = Math.max(Number(document.getElementById("mNJDays").value) || 5, 1);
       const pax = Math.max(Number(document.getElementById("mNJPax").value) || 2, 1);
+      const reg = document.getElementById("mNJReg").value || "jp";
       const keys = (document.getElementById("mNJKeys").value || "").toUpperCase().split(/[,\s]+/).filter(Boolean);
       const trip = {
         id: "trip_" + Date.now(),
         title,
         dates: document.getElementById("mNJDates").value.trim() || new Date().toISOString().slice(0, 10),
         days, nights: Math.max(days - 1, 1), pax,
-        party_type: pax >= 4 ? `全家${pax}人行` : "雙人慢旅",
-        theme: "onsen_zen",
+        party_type: reg === "tw" ? "國內家族行" : (pax >= 4 ? `全家${pax}人行` : "雙人慢旅"),
+        theme: reg === "tw" ? "storybook" : "onsen_zen",
         city_zh: document.getElementById("mNJCity").value.trim() || title.slice(0, 4),
-        route_keys: keys,
-        region: "jp",
+        route_keys: reg === "tw" ? [] : keys,
+        region: reg,
         flight_note: "",
         album_url: "",
         thumbs: [],
+        photos: [],
         summary: document.getElementById("mNJSum").value.trim(),
         budget: {
           est_flight: 0, act_flight: Number(document.getElementById("mNJFl").value) || 0,
@@ -5980,7 +6375,8 @@
         flight_note: city?.studio?.flight_note || "",
         album_url: "",
         thumbs: [],
-        summary: st.tripSub || "由 5 分頁互動行程手冊一鍵封存轉入，可繼續補充實住評價與回訪記憶標籤。",
+        photos: [],
+        summary: st.tripSub || "由 5 分頁互動行程手冊一鍵封存轉入，可繼續上傳精選相片與補充實住評價。",
         budget: { est_flight: 0, act_flight: actFlight, est_hotel: 0, act_hotel: actHotel, est_local: 0, act_local: actLocal },
         stays: staysSeen.map(s => ({ name: s, verdict: "revisit", note: "由行程手冊自動帶入" })),
         memories: (st.wishlist || []).slice(0, 6).map(w => ({ cat: w.cat || "景點", name: w.title, tag: "revisit", note: w.note || "" })),
@@ -5994,11 +6390,11 @@
       ACTIVE_JOURNAL_ID = trip.id;
       saveTraveloguesLocal();
       switchAppMode("journal");
-      alert("已將本次行程與記帳一鍵封存為新遊記！可點「匯出 travelogues.json」永久同步回 GitHub 倉庫。");
+      alert("已將本次行程與記帳一鍵封存為新遊記！可立即上傳旅途相片並點「匯出同步檔」保存至倉庫。");
     }
 
     function exportTraveloguesJson() {
-      const payload = { schema_version: 6, updated_at: new Date().toISOString().slice(0, 10), trips: TRAVELOGUES };
+      const payload = { schema_version: 6.2, updated_at: new Date().toISOString().slice(0, 10), trips: TRAVELOGUES };
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
       a.download = "travelogues.json";
@@ -6014,11 +6410,11 @@
           const parsed = JSON.parse(reader.result);
           const arr = Array.isArray(parsed) ? parsed : parsed?.trips;
           if (Array.isArray(arr) && arr.length) {
-            TRAVELOGUES = arr;
-            ACTIVE_JOURNAL_ID = arr[0].id;
+            TRAVELOGUES = arr.map(normalizeTripPhotos);
+            ACTIVE_JOURNAL_ID = TRAVELOGUES[0].id;
             saveTraveloguesLocal();
             renderJournalAll();
-            alert(`已成功匯入 ${arr.length} 篇家族遊記！`);
+            alert(`已成功匯入 ${TRAVELOGUES.length} 篇家族遊記（含內建相片）！`);
           }
         } catch (_) { alert("travelogues.json 格式錯誤"); }
       };
@@ -6031,6 +6427,9 @@
       if (!t) return;
       const b = t.budget || {};
       const actTot = (b.act_flight || 0) + (b.act_hotel || 0) + (b.act_local || 0);
+      const photosHtml = (t.photos || []).length
+        ? `<div class="pz-sec"><div class="pz-h">精選旅途相片</div><div class="pz-photo-grid">${t.photos.slice(0, 6).map(p => `<div><img src="${p.src}" /><div style="font-size:7.5pt;color:#555;margin-top:2px;">${p.caption || ""}</div></div>`).join("")}</div></div>`
+        : "";
       const memRows = (t.memories || []).map(m =>
         `<tr><td>${m.cat}</td><td><strong>${m.name}</strong></td><td>${m.tag === "revisit" ? "★ 必回訪" : (m.tag === "avoid" ? "✕ 避開" : "◎ 下次補完")}</td><td>${m.note || ""}</td></tr>`
       ).join("");
@@ -6039,11 +6438,12 @@
       ).join("");
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v6.1</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v6.2</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${t.title}</h1>
           <div style="font-size:9.5pt;color:#444;">${t.dates} ・ ${t.pax} 人 ${t.days} 天 ・ ${t.flight_note || ""}</div>
-          <div style="font-size:9pt;color:#245953;margin-top:6px;font-weight:700;">總實花：${fmt(actTot)}（機 ${fmt(b.act_flight)}｜宿 ${fmt(b.act_hotel)}｜當地 ${fmt(b.act_local)}）</div>
+          <div style="font-size:9pt;color:#245953;margin-top:6px;font-weight:700;">總實花：${actTot ? fmt(actTot) : "未填"}（機 ${fmt(b.act_flight)}｜宿 ${fmt(b.act_hotel)}｜當地 ${fmt(b.act_local)}）</div>
         </div>
+        ${photosHtml}
         <div class="pz-sec"><div class="pz-h">一、旅程總覽與每日足跡</div><p style="font-size:9.5pt;">${t.summary || ""}</p>${dayRows}</div>
         <div class="pz-sec"><div class="pz-h">二、回訪記憶庫（必回訪・踩雷避開・下次補完）</div>
           <table class="pz-table"><thead><tr><th>類別</th><th>名稱</th><th>標籤</th><th>心得筆記</th></tr></thead><tbody>${memRows}</tbody></table>
@@ -6065,8 +6465,11 @@
         document.getElementById("studioShell").style.display = "none";
         document.getElementById("stBottomNav").style.display = "none";
         document.getElementById("compareDock").style.display = "none";
-        if (!TRAVELOGUES.length) initTravelogues(null);
-        renderJournalAll();
+        if (!TRAVELOGUES.length) {
+          initTravelogues(null).then(() => renderJournalAll());
+        } else {
+          renderJournalAll();
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         _origSwitchAppModeV61(mode);
@@ -6091,22 +6494,41 @@
         const tRes = await fetch("./travelogues.json?t=" + Date.now());
         if (tRes.ok) {
           const tData = await tRes.json();
-          initTravelogues(Array.isArray(tData) ? tData : tData?.trips);
+          await initTravelogues(Array.isArray(tData) ? tData : tData?.trips);
         } else {
-          initTravelogues(null);
+          await initTravelogues(null);
         }
       } catch (_) {
-        initTravelogues(null);
+        await initTravelogues(null);
       }
       await _origLoadDataV61();
       renderInspectorFootprintRef();
       const qMode = new URLSearchParams(window.location.search).get("mode");
       if (qMode === "journal") switchAppMode("journal");
     };
-
     initTheme();
     checkLock();
   </script>
+    <!-- Built-in Photo Lightbox Modal -->
+  <div class="jn-lightbox-bg" id="jnLightboxBg" onclick="if(event.target===this) closePhotoLightbox()">
+    <div class="jn-lightbox-box">
+      <img class="jn-lightbox-img" id="jnLightboxImg" src="" alt="遊記相片預覽" />
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+        <input class="st-input" id="jnLightboxCaption" placeholder="為這張相片加上一句回憶註解..." style="flex:1;min-width:180px;" />
+        <button class="btn active" onclick="saveLightboxCaption()">儲存註解</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="moveLightboxPhoto(-1)">◀ 往前移</button>
+          <button class="btn" onclick="moveLightboxPhoto(1)">往後移 ▶</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" style="color:var(--terra);border-color:var(--terra);" onclick="deleteLightboxPhoto()">移除此相片</button>
+          <button class="btn" onclick="closePhotoLightbox()">關閉 ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="printZineSheet"></div>
 </body>
 </html>
