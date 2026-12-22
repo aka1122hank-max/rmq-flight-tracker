@@ -22,6 +22,11 @@ on:
         required: false
         default: false
         type: boolean
+      clearance_only:
+        description: '0 API 消耗快掃：僅抓公開清倉源並推播達標急單單卡（不跑散客掃描）'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: rmq-flight-tracker
@@ -67,7 +72,11 @@ jobs:
           if [ -f clearance_scraper.py ]; then
             python clearance_scraper.py || true
           fi
-          python rmq_tracker.py --phase scan
+          if [ "${{ inputs.clearance_only }}" = "true" ]; then
+            python rmq_tracker.py --phase clearance-only
+          else
+            python rmq_tracker.py --phase scan
+          fi
 
       - name: Phase 2 - Commit & push ledger, dashboard data, chart & themed LINE hero cards
         run: |
@@ -84,7 +93,7 @@ jobs:
             git add -f cards/*.png || true
           fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update flight ledger, dashboard & v6.0 themed visuals & clearance deals [skip ci]"
+            git commit -m "chore: update flight ledger, dashboard & v6.1 themed visuals & clearance deals [skip ci]"
             git pull --rebase origin main
             git push
           else
@@ -92,6 +101,7 @@ jobs:
           fi
 
       - name: Phase 3 - Push themed LINE Flex notifications (after CDN images are live)
+        if: ${{ inputs.clearance_only != true }}
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           SERPAPI_API_KEYS: ${{ secrets.SERPAPI_API_KEYS }}
