@@ -249,7 +249,2288 @@
       "flight_note": "鹿兒島機場進出（爸爸、媽媽、高二哥哥、國三姐姐、小六弟弟｜CUTE 2DAY PASS・City View Bus・指宿 1 Day Pass）",
       "album_url": "",
       "thumbs": [],
-      "photos": [],
+      "photos": [
+        {
+          "id": "ph_trip_2026_08_koj_001",
+          "src": "./photos/trip_2026_08_koj/001.webp",
+          "caption": "旅途記憶 #001",
+          "kb": 82
+        },
+        {
+          "id": "ph_trip_2026_08_koj_002",
+          "src": "./photos/trip_2026_08_koj/002.webp",
+          "caption": "旅途記憶 #002",
+          "kb": 69
+        },
+        {
+          "id": "ph_trip_2026_08_koj_003",
+          "src": "./photos/trip_2026_08_koj/003.webp",
+          "caption": "旅途記憶 #003",
+          "kb": 54
+        },
+        {
+          "id": "ph_trip_2026_08_koj_004",
+          "src": "./photos/trip_2026_08_koj/004.webp",
+          "caption": "旅途記憶 #004",
+          "kb": 147
+        },
+        {
+          "id": "ph_trip_2026_08_koj_005",
+          "src": "./photos/trip_2026_08_koj/005.webp",
+          "caption": "旅途記憶 #005",
+          "kb": 214
+        },
+        {
+          "id": "ph_trip_2026_08_koj_006",
+          "src": "./photos/trip_2026_08_koj/006.webp",
+          "caption": "旅途記憶 #006",
+          "kb": 226
+        },
+        {
+          "id": "ph_trip_2026_08_koj_007",
+          "src": "./photos/trip_2026_08_koj/007.webp",
+          "caption": "旅途記憶 #007",
+          "kb": 181
+        },
+        {
+          "id": "ph_trip_2026_08_koj_008",
+          "src": "./photos/trip_2026_08_koj/008.webp",
+          "caption": "旅途記憶 #008",
+          "kb": 194
+        },
+        {
+          "id": "ph_trip_2026_08_koj_009",
+          "src": "./photos/trip_2026_08_koj/009.webp",
+          "caption": "旅途記憶 #009",
+          "kb": 113
+        },
+        {
+          "id": "ph_trip_2026_08_koj_010",
+          "src": "./photos/trip_2026_08_koj/010.webp",
+          "caption": "旅途記憶 #010",
+          "kb": 91
+        },
+        {
+          "id": "ph_trip_2026_08_koj_011",
+          "src": "./photos/trip_2026_08_koj/011.webp",
+          "caption": "旅途記憶 #011",
+          "kb": 136
+        },
+        {
+          "id": "ph_trip_2026_08_koj_012",
+          "src": "./photos/trip_2026_08_koj/012.webp",
+          "caption": "旅途記憶 #012",
+          "kb": 137
+        },
+        {
+          "id": "ph_trip_2026_08_koj_013",
+          "src": "./photos/trip_2026_08_koj/013.webp",
+          "caption": "旅途記憶 #013",
+          "kb": 155
+        },
+        {
+          "id": "ph_trip_2026_08_koj_014",
+          "src": "./photos/trip_2026_08_koj/014.webp",
+          "caption": "旅途記憶 #014",
+          "kb": 129
+        },
+        {
+          "id": "ph_trip_2026_08_koj_015",
+          "src": "./photos/trip_2026_08_koj/015.webp",
+          "caption": "旅途記憶 #015",
+          "kb": 110
+        },
+        {
+          "id": "ph_trip_2026_08_koj_016",
+          "src": "./photos/trip_2026_08_koj/016.webp",
+          "caption": "旅途記憶 #016",
+          "kb": 89
+        },
+        {
+          "id": "ph_trip_2026_08_koj_017",
+          "src": "./photos/trip_2026_08_koj/017.webp",
+          "caption": "旅途記憶 #017",
+          "kb": 107
+        },
+        {
+          "id": "ph_trip_2026_08_koj_018",
+          "src": "./photos/trip_2026_08_koj/018.webp",
+          "caption": "旅途記憶 #018",
+          "kb": 112
+        },
+        {
+          "id": "ph_trip_2026_08_koj_019",
+          "src": "./photos/trip_2026_08_koj/019.webp",
+          "caption": "旅途記憶 #019",
+          "kb": 152
+        },
+        {
+          "id": "ph_trip_2026_08_koj_020",
+          "src": "./photos/trip_2026_08_koj/020.webp",
+          "caption": "旅途記憶 #020",
+          "kb": 156
+        },
+        {
+          "id": "ph_trip_2026_08_koj_021",
+          "src": "./photos/trip_2026_08_koj/021.webp",
+          "caption": "旅途記憶 #021",
+          "kb": 124
+        },
+        {
+          "id": "ph_trip_2026_08_koj_022",
+          "src": "./photos/trip_2026_08_koj/022.webp",
+          "caption": "旅途記憶 #022",
+          "kb": 133
+        },
+        {
+          "id": "ph_trip_2026_08_koj_023",
+          "src": "./photos/trip_2026_08_koj/023.webp",
+          "caption": "旅途記憶 #023",
+          "kb": 149
+        },
+        {
+          "id": "ph_trip_2026_08_koj_024",
+          "src": "./photos/trip_2026_08_koj/024.webp",
+          "caption": "旅途記憶 #024",
+          "kb": 105
+        },
+        {
+          "id": "ph_trip_2026_08_koj_025",
+          "src": "./photos/trip_2026_08_koj/025.webp",
+          "caption": "旅途記憶 #025",
+          "kb": 151
+        },
+        {
+          "id": "ph_trip_2026_08_koj_026",
+          "src": "./photos/trip_2026_08_koj/026.webp",
+          "caption": "旅途記憶 #026",
+          "kb": 76
+        },
+        {
+          "id": "ph_trip_2026_08_koj_027",
+          "src": "./photos/trip_2026_08_koj/027.webp",
+          "caption": "旅途記憶 #027",
+          "kb": 71
+        },
+        {
+          "id": "ph_trip_2026_08_koj_028",
+          "src": "./photos/trip_2026_08_koj/028.webp",
+          "caption": "旅途記憶 #028",
+          "kb": 53
+        },
+        {
+          "id": "ph_trip_2026_08_koj_029",
+          "src": "./photos/trip_2026_08_koj/029.webp",
+          "caption": "旅途記憶 #029",
+          "kb": 87
+        },
+        {
+          "id": "ph_trip_2026_08_koj_030",
+          "src": "./photos/trip_2026_08_koj/030.webp",
+          "caption": "旅途記憶 #030",
+          "kb": 83
+        },
+        {
+          "id": "ph_trip_2026_08_koj_031",
+          "src": "./photos/trip_2026_08_koj/031.webp",
+          "caption": "旅途記憶 #031",
+          "kb": 89
+        },
+        {
+          "id": "ph_trip_2026_08_koj_032",
+          "src": "./photos/trip_2026_08_koj/032.webp",
+          "caption": "旅途記憶 #032",
+          "kb": 75
+        },
+        {
+          "id": "ph_trip_2026_08_koj_033",
+          "src": "./photos/trip_2026_08_koj/033.webp",
+          "caption": "旅途記憶 #033",
+          "kb": 86
+        },
+        {
+          "id": "ph_trip_2026_08_koj_034",
+          "src": "./photos/trip_2026_08_koj/034.webp",
+          "caption": "旅途記憶 #034",
+          "kb": 133
+        },
+        {
+          "id": "ph_trip_2026_08_koj_035",
+          "src": "./photos/trip_2026_08_koj/035.webp",
+          "caption": "旅途記憶 #035",
+          "kb": 109
+        },
+        {
+          "id": "ph_trip_2026_08_koj_036",
+          "src": "./photos/trip_2026_08_koj/036.webp",
+          "caption": "旅途記憶 #036",
+          "kb": 103
+        },
+        {
+          "id": "ph_trip_2026_08_koj_037",
+          "src": "./photos/trip_2026_08_koj/037.webp",
+          "caption": "旅途記憶 #037",
+          "kb": 91
+        },
+        {
+          "id": "ph_trip_2026_08_koj_038",
+          "src": "./photos/trip_2026_08_koj/038.webp",
+          "caption": "旅途記憶 #038",
+          "kb": 108
+        },
+        {
+          "id": "ph_trip_2026_08_koj_039",
+          "src": "./photos/trip_2026_08_koj/039.webp",
+          "caption": "旅途記憶 #039",
+          "kb": 159
+        },
+        {
+          "id": "ph_trip_2026_08_koj_040",
+          "src": "./photos/trip_2026_08_koj/040.webp",
+          "caption": "旅途記憶 #040",
+          "kb": 109
+        },
+        {
+          "id": "ph_trip_2026_08_koj_041",
+          "src": "./photos/trip_2026_08_koj/041.webp",
+          "caption": "旅途記憶 #041",
+          "kb": 143
+        },
+        {
+          "id": "ph_trip_2026_08_koj_042",
+          "src": "./photos/trip_2026_08_koj/042.webp",
+          "caption": "旅途記憶 #042",
+          "kb": 147
+        },
+        {
+          "id": "ph_trip_2026_08_koj_043",
+          "src": "./photos/trip_2026_08_koj/043.webp",
+          "caption": "旅途記憶 #043",
+          "kb": 133
+        },
+        {
+          "id": "ph_trip_2026_08_koj_044",
+          "src": "./photos/trip_2026_08_koj/044.webp",
+          "caption": "旅途記憶 #044",
+          "kb": 202
+        },
+        {
+          "id": "ph_trip_2026_08_koj_045",
+          "src": "./photos/trip_2026_08_koj/045.webp",
+          "caption": "旅途記憶 #045",
+          "kb": 74
+        },
+        {
+          "id": "ph_trip_2026_08_koj_046",
+          "src": "./photos/trip_2026_08_koj/046.webp",
+          "caption": "旅途記憶 #046",
+          "kb": 216
+        },
+        {
+          "id": "ph_trip_2026_08_koj_047",
+          "src": "./photos/trip_2026_08_koj/047.webp",
+          "caption": "旅途記憶 #047",
+          "kb": 154
+        },
+        {
+          "id": "ph_trip_2026_08_koj_048",
+          "src": "./photos/trip_2026_08_koj/048.webp",
+          "caption": "旅途記憶 #048",
+          "kb": 77
+        },
+        {
+          "id": "ph_trip_2026_08_koj_049",
+          "src": "./photos/trip_2026_08_koj/049.webp",
+          "caption": "旅途記憶 #049",
+          "kb": 98
+        },
+        {
+          "id": "ph_trip_2026_08_koj_050",
+          "src": "./photos/trip_2026_08_koj/050.webp",
+          "caption": "旅途記憶 #050",
+          "kb": 134
+        },
+        {
+          "id": "ph_trip_2026_08_koj_051",
+          "src": "./photos/trip_2026_08_koj/051.webp",
+          "caption": "旅途記憶 #051",
+          "kb": 140
+        },
+        {
+          "id": "ph_trip_2026_08_koj_052",
+          "src": "./photos/trip_2026_08_koj/052.webp",
+          "caption": "旅途記憶 #052",
+          "kb": 123
+        },
+        {
+          "id": "ph_trip_2026_08_koj_053",
+          "src": "./photos/trip_2026_08_koj/053.webp",
+          "caption": "旅途記憶 #053",
+          "kb": 93
+        },
+        {
+          "id": "ph_trip_2026_08_koj_054",
+          "src": "./photos/trip_2026_08_koj/054.webp",
+          "caption": "旅途記憶 #054",
+          "kb": 95
+        },
+        {
+          "id": "ph_trip_2026_08_koj_055",
+          "src": "./photos/trip_2026_08_koj/055.webp",
+          "caption": "旅途記憶 #055",
+          "kb": 100
+        },
+        {
+          "id": "ph_trip_2026_08_koj_056",
+          "src": "./photos/trip_2026_08_koj/056.webp",
+          "caption": "旅途記憶 #056",
+          "kb": 100
+        },
+        {
+          "id": "ph_trip_2026_08_koj_057",
+          "src": "./photos/trip_2026_08_koj/057.webp",
+          "caption": "旅途記憶 #057",
+          "kb": 106
+        },
+        {
+          "id": "ph_trip_2026_08_koj_058",
+          "src": "./photos/trip_2026_08_koj/058.webp",
+          "caption": "旅途記憶 #058",
+          "kb": 116
+        },
+        {
+          "id": "ph_trip_2026_08_koj_059",
+          "src": "./photos/trip_2026_08_koj/059.webp",
+          "caption": "旅途記憶 #059",
+          "kb": 106
+        },
+        {
+          "id": "ph_trip_2026_08_koj_060",
+          "src": "./photos/trip_2026_08_koj/060.webp",
+          "caption": "旅途記憶 #060",
+          "kb": 134
+        },
+        {
+          "id": "ph_trip_2026_08_koj_061",
+          "src": "./photos/trip_2026_08_koj/061.webp",
+          "caption": "旅途記憶 #061",
+          "kb": 166
+        },
+        {
+          "id": "ph_trip_2026_08_koj_062",
+          "src": "./photos/trip_2026_08_koj/062.webp",
+          "caption": "旅途記憶 #062",
+          "kb": 155
+        },
+        {
+          "id": "ph_trip_2026_08_koj_063",
+          "src": "./photos/trip_2026_08_koj/063.webp",
+          "caption": "旅途記憶 #063",
+          "kb": 140
+        },
+        {
+          "id": "ph_trip_2026_08_koj_064",
+          "src": "./photos/trip_2026_08_koj/064.webp",
+          "caption": "旅途記憶 #064",
+          "kb": 145
+        },
+        {
+          "id": "ph_trip_2026_08_koj_065",
+          "src": "./photos/trip_2026_08_koj/065.webp",
+          "caption": "旅途記憶 #065",
+          "kb": 155
+        },
+        {
+          "id": "ph_trip_2026_08_koj_066",
+          "src": "./photos/trip_2026_08_koj/066.webp",
+          "caption": "旅途記憶 #066",
+          "kb": 128
+        },
+        {
+          "id": "ph_trip_2026_08_koj_067",
+          "src": "./photos/trip_2026_08_koj/067.webp",
+          "caption": "旅途記憶 #067",
+          "kb": 105
+        },
+        {
+          "id": "ph_trip_2026_08_koj_068",
+          "src": "./photos/trip_2026_08_koj/068.webp",
+          "caption": "旅途記憶 #068",
+          "kb": 90
+        },
+        {
+          "id": "ph_trip_2026_08_koj_069",
+          "src": "./photos/trip_2026_08_koj/069.webp",
+          "caption": "旅途記憶 #069",
+          "kb": 92
+        },
+        {
+          "id": "ph_trip_2026_08_koj_070",
+          "src": "./photos/trip_2026_08_koj/070.webp",
+          "caption": "旅途記憶 #070",
+          "kb": 68
+        },
+        {
+          "id": "ph_trip_2026_08_koj_071",
+          "src": "./photos/trip_2026_08_koj/071.webp",
+          "caption": "旅途記憶 #071",
+          "kb": 125
+        },
+        {
+          "id": "ph_trip_2026_08_koj_072",
+          "src": "./photos/trip_2026_08_koj/072.webp",
+          "caption": "旅途記憶 #072",
+          "kb": 177
+        },
+        {
+          "id": "ph_trip_2026_08_koj_073",
+          "src": "./photos/trip_2026_08_koj/073.webp",
+          "caption": "旅途記憶 #073",
+          "kb": 288
+        },
+        {
+          "id": "ph_trip_2026_08_koj_074",
+          "src": "./photos/trip_2026_08_koj/074.webp",
+          "caption": "旅途記憶 #074",
+          "kb": 269
+        },
+        {
+          "id": "ph_trip_2026_08_koj_075",
+          "src": "./photos/trip_2026_08_koj/075.webp",
+          "caption": "旅途記憶 #075",
+          "kb": 267
+        },
+        {
+          "id": "ph_trip_2026_08_koj_076",
+          "src": "./photos/trip_2026_08_koj/076.webp",
+          "caption": "旅途記憶 #076",
+          "kb": 42
+        },
+        {
+          "id": "ph_trip_2026_08_koj_077",
+          "src": "./photos/trip_2026_08_koj/077.webp",
+          "caption": "旅途記憶 #077",
+          "kb": 74
+        },
+        {
+          "id": "ph_trip_2026_08_koj_078",
+          "src": "./photos/trip_2026_08_koj/078.webp",
+          "caption": "旅途記憶 #078",
+          "kb": 72
+        },
+        {
+          "id": "ph_trip_2026_08_koj_079",
+          "src": "./photos/trip_2026_08_koj/079.webp",
+          "caption": "旅途記憶 #079",
+          "kb": 64
+        },
+        {
+          "id": "ph_trip_2026_08_koj_080",
+          "src": "./photos/trip_2026_08_koj/080.webp",
+          "caption": "旅途記憶 #080",
+          "kb": 125
+        },
+        {
+          "id": "ph_trip_2026_08_koj_081",
+          "src": "./photos/trip_2026_08_koj/081.webp",
+          "caption": "旅途記憶 #081",
+          "kb": 132
+        },
+        {
+          "id": "ph_trip_2026_08_koj_082",
+          "src": "./photos/trip_2026_08_koj/082.webp",
+          "caption": "旅途記憶 #082",
+          "kb": 157
+        },
+        {
+          "id": "ph_trip_2026_08_koj_083",
+          "src": "./photos/trip_2026_08_koj/083.webp",
+          "caption": "旅途記憶 #083",
+          "kb": 118
+        },
+        {
+          "id": "ph_trip_2026_08_koj_084",
+          "src": "./photos/trip_2026_08_koj/084.webp",
+          "caption": "旅途記憶 #084",
+          "kb": 104
+        },
+        {
+          "id": "ph_trip_2026_08_koj_085",
+          "src": "./photos/trip_2026_08_koj/085.webp",
+          "caption": "旅途記憶 #085",
+          "kb": 78
+        },
+        {
+          "id": "ph_trip_2026_08_koj_086",
+          "src": "./photos/trip_2026_08_koj/086.webp",
+          "caption": "旅途記憶 #086",
+          "kb": 68
+        },
+        {
+          "id": "ph_trip_2026_08_koj_087",
+          "src": "./photos/trip_2026_08_koj/087.webp",
+          "caption": "旅途記憶 #087",
+          "kb": 116
+        },
+        {
+          "id": "ph_trip_2026_08_koj_088",
+          "src": "./photos/trip_2026_08_koj/088.webp",
+          "caption": "旅途記憶 #088",
+          "kb": 162
+        },
+        {
+          "id": "ph_trip_2026_08_koj_089",
+          "src": "./photos/trip_2026_08_koj/089.webp",
+          "caption": "旅途記憶 #089",
+          "kb": 159
+        },
+        {
+          "id": "ph_trip_2026_08_koj_090",
+          "src": "./photos/trip_2026_08_koj/090.webp",
+          "caption": "旅途記憶 #090",
+          "kb": 160
+        },
+        {
+          "id": "ph_trip_2026_08_koj_091",
+          "src": "./photos/trip_2026_08_koj/091.webp",
+          "caption": "旅途記憶 #091",
+          "kb": 239
+        },
+        {
+          "id": "ph_trip_2026_08_koj_092",
+          "src": "./photos/trip_2026_08_koj/092.webp",
+          "caption": "旅途記憶 #092",
+          "kb": 218
+        },
+        {
+          "id": "ph_trip_2026_08_koj_093",
+          "src": "./photos/trip_2026_08_koj/093.webp",
+          "caption": "旅途記憶 #093",
+          "kb": 158
+        },
+        {
+          "id": "ph_trip_2026_08_koj_094",
+          "src": "./photos/trip_2026_08_koj/094.webp",
+          "caption": "旅途記憶 #094",
+          "kb": 190
+        },
+        {
+          "id": "ph_trip_2026_08_koj_095",
+          "src": "./photos/trip_2026_08_koj/095.webp",
+          "caption": "旅途記憶 #095",
+          "kb": 69
+        },
+        {
+          "id": "ph_trip_2026_08_koj_096",
+          "src": "./photos/trip_2026_08_koj/096.webp",
+          "caption": "旅途記憶 #096",
+          "kb": 335
+        },
+        {
+          "id": "ph_trip_2026_08_koj_097",
+          "src": "./photos/trip_2026_08_koj/097.webp",
+          "caption": "旅途記憶 #097",
+          "kb": 331
+        },
+        {
+          "id": "ph_trip_2026_08_koj_098",
+          "src": "./photos/trip_2026_08_koj/098.webp",
+          "caption": "旅途記憶 #098",
+          "kb": 108
+        },
+        {
+          "id": "ph_trip_2026_08_koj_099",
+          "src": "./photos/trip_2026_08_koj/099.webp",
+          "caption": "旅途記憶 #099",
+          "kb": 121
+        },
+        {
+          "id": "ph_trip_2026_08_koj_100",
+          "src": "./photos/trip_2026_08_koj/100.webp",
+          "caption": "旅途記憶 #100",
+          "kb": 120
+        },
+        {
+          "id": "ph_trip_2026_08_koj_101",
+          "src": "./photos/trip_2026_08_koj/101.webp",
+          "caption": "旅途記憶 #101",
+          "kb": 121
+        },
+        {
+          "id": "ph_trip_2026_08_koj_102",
+          "src": "./photos/trip_2026_08_koj/102.webp",
+          "caption": "旅途記憶 #102",
+          "kb": 124
+        },
+        {
+          "id": "ph_trip_2026_08_koj_103",
+          "src": "./photos/trip_2026_08_koj/103.webp",
+          "caption": "旅途記憶 #103",
+          "kb": 125
+        },
+        {
+          "id": "ph_trip_2026_08_koj_104",
+          "src": "./photos/trip_2026_08_koj/104.webp",
+          "caption": "旅途記憶 #104",
+          "kb": 127
+        },
+        {
+          "id": "ph_trip_2026_08_koj_105",
+          "src": "./photos/trip_2026_08_koj/105.webp",
+          "caption": "旅途記憶 #105",
+          "kb": 126
+        },
+        {
+          "id": "ph_trip_2026_08_koj_106",
+          "src": "./photos/trip_2026_08_koj/106.webp",
+          "caption": "旅途記憶 #106",
+          "kb": 127
+        },
+        {
+          "id": "ph_trip_2026_08_koj_107",
+          "src": "./photos/trip_2026_08_koj/107.webp",
+          "caption": "旅途記憶 #107",
+          "kb": 80
+        },
+        {
+          "id": "ph_trip_2026_08_koj_108",
+          "src": "./photos/trip_2026_08_koj/108.webp",
+          "caption": "旅途記憶 #108",
+          "kb": 80
+        },
+        {
+          "id": "ph_trip_2026_08_koj_109",
+          "src": "./photos/trip_2026_08_koj/109.webp",
+          "caption": "旅途記憶 #109",
+          "kb": 118
+        },
+        {
+          "id": "ph_trip_2026_08_koj_110",
+          "src": "./photos/trip_2026_08_koj/110.webp",
+          "caption": "旅途記憶 #110",
+          "kb": 133
+        },
+        {
+          "id": "ph_trip_2026_08_koj_111",
+          "src": "./photos/trip_2026_08_koj/111.webp",
+          "caption": "旅途記憶 #111",
+          "kb": 133
+        },
+        {
+          "id": "ph_trip_2026_08_koj_112",
+          "src": "./photos/trip_2026_08_koj/112.webp",
+          "caption": "旅途記憶 #112",
+          "kb": 101
+        },
+        {
+          "id": "ph_trip_2026_08_koj_113",
+          "src": "./photos/trip_2026_08_koj/113.webp",
+          "caption": "旅途記憶 #113",
+          "kb": 57
+        },
+        {
+          "id": "ph_trip_2026_08_koj_114",
+          "src": "./photos/trip_2026_08_koj/114.webp",
+          "caption": "旅途記憶 #114",
+          "kb": 58
+        },
+        {
+          "id": "ph_trip_2026_08_koj_115",
+          "src": "./photos/trip_2026_08_koj/115.webp",
+          "caption": "旅途記憶 #115",
+          "kb": 79
+        },
+        {
+          "id": "ph_trip_2026_08_koj_116",
+          "src": "./photos/trip_2026_08_koj/116.webp",
+          "caption": "旅途記憶 #116",
+          "kb": 115
+        },
+        {
+          "id": "ph_trip_2026_08_koj_117",
+          "src": "./photos/trip_2026_08_koj/117.webp",
+          "caption": "旅途記憶 #117",
+          "kb": 135
+        },
+        {
+          "id": "ph_trip_2026_08_koj_118",
+          "src": "./photos/trip_2026_08_koj/118.webp",
+          "caption": "旅途記憶 #118",
+          "kb": 82
+        },
+        {
+          "id": "ph_trip_2026_08_koj_119",
+          "src": "./photos/trip_2026_08_koj/119.webp",
+          "caption": "旅途記憶 #119",
+          "kb": 133
+        },
+        {
+          "id": "ph_trip_2026_08_koj_120",
+          "src": "./photos/trip_2026_08_koj/120.webp",
+          "caption": "旅途記憶 #120",
+          "kb": 127
+        },
+        {
+          "id": "ph_trip_2026_08_koj_121",
+          "src": "./photos/trip_2026_08_koj/121.webp",
+          "caption": "旅途記憶 #121",
+          "kb": 50
+        },
+        {
+          "id": "ph_trip_2026_08_koj_122",
+          "src": "./photos/trip_2026_08_koj/122.webp",
+          "caption": "旅途記憶 #122",
+          "kb": 33
+        },
+        {
+          "id": "ph_trip_2026_08_koj_123",
+          "src": "./photos/trip_2026_08_koj/123.webp",
+          "caption": "旅途記憶 #123",
+          "kb": 31
+        },
+        {
+          "id": "ph_trip_2026_08_koj_124",
+          "src": "./photos/trip_2026_08_koj/124.webp",
+          "caption": "旅途記憶 #124",
+          "kb": 62
+        },
+        {
+          "id": "ph_trip_2026_08_koj_125",
+          "src": "./photos/trip_2026_08_koj/125.webp",
+          "caption": "旅途記憶 #125",
+          "kb": 183
+        },
+        {
+          "id": "ph_trip_2026_08_koj_126",
+          "src": "./photos/trip_2026_08_koj/126.webp",
+          "caption": "旅途記憶 #126",
+          "kb": 113
+        },
+        {
+          "id": "ph_trip_2026_08_koj_127",
+          "src": "./photos/trip_2026_08_koj/127.webp",
+          "caption": "旅途記憶 #127",
+          "kb": 260
+        },
+        {
+          "id": "ph_trip_2026_08_koj_128",
+          "src": "./photos/trip_2026_08_koj/128.webp",
+          "caption": "旅途記憶 #128",
+          "kb": 254
+        },
+        {
+          "id": "ph_trip_2026_08_koj_129",
+          "src": "./photos/trip_2026_08_koj/129.webp",
+          "caption": "旅途記憶 #129",
+          "kb": 248
+        },
+        {
+          "id": "ph_trip_2026_08_koj_130",
+          "src": "./photos/trip_2026_08_koj/130.webp",
+          "caption": "旅途記憶 #130",
+          "kb": 205
+        },
+        {
+          "id": "ph_trip_2026_08_koj_131",
+          "src": "./photos/trip_2026_08_koj/131.webp",
+          "caption": "旅途記憶 #131",
+          "kb": 229
+        },
+        {
+          "id": "ph_trip_2026_08_koj_132",
+          "src": "./photos/trip_2026_08_koj/132.webp",
+          "caption": "旅途記憶 #132",
+          "kb": 103
+        },
+        {
+          "id": "ph_trip_2026_08_koj_133",
+          "src": "./photos/trip_2026_08_koj/133.webp",
+          "caption": "旅途記憶 #133",
+          "kb": 104
+        },
+        {
+          "id": "ph_trip_2026_08_koj_134",
+          "src": "./photos/trip_2026_08_koj/134.webp",
+          "caption": "旅途記憶 #134",
+          "kb": 315
+        },
+        {
+          "id": "ph_trip_2026_08_koj_135",
+          "src": "./photos/trip_2026_08_koj/135.webp",
+          "caption": "旅途記憶 #135",
+          "kb": 195
+        },
+        {
+          "id": "ph_trip_2026_08_koj_136",
+          "src": "./photos/trip_2026_08_koj/136.webp",
+          "caption": "旅途記憶 #136",
+          "kb": 284
+        },
+        {
+          "id": "ph_trip_2026_08_koj_137",
+          "src": "./photos/trip_2026_08_koj/137.webp",
+          "caption": "旅途記憶 #137",
+          "kb": 144
+        },
+        {
+          "id": "ph_trip_2026_08_koj_138",
+          "src": "./photos/trip_2026_08_koj/138.webp",
+          "caption": "旅途記憶 #138",
+          "kb": 198
+        },
+        {
+          "id": "ph_trip_2026_08_koj_139",
+          "src": "./photos/trip_2026_08_koj/139.webp",
+          "caption": "旅途記憶 #139",
+          "kb": 200
+        },
+        {
+          "id": "ph_trip_2026_08_koj_140",
+          "src": "./photos/trip_2026_08_koj/140.webp",
+          "caption": "旅途記憶 #140",
+          "kb": 201
+        },
+        {
+          "id": "ph_trip_2026_08_koj_141",
+          "src": "./photos/trip_2026_08_koj/141.webp",
+          "caption": "旅途記憶 #141",
+          "kb": 201
+        },
+        {
+          "id": "ph_trip_2026_08_koj_142",
+          "src": "./photos/trip_2026_08_koj/142.webp",
+          "caption": "旅途記憶 #142",
+          "kb": 172
+        },
+        {
+          "id": "ph_trip_2026_08_koj_143",
+          "src": "./photos/trip_2026_08_koj/143.webp",
+          "caption": "旅途記憶 #143",
+          "kb": 172
+        },
+        {
+          "id": "ph_trip_2026_08_koj_144",
+          "src": "./photos/trip_2026_08_koj/144.webp",
+          "caption": "旅途記憶 #144",
+          "kb": 193
+        },
+        {
+          "id": "ph_trip_2026_08_koj_145",
+          "src": "./photos/trip_2026_08_koj/145.webp",
+          "caption": "旅途記憶 #145",
+          "kb": 178
+        },
+        {
+          "id": "ph_trip_2026_08_koj_146",
+          "src": "./photos/trip_2026_08_koj/146.webp",
+          "caption": "旅途記憶 #146",
+          "kb": 153
+        },
+        {
+          "id": "ph_trip_2026_08_koj_147",
+          "src": "./photos/trip_2026_08_koj/147.webp",
+          "caption": "旅途記憶 #147",
+          "kb": 195
+        },
+        {
+          "id": "ph_trip_2026_08_koj_148",
+          "src": "./photos/trip_2026_08_koj/148.webp",
+          "caption": "旅途記憶 #148",
+          "kb": 175
+        },
+        {
+          "id": "ph_trip_2026_08_koj_149",
+          "src": "./photos/trip_2026_08_koj/149.webp",
+          "caption": "旅途記憶 #149",
+          "kb": 146
+        },
+        {
+          "id": "ph_trip_2026_08_koj_150",
+          "src": "./photos/trip_2026_08_koj/150.webp",
+          "caption": "旅途記憶 #150",
+          "kb": 129
+        },
+        {
+          "id": "ph_trip_2026_08_koj_151",
+          "src": "./photos/trip_2026_08_koj/151.webp",
+          "caption": "旅途記憶 #151",
+          "kb": 250
+        },
+        {
+          "id": "ph_trip_2026_08_koj_152",
+          "src": "./photos/trip_2026_08_koj/152.webp",
+          "caption": "旅途記憶 #152",
+          "kb": 245
+        },
+        {
+          "id": "ph_trip_2026_08_koj_153",
+          "src": "./photos/trip_2026_08_koj/153.webp",
+          "caption": "旅途記憶 #153",
+          "kb": 344
+        },
+        {
+          "id": "ph_trip_2026_08_koj_154",
+          "src": "./photos/trip_2026_08_koj/154.webp",
+          "caption": "旅途記憶 #154",
+          "kb": 221
+        },
+        {
+          "id": "ph_trip_2026_08_koj_155",
+          "src": "./photos/trip_2026_08_koj/155.webp",
+          "caption": "旅途記憶 #155",
+          "kb": 167
+        },
+        {
+          "id": "ph_trip_2026_08_koj_156",
+          "src": "./photos/trip_2026_08_koj/156.webp",
+          "caption": "旅途記憶 #156",
+          "kb": 213
+        },
+        {
+          "id": "ph_trip_2026_08_koj_157",
+          "src": "./photos/trip_2026_08_koj/157.webp",
+          "caption": "旅途記憶 #157",
+          "kb": 199
+        },
+        {
+          "id": "ph_trip_2026_08_koj_158",
+          "src": "./photos/trip_2026_08_koj/158.webp",
+          "caption": "旅途記憶 #158",
+          "kb": 99
+        },
+        {
+          "id": "ph_trip_2026_08_koj_159",
+          "src": "./photos/trip_2026_08_koj/159.webp",
+          "caption": "旅途記憶 #159",
+          "kb": 99
+        },
+        {
+          "id": "ph_trip_2026_08_koj_160",
+          "src": "./photos/trip_2026_08_koj/160.webp",
+          "caption": "旅途記憶 #160",
+          "kb": 151
+        },
+        {
+          "id": "ph_trip_2026_08_koj_161",
+          "src": "./photos/trip_2026_08_koj/161.webp",
+          "caption": "旅途記憶 #161",
+          "kb": 192
+        },
+        {
+          "id": "ph_trip_2026_08_koj_162",
+          "src": "./photos/trip_2026_08_koj/162.webp",
+          "caption": "旅途記憶 #162",
+          "kb": 213
+        },
+        {
+          "id": "ph_trip_2026_08_koj_163",
+          "src": "./photos/trip_2026_08_koj/163.webp",
+          "caption": "旅途記憶 #163",
+          "kb": 97
+        },
+        {
+          "id": "ph_trip_2026_08_koj_164",
+          "src": "./photos/trip_2026_08_koj/164.webp",
+          "caption": "旅途記憶 #164",
+          "kb": 140
+        },
+        {
+          "id": "ph_trip_2026_08_koj_165",
+          "src": "./photos/trip_2026_08_koj/165.webp",
+          "caption": "旅途記憶 #165",
+          "kb": 115
+        },
+        {
+          "id": "ph_trip_2026_08_koj_166",
+          "src": "./photos/trip_2026_08_koj/166.webp",
+          "caption": "旅途記憶 #166",
+          "kb": 134
+        },
+        {
+          "id": "ph_trip_2026_08_koj_167",
+          "src": "./photos/trip_2026_08_koj/167.webp",
+          "caption": "旅途記憶 #167",
+          "kb": 123
+        },
+        {
+          "id": "ph_trip_2026_08_koj_168",
+          "src": "./photos/trip_2026_08_koj/168.webp",
+          "caption": "旅途記憶 #168",
+          "kb": 129
+        },
+        {
+          "id": "ph_trip_2026_08_koj_169",
+          "src": "./photos/trip_2026_08_koj/169.webp",
+          "caption": "旅途記憶 #169",
+          "kb": 126
+        },
+        {
+          "id": "ph_trip_2026_08_koj_170",
+          "src": "./photos/trip_2026_08_koj/170.webp",
+          "caption": "旅途記憶 #170",
+          "kb": 80
+        },
+        {
+          "id": "ph_trip_2026_08_koj_171",
+          "src": "./photos/trip_2026_08_koj/171.webp",
+          "caption": "旅途記憶 #171",
+          "kb": 137
+        },
+        {
+          "id": "ph_trip_2026_08_koj_172",
+          "src": "./photos/trip_2026_08_koj/172.webp",
+          "caption": "旅途記憶 #172",
+          "kb": 153
+        },
+        {
+          "id": "ph_trip_2026_08_koj_173",
+          "src": "./photos/trip_2026_08_koj/173.webp",
+          "caption": "旅途記憶 #173",
+          "kb": 182
+        },
+        {
+          "id": "ph_trip_2026_08_koj_174",
+          "src": "./photos/trip_2026_08_koj/174.webp",
+          "caption": "旅途記憶 #174",
+          "kb": 215
+        },
+        {
+          "id": "ph_trip_2026_08_koj_175",
+          "src": "./photos/trip_2026_08_koj/175.webp",
+          "caption": "旅途記憶 #175",
+          "kb": 184
+        },
+        {
+          "id": "ph_trip_2026_08_koj_176",
+          "src": "./photos/trip_2026_08_koj/176.webp",
+          "caption": "旅途記憶 #176",
+          "kb": 153
+        },
+        {
+          "id": "ph_trip_2026_08_koj_177",
+          "src": "./photos/trip_2026_08_koj/177.webp",
+          "caption": "旅途記憶 #177",
+          "kb": 137
+        },
+        {
+          "id": "ph_trip_2026_08_koj_178",
+          "src": "./photos/trip_2026_08_koj/178.webp",
+          "caption": "旅途記憶 #178",
+          "kb": 80
+        },
+        {
+          "id": "ph_trip_2026_08_koj_179",
+          "src": "./photos/trip_2026_08_koj/179.webp",
+          "caption": "旅途記憶 #179",
+          "kb": 96
+        },
+        {
+          "id": "ph_trip_2026_08_koj_180",
+          "src": "./photos/trip_2026_08_koj/180.webp",
+          "caption": "旅途記憶 #180",
+          "kb": 88
+        },
+        {
+          "id": "ph_trip_2026_08_koj_181",
+          "src": "./photos/trip_2026_08_koj/181.webp",
+          "caption": "旅途記憶 #181",
+          "kb": 139
+        },
+        {
+          "id": "ph_trip_2026_08_koj_182",
+          "src": "./photos/trip_2026_08_koj/182.webp",
+          "caption": "旅途記憶 #182",
+          "kb": 113
+        },
+        {
+          "id": "ph_trip_2026_08_koj_183",
+          "src": "./photos/trip_2026_08_koj/183.webp",
+          "caption": "旅途記憶 #183",
+          "kb": 91
+        },
+        {
+          "id": "ph_trip_2026_08_koj_184",
+          "src": "./photos/trip_2026_08_koj/184.webp",
+          "caption": "旅途記憶 #184",
+          "kb": 22
+        },
+        {
+          "id": "ph_trip_2026_08_koj_185",
+          "src": "./photos/trip_2026_08_koj/185.webp",
+          "caption": "旅途記憶 #185",
+          "kb": 78
+        },
+        {
+          "id": "ph_trip_2026_08_koj_186",
+          "src": "./photos/trip_2026_08_koj/186.webp",
+          "caption": "旅途記憶 #186",
+          "kb": 112
+        },
+        {
+          "id": "ph_trip_2026_08_koj_187",
+          "src": "./photos/trip_2026_08_koj/187.webp",
+          "caption": "旅途記憶 #187",
+          "kb": 112
+        },
+        {
+          "id": "ph_trip_2026_08_koj_188",
+          "src": "./photos/trip_2026_08_koj/188.webp",
+          "caption": "旅途記憶 #188",
+          "kb": 115
+        },
+        {
+          "id": "ph_trip_2026_08_koj_189",
+          "src": "./photos/trip_2026_08_koj/189.webp",
+          "caption": "旅途記憶 #189",
+          "kb": 282
+        },
+        {
+          "id": "ph_trip_2026_08_koj_190",
+          "src": "./photos/trip_2026_08_koj/190.webp",
+          "caption": "旅途記憶 #190",
+          "kb": 286
+        },
+        {
+          "id": "ph_trip_2026_08_koj_191",
+          "src": "./photos/trip_2026_08_koj/191.webp",
+          "caption": "旅途記憶 #191",
+          "kb": 287
+        },
+        {
+          "id": "ph_trip_2026_08_koj_192",
+          "src": "./photos/trip_2026_08_koj/192.webp",
+          "caption": "旅途記憶 #192",
+          "kb": 274
+        },
+        {
+          "id": "ph_trip_2026_08_koj_193",
+          "src": "./photos/trip_2026_08_koj/193.webp",
+          "caption": "旅途記憶 #193",
+          "kb": 277
+        },
+        {
+          "id": "ph_trip_2026_08_koj_194",
+          "src": "./photos/trip_2026_08_koj/194.webp",
+          "caption": "旅途記憶 #194",
+          "kb": 276
+        },
+        {
+          "id": "ph_trip_2026_08_koj_195",
+          "src": "./photos/trip_2026_08_koj/195.webp",
+          "caption": "旅途記憶 #195",
+          "kb": 265
+        },
+        {
+          "id": "ph_trip_2026_08_koj_196",
+          "src": "./photos/trip_2026_08_koj/196.webp",
+          "caption": "旅途記憶 #196",
+          "kb": 269
+        },
+        {
+          "id": "ph_trip_2026_08_koj_197",
+          "src": "./photos/trip_2026_08_koj/197.webp",
+          "caption": "旅途記憶 #197",
+          "kb": 141
+        },
+        {
+          "id": "ph_trip_2026_08_koj_198",
+          "src": "./photos/trip_2026_08_koj/198.webp",
+          "caption": "旅途記憶 #198",
+          "kb": 342
+        },
+        {
+          "id": "ph_trip_2026_08_koj_199",
+          "src": "./photos/trip_2026_08_koj/199.webp",
+          "caption": "旅途記憶 #199",
+          "kb": 290
+        },
+        {
+          "id": "ph_trip_2026_08_koj_200",
+          "src": "./photos/trip_2026_08_koj/200.webp",
+          "caption": "旅途記憶 #200",
+          "kb": 255
+        },
+        {
+          "id": "ph_trip_2026_08_koj_201",
+          "src": "./photos/trip_2026_08_koj/201.webp",
+          "caption": "旅途記憶 #201",
+          "kb": 117
+        },
+        {
+          "id": "ph_trip_2026_08_koj_202",
+          "src": "./photos/trip_2026_08_koj/202.webp",
+          "caption": "旅途記憶 #202",
+          "kb": 116
+        },
+        {
+          "id": "ph_trip_2026_08_koj_203",
+          "src": "./photos/trip_2026_08_koj/203.webp",
+          "caption": "旅途記憶 #203",
+          "kb": 221
+        },
+        {
+          "id": "ph_trip_2026_08_koj_204",
+          "src": "./photos/trip_2026_08_koj/204.webp",
+          "caption": "旅途記憶 #204",
+          "kb": 222
+        },
+        {
+          "id": "ph_trip_2026_08_koj_205",
+          "src": "./photos/trip_2026_08_koj/205.webp",
+          "caption": "旅途記憶 #205",
+          "kb": 227
+        },
+        {
+          "id": "ph_trip_2026_08_koj_206",
+          "src": "./photos/trip_2026_08_koj/206.webp",
+          "caption": "旅途記憶 #206",
+          "kb": 226
+        },
+        {
+          "id": "ph_trip_2026_08_koj_207",
+          "src": "./photos/trip_2026_08_koj/207.webp",
+          "caption": "旅途記憶 #207",
+          "kb": 229
+        },
+        {
+          "id": "ph_trip_2026_08_koj_208",
+          "src": "./photos/trip_2026_08_koj/208.webp",
+          "caption": "旅途記憶 #208",
+          "kb": 337
+        },
+        {
+          "id": "ph_trip_2026_08_koj_209",
+          "src": "./photos/trip_2026_08_koj/209.webp",
+          "caption": "旅途記憶 #209",
+          "kb": 329
+        },
+        {
+          "id": "ph_trip_2026_08_koj_210",
+          "src": "./photos/trip_2026_08_koj/210.webp",
+          "caption": "旅途記憶 #210",
+          "kb": 119
+        },
+        {
+          "id": "ph_trip_2026_08_koj_211",
+          "src": "./photos/trip_2026_08_koj/211.webp",
+          "caption": "旅途記憶 #211",
+          "kb": 329
+        },
+        {
+          "id": "ph_trip_2026_08_koj_212",
+          "src": "./photos/trip_2026_08_koj/212.webp",
+          "caption": "旅途記憶 #212",
+          "kb": 139
+        },
+        {
+          "id": "ph_trip_2026_08_koj_213",
+          "src": "./photos/trip_2026_08_koj/213.webp",
+          "caption": "旅途記憶 #213",
+          "kb": 22
+        },
+        {
+          "id": "ph_trip_2026_08_koj_214",
+          "src": "./photos/trip_2026_08_koj/214.webp",
+          "caption": "旅途記憶 #214",
+          "kb": 158
+        },
+        {
+          "id": "ph_trip_2026_08_koj_215",
+          "src": "./photos/trip_2026_08_koj/215.webp",
+          "caption": "旅途記憶 #215",
+          "kb": 90
+        },
+        {
+          "id": "ph_trip_2026_08_koj_216",
+          "src": "./photos/trip_2026_08_koj/216.webp",
+          "caption": "旅途記憶 #216",
+          "kb": 80
+        },
+        {
+          "id": "ph_trip_2026_08_koj_217",
+          "src": "./photos/trip_2026_08_koj/217.webp",
+          "caption": "旅途記憶 #217",
+          "kb": 85
+        },
+        {
+          "id": "ph_trip_2026_08_koj_218",
+          "src": "./photos/trip_2026_08_koj/218.webp",
+          "caption": "旅途記憶 #218",
+          "kb": 70
+        },
+        {
+          "id": "ph_trip_2026_08_koj_219",
+          "src": "./photos/trip_2026_08_koj/219.webp",
+          "caption": "旅途記憶 #219",
+          "kb": 164
+        },
+        {
+          "id": "ph_trip_2026_08_koj_220",
+          "src": "./photos/trip_2026_08_koj/220.webp",
+          "caption": "旅途記憶 #220",
+          "kb": 166
+        },
+        {
+          "id": "ph_trip_2026_08_koj_221",
+          "src": "./photos/trip_2026_08_koj/221.webp",
+          "caption": "旅途記憶 #221",
+          "kb": 178
+        },
+        {
+          "id": "ph_trip_2026_08_koj_222",
+          "src": "./photos/trip_2026_08_koj/222.webp",
+          "caption": "旅途記憶 #222",
+          "kb": 122
+        },
+        {
+          "id": "ph_trip_2026_08_koj_223",
+          "src": "./photos/trip_2026_08_koj/223.webp",
+          "caption": "旅途記憶 #223",
+          "kb": 124
+        },
+        {
+          "id": "ph_trip_2026_08_koj_224",
+          "src": "./photos/trip_2026_08_koj/224.webp",
+          "caption": "旅途記憶 #224",
+          "kb": 111
+        },
+        {
+          "id": "ph_trip_2026_08_koj_225",
+          "src": "./photos/trip_2026_08_koj/225.webp",
+          "caption": "旅途記憶 #225",
+          "kb": 129
+        },
+        {
+          "id": "ph_trip_2026_08_koj_226",
+          "src": "./photos/trip_2026_08_koj/226.webp",
+          "caption": "旅途記憶 #226",
+          "kb": 192
+        },
+        {
+          "id": "ph_trip_2026_08_koj_227",
+          "src": "./photos/trip_2026_08_koj/227.webp",
+          "caption": "旅途記憶 #227",
+          "kb": 189
+        },
+        {
+          "id": "ph_trip_2026_08_koj_228",
+          "src": "./photos/trip_2026_08_koj/228.webp",
+          "caption": "旅途記憶 #228",
+          "kb": 199
+        },
+        {
+          "id": "ph_trip_2026_08_koj_229",
+          "src": "./photos/trip_2026_08_koj/229.webp",
+          "caption": "旅途記憶 #229",
+          "kb": 190
+        },
+        {
+          "id": "ph_trip_2026_08_koj_230",
+          "src": "./photos/trip_2026_08_koj/230.webp",
+          "caption": "旅途記憶 #230",
+          "kb": 178
+        },
+        {
+          "id": "ph_trip_2026_08_koj_231",
+          "src": "./photos/trip_2026_08_koj/231.webp",
+          "caption": "旅途記憶 #231",
+          "kb": 162
+        },
+        {
+          "id": "ph_trip_2026_08_koj_232",
+          "src": "./photos/trip_2026_08_koj/232.webp",
+          "caption": "旅途記憶 #232",
+          "kb": 84
+        },
+        {
+          "id": "ph_trip_2026_08_koj_233",
+          "src": "./photos/trip_2026_08_koj/233.webp",
+          "caption": "旅途記憶 #233",
+          "kb": 91
+        },
+        {
+          "id": "ph_trip_2026_08_koj_234",
+          "src": "./photos/trip_2026_08_koj/234.webp",
+          "caption": "旅途記憶 #234",
+          "kb": 87
+        },
+        {
+          "id": "ph_trip_2026_08_koj_235",
+          "src": "./photos/trip_2026_08_koj/235.webp",
+          "caption": "旅途記憶 #235",
+          "kb": 299
+        },
+        {
+          "id": "ph_trip_2026_08_koj_236",
+          "src": "./photos/trip_2026_08_koj/236.webp",
+          "caption": "旅途記憶 #236",
+          "kb": 42
+        },
+        {
+          "id": "ph_trip_2026_08_koj_237",
+          "src": "./photos/trip_2026_08_koj/237.webp",
+          "caption": "旅途記憶 #237",
+          "kb": 43
+        },
+        {
+          "id": "ph_trip_2026_08_koj_238",
+          "src": "./photos/trip_2026_08_koj/238.webp",
+          "caption": "旅途記憶 #238",
+          "kb": 164
+        },
+        {
+          "id": "ph_trip_2026_08_koj_239",
+          "src": "./photos/trip_2026_08_koj/239.webp",
+          "caption": "旅途記憶 #239",
+          "kb": 137
+        },
+        {
+          "id": "ph_trip_2026_08_koj_240",
+          "src": "./photos/trip_2026_08_koj/240.webp",
+          "caption": "旅途記憶 #240",
+          "kb": 142
+        },
+        {
+          "id": "ph_trip_2026_08_koj_241",
+          "src": "./photos/trip_2026_08_koj/241.webp",
+          "caption": "旅途記憶 #241",
+          "kb": 111
+        },
+        {
+          "id": "ph_trip_2026_08_koj_242",
+          "src": "./photos/trip_2026_08_koj/242.webp",
+          "caption": "旅途記憶 #242",
+          "kb": 120
+        },
+        {
+          "id": "ph_trip_2026_08_koj_243",
+          "src": "./photos/trip_2026_08_koj/243.webp",
+          "caption": "旅途記憶 #243",
+          "kb": 121
+        },
+        {
+          "id": "ph_trip_2026_08_koj_244",
+          "src": "./photos/trip_2026_08_koj/244.webp",
+          "caption": "旅途記憶 #244",
+          "kb": 117
+        },
+        {
+          "id": "ph_trip_2026_08_koj_245",
+          "src": "./photos/trip_2026_08_koj/245.webp",
+          "caption": "旅途記憶 #245",
+          "kb": 116
+        },
+        {
+          "id": "ph_trip_2026_08_koj_246",
+          "src": "./photos/trip_2026_08_koj/246.webp",
+          "caption": "旅途記憶 #246",
+          "kb": 109
+        },
+        {
+          "id": "ph_trip_2026_08_koj_247",
+          "src": "./photos/trip_2026_08_koj/247.webp",
+          "caption": "旅途記憶 #247",
+          "kb": 116
+        },
+        {
+          "id": "ph_trip_2026_08_koj_248",
+          "src": "./photos/trip_2026_08_koj/248.webp",
+          "caption": "旅途記憶 #248",
+          "kb": 213
+        },
+        {
+          "id": "ph_trip_2026_08_koj_249",
+          "src": "./photos/trip_2026_08_koj/249.webp",
+          "caption": "旅途記憶 #249",
+          "kb": 206
+        },
+        {
+          "id": "ph_trip_2026_08_koj_250",
+          "src": "./photos/trip_2026_08_koj/250.webp",
+          "caption": "旅途記憶 #250",
+          "kb": 210
+        },
+        {
+          "id": "ph_trip_2026_08_koj_251",
+          "src": "./photos/trip_2026_08_koj/251.webp",
+          "caption": "旅途記憶 #251",
+          "kb": 199
+        },
+        {
+          "id": "ph_trip_2026_08_koj_252",
+          "src": "./photos/trip_2026_08_koj/252.webp",
+          "caption": "旅途記憶 #252",
+          "kb": 159
+        },
+        {
+          "id": "ph_trip_2026_08_koj_253",
+          "src": "./photos/trip_2026_08_koj/253.webp",
+          "caption": "旅途記憶 #253",
+          "kb": 306
+        },
+        {
+          "id": "ph_trip_2026_08_koj_254",
+          "src": "./photos/trip_2026_08_koj/254.webp",
+          "caption": "旅途記憶 #254",
+          "kb": 242
+        },
+        {
+          "id": "ph_trip_2026_08_koj_255",
+          "src": "./photos/trip_2026_08_koj/255.webp",
+          "caption": "旅途記憶 #255",
+          "kb": 294
+        },
+        {
+          "id": "ph_trip_2026_08_koj_256",
+          "src": "./photos/trip_2026_08_koj/256.webp",
+          "caption": "旅途記憶 #256",
+          "kb": 160
+        },
+        {
+          "id": "ph_trip_2026_08_koj_257",
+          "src": "./photos/trip_2026_08_koj/257.webp",
+          "caption": "旅途記憶 #257",
+          "kb": 85
+        },
+        {
+          "id": "ph_trip_2026_08_koj_258",
+          "src": "./photos/trip_2026_08_koj/258.webp",
+          "caption": "旅途記憶 #258",
+          "kb": 92
+        },
+        {
+          "id": "ph_trip_2026_08_koj_259",
+          "src": "./photos/trip_2026_08_koj/259.webp",
+          "caption": "旅途記憶 #259",
+          "kb": 104
+        },
+        {
+          "id": "ph_trip_2026_08_koj_260",
+          "src": "./photos/trip_2026_08_koj/260.webp",
+          "caption": "旅途記憶 #260",
+          "kb": 105
+        },
+        {
+          "id": "ph_trip_2026_08_koj_261",
+          "src": "./photos/trip_2026_08_koj/261.webp",
+          "caption": "旅途記憶 #261",
+          "kb": 99
+        },
+        {
+          "id": "ph_trip_2026_08_koj_262",
+          "src": "./photos/trip_2026_08_koj/262.webp",
+          "caption": "旅途記憶 #262",
+          "kb": 104
+        },
+        {
+          "id": "ph_trip_2026_08_koj_263",
+          "src": "./photos/trip_2026_08_koj/263.webp",
+          "caption": "旅途記憶 #263",
+          "kb": 116
+        },
+        {
+          "id": "ph_trip_2026_08_koj_264",
+          "src": "./photos/trip_2026_08_koj/264.webp",
+          "caption": "旅途記憶 #264",
+          "kb": 168
+        },
+        {
+          "id": "ph_trip_2026_08_koj_265",
+          "src": "./photos/trip_2026_08_koj/265.webp",
+          "caption": "旅途記憶 #265",
+          "kb": 164
+        },
+        {
+          "id": "ph_trip_2026_08_koj_266",
+          "src": "./photos/trip_2026_08_koj/266.webp",
+          "caption": "旅途記憶 #266",
+          "kb": 58
+        },
+        {
+          "id": "ph_trip_2026_08_koj_267",
+          "src": "./photos/trip_2026_08_koj/267.webp",
+          "caption": "旅途記憶 #267",
+          "kb": 67
+        },
+        {
+          "id": "ph_trip_2026_08_koj_268",
+          "src": "./photos/trip_2026_08_koj/268.webp",
+          "caption": "旅途記憶 #268",
+          "kb": 75
+        },
+        {
+          "id": "ph_trip_2026_08_koj_269",
+          "src": "./photos/trip_2026_08_koj/269.webp",
+          "caption": "旅途記憶 #269",
+          "kb": 63
+        },
+        {
+          "id": "ph_trip_2026_08_koj_270",
+          "src": "./photos/trip_2026_08_koj/270.webp",
+          "caption": "旅途記憶 #270",
+          "kb": 108
+        },
+        {
+          "id": "ph_trip_2026_08_koj_271",
+          "src": "./photos/trip_2026_08_koj/271.webp",
+          "caption": "旅途記憶 #271",
+          "kb": 121
+        },
+        {
+          "id": "ph_trip_2026_08_koj_272",
+          "src": "./photos/trip_2026_08_koj/272.webp",
+          "caption": "旅途記憶 #272",
+          "kb": 126
+        },
+        {
+          "id": "ph_trip_2026_08_koj_273",
+          "src": "./photos/trip_2026_08_koj/273.webp",
+          "caption": "旅途記憶 #273",
+          "kb": 131
+        },
+        {
+          "id": "ph_trip_2026_08_koj_274",
+          "src": "./photos/trip_2026_08_koj/274.webp",
+          "caption": "旅途記憶 #274",
+          "kb": 42
+        },
+        {
+          "id": "ph_trip_2026_08_koj_275",
+          "src": "./photos/trip_2026_08_koj/275.webp",
+          "caption": "旅途記憶 #275",
+          "kb": 70
+        },
+        {
+          "id": "ph_trip_2026_08_koj_276",
+          "src": "./photos/trip_2026_08_koj/276.webp",
+          "caption": "旅途記憶 #276",
+          "kb": 63
+        },
+        {
+          "id": "ph_trip_2026_08_koj_277",
+          "src": "./photos/trip_2026_08_koj/277.webp",
+          "caption": "旅途記憶 #277",
+          "kb": 89
+        },
+        {
+          "id": "ph_trip_2026_08_koj_278",
+          "src": "./photos/trip_2026_08_koj/278.webp",
+          "caption": "旅途記憶 #278",
+          "kb": 89
+        },
+        {
+          "id": "ph_trip_2026_08_koj_279",
+          "src": "./photos/trip_2026_08_koj/279.webp",
+          "caption": "旅途記憶 #279",
+          "kb": 59
+        },
+        {
+          "id": "ph_trip_2026_08_koj_280",
+          "src": "./photos/trip_2026_08_koj/280.webp",
+          "caption": "旅途記憶 #280",
+          "kb": 292
+        },
+        {
+          "id": "ph_trip_2026_08_koj_281",
+          "src": "./photos/trip_2026_08_koj/281.webp",
+          "caption": "旅途記憶 #281",
+          "kb": 257
+        },
+        {
+          "id": "ph_trip_2026_08_koj_282",
+          "src": "./photos/trip_2026_08_koj/282.webp",
+          "caption": "旅途記憶 #282",
+          "kb": 107
+        },
+        {
+          "id": "ph_trip_2026_08_koj_283",
+          "src": "./photos/trip_2026_08_koj/283.webp",
+          "caption": "旅途記憶 #283",
+          "kb": 121
+        },
+        {
+          "id": "ph_trip_2026_08_koj_284",
+          "src": "./photos/trip_2026_08_koj/284.webp",
+          "caption": "旅途記憶 #284",
+          "kb": 67
+        },
+        {
+          "id": "ph_trip_2026_08_koj_285",
+          "src": "./photos/trip_2026_08_koj/285.webp",
+          "caption": "旅途記憶 #285",
+          "kb": 140
+        },
+        {
+          "id": "ph_trip_2026_08_koj_286",
+          "src": "./photos/trip_2026_08_koj/286.webp",
+          "caption": "旅途記憶 #286",
+          "kb": 151
+        },
+        {
+          "id": "ph_trip_2026_08_koj_287",
+          "src": "./photos/trip_2026_08_koj/287.webp",
+          "caption": "旅途記憶 #287",
+          "kb": 190
+        },
+        {
+          "id": "ph_trip_2026_08_koj_288",
+          "src": "./photos/trip_2026_08_koj/288.webp",
+          "caption": "旅途記憶 #288",
+          "kb": 201
+        },
+        {
+          "id": "ph_trip_2026_08_koj_289",
+          "src": "./photos/trip_2026_08_koj/289.webp",
+          "caption": "旅途記憶 #289",
+          "kb": 69
+        },
+        {
+          "id": "ph_trip_2026_08_koj_290",
+          "src": "./photos/trip_2026_08_koj/290.webp",
+          "caption": "旅途記憶 #290",
+          "kb": 71
+        },
+        {
+          "id": "ph_trip_2026_08_koj_291",
+          "src": "./photos/trip_2026_08_koj/291.webp",
+          "caption": "旅途記憶 #291",
+          "kb": 62
+        },
+        {
+          "id": "ph_trip_2026_08_koj_292",
+          "src": "./photos/trip_2026_08_koj/292.webp",
+          "caption": "旅途記憶 #292",
+          "kb": 206
+        },
+        {
+          "id": "ph_trip_2026_08_koj_293",
+          "src": "./photos/trip_2026_08_koj/293.webp",
+          "caption": "旅途記憶 #293",
+          "kb": 204
+        },
+        {
+          "id": "ph_trip_2026_08_koj_294",
+          "src": "./photos/trip_2026_08_koj/294.webp",
+          "caption": "旅途記憶 #294",
+          "kb": 193
+        },
+        {
+          "id": "ph_trip_2026_08_koj_295",
+          "src": "./photos/trip_2026_08_koj/295.webp",
+          "caption": "旅途記憶 #295",
+          "kb": 138
+        },
+        {
+          "id": "ph_trip_2026_08_koj_296",
+          "src": "./photos/trip_2026_08_koj/296.webp",
+          "caption": "旅途記憶 #296",
+          "kb": 47
+        },
+        {
+          "id": "ph_trip_2026_08_koj_297",
+          "src": "./photos/trip_2026_08_koj/297.webp",
+          "caption": "旅途記憶 #297",
+          "kb": 30
+        },
+        {
+          "id": "ph_trip_2026_08_koj_298",
+          "src": "./photos/trip_2026_08_koj/298.webp",
+          "caption": "旅途記憶 #298",
+          "kb": 150
+        },
+        {
+          "id": "ph_trip_2026_08_koj_299",
+          "src": "./photos/trip_2026_08_koj/299.webp",
+          "caption": "旅途記憶 #299",
+          "kb": 151
+        },
+        {
+          "id": "ph_trip_2026_08_koj_300",
+          "src": "./photos/trip_2026_08_koj/300.webp",
+          "caption": "旅途記憶 #300",
+          "kb": 166
+        },
+        {
+          "id": "ph_trip_2026_08_koj_301",
+          "src": "./photos/trip_2026_08_koj/301.webp",
+          "caption": "旅途記憶 #301",
+          "kb": 174
+        },
+        {
+          "id": "ph_trip_2026_08_koj_302",
+          "src": "./photos/trip_2026_08_koj/302.webp",
+          "caption": "旅途記憶 #302",
+          "kb": 39
+        },
+        {
+          "id": "ph_trip_2026_08_koj_303",
+          "src": "./photos/trip_2026_08_koj/303.webp",
+          "caption": "旅途記憶 #303",
+          "kb": 112
+        },
+        {
+          "id": "ph_trip_2026_08_koj_304",
+          "src": "./photos/trip_2026_08_koj/304.webp",
+          "caption": "旅途記憶 #304",
+          "kb": 85
+        },
+        {
+          "id": "ph_trip_2026_08_koj_305",
+          "src": "./photos/trip_2026_08_koj/305.webp",
+          "caption": "旅途記憶 #305",
+          "kb": 34
+        },
+        {
+          "id": "ph_trip_2026_08_koj_306",
+          "src": "./photos/trip_2026_08_koj/306.webp",
+          "caption": "旅途記憶 #306",
+          "kb": 61
+        },
+        {
+          "id": "ph_trip_2026_08_koj_307",
+          "src": "./photos/trip_2026_08_koj/307.webp",
+          "caption": "旅途記憶 #307",
+          "kb": 31
+        },
+        {
+          "id": "ph_trip_2026_08_koj_308",
+          "src": "./photos/trip_2026_08_koj/308.webp",
+          "caption": "旅途記憶 #308",
+          "kb": 50
+        },
+        {
+          "id": "ph_trip_2026_08_koj_309",
+          "src": "./photos/trip_2026_08_koj/309.webp",
+          "caption": "旅途記憶 #309",
+          "kb": 170
+        },
+        {
+          "id": "ph_trip_2026_08_koj_310",
+          "src": "./photos/trip_2026_08_koj/310.webp",
+          "caption": "旅途記憶 #310",
+          "kb": 68
+        },
+        {
+          "id": "ph_trip_2026_08_koj_311",
+          "src": "./photos/trip_2026_08_koj/311.webp",
+          "caption": "旅途記憶 #311",
+          "kb": 75
+        },
+        {
+          "id": "ph_trip_2026_08_koj_312",
+          "src": "./photos/trip_2026_08_koj/312.webp",
+          "caption": "旅途記憶 #312",
+          "kb": 78
+        },
+        {
+          "id": "ph_trip_2026_08_koj_313",
+          "src": "./photos/trip_2026_08_koj/313.webp",
+          "caption": "旅途記憶 #313",
+          "kb": 62
+        },
+        {
+          "id": "ph_trip_2026_08_koj_314",
+          "src": "./photos/trip_2026_08_koj/314.webp",
+          "caption": "旅途記憶 #314",
+          "kb": 68
+        },
+        {
+          "id": "ph_trip_2026_08_koj_315",
+          "src": "./photos/trip_2026_08_koj/315.webp",
+          "caption": "旅途記憶 #315",
+          "kb": 87
+        },
+        {
+          "id": "ph_trip_2026_08_koj_316",
+          "src": "./photos/trip_2026_08_koj/316.webp",
+          "caption": "旅途記憶 #316",
+          "kb": 78
+        },
+        {
+          "id": "ph_trip_2026_08_koj_317",
+          "src": "./photos/trip_2026_08_koj/317.webp",
+          "caption": "旅途記憶 #317",
+          "kb": 127
+        },
+        {
+          "id": "ph_trip_2026_08_koj_318",
+          "src": "./photos/trip_2026_08_koj/318.webp",
+          "caption": "旅途記憶 #318",
+          "kb": 64
+        },
+        {
+          "id": "ph_trip_2026_08_koj_319",
+          "src": "./photos/trip_2026_08_koj/319.webp",
+          "caption": "旅途記憶 #319",
+          "kb": 98
+        },
+        {
+          "id": "ph_trip_2026_08_koj_320",
+          "src": "./photos/trip_2026_08_koj/320.webp",
+          "caption": "旅途記憶 #320",
+          "kb": 51
+        },
+        {
+          "id": "ph_trip_2026_08_koj_321",
+          "src": "./photos/trip_2026_08_koj/321.webp",
+          "caption": "旅途記憶 #321",
+          "kb": 137
+        },
+        {
+          "id": "ph_trip_2026_08_koj_322",
+          "src": "./photos/trip_2026_08_koj/322.webp",
+          "caption": "旅途記憶 #322",
+          "kb": 39
+        },
+        {
+          "id": "ph_trip_2026_08_koj_323",
+          "src": "./photos/trip_2026_08_koj/323.webp",
+          "caption": "旅途記憶 #323",
+          "kb": 55
+        },
+        {
+          "id": "ph_trip_2026_08_koj_324",
+          "src": "./photos/trip_2026_08_koj/324.webp",
+          "caption": "旅途記憶 #324",
+          "kb": 74
+        },
+        {
+          "id": "ph_trip_2026_08_koj_325",
+          "src": "./photos/trip_2026_08_koj/325.webp",
+          "caption": "旅途記憶 #325",
+          "kb": 24
+        },
+        {
+          "id": "ph_trip_2026_08_koj_326",
+          "src": "./photos/trip_2026_08_koj/326.webp",
+          "caption": "旅途記憶 #326",
+          "kb": 65
+        },
+        {
+          "id": "ph_trip_2026_08_koj_327",
+          "src": "./photos/trip_2026_08_koj/327.webp",
+          "caption": "旅途記憶 #327",
+          "kb": 79
+        },
+        {
+          "id": "ph_trip_2026_08_koj_328",
+          "src": "./photos/trip_2026_08_koj/328.webp",
+          "caption": "旅途記憶 #328",
+          "kb": 21
+        },
+        {
+          "id": "ph_trip_2026_08_koj_329",
+          "src": "./photos/trip_2026_08_koj/329.webp",
+          "caption": "旅途記憶 #329",
+          "kb": 67
+        },
+        {
+          "id": "ph_trip_2026_08_koj_330",
+          "src": "./photos/trip_2026_08_koj/330.webp",
+          "caption": "旅途記憶 #330",
+          "kb": 178
+        },
+        {
+          "id": "ph_trip_2026_08_koj_331",
+          "src": "./photos/trip_2026_08_koj/331.webp",
+          "caption": "旅途記憶 #331",
+          "kb": 109
+        },
+        {
+          "id": "ph_trip_2026_08_koj_332",
+          "src": "./photos/trip_2026_08_koj/332.webp",
+          "caption": "旅途記憶 #332",
+          "kb": 44
+        },
+        {
+          "id": "ph_trip_2026_08_koj_333",
+          "src": "./photos/trip_2026_08_koj/333.webp",
+          "caption": "旅途記憶 #333",
+          "kb": 62
+        },
+        {
+          "id": "ph_trip_2026_08_koj_334",
+          "src": "./photos/trip_2026_08_koj/334.webp",
+          "caption": "旅途記憶 #334",
+          "kb": 250
+        },
+        {
+          "id": "ph_trip_2026_08_koj_335",
+          "src": "./photos/trip_2026_08_koj/335.webp",
+          "caption": "旅途記憶 #335",
+          "kb": 83
+        },
+        {
+          "id": "ph_trip_2026_08_koj_336",
+          "src": "./photos/trip_2026_08_koj/336.webp",
+          "caption": "旅途記憶 #336",
+          "kb": 54
+        },
+        {
+          "id": "ph_trip_2026_08_koj_337",
+          "src": "./photos/trip_2026_08_koj/337.webp",
+          "caption": "旅途記憶 #337",
+          "kb": 52
+        },
+        {
+          "id": "ph_trip_2026_08_koj_338",
+          "src": "./photos/trip_2026_08_koj/338.webp",
+          "caption": "旅途記憶 #338",
+          "kb": 124
+        },
+        {
+          "id": "ph_trip_2026_08_koj_339",
+          "src": "./photos/trip_2026_08_koj/339.webp",
+          "caption": "旅途記憶 #339",
+          "kb": 55
+        },
+        {
+          "id": "ph_trip_2026_08_koj_340",
+          "src": "./photos/trip_2026_08_koj/340.webp",
+          "caption": "旅途記憶 #340",
+          "kb": 48
+        },
+        {
+          "id": "ph_trip_2026_08_koj_341",
+          "src": "./photos/trip_2026_08_koj/341.webp",
+          "caption": "旅途記憶 #341",
+          "kb": 59
+        },
+        {
+          "id": "ph_trip_2026_08_koj_342",
+          "src": "./photos/trip_2026_08_koj/342.webp",
+          "caption": "旅途記憶 #342",
+          "kb": 44
+        },
+        {
+          "id": "ph_trip_2026_08_koj_343",
+          "src": "./photos/trip_2026_08_koj/343.webp",
+          "caption": "旅途記憶 #343",
+          "kb": 32
+        },
+        {
+          "id": "ph_trip_2026_08_koj_344",
+          "src": "./photos/trip_2026_08_koj/344.webp",
+          "caption": "旅途記憶 #344",
+          "kb": 113
+        },
+        {
+          "id": "ph_trip_2026_08_koj_345",
+          "src": "./photos/trip_2026_08_koj/345.webp",
+          "caption": "旅途記憶 #345",
+          "kb": 149
+        },
+        {
+          "id": "ph_trip_2026_08_koj_346",
+          "src": "./photos/trip_2026_08_koj/346.webp",
+          "caption": "旅途記憶 #346",
+          "kb": 24
+        },
+        {
+          "id": "ph_trip_2026_08_koj_347",
+          "src": "./photos/trip_2026_08_koj/347.webp",
+          "caption": "旅途記憶 #347",
+          "kb": 23
+        },
+        {
+          "id": "ph_trip_2026_08_koj_348",
+          "src": "./photos/trip_2026_08_koj/348.webp",
+          "caption": "旅途記憶 #348",
+          "kb": 11
+        },
+        {
+          "id": "ph_trip_2026_08_koj_349",
+          "src": "./photos/trip_2026_08_koj/349.webp",
+          "caption": "旅途記憶 #349",
+          "kb": 55
+        },
+        {
+          "id": "ph_trip_2026_08_koj_350",
+          "src": "./photos/trip_2026_08_koj/350.webp",
+          "caption": "旅途記憶 #350",
+          "kb": 69
+        },
+        {
+          "id": "ph_trip_2026_08_koj_351",
+          "src": "./photos/trip_2026_08_koj/351.webp",
+          "caption": "旅途記憶 #351",
+          "kb": 102
+        },
+        {
+          "id": "ph_trip_2026_08_koj_352",
+          "src": "./photos/trip_2026_08_koj/352.webp",
+          "caption": "旅途記憶 #352",
+          "kb": 58
+        },
+        {
+          "id": "ph_trip_2026_08_koj_353",
+          "src": "./photos/trip_2026_08_koj/353.webp",
+          "caption": "旅途記憶 #353",
+          "kb": 50
+        },
+        {
+          "id": "ph_trip_2026_08_koj_354",
+          "src": "./photos/trip_2026_08_koj/354.webp",
+          "caption": "旅途記憶 #354",
+          "kb": 32
+        },
+        {
+          "id": "ph_trip_2026_08_koj_355",
+          "src": "./photos/trip_2026_08_koj/355.webp",
+          "caption": "旅途記憶 #355",
+          "kb": 40
+        },
+        {
+          "id": "ph_trip_2026_08_koj_356",
+          "src": "./photos/trip_2026_08_koj/356.webp",
+          "caption": "旅途記憶 #356",
+          "kb": 55
+        },
+        {
+          "id": "ph_trip_2026_08_koj_357",
+          "src": "./photos/trip_2026_08_koj/357.webp",
+          "caption": "旅途記憶 #357",
+          "kb": 57
+        },
+        {
+          "id": "ph_trip_2026_08_koj_358",
+          "src": "./photos/trip_2026_08_koj/358.webp",
+          "caption": "旅途記憶 #358",
+          "kb": 65
+        },
+        {
+          "id": "ph_trip_2026_08_koj_359",
+          "src": "./photos/trip_2026_08_koj/359.webp",
+          "caption": "旅途記憶 #359",
+          "kb": 62
+        },
+        {
+          "id": "ph_trip_2026_08_koj_360",
+          "src": "./photos/trip_2026_08_koj/360.webp",
+          "caption": "旅途記憶 #360",
+          "kb": 73
+        },
+        {
+          "id": "ph_trip_2026_08_koj_361",
+          "src": "./photos/trip_2026_08_koj/361.webp",
+          "caption": "旅途記憶 #361",
+          "kb": 56
+        },
+        {
+          "id": "ph_trip_2026_08_koj_362",
+          "src": "./photos/trip_2026_08_koj/362.webp",
+          "caption": "旅途記憶 #362",
+          "kb": 54
+        },
+        {
+          "id": "ph_trip_2026_08_koj_363",
+          "src": "./photos/trip_2026_08_koj/363.webp",
+          "caption": "旅途記憶 #363",
+          "kb": 28
+        },
+        {
+          "id": "ph_trip_2026_08_koj_364",
+          "src": "./photos/trip_2026_08_koj/364.webp",
+          "caption": "旅途記憶 #364",
+          "kb": 52
+        },
+        {
+          "id": "ph_trip_2026_08_koj_365",
+          "src": "./photos/trip_2026_08_koj/365.webp",
+          "caption": "旅途記憶 #365",
+          "kb": 99
+        },
+        {
+          "id": "ph_trip_2026_08_koj_366",
+          "src": "./photos/trip_2026_08_koj/366.webp",
+          "caption": "旅途記憶 #366",
+          "kb": 114
+        },
+        {
+          "id": "ph_trip_2026_08_koj_367",
+          "src": "./photos/trip_2026_08_koj/367.webp",
+          "caption": "旅途記憶 #367",
+          "kb": 115
+        },
+        {
+          "id": "ph_trip_2026_08_koj_368",
+          "src": "./photos/trip_2026_08_koj/368.webp",
+          "caption": "旅途記憶 #368",
+          "kb": 41
+        },
+        {
+          "id": "ph_trip_2026_08_koj_369",
+          "src": "./photos/trip_2026_08_koj/369.webp",
+          "caption": "旅途記憶 #369",
+          "kb": 59
+        },
+        {
+          "id": "ph_trip_2026_08_koj_370",
+          "src": "./photos/trip_2026_08_koj/370.webp",
+          "caption": "旅途記憶 #370",
+          "kb": 49
+        },
+        {
+          "id": "ph_trip_2026_08_koj_371",
+          "src": "./photos/trip_2026_08_koj/371.webp",
+          "caption": "旅途記憶 #371",
+          "kb": 25
+        },
+        {
+          "id": "ph_trip_2026_08_koj_372",
+          "src": "./photos/trip_2026_08_koj/372.webp",
+          "caption": "旅途記憶 #372",
+          "kb": 22
+        },
+        {
+          "id": "ph_trip_2026_08_koj_373",
+          "src": "./photos/trip_2026_08_koj/373.webp",
+          "caption": "旅途記憶 #373",
+          "kb": 22
+        },
+        {
+          "id": "ph_trip_2026_08_koj_374",
+          "src": "./photos/trip_2026_08_koj/374.webp",
+          "caption": "旅途記憶 #374",
+          "kb": 54
+        },
+        {
+          "id": "ph_trip_2026_08_koj_375",
+          "src": "./photos/trip_2026_08_koj/375.webp",
+          "caption": "旅途記憶 #375",
+          "kb": 80
+        },
+        {
+          "id": "ph_trip_2026_08_koj_376",
+          "src": "./photos/trip_2026_08_koj/376.webp",
+          "caption": "旅途記憶 #376",
+          "kb": 53
+        },
+        {
+          "id": "ph_trip_2026_08_koj_377",
+          "src": "./photos/trip_2026_08_koj/377.webp",
+          "caption": "旅途記憶 #377",
+          "kb": 28
+        },
+        {
+          "id": "ph_trip_2026_08_koj_378",
+          "src": "./photos/trip_2026_08_koj/378.webp",
+          "caption": "旅途記憶 #378",
+          "kb": 31
+        },
+        {
+          "id": "ph_trip_2026_08_koj_379",
+          "src": "./photos/trip_2026_08_koj/379.webp",
+          "caption": "旅途記憶 #379",
+          "kb": 21
+        },
+        {
+          "id": "ph_trip_2026_08_koj_380",
+          "src": "./photos/trip_2026_08_koj/380.webp",
+          "caption": "旅途記憶 #380",
+          "kb": 98
+        }
+      ],
       "photo_total_hint": 380,
       "summary": "全家五口（爸媽＋高二哥哥＋國三姐姐＋小六弟弟）8 天 7 夜的鹿兒島與指宿療癒之旅！連住 STAYTUS 買 Aeon 食材自煮兩晚溫馨壽喜燒，串聯櫻島湯之平展望所、水族館、仙巖園、平川動物園、霧島神宮九面土鈴、指宿池田湖・長崎鼻・唐船峽流水素麵，再加上 JINS 配鏡、Workman Plus、Nishimuta、AEON MALL 與機場模擬機，返台以竹北青花驕麻辣鍋畫下圓滿句點。",
       "budget": {
