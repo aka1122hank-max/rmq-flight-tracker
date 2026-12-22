@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v6.8 ｜ Travel Concierge</title>
+  <title>台中質感旅行戰情室 v7.0 ｜ Flagship Travel OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -585,7 +585,7 @@
     }
   
     /* ==========================================
-       v6.8 精品三層行程策展誌（Editorial Curation Atelier）
+       v7.0 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +771,7 @@
 
   
     /* ==========================================
-       v6.8 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v7.0 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -961,7 +961,7 @@
 
   
     /* ==========================================
-       v6.8 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v7.0 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1265,7 +1265,7 @@
 
   
     /* ==========================================
-       v6.8 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v7.0 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1360,7 +1360,7 @@
 
 
     /* ==========================================
-       v6.8 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
+       v7.0 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
        ========================================== */
     .cal-view-wrap {
       display: none;
@@ -1550,7 +1550,7 @@
     }
 
     /* ==========================================
-       v6.8 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
+       v7.0 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
        ========================================== */
     .plan-deals-wrap {
       margin-top: 12px;
@@ -1705,7 +1705,7 @@
 
 
     /* ==========================================
-       v6.8 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
+       v7.0 內建相片自動壓縮 WebP 相簿 ＋ Lightbox 檢視器
        ========================================== */
     .jn-photo-sec {
       margin: 12px 0 14px;
@@ -1826,7 +1826,7 @@
 
 
     /* ==========================================
-       v6.8 S 級溫潤鎏金提示（低調呼吸光暈・尊重 prefers-reduced-motion）
+       v7.0 S 級溫潤鎏金提示（低調呼吸光暈・尊重 prefers-reduced-motion）
        ========================================== */
     :root, [data-theme="ivory"] {
       --gold-accent: #B47B1E;
@@ -1873,7 +1873,7 @@
 
 
     /* ==========================================
-       v6.8 全國清酒地圖誌（Interactive Japan Sake Atlas）
+       v7.0 全國清酒地圖誌（Interactive Japan Sake Atlas）
        ========================================== */
     .sake-atlas {
       margin-top: 22px;
@@ -1999,6 +1999,329 @@
       .sa-banner { padding: 16px; }
     }
 
+
+    /* ==========================================
+       v7.0 FLAGSHIP TRAVEL OS — 今日 3 秒決策首屏・一圖三層全國地圖誌・隨身工具箱
+       ========================================== */
+    .v7-decision-studio {
+      margin-bottom: 18px;
+    }
+    .v7-decision-top {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .v7-depth-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .v7-depth-btn {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .v7-depth-btn.active {
+      background: var(--navy-header);
+      color: #F7F4EF;
+    }
+    .v7-decision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .v7-pick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .v7-pick-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .v7-pick-card.is-s-tier {
+      border-color: var(--gold-border);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-warm) 100%);
+      animation: goldShimmer 4.6s ease-in-out infinite;
+    }
+    .v7-pick-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      color: var(--sand);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .v7-pick-card.is-s-tier .v7-pick-eyebrow { color: var(--gold-accent); }
+    .v7-pick-city {
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .v7-pick-price-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .v7-pick-total {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .v7-pick-card.is-s-tier .v7-pick-total { color: var(--gold-accent); }
+    .v7-pick-story {
+      font-size: 0.81rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .v7-pick-memory {
+      font-size: 0.75rem;
+      color: var(--sand);
+      background: var(--sand-soft);
+      border-left: 3px solid var(--sand);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .v7-pick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .v7-commander-toggle-bar {
+      background: var(--surface-warm);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    /* Stage 2: Dedicated National Atlas Shell */
+    #atlasShell { display: none; }
+    .atlas-layer-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .atlas-layer-btn {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #EAE4D8;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .atlas-layer-btn:hover { border-color: #E5C17A; color: #FFFFFF; }
+    .atlas-layer-btn.active {
+      background: #F6F2EB;
+      color: #1C232B;
+      border-color: #F6F2EB;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Duty-Free 1.5L Baggage Bar */
+    .df-bar {
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+    .df-bar.over-limit {
+      border-color: var(--terra);
+      background: var(--terra-soft);
+    }
+    .df-meter-track {
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .df-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--gold-accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .df-bar.over-limit .df-meter-fill { background: var(--terra); }
+    .df-bag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .df-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .df-chip button {
+      border: none;
+      background: none;
+      color: var(--terra);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .surv-ambient { background: var(--teal-soft); color: var(--teal); }
+    .surv-chill { background: var(--sand-soft); color: var(--sand); }
+    .surv-local { background: var(--terra-soft); color: var(--terra); }
+
+    .sa-flight-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .sa-card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Map Zone Layer Highlights */
+    .sa-map-svg .map-zone.layer-s path { fill: #F8E5BC !important; stroke: #B47B1E !important; stroke-width: 2.4; }
+    .sa-map-svg .map-zone.layer-a path { fill: #D7EFE9 !important; stroke: #245953 !important; stroke-width: 1.9; }
+    .sa-map-svg .map-zone.layer-visited path { fill: #E9D8BE !important; stroke: #8C6B43 !important; stroke-width: 2.2; }
+    .sa-map-svg .map-zone.layer-unvisited path { fill: #ECE9E2 !important; stroke: #B6AFA4 !important; stroke-width: 1.3; }
+    [data-theme="cabin"] .sa-map-svg .map-zone.layer-unvisited path { fill: #223044 !important; stroke: #3E506B !important; }
+    [data-theme="cabin"] .sa-map-svg text { fill: #1C232B; }
+    [data-theme="cabin"] .sa-map-svg .map-zone.layer-unvisited text { fill: #93A0B2; }
+
+    /* Pocket Travel Tools Modal (Japanese Dietary Card + Tax-Free Calc) */
+    .pocket-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 9800;
+      background: rgba(13, 19, 29, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .pocket-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .pocket-head {
+      background: var(--navy-header);
+      color: #F7F4EF;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pocket-body { padding: 16px 18px 20px; }
+    .diet-card-jp {
+      background: #FFFCF6;
+      color: #1C232B;
+      border: 2.5px solid #1C232B;
+      border-radius: 18px;
+      padding: 18px;
+      line-height: 1.6;
+    }
+    .diet-card-jp.is-xl { font-size: 1.18rem; }
+    .diet-row-no {
+      background: #FCECE5;
+      border-left: 5px solid #B85C38;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-weight: 700;
+    }
+    .diet-row-ok {
+      background: #E5F1EE;
+      border-left: 5px solid #245953;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-weight: 700;
+    }
+    .tax-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tax-cell {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+    }
+    @media (max-width: 1040px) {
+      .v7-decision-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v7-pick-card.is-s-tier { animation: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -2026,21 +2349,52 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.8</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v7.0</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
         <div class="mode-switch" role="tablist">
-          <button class="mode-tab active" id="modeRadarBtn" onclick="switchAppMode('radar')">機酒戰情室</button>
-          <button class="mode-tab" id="modeStudioBtn" onclick="switchAppMode('studio')">5分頁互動行程</button>
+          <button class="mode-tab active" id="modeRadarBtn" onclick="switchAppMode('radar')">今日決策</button>
+          <button class="mode-tab" id="modeAtlasBtn" onclick="switchAppMode('atlas')">✦ 全國地圖誌</button>
+          <button class="mode-tab" id="modeStudioBtn" onclick="switchAppMode('studio')">5分頁手冊</button>
           <button class="mode-tab" id="modeJournalBtn" onclick="switchAppMode('journal')">足跡遊記</button>
         </div>
         <div id="fxChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        <button class="btn" id="pocketBtn" onclick="openPocketToolsModal('diet')" style="border-color:var(--teal);color:var(--teal);">隨身工具</button>
         <button class="btn" id="themeBtn" onclick="toggleTheme()">夜航艙</button>
         <button class="btn" onclick="lockNow()">鎖定</button>
       </div>
     </header>
     <div id="radarShell">
+    <!-- v7.0 今日 3 秒決策首屏（預設簡約決策模式，一鍵展開指揮官完整戰情） -->
+    <section class="v7-decision-studio" id="v7DecisionStudio">
+      <div class="v7-decision-top">
+        <div>
+          <div class="brand-kicker" style="color:var(--gold-accent);">Today's Concierge Brief・今日 3 秒決策首屏</div>
+          <div style="font-size:0.95rem;font-weight:700;margin-top:2px;">精選 3 條最值得立刻看的情景首選（已自動整合過往足跡與行事曆避雷）</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge b-s" id="v7STierPulse">✦ S 臻選 0 條</span>
+          <div class="v7-depth-switch" role="tablist">
+            <button class="v7-depth-btn active" id="depthBriefBtn" onclick="setRadarDepth('brief')">簡約決策模式</button>
+            <button class="v7-depth-btn" id="depthCommanderBtn" onclick="setRadarDepth('commander')">指揮官全戰情</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="v7-decision-grid" id="v7DecisionGrid"></div>
+
+      <div class="v7-commander-toggle-bar" id="v7CommanderBar">
+        <span id="v7CommanderBarText">目前為「簡約決策模式」，已收合完整航線矩陣、60 天趨勢圖與清倉工具，讓畫面保持清爽好讀。</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="switchAppMode('atlas')">✦ 逛全日本互動地圖誌</button>
+          <button class="btn active" id="v7ToggleCommanderBtn" onclick="toggleRadarDepth()">展開指揮官完整戰情室 ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="commanderWorkspace">
+
 
     <!-- Concierge Trip Configurator Bar -->
     <section class="config-bar">
@@ -2176,7 +2530,7 @@
           <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
           <button class="btn" id="parserToggleBtn" onclick="toggleClearanceParser()" style="border-color:var(--terra);color:var(--terra);">＋ 貼上清倉文秒算</button>
         </div>
-        <!-- v6.8 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
+        <!-- v7.0 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
         <div class="parser-panel" id="clearanceParserPanel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <div>
@@ -2459,112 +2813,6 @@
 
 
 
-    <!-- v6.8 全國清酒地圖誌（8 區精選 × SAKETIME 榜單標記 × 無牛搭餐與冷鏈防漏） -->
-    <section class="sake-atlas" id="sakeAtlasSection">
-      <div class="sa-banner">
-        <div>
-          <div class="atelier-kicker" style="color:#E5C17A;">Japan National Sake Atlas・全國地圖版精選清酒（非僅 TOP 10）</div>
-          <h2 class="atelier-title serif" style="margin:4px 0 2px;">日本全國產地清酒・風土旗艦圖鑑</h2>
-          <p class="atelier-quote" style="margin:0;">依 8 大產區收錄代表地酒、同縣備案與 SAKETIME 榜單對照；點選地圖或分區即可切換，並支援風味與無牛搭餐篩選。</p>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="badge b-s">✦ 鎏金標記＝全國榜／旗艦焦點</span>
-          <span class="badge b-a">無牛・無內臟・少重醬適配</span>
-        </div>
-      </div>
-
-      <div class="sa-body">
-        <div class="sa-map-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong class="serif" style="font-size:0.95rem;">日本 8 大產區地圖</strong>
-            <span style="font-size:0.72rem;color:var(--muted);" id="saActiveRegionLabel">九州・沖繩</span>
-          </div>
-          <svg class="sa-map-svg" viewBox="0 0 340 310" width="100%" role="img" aria-label="日本八大清酒產區地圖">
-            <rect width="340" height="310" rx="14" fill="var(--bg-subtle)" />
-            <!-- Hokkaido -->
-            <g class="map-zone" id="mz-hokkaido" onclick="selectSakeRegion('hokkaido')">
-              <path d="M225 22 L305 18 L315 58 L272 78 L228 66 Z" fill="#DCE8E4" stroke="#245953" stroke-width="1.6"/>
-              <text x="270" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#1C232B">北海道</text>
-            </g>
-            <!-- Tohoku -->
-            <g class="map-zone" id="mz-tohoku" onclick="selectSakeRegion('tohoku')">
-              <path d="M235 88 L280 86 L278 148 L224 150 Z" fill="#E5EFE9" stroke="#245953" stroke-width="1.6"/>
-              <text x="252" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#1C232B">東北</text>
-            </g>
-            <!-- Kanto -->
-            <g class="map-zone" id="mz-kanto" onclick="selectSakeRegion('kanto')">
-              <path d="M224 154 L276 152 L274 202 L222 204 Z" fill="#F4EDE0" stroke="#8C6B43" stroke-width="1.6"/>
-              <text x="249" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#1C232B">關東</text>
-            </g>
-            <!-- Chubu / Hokuriku -->
-            <g class="map-zone" id="mz-chubu" onclick="selectSakeRegion('chubu')">
-              <path d="M174 146 L220 154 L218 214 L166 212 Z" fill="#EFEBF3" stroke="#584266" stroke-width="1.6"/>
-              <text x="193" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C232B">中部北陸</text>
-            </g>
-            <!-- Kansai -->
-            <g class="map-zone" id="mz-kansai" onclick="selectSakeRegion('kansai')">
-              <path d="M132 178 L166 178 L164 228 L128 226 Z" fill="#FCECE5" stroke="#B85C38" stroke-width="1.6"/>
-              <text x="147" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#1C232B">關西</text>
-            </g>
-            <!-- Chugoku -->
-            <g class="map-zone" id="mz-chugoku" onclick="selectSakeRegion('chugoku')">
-              <path d="M78 184 L126 184 L124 216 L76 216 Z" fill="#E5F1EE" stroke="#245953" stroke-width="1.6"/>
-              <text x="101" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C232B">中國</text>
-            </g>
-            <!-- Shikoku -->
-            <g class="map-zone" id="mz-shikoku" onclick="selectSakeRegion('shikoku')">
-              <path d="M92 226 L146 226 L142 254 L90 252 Z" fill="#F4EDE0" stroke="#8C6B43" stroke-width="1.6"/>
-              <text x="119" y="243" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C232B">四國</text>
-            </g>
-            <!-- Kyushu & Okinawa -->
-            <g class="map-zone active" id="mz-kyushu" onclick="selectSakeRegion('kyushu')">
-              <path d="M26 206 L72 212 L68 274 L24 268 Z" fill="#FDF0D5" stroke="#B47B1E" stroke-width="2.2"/>
-              <text x="47" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C232B">九州沖繩</text>
-            </g>
-          </svg>
-          <div class="sa-region-grid" id="saRegionGrid"></div>
-        </div>
-
-        <div>
-          <div class="sa-toolbar">
-            <button class="btn active" data-sf="ALL" onclick="setSakeFlavorFilter('ALL')">全部酒款</button>
-            <button class="btn" data-sf="TOP10" onclick="setSakeFlavorFilter('TOP10')">✦ 全國榜焦點</button>
-            <button class="btn" data-sf="AROMATIC" onclick="setSakeFlavorFilter('AROMATIC')">果香／微氣泡</button>
-            <button class="btn" data-sf="UMAMI" onclick="setSakeFlavorFilter('UMAMI')">旨口／熟成</button>
-            <button class="btn" data-sf="SHOCHU" onclick="setSakeFlavorFilter('SHOCHU')">本格燒酎／梅酒</button>
-            <input class="filter-input" type="text" id="saSearch" placeholder="搜尋銘柄／縣市..." style="width:145px;" oninput="renderSakeAtlasCards()" />
-          </div>
-          <div class="sa-cards" id="saCardsGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 獨立參考區・備忘：SAKETIME TOP 10（2026-12-20 版）跨趟比價＆保存／無牛搭餐速查 -->
-    <details class="health-drawer" id="saketimeRefDrawer" style="margin-top:14px;">
-      <summary>
-        <span>獨立參考區・備忘：SAKETIME 清酒 TOP 10（2026-12-20 版）跨趟比價＆保存／無牛搭餐速查</span>
-        <span class="badge b-b">出國前對照用</span>
-      </summary>
-      <div class="gourmet-table-wrap" style="margin-top:10px;">
-        <table class="gourmet-table">
-          <thead><tr><th>#</th><th>銘柄／酒造</th><th>產地</th><th>代表酒款</th><th>風味重點</th><th>保存／無牛搭餐</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td>十四代（高木酒造）</td><td>山形</td><td>本丸 秘伝玉返し</td><td>蘋果・和梨・芳醇旨口</td><td>需冷藏｜配禽肉／清爽料理</td></tr>
-            <tr><td>2</td><td>陽乃鳥（新政酒造）</td><td>秋田</td><td>貴釀酒</td><td>葡萄・木桶甜潤</td><td>需冷藏｜飯後小酌／甜點</td></tr>
-            <tr><td>3</td><td>信州亀齡（岡崎酒造）</td><td>長野</td><td>ひとごこち 純米吟釀</td><td>青蘋果・滑順清澈</td><td>需冷藏｜配白身魚／原味豬排</td></tr>
-            <tr><td>4</td><td>金雀（堀江酒場）</td><td>山口</td><td>しぼりたて生</td><td>西洋梨・微稠</td><td>必冷藏防漏｜配海鮮生食</td></tr>
-            <tr><td>5</td><td>而今（木屋正酒造）</td><td>三重</td><td>八反錦／千本錦</td><td>鳳梨・果酸平衡</td><td>需冷藏｜配海鮮／禽肉</td></tr>
-            <tr><td>6</td><td>No.6（新政酒造）</td><td>秋田</td><td>R-type</td><td>白桃・微氣泡</td><td>冷藏直立防漏｜配輕食</td></tr>
-            <tr><td>6</td><td>電照菊（寒菊銘醸）</td><td>千葉</td><td>山田錦50 無濾過生原酒</td><td>乳酸・哈密瓜</td><td>必冷藏｜配清爽料理</td></tr>
-            <tr><td>8</td><td>産土（花の香酒造）</td><td>熊本</td><td>2025 穗增／山田錦</td><td>香蕉柑橘・微氣泡</td><td>必冷藏防漏｜配九州海鮮</td></tr>
-            <tr><td>9</td><td>宮寒梅（寒梅酒造）</td><td>宮城</td><td>おりがらみ</td><td>青蘋果・輕盈</td><td>冷藏防漏｜配白身魚</td></tr>
-            <tr><td>10</td><td>花陽浴（南陽酒造）</td><td>埼玉</td><td>THE PREMIUM 山田錦</td><td>熱帶果香・甜潤</td><td>需冷藏｜飯後小酌</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div style="font-size:0.74rem;color:var(--muted);margin-top:8px;">備忘提醒：生酒、無濾過生原酒與 おりがらみ 需低溫直立防漏；搭餐避開牛肉、內臟與厚重豬排醬，優先配白身魚、禽肉或伊比利豬原味。</div>
-    </details>
-
     <!-- Collapsible Telemetry Drawer (keeps travel editorial aesthetic uncluttered) -->
     <details class="health-drawer">
       <summary>
@@ -2576,7 +2824,195 @@
       <div id="missedList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
     </details>
 
+    </div><!-- /#commanderWorkspace -->
     </div><!-- /#radarShell -->
+
+    <!-- ==================== v7.0 全國互動地圖誌（一圖三層：清酒風土 × 機票金光 × 家族足跡制霸） ==================== -->
+    <section id="atlasShell">
+      <section class="sake-atlas" id="sakeAtlasSection" style="margin-top:0;">
+        <div class="sa-banner">
+          <div>
+            <div class="atelier-kicker" style="color:#E5C17A;">Japan National Travel &amp; Sake Atlas・一圖三層全日本互動誌</div>
+            <h2 class="atelier-title serif" style="margin:4px 0 4px;">全日本互動地圖誌（42 款產地清酒 × 機票鎏金熱度 × 家族制霸成就）</h2>
+            <p class="atelier-quote" style="margin:0;">不只收錄 SAKETIME TOP 10，更完整涵蓋日本 8 大產區代表地酒、生酒存活指數、1.5L 免稅行李精算，並可一鍵切換當日機票熱度與家族 26 趟制霸拼圖。</p>
+            <div class="atlas-layer-bar" role="tablist">
+              <button class="atlas-layer-btn active" id="alLayerSake" onclick="setAtlasLayer('sake')">圖層 A・全國清酒風土（42 款）</button>
+              <button class="atlas-layer-btn" id="alLayerFlight" onclick="setAtlasLayer('flight')">圖層 B・當日機票鎏金熱度</button>
+              <button class="atlas-layer-btn" id="alLayerFootprint" onclick="setAtlasLayer('footprint')">圖層 C・家族日本制霸成就</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge b-s" id="alTopMetricBadge">✦ 全國 42 支精選・含 TOP 10</span>
+            <button class="btn" style="background:rgba(255,255,255,0.12);color:#FFF;border-color:rgba(255,255,255,0.28);" onclick="openPocketToolsModal('diet')">日文忌口卡 / 免稅速算</button>
+          </div>
+        </div>
+
+        <div class="sa-body">
+          <!-- Left: Interactive Stylized Japan 8-Region Map -->
+          <div class="sa-map-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+              <strong class="serif" style="font-size:0.96rem;" id="saMapTitle">日本 8 大產區・清酒風土圖</strong>
+              <span class="badge b-a" id="saActiveRegionLabel">九州・沖繩</span>
+            </div>
+            <svg class="sa-map-svg" viewBox="0 0 360 330" width="100%" role="img" aria-label="日本八大產區互動地圖">
+              <defs>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--bg-subtle)" />
+                  <stop offset="100%" stop-color="var(--surface-warm)" />
+                </linearGradient>
+              </defs>
+              <rect width="360" height="330" rx="16" fill="url(#seaGrad)" stroke="var(--border)" stroke-width="1" />
+              <!-- Subtle compass -->
+              <g opacity="0.45" transform="translate(324, 294)">
+                <circle r="13" fill="none" stroke="var(--muted)" stroke-width="1"/>
+                <path d="M0 -10 L3 0 L0 10 L-3 0 Z" fill="var(--muted)"/>
+                <text y="-15" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">N</text>
+              </g>
+              <!-- Hokkaido -->
+              <g class="map-zone" id="mz-hokkaido" onclick="selectSakeRegion('hokkaido')">
+                <path d="M236 22 L286 16 L326 42 L316 74 L274 84 L244 74 L232 52 Z" fill="#DCE8E4" stroke="#245953" stroke-width="1.6" stroke-linejoin="round"/>
+                <text x="278" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C232B">北海道</text>
+              </g>
+              <!-- Tohoku -->
+              <g class="map-zone" id="mz-tohoku" onclick="selectSakeRegion('tohoku')">
+                <path d="M242 94 L284 92 L292 128 L280 158 L236 160 L234 124 Z" fill="#E5EFE9" stroke="#245953" stroke-width="1.6" stroke-linejoin="round"/>
+                <text x="261" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C232B">東北</text>
+              </g>
+              <!-- Kanto -->
+              <g class="map-zone" id="mz-kanto" onclick="selectSakeRegion('kanto')">
+                <path d="M236 164 L280 162 L284 202 L262 216 L232 210 Z" fill="#F4EDE0" stroke="#8C6B43" stroke-width="1.6" stroke-linejoin="round"/>
+                <text x="258" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C232B">關東</text>
+              </g>
+              <!-- Chubu / Hokuriku -->
+              <g class="map-zone" id="mz-chubu" onclick="selectSakeRegion('chubu')">
+                <path d="M180 156 L216 148 L232 164 L228 216 L186 222 L172 194 Z" fill="#EFEBF3" stroke="#584266" stroke-width="1.6" stroke-linejoin="round"/>
+                <text x="202" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C232B">中部北陸</text>
+              </g>
+              <!-- Kansai -->
+              <g class="map-zone" id="mz-kansai" onclick="selectSakeRegion('kansai')">
+                <path d="M138 184 L170 182 L176 226 L154 242 L134 232 Z" fill="#FCECE5" stroke="#B85C38" stroke-width="1.6" stroke-linejoin="round"/>
+                <text x="155" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#1C232B">關西</text>
+              </g>
+              <!-- Chugoku -->
+              <g class="map-zone" id="mz-chugoku" onclick="selectSakeRegion('chugoku')">
+                <path d="M80 194 L134 186 L132 222 L76 226 Z" fill="#E5F1EE" stroke="#245953" stroke-width="1.6" stroke-linejoin="round"/>
+                <text x="106" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#1C232B">中國</text>
+              </g>
+              <!-- Shikoku -->
+              <g class="map-zone" id="mz-shikoku" onclick="selectSakeRegion('shikoku')">
+                <path d="M90 236 L142 234 L144 264 L112 272 L86 260 Z" fill="#F4EDE0" stroke="#8C6B43" stroke-width="1.6" stroke-linejoin="round"/>
+                <text x="115" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#1C232B">四國</text>
+              </g>
+              <!-- Kyushu & Okinawa -->
+              <g class="map-zone active" id="mz-kyushu" onclick="selectSakeRegion('kyushu')">
+                <path d="M30 218 L72 222 L72 284 L44 294 L24 268 Z" fill="#FDF0D5" stroke="#B47B1E" stroke-width="2.2" stroke-linejoin="round"/>
+                <text x="49" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C232B">九州</text>
+                <!-- Okinawa Inset -->
+                <rect x="18" y="22" width="76" height="44" rx="8" fill="none" stroke="var(--border-strong)" stroke-dasharray="3 3" stroke-width="1.2"/>
+                <path d="M34 48 L56 38 L72 34 L62 46 L38 54 Z" fill="#FDF0D5" stroke="#B47B1E" stroke-width="1.5"/>
+                <text x="56" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="#1C232B">沖繩離島</text>
+              </g>
+            </svg>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:8px;" id="saMapLegend">點擊任一產區切換酒單；鎏金標記代表入選 SAKETIME 全國榜。</div>
+            <div class="sa-region-grid" id="saRegionGrid"></div>
+          </div>
+
+          <!-- Right: Dynamic Layer Workspace -->
+          <div id="saRightPanel">
+            <!-- Layer A: Sake Duty-Free Calculator + Filters + 42 Bottles -->
+            <div id="saLayerSakePane">
+              <div class="df-bar" id="saDutyFreeBar">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div>
+                    <strong class="serif" style="font-size:0.9rem;">帶酒回台・1.5L 免稅行李精算器</strong>
+                    <span class="badge b-a nums" id="dfStatusBadge" style="margin-left:5px;">0 / 3,000 mL</span>
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <select class="filter-input" id="dfAdultsSel" onchange="renderDutyFreeBar()" style="padding:3px 8px;font-size:0.74rem;">
+                      <option value="1">1 位大人（免稅 1.5L）</option>
+                      <option value="2" selected>2 位大人（免稅 3.0L）</option>
+                      <option value="3">3 位大人（免稅 4.5L）</option>
+                      <option value="4">4 位大人（免稅 6.0L）</option>
+                    </select>
+                    <button class="btn" style="padding:3px 9px;font-size:0.73rem;" onclick="copySakeBagList()">複製採買清單</button>
+                    <button class="btn" style="padding:3px 8px;font-size:0.73rem;" onclick="clearSakeBag()">清空</button>
+                  </div>
+                </div>
+                <div class="df-meter-track"><div class="df-meter-fill" id="dfMeterFill" style="width:0%;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:0.73rem;color:var(--ink-soft);flex-wrap:wrap;gap:6px;">
+                  <span id="dfHintText">尚未挑選酒款，點下方酒卡「＋ 行李酒單 (720ml)」即可自動累加容量與台幣估價。</span>
+                  <strong class="nums" id="dfCostEst">預估 ¥0（≈ NT$ 0）</strong>
+                </div>
+                <div class="df-bag-list" id="dfBagList"></div>
+              </div>
+
+              <div class="sa-toolbar">
+                <button class="btn active" data-sf="ALL" onclick="setSakeFlavorFilter('ALL')">本區全部</button>
+                <button class="btn" data-sf="NATIONWIDE" onclick="setSakeFlavorFilter('NATIONWIDE')">全國 42 款總覽</button>
+                <button class="btn" data-sf="TOP10" onclick="setSakeFlavorFilter('TOP10')">✦ SAKETIME TOP 10</button>
+                <button class="btn" data-sf="AROMATIC" onclick="setSakeFlavorFilter('AROMATIC')">果香／微氣泡</button>
+                <button class="btn" data-sf="UMAMI" onclick="setSakeFlavorFilter('UMAMI')">旨口／熟成</button>
+                <button class="btn" data-sf="SHOCHU" onclick="setSakeFlavorFilter('SHOCHU')">燒酎／梅酒／工藝</button>
+                <button class="btn" data-sf="AMBIENT" onclick="setSakeFlavorFilter('AMBIENT')">🟢 可常溫托運</button>
+                <input class="filter-input" type="text" id="saSearch" placeholder="跨區搜尋銘柄／縣市..." style="width:155px;" oninput="renderSakeAtlasCards()" />
+              </div>
+              <div class="sa-cards" id="saCardsGrid"></div>
+
+              <!-- Collapsible Full SAKETIME TOP 10 Table -->
+              <details class="health-drawer" id="saketimeRefDrawer" style="margin-top:16px;">
+                <summary>
+                  <span>SAKETIME 全國排行榜 TOP 10（2026-12-20 版）一覽比價表</span>
+                  <span class="badge b-b">展開對照</span>
+                </summary>
+                <div class="gourmet-table-wrap" style="margin-top:10px;">
+                  <table class="gourmet-table">
+                    <thead><tr><th>#</th><th>銘柄／酒造</th><th>產地</th><th>代表酒款</th><th>風味重點</th><th>保存／無牛搭餐</th></tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td>十四代（高木酒造）</td><td>山形</td><td>本丸 秘伝玉返し</td><td>蘋果・和梨・芳醇旨口</td><td>需冷藏｜配禽肉／清爽料理</td></tr>
+                      <tr><td>2</td><td>陽乃鳥（新政酒造）</td><td>秋田</td><td>貴釀酒</td><td>葡萄・木桶甜潤</td><td>需冷藏｜飯後小酌／甜點</td></tr>
+                      <tr><td>3</td><td>信州亀齡（岡崎酒造）</td><td>長野</td><td>ひとごこち 純米吟釀</td><td>青蘋果・滑順清澈</td><td>需冷藏｜配白身魚／原味豬排</td></tr>
+                      <tr><td>4</td><td>金雀（堀江酒場）</td><td>山口</td><td>しぼりたて生</td><td>西洋梨・微稠</td><td>必冷藏防漏｜配海鮮生食</td></tr>
+                      <tr><td>5</td><td>而今（木屋正酒造）</td><td>三重</td><td>八反錦／千本錦</td><td>鳳梨・果酸平衡</td><td>需冷藏｜配海鮮／禽肉</td></tr>
+                      <tr><td>6</td><td>No.6（新政酒造）</td><td>秋田</td><td>R-type</td><td>白桃・微氣泡</td><td>冷藏直立防漏｜配輕食</td></tr>
+                      <tr><td>6</td><td>電照菊（寒菊銘醸）</td><td>千葉</td><td>山田錦50 無濾過生原酒</td><td>乳酸・哈密瓜</td><td>必冷藏｜配清爽料理</td></tr>
+                      <tr><td>8</td><td>産土（花の香酒造）</td><td>熊本</td><td>2025 穗增／山田錦</td><td>香蕉柑橘・微氣泡</td><td>必冷藏防漏｜配九州海鮮</td></tr>
+                      <tr><td>9</td><td>宮寒梅（寒梅酒造）</td><td>宮城</td><td>おりがらみ</td><td>青蘋果・輕盈</td><td>冷藏防漏｜配白身魚</td></tr>
+                      <tr><td>10</td><td>花陽浴（南陽酒造）</td><td>埼玉</td><td>THE PREMIUM 山田錦</td><td>熱帶果香・甜潤</td><td>需冷藏｜飯後小酌</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+
+            <!-- Layer B: Live Flight Deals by Region -->
+            <div id="saLayerFlightPane" style="display:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <strong class="serif" style="font-size:1.05rem;" id="saFlightTitle">九州・沖繩 今日直飛與清倉熱度</strong>
+                  <div style="font-size:0.75rem;color:var(--muted);">地圖亮鎏金＝該區今日有 S 級甜價或清倉團票；點擊直接跳轉登機證試算</div>
+                </div>
+                <button class="btn active" onclick="setRadarDepth('commander');switchAppMode('radar')">前往完整機酒矩陣 ➔</button>
+              </div>
+              <div class="sa-cards" id="saFlightCards"></div>
+            </div>
+
+            <!-- Layer C: Family Footprint Conquest by Region -->
+            <div id="saLayerFootprintPane" style="display:none;">
+              <div class="df-bar" style="margin-bottom:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong class="serif" style="font-size:0.98rem;">家族日本 8 大產區制霸進度</strong>
+                  <span class="badge b-s nums" id="fpProgressBadge">0 / 8 區制霸</span>
+                </div>
+                <div class="df-meter-track"><div class="df-meter-fill" id="fpMeterFill" style="width:0%;"></div></div>
+                <div style="font-size:0.75rem;color:var(--ink-soft);" id="fpSummaryText">自動同步 26 趟家族歷史足跡，點亮已踏足產區！</div>
+              </div>
+              <div class="sa-cards" id="saFootprintCards"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
 
     <!-- ==================== ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ==================== -->
     <section id="studioShell" data-studio-theme="storybook">
@@ -2783,7 +3219,7 @@
       </div>
     </section>
 
-    <!-- ==================== v6.8 家族足跡遊記典藏館 ==================== -->
+    <!-- ==================== v7.0 家族足跡遊記典藏館 ==================== -->
     <section id="journalShell">
       <div class="jn-topbar">
         <div>
@@ -2833,7 +3269,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v6.8 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v7.0 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -4127,7 +4563,7 @@
 
 
     // ==========================================
-    // v6.8 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v7.0 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -4993,7 +5429,7 @@
 
 
     // ==========================================
-    // v6.8 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v7.0 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -5240,7 +5676,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.8 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v7.0 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -5294,7 +5730,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.8//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v7.0//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;
@@ -5389,7 +5825,7 @@
 
 
     // ==========================================
-    // v6.8 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
+    // v7.0 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
     // ==========================================
     let CAL_VIEW_ON = false;
     let CAL_YEAR = 2026;
@@ -5990,7 +6426,7 @@
       renderPromoDrawer();
     };
     // ==========================================
-    // v6.8 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
+    // v7.0 電商計畫票渲染 ＋ 11 趟家族足跡遊記典藏館 ＋ IndexedDB 內建壓縮相簿
     // ==========================================
     const JOURNAL_STORAGE_KEY = "rmq_travelogues_v61";
     const JOURNAL_IDB_NAME = "rmq_travelogues_db_v62";
@@ -6959,7 +7395,7 @@
       ).join("");
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v6.8</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v7.0</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${t.title}</h1>
           <div style="font-size:9.5pt;color:#444;">${t.dates} ・ ${t.pax} 人 ${t.days} 天 ・ ${t.flight_note || ""}</div>
           <div style="font-size:9pt;color:#245953;margin-top:6px;font-weight:700;">總實花：${actTot ? fmt(actTot) : "未填"}（機 ${fmt(b.act_flight)}｜宿 ${fmt(b.act_hotel)}｜當地 ${fmt(b.act_local)}）</div>
@@ -7031,58 +7467,321 @@
     checkLock();
 
     // ==========================================
-    // v6.8 全國清酒地圖誌資料與互動邏輯
+    // v7.0 FLAGSHIP TRAVEL OS ENGINE
+    //   1) 4-Stage Router (radar / atlas / studio / journal)
+    //   2) Today's 3-Second Decision Studio (Brief vs Commander depth + Memory Legacy Backfeed)
+    //   3) 1-Map 3-Layer Japan Atlas (42 Curated Sakes + Live Flight Glow + Family Conquest)
+    //   4) 1.5L Duty-Free Sake Baggage Calculator + Pocket Dietary/Tax Tools
     // ==========================================
+    const V7_DEPTH_KEY = "rmq_v7_depth_pref";
+    const V7_BAG_KEY = "rmq_v7_sake_bag";
+    let V7_RADAR_DEPTH = "brief";
+    try { V7_RADAR_DEPTH = localStorage.getItem(V7_DEPTH_KEY) || "brief"; } catch (_) { V7_RADAR_DEPTH = "brief"; }
+
+    let ATLAS_LAYER = "sake"; // sake | flight | footprint
+    let SAKE_REGION = "kyushu";
+    let SAKE_FLAVOR = "ALL";
+    let SAKE_BAG = [];
+    try { SAKE_BAG = JSON.parse(localStorage.getItem(V7_BAG_KEY) || "[]") || []; } catch (_) { SAKE_BAG = []; }
+
     const SAKE_ATLAS_REGIONS = [
-      { id: "kyushu", label: "九州・沖繩", sub: "熊本・大分・福岡・佐賀" },
-      { id: "chugoku", label: "中國地區", sub: "山口・廣島・島根・岡山" },
-      { id: "shikoku", label: "四國地區", sub: "香川・高知・愛媛・德島" },
-      { id: "kansai", label: "關西地區", sub: "三重・京都・奈良・兵庫" },
-      { id: "chubu", label: "中部・北陸", sub: "石川・長野・愛知・富山・福井" },
-      { id: "kanto", label: "關東地區", sub: "埼玉・千葉・群馬・東京" },
-      { id: "tohoku", label: "東北地區", sub: "山形・秋田・宮城・福島" },
-      { id: "hokkaido", label: "北海道", sub: "旭川・札幌・帶廣" }
+      { id: "kyushu", label: "九州・沖繩", sub: "熊本・大分・福岡・佐賀・鹿兒島・沖繩", routes: ["KMJ", "TPE_KKJ", "TPE_OIT", "TPE_FUK", "TPE_HSG", "TPE_KMI", "OKA", "TPE_ISG"], fpKeys: ["鹿兒島", "指宿", "九州", "福岡", "熊本", "北九州", "小倉", "別府", "由布院", "沖繩", "那霸"] },
+      { id: "chugoku", label: "中國地區", sub: "山口・廣島・島根・岡山・鳥取", routes: ["TPE_OKJ", "TPE_YGJ"], fpKeys: ["岡山", "境港", "倉敷", "山口", "廣島"] },
+      { id: "shikoku", label: "四國地區", sub: "香川・高知・愛媛・德島", routes: ["TAK", "TPE_KCZ"], fpKeys: ["高松", "松山", "四國", "小豆島", "德島", "香川"] },
+      { id: "kansai", label: "關西地區", sub: "三重・京都・奈良・兵庫・大阪", routes: ["TPE_KIX"], fpKeys: ["京都", "大阪", "神戶", "奈良", "京阪神", "甲子園"] },
+      { id: "chubu", label: "中部・北陸", sub: "石川・長野・愛知・富山・福井・新潟", routes: ["NGO", "TPE_KMQ", "TPE_KIJ"], fpKeys: ["名古屋", "犬山", "金澤", "小松", "石川", "北陸"] },
+      { id: "kanto", label: "關東地區", sub: "埼玉・千葉・群馬・東京・栃木・茨城", routes: ["NRT", "TPE_NRT", "TPE_HND", "TPE_IBR"], fpKeys: ["東京", "神樂坂", "橫濱", "舞濱", "銀座", "澀谷"] },
+      { id: "tohoku", label: "東北地區", sub: "山形・秋田・宮城・福島・青森・岩手", routes: ["TPE_SDJ", "TPE_AXT", "TPE_HNA", "TPE_FKS"], fpKeys: ["青森", "奧入瀨", "東北", "仙台", "秋田", "山形"] },
+      { id: "hokkaido", label: "北海道", sub: "旭川・札幌・函館・帶廣・洞爺湖", routes: ["CTS", "TPE_CTS", "TPE_HKD", "TPE_AKJ"], fpKeys: ["北海道", "洞爺湖", "函館", "旭川", "札幌", "富良野", "道東"] }
     ];
 
     const SAKE_ATLAS_ITEMS = [
-      { reg: "kyushu", pref: "熊本", brand: "産土（うぶすな）", brewery: "花の香酒造", style: "2025 穗增／山田錦", flavor: "香蕉柑橘・微氣泡多汁", bucket: "AROMATIC", rankTag: "SAKETIME #8", pairing: "九州海鮮・生魚片（避開牛肉）", storage: "需冷藏直立防漏・市區酒專／機場免稅" },
-      { reg: "kyushu", pref: "熊本", brand: "鳥飼", brewery: "鳥飼酒造", style: "純米吟釀米燒酎", flavor: "哈密瓜果香・清爽順口", bucket: "SHOCHU", rankTag: "在地名作", pairing: "清爽禽肉・炸物", storage: "常溫陰涼・熊本機場免稅易入手" },
-      { reg: "kyushu", pref: "大分", brand: "兼八／吉四六", brewery: "四ッ谷酒造／二階堂", style: "本格麥燒酎", flavor: "烘焙麥香・醇淨圓潤", bucket: "SHOCHU", rankTag: "九州代表", pairing: "雞天婦羅・鹽烤豬肉", storage: "常溫避光・大分／別府酒專" },
-      { reg: "kyushu", pref: "佐賀", brand: "鍋島", brewery: "富久千代酒造", style: "純米吟釀／大吟釀", flavor: "蜜瓜梨香・平衡細緻", bucket: "AROMATIC", rankTag: "產地旗艦", pairing: "白身魚・壽司", storage: "建議冷藏・佐賀／福岡酒專" },
-      { reg: "chugoku", pref: "山口", brand: "金雀", brewery: "堀江酒場", style: "純米吟釀 しぼりたて生", flavor: "西洋梨・微稠甜潤", bucket: "AROMATIC", rankTag: "SAKETIME #4", pairing: "關門海鮮・生食", storage: "必冷藏防漏・西日本酒專" },
-      { reg: "chugoku", pref: "山口", brand: "獺祭／東洋美人", brewery: "旭酒造／澄川酒造場", style: "純米大吟釀", flavor: "白桃花香・純淨俐落", bucket: "AROMATIC", rankTag: "海外高辨識", pairing: "清蒸魚・冷盤", storage: "冷藏佳・機場免稅／酒專" },
-      { reg: "shikoku", pref: "香川", brand: "悅凱陣", brewery: "丸尾本店", style: "純米吟釀・山廢系", flavor: "旨味厚實・可溫飲", bucket: "UMAMI", rankTag: "四國地酒", pairing: "瀨戶內鯛魚・溫食", storage: "陰涼或冷藏・高松栗林庵" },
-      { reg: "shikoku", pref: "高知", brand: "美丈夫／龜泉", brewery: "濱川商店／龜泉酒造", style: "特別純米／CEL-24", flavor: "柑橘清爽・酸度明亮", bucket: "AROMATIC", rankTag: "土佐代表", pairing: "鰹魚半敲燒・海鮮", storage: "冷藏保存・高知／四國酒專" },
-      { reg: "kansai", pref: "三重", brand: "而今", brewery: "木屋正酒造", style: "純米吟釀 八反錦／千本錦", flavor: "鳳梨莓果・果酸平衡", bucket: "AROMATIC", rankTag: "SAKETIME #5", pairing: "海鮮・禽肉料理", storage: "必冷藏・配額稀缺" },
-      { reg: "kansai", pref: "奈良", brand: "風の森", brewery: "油長酒造", style: "ALPHA／露葉風", flavor: "青蘋果氣泡・鮮活俐落", bucket: "AROMATIC", rankTag: "奈良代表", pairing: "清爽前菜・白身魚", storage: "全程冷藏直立・奈良／大阪酒專" },
-      { reg: "kansai", pref: "京都", brand: "玉乃光／澤屋まつもと", brewery: "玉乃光酒造／松本酒造", style: "純米大吟釀・守破離", flavor: "伏見軟水・細緻耐飲", bucket: "UMAMI", rankTag: "京酒經典", pairing: "京料理・原味豬排", storage: "冷藏或陰涼・京都酒窖" },
-      { reg: "chubu", pref: "長野", brand: "信州亀齡", brewery: "岡崎酒造", style: "ひとごこち 純米吟釀", flavor: "青蘋果・滑順清澈", bucket: "AROMATIC", rankTag: "SAKETIME #3", pairing: "白身魚・伊比利豬", storage: "需冷藏・長野／中部酒專" },
-      { reg: "chubu", pref: "石川", brand: "農口尚彥研究所", brewery: "農口尚彥研究所", style: "山廢純米大吟釀", flavor: "深邃絲綢・熟成層次", bucket: "UMAMI", rankTag: "北陸殿堂", pairing: "喉黑魚・炙燒料理", storage: "低溫保存・小松／金澤酒專" },
-      { reg: "chubu", pref: "福井", brand: "黑龍", brewery: "黑龍酒造", style: "大吟釀・九頭龍", flavor: "優雅花果・尾韻乾淨", bucket: "UMAMI", rankTag: "北陸名門", pairing: "越前蟹・刺身", storage: "冷藏保存・北陸酒專" },
-      { reg: "kanto", pref: "埼玉", brand: "花陽浴", brewery: "南陽酒造", style: "THE PREMIUM 山田錦", flavor: "熱帶果香・花蜜甜潤", bucket: "AROMATIC", rankTag: "SAKETIME #10", pairing: "飯後小酌・輕食", storage: "需冷藏・關東酒專" },
-      { reg: "kanto", pref: "千葉", brand: "電照菊", brewery: "寒菊銘醸", style: "山田錦50 無濾過生原酒", flavor: "乳酸哈密瓜・飽滿鮮活", bucket: "AROMATIC", rankTag: "SAKETIME #6 並列", pairing: "清爽海鮮・冷盤", storage: "必冷藏防漏・千葉／東京酒專" },
-      { reg: "kanto", pref: "東京", brand: "澤乃井", brewery: "小澤酒造", style: "奧多摩純米大吟釀", flavor: "湧泉俐落・微辛口", bucket: "UMAMI", rankTag: "東京地酒", pairing: "握壽司・禽肉串", storage: "冷藏佳・銀座百貨酒窖" },
-      { reg: "tohoku", pref: "山形", brand: "十四代", brewery: "高木酒造", style: "本丸 秘伝玉返し", flavor: "蘋果和梨・芳醇旨口", bucket: "UMAMI", rankTag: "SAKETIME #1", pairing: "清爽禽肉・高質感餐敘", storage: "需冷藏・流通極少" },
-      { reg: "tohoku", pref: "秋田", brand: "陽乃鳥／No.6", brewery: "新政酒造", style: "貴釀酒／R-type", flavor: "葡萄木桶／白桃微氣泡", bucket: "AROMATIC", rankTag: "SAKETIME #2 & #6", pairing: "甜點／輕食小酌", storage: "嚴格冷藏直立・配額制" },
-      { reg: "tohoku", pref: "宮城", brand: "宮寒梅", brewery: "寒梅酒造", style: "純米吟釀 おりがらみ", flavor: "青蘋果・輕盈酸甜", bucket: "AROMATIC", rankTag: "SAKETIME #9", pairing: "白身魚・炸物解膩", storage: "冷藏防漏・東北酒專" },
-      { reg: "tohoku", pref: "福島", brand: "飛露喜／寫樂", brewery: "廣木酒造／宮泉銘醸", style: "特別純米・純米吟釀", flavor: "平衡果香・旨味通透", bucket: "UMAMI", rankTag: "會津雙璧", pairing: "烤禽肉・海鮮", storage: "冷藏保存・福島／東京酒專" },
-      { reg: "hokkaido", pref: "北海道", brand: "上川大雪／國士無雙", brewery: "上川大雪酒造／高砂酒造", style: "純米大吟釀・彗星", flavor: "雪融清冽・淡麗微甘", bucket: "UMAMI", rankTag: "北國好入手", pairing: "干貝海膽・白身魚", storage: "冷藏佳・新千歲／物產館" }
+      // --- 九州・沖繩 (8) ---
+      { id: "sk_ubusuna", reg: "kyushu", pref: "熊本", brand: "産土（うぶすな）", brewery: "花の香酒造", style: "2025 穗增四農釀／山田錦二農釀", flavor: "香蕉柑橘・檸檬牛奶糖・充沛微氣泡", bucket: "AROMATIC", rankTag: "SAKETIME #8", surv: "local", survText: "⚠️ 建議當地現喝（活生酒氣泡強）", jpy: 2900, pairing: "九州生魚片・白身魚（無牛）", storage: "市區地酒專賣店／鶴屋百貨（未殺菌生酒易噴瓶，託運須雙層密封保冷）", routeKeys: ["KMJ"] },
+      { id: "sk_torikai", reg: "kyushu", pref: "熊本", brand: "鳥飼", brewery: "鳥飼酒造", style: "純米吟釀 球磨米燒酎", flavor: "華麗哈密瓜與花果清香・極順口", bucket: "SHOCHU", rankTag: "世界地理標誌", surv: "ambient", survText: "🟢 可常溫托運", jpy: 2400, pairing: "阿蘇赤豚鹽烤・炸物清爽解膩", storage: "鶴屋百貨 B1／熊本機場免稅常備", routeKeys: ["KMJ"] },
+      { id: "sk_bishonen", reg: "kyushu", pref: "熊本", brand: "美少年／瑞鷹", brewery: "美少年／瑞鷹酒造", style: "純米吟釀・芳醇辛口", flavor: "米旨溫潤・産土缺貨時的穩定地酒備案", bucket: "UMAMI", rankTag: "同縣好入手", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 2100, pairing: "天草鮮魚・太平燕清爽湯品", storage: "熊本市區酒專／櫻町物產館", routeKeys: ["KMJ"] },
+      { id: "sk_kanehachi", reg: "kyushu", pref: "大分", brand: "兼八／二階堂 吉四六", brewery: "四ッ谷酒造／二階堂", style: "本格麥燒酎", flavor: "烘焙麥茶焦香（兼八）／醇淨雅香（吉四六）", bucket: "SHOCHU", rankTag: "大分雙璧", surv: "ambient", survText: "🟢 可常溫托運", jpy: 3500, pairing: "大分雞天婦羅・地獄蒸海鮮", storage: "大分站／別府北濱酒專／大分機場", routeKeys: ["TPE_OIT"] },
+      { id: "sk_nishinoseki", reg: "kyushu", pref: "大分", brand: "西之關／智恵美人", brewery: "萱島酒造／中野酒造", style: "手造純米／純米吟釀", flavor: "芳醇圓潤微甜（西之關）／花果清甜（智恵美人）", bucket: "UMAMI", rankTag: "溫泉鄉名酒", surv: "chill", survText: "🧊 建議陰涼或保冷防漏", jpy: 2200, pairing: "關鯖魚刺身・由布院蕎麥麵", storage: "別府地酒專賣店／由布院酒舖", routeKeys: ["TPE_OIT"] },
+      { id: "sk_tanaka65", reg: "kyushu", pref: "福岡", brand: "田中六五／庭のうぐいす", brewery: "白糸酒造／山口酒造場", style: "糸島山田錦 純米", flavor: "清冽乾淨、酸旨平衡的現代博多餐酒", bucket: "UMAMI", rankTag: "博多必收", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2300, pairing: "博多雞肉鍋（水炊き）・炙燒海鮮", storage: "博多站住吉酒販／小倉井筒屋", routeKeys: ["TPE_KKJ", "TPE_FUK"] },
+      { id: "sk_nabeshima", reg: "kyushu", pref: "佐賀", brand: "鍋島／七田", brewery: "富久千代酒造／天山酒造", style: "純米吟釀／雄町", flavor: "蜜瓜梨香・酒體飽滿優雅，IWC 冠軍酒造", bucket: "AROMATIC", rankTag: "九州旗艦", surv: "chill", survText: "🧊 須保冷袋防漏", jpy: 2800, pairing: "唐戶市場壽司・關門河豚刺身", storage: "佐賀／福岡・小倉大型地酒專賣店", routeKeys: ["TPE_KKJ", "TPE_HSG", "TPE_FUK"] },
+      { id: "sk_maou", reg: "kyushu", pref: "鹿兒島", brand: "魔王／森伊藏・泡盛古酒", brewery: "白玉釀造／沖繩酒造", style: "本格芋燒酎／琉球古酒", flavor: "顛覆芋燒酎印象的柑橘花香，清爽高雅", bucket: "SHOCHU", rankTag: "南國名作", surv: "ambient", survText: "🟢 可常溫托運", jpy: 4200, pairing: "鹿兒島黑豚原味涮涮鍋・烤雞", storage: "山形屋百貨／鹿兒島＆那霸機場免稅", routeKeys: ["KMJ", "OKA"] },
+
+      // --- 中國地區 (5) ---
+      { id: "sk_kinsuzume", reg: "chugoku", pref: "山口", brand: "金雀（きんすずめ）", brewery: "堀江酒場", style: "純米吟釀 しぼりたて生", flavor: "濃郁西洋梨、鳳梨果香・芳醇微稠、後味俐落", bucket: "AROMATIC", rankTag: "SAKETIME #4", surv: "local", survText: "⚠️ 建議當地現喝（生酒）", jpy: 3200, pairing: "關門海峽海鮮・白身魚刺身", storage: "山口／下關／北九州特約酒專（生酒需全程冷藏）", routeKeys: ["TPE_KKJ", "TPE_OKJ"] },
+      { id: "sk_dassai", reg: "chugoku", pref: "山口", brand: "獺祭 磨之先驅／東洋美人", brewery: "旭酒造／澄川酒造場", style: "純米大吟釀 二割三分／壹番纏", flavor: "極致透明白桃花香・純淨絲滑零雜味", bucket: "AROMATIC", rankTag: "機場免稅穩收", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 5800, pairing: "清蒸鮮魚・海鮮冷盤", storage: "各大國際機場出境免稅店與百貨穩定供貨", routeKeys: ["TPE_KKJ", "TPE_OKJ"] },
+      { id: "sk_kamokinshu", reg: "chugoku", pref: "廣島", brand: "賀茂金秀／寶劍", brewery: "金光酒造／寶劍酒造", style: "特別純米／純米吟釀", flavor: "軟水釀造柔和甘甜與透明辛口尾韻", bucket: "UMAMI", rankTag: "瀨戶內名藏", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2200, pairing: "廣島現烤牡蠣・瀨戶內旬魚", storage: "廣島站／岡山酒專", routeKeys: ["TPE_OKJ"] },
+      { id: "sk_gozenshu", reg: "chugoku", pref: "岡山", brand: "御前酒 1859／十八盛", brewery: "辻本店／十八盛酒造", style: "雄町米 菩提酛純米", flavor: "岡山原生「雄町米」飽滿旨味與清爽酸度", bucket: "UMAMI", rankTag: "晴天之國代表", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 2100, pairing: "岡山散壽司・清爽烤雞", storage: "岡山站物產館／倉敷美觀酒舖", routeKeys: ["TPE_OKJ"] },
+      { id: "sk_rihaku", reg: "chugoku", pref: "島根", brand: "李白／王祿", brewery: "李白酒造／王祿酒造", style: "超特撰純米吟釀", flavor: "山陰海風孕育的沉穩甘醇與立體米香", bucket: "UMAMI", rankTag: "山陰秘藏", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2600, pairing: "境港活透抽・松葉蟹", storage: "松江／境港／米子機場選物店", routeKeys: ["TPE_YGJ"] },
+
+      // --- 四國地區 (4) ---
+      { id: "sk_etsukaijin", reg: "shikoku", pref: "香川", brand: "悅凱陣／川鶴", brewery: "丸尾本店／川鶴酒造", style: "山廢純米吟釀／讚岐クラウディ", flavor: "悅凱陣厚實旨味耐溫飲；川鶴清爽果香易飲", bucket: "UMAMI", rankTag: "高松必收", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 2400, pairing: "香川嫩雞骨付鳥・瀨戶內真鯛釜飯", storage: "高松三越 B1／栗林庵物產館", routeKeys: ["TAK"] },
+      { id: "sk_olivegin", reg: "shikoku", pref: "香川", brand: "小豆島橄欖琴酒（Olive Gin）", brewery: "瀨戶內工藝蒸餾", style: "小豆島草本工藝琴酒", flavor: "橄欖葉與瀨戶內柑橘清香，加氣泡水超迷人", bucket: "SHOCHU", rankTag: "免稅亮點", surv: "ambient", survText: "🟢 可常溫托運", jpy: 4200, pairing: "假日餐前酒・伊比利豬原味", storage: "高松港栗林庵／高松機場免稅", routeKeys: ["TAK"] },
+      { id: "sk_kameizumi", reg: "shikoku", pref: "高知", brand: "龜泉 CEL-24／美丈夫", brewery: "龜泉酒造／濱川商店", style: "純米吟釀原酒（高知酵母）", flavor: "宛如白葡萄酒般的鳳梨與柑橘明亮酸甜", bucket: "AROMATIC", rankTag: "土佐超人氣", surv: "chill", survText: "🧊 須保冷袋防漏", jpy: 2300, pairing: "炙燒鰹魚（鰹のたたき）・炸海鮮", storage: "高知市區／高松酒專", routeKeys: ["TPE_KCZ", "TAK"] },
+      { id: "sk_ishizuchi", reg: "shikoku", pref: "愛媛", brand: "石鎚（いしづち）", brewery: "石鎚酒造", style: "純米吟釀 綠標", flavor: "食中酒典範！優雅澄澈不搶戲", bucket: "UMAMI", rankTag: "ANA 頭等艙選酒", surv: "ambient", survText: "🟢 可常溫托運", jpy: 2200, pairing: "宇和島鯛魚飯・白身魚料理", storage: "松山道後／四國百貨酒專", routeKeys: ["TAK"] },
+
+      // --- 關西地區 (6) ---
+      { id: "sk_jikon", reg: "kansai", pref: "三重", brand: "而今（じこん）", brewery: "木屋正酒造", style: "純米吟釀（八反錦／千本錦）", flavor: "八反錦鳳梨香・千本錦莓果香，果酸與米旨精準平衡", bucket: "AROMATIC", rankTag: "SAKETIME #5", surv: "chill", survText: "🧊 須保冷袋防漏", jpy: 3500, pairing: "海鮮握壽司・炭烤地雞", storage: "關西／名古屋特約酒專（極稀有，看到定價果斷收）", routeKeys: ["NGO", "TPE_KIX"] },
+      { id: "sk_zaku", reg: "kansai", pref: "三重", brand: "作（ZAKU）惠乃智／雅乃智", brewery: "清水清三郎商店", style: "純米吟釀／純米大吟釀", flavor: "如絲綢般透明的花果甜香，G7 峰會指定乾杯酒", bucket: "AROMATIC", rankTag: "好買又高水準", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 2600, pairing: "名古屋交趾雞・海鮮釜飯", storage: "名古屋高島屋／大阪伊勢丹常設", routeKeys: ["NGO", "TPE_KIX"] },
+      { id: "sk_kazenomori", reg: "kansai", pref: "奈良", brand: "風の森（かぜのもり）", brewery: "油長酒造", style: "ALPHA Type 1／露葉風", flavor: "新鮮青蘋果氣泡感、低酒精俐落爽脆", bucket: "AROMATIC", rankTag: "奈良神作", surv: "local", survText: "⚠️ 建議當地現喝（微氣泡生酒）", jpy: 1900, pairing: "清爽前菜・白身魚刺身", storage: "奈良／大阪酒專（全系列皆為無濾過生原酒）", routeKeys: ["TPE_KIX"] },
+      { id: "sk_mimurosugi", reg: "kansai", pref: "奈良", brand: "みむろ杉（三諸杉）", brewery: "今西酒造", style: "純米吟釀 露葉風", flavor: "酒神之鄉「三輪」湧泉釀造，清澈多汁甘醇", bucket: "AROMATIC", rankTag: "酒神聖地", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2200, pairing: "和食烤魚・清爽豬肉料理", storage: "奈良／關西特約酒專", routeKeys: ["TPE_KIX"] },
+      { id: "sk_matsumoto", reg: "kansai", pref: "京都", brand: "澤屋まつもと 守破離／玉乃光", brewery: "松本酒造／玉乃光酒造", style: "純米大吟釀 五百萬石", flavor: "伏見軟水細膩甘滑、微氣泡收口極耐飲", bucket: "UMAMI", rankTag: "京酒美學", surv: "chill", survText: "🧊 建議保冷防漏", jpy: 2400, pairing: "京懷石・豆腐魚料理・原味豬排", storage: "京都站伊勢丹／伏見酒藏通", routeKeys: ["TPE_KIX"] },
+      { id: "sk_akishika", reg: "kansai", pref: "兵庫・大阪", brand: "仙介／秋鹿", brewery: "泉酒造／秋鹿酒造", style: "特別純米・無濾過原酒", flavor: "神戶灘區細緻米旨與爽朗酸度", bucket: "UMAMI", rankTag: "關西老饕推", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2100, pairing: "明石章魚・神戶海鮮料理", storage: "神戶／大阪百貨酒專", routeKeys: ["TPE_KIX"] },
+
+      // --- 中部・北陸 (7) ---
+      { id: "sk_kirei", reg: "chubu", pref: "長野", brand: "信州亀齡（しんしゅうきれい）", brewery: "岡崎酒造", style: "ひとごこち 純米吟釀", flavor: "青蘋果、梨、白桃與白葡萄香，滑順清澈超耐飲", bucket: "AROMATIC", rankTag: "SAKETIME #3", surv: "chill", survText: "🧊 須保冷袋防漏", jpy: 2600, pairing: "白身魚・伊比利豬原味（百搭神酒）", storage: "長野上田酒造／中部特約酒專（極搶手）", routeKeys: ["NGO", "TPE_KMQ"] },
+      { id: "sk_noguchi", reg: "chubu", pref: "石川", brand: "農口尚彥研究所", brewery: "農口尚彥研究所", style: "山廢純米大吟釀／五百萬石", flavor: "現代釀酒之神出品！絲綢般深邃旨味層次", bucket: "UMAMI", rankTag: "小松必朝聖", surv: "chill", survText: "🧊 須保冷防漏", jpy: 4800, pairing: "北陸喉黑魚炙燒・鴨肉治部煮", storage: "小松市酒造直營（距機場 20 分）／金澤站百番街", routeKeys: ["TPE_KMQ"] },
+      { id: "sk_kagaume", reg: "chubu", pref: "石川", brand: "萬歲樂「加賀梅酒」五年熟成", brewery: "小堀酒造店", style: "北陸紅映梅 熟成梅酒", flavor: "酸甜濃郁帶優雅杏仁核香，太太與長輩最愛", bucket: "SHOCHU", rankTag: "皇室獻上款", surv: "ambient", survText: "🟢 可常溫托運", jpy: 2600, pairing: "飯後微醺小酌・加氣泡水", storage: "金澤站 Anto 酒專／小松機場免稅", routeKeys: ["TPE_KMQ"] },
+      { id: "sk_houraisen", reg: "chubu", pref: "愛知", brand: "蓬萊泉「空／美」", brewery: "關谷釀造", style: "純米大吟釀 山田錦", flavor: "熟水蜜桃般高雅吟釀香與絲滑甘甜", bucket: "AROMATIC", rankTag: "名古屋夢幻酒", surv: "chill", survText: "🧊 須保冷防漏", jpy: 4400, pairing: "鰻魚飯三吃・鯛魚釜飯", storage: "名古屋站 JR 高島屋 B2／榮三越", routeKeys: ["NGO"] },
+      { id: "sk_yamazaki_ngo", reg: "chubu", pref: "愛知・中部機場", brand: "山崎 Smoky Batch／白州工藝版", brewery: "Suntory（免稅限定）", style: "機場限定單一麥芽威士忌", flavor: "柔雅泥煤煙燻與熟成木桶果香，週末小酌極品", bucket: "SHOCHU", rankTag: "機場必巡櫃", surv: "ambient", survText: "🟢 可常溫托運／手提免稅袋", jpy: 18000, pairing: "假日伊比利豬排・堅果起司", storage: "中部國際機場／成田出境免稅區（提早入關巡貨）", routeKeys: ["NGO", "NRT"] },
+      { id: "sk_kokuryu", reg: "chubu", pref: "福井", brand: "黑龍／梵（ぼん）", brewery: "黑龍酒造／加藤吉平商店", style: "純米吟釀・大吟釀", flavor: "優雅花果與零負擔乾淨尾韻，北陸經典名門", bucket: "UMAMI", rankTag: "北陸名門", surv: "ambient", survText: "🟢 可常溫托運（火入版）", jpy: 3200, pairing: "北陸甜蝦・白蝦天婦羅", storage: "金澤站／北陸百貨酒窖", routeKeys: ["TPE_KMQ"] },
+      { id: "sk_haneya", reg: "chubu", pref: "富山", brand: "羽根屋／滿壽泉", brewery: "富美菊酒造／桝田酒造店", style: "煌火 純米吟釀／橡木桶熟成", flavor: "羽根屋如翅膀般輕盈多汁；滿壽泉熟成風味獨特", bucket: "AROMATIC", rankTag: "富山雙傑", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2400, pairing: "富山灣白蝦・鰤魚刺身", storage: "富山／金澤百貨與酒專", routeKeys: ["TPE_KMQ"] },
+
+      // --- 關東地區 (5) ---
+      { id: "sk_denshogiku", reg: "kanto", pref: "千葉", brand: "電照菊（でんしょうぎく）", brewery: "寒菊銘醸", style: "純米大吟釀 山田錦50 無濾過生原酒", flavor: "乳酸清香為主體，背景帶鳳梨、西洋梨與哈密瓜鮮活甜潤", bucket: "AROMATIC", rankTag: "SAKETIME #6 並列", surv: "local", survText: "⚠️ 建議當地現喝（無濾過生原酒）", jpy: 2600, pairing: "清爽海鮮・壽司冷盤", storage: "千葉／東京特約酒專（成田周邊可順找）", routeKeys: ["NRT", "TPE_NRT"] },
+      { id: "sk_hanaabi", reg: "kanto", pref: "埼玉", brand: "花陽浴（はなあび）", brewery: "南陽酒造", style: "純米大吟釀 おりがらみ THE PREMIUM", flavor: "高雅鳳梨熱帶果香，入口如花蜜般甜美多汁但不膩", bucket: "AROMATIC", rankTag: "SAKETIME #10", surv: "local", survText: "⚠️ 建議當地現喝（生原酒）", jpy: 3300, pairing: "飯後微醺・水果甜點小酌", storage: "埼玉／東京特約酒專（配額極緊）", routeKeys: ["NRT", "TPE_NRT"] },
+      { id: "sk_sawanoi", reg: "kanto", pref: "東京", brand: "澤乃井（さわのい）", brewery: "小澤酒造", style: "奧多摩 純米大吟釀 凰", flavor: "東京山林湧泉釀造，酒體俐落乾淨微辛口", bucket: "UMAMI", rankTag: "東京代表地酒", surv: "ambient", survText: "🟢 可常溫托運", jpy: 3100, pairing: "銀座江戶前握壽司・清爽烤雞", storage: "銀座松屋／三越 B1 和酒專區", routeKeys: ["NRT", "TPE_NRT", "TPE_HND"] },
+      { id: "sk_senkin", reg: "kanto", pref: "栃木", brand: "仙禽（せんきん）Modern", brewery: "株式會社せんきん", style: "現代生酛・無濾過原酒", flavor: "白葡萄酒般的清新酸度與甘甜，新手與老饕都愛", bucket: "AROMATIC", rankTag: "關東新世代", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2200, pairing: "日式炸雞・清爽義式海鮮", storage: "東京站 Hasegawa 酒專／新宿伊勢丹", routeKeys: ["NRT", "TPE_NRT"] },
+      { id: "sk_mizubasho", reg: "kanto", pref: "群馬", brand: "水芭蕉 Pure（瓶內二次發酵）", brewery: "永井酒造", style: "氣泡清酒 AWA SAKE", flavor: "香檳級綿密氣泡與青蘋果清香，慶祝旅行超有儀式感", bucket: "AROMATIC", rankTag: "慶祝氣泡清酒", surv: "chill", survText: "🧊 須直立保冷防漏", jpy: 4800, pairing: "開胃餐前酒・海鮮前菜", storage: "銀座百貨／成田機場免稅常見", routeKeys: ["NRT", "TPE_NRT"] },
+
+      // --- 東北地區 (5) ---
+      { id: "sk_juyondai", reg: "tohoku", pref: "山形", brand: "十四代（じゅうよんだい）", brewery: "高木酒造", style: "本丸 秘伝玉返し", flavor: "蘋果、和梨、哈密瓜優雅內斂香，「芳醇旨口」最高指標", bucket: "UMAMI", rankTag: "SAKETIME #1", surv: "chill", survText: "🧊 須嚴格保冷（極珍稀）", jpy: 12000, pairing: "清爽禽肉・高級割烹料理", storage: "全國流通極少（居酒屋單杯品飲最划算，瓶裝留意合理價）", routeKeys: ["TPE_SDJ", "TPE_AXT"] },
+      { id: "sk_hinotori", reg: "tohoku", pref: "秋田", brand: "新政 陽乃鳥（ひのとり）", brewery: "新政酒造", style: "貴釀酒（以清酒代水釀造）", flavor: "葡萄、熟果與淡雅木桶氣息，芒果鳳梨般濃甜酸甜不膩", bucket: "AROMATIC", rankTag: "SAKETIME #2", surv: "local", survText: "⚠️ 建議當地現喝（嚴格冷鏈）", jpy: 4500, pairing: "起司堅果・飯後微醺甜點酒", storage: "秋田／東京特約店配額制（強烈建議於當地清酒吧品味）", routeKeys: ["TPE_AXT", "TPE_SDJ"] },
+      { id: "sk_no6", reg: "tohoku", pref: "秋田", brand: "新政 No.6（R-type / S-type）", brewery: "新政酒造", style: "六號酵母 無殺菌生酒", flavor: "白桃、乳製品與溫潤穀物香，生酒微氣泡配俐落尾韻", bucket: "AROMATIC", rankTag: "SAKETIME #6 並列", surv: "local", survText: "⚠️ 建議當地現喝（-5°C 生酒）", jpy: 3800, pairing: "白身魚冷盤・輕食小酌", storage: "需全程低溫保存，開封後盡快品飲", routeKeys: ["TPE_AXT", "TPE_SDJ"] },
+      { id: "sk_miyakanbai", reg: "tohoku", pref: "宮城", brand: "宮寒梅（みやかんばい）", brewery: "寒梅酒造", style: "純米吟釀 おりがらみ", flavor: "新鮮清爽青蘋果香，酒體輕盈易飲、清澈或搖勻皆平衡", bucket: "AROMATIC", rankTag: "SAKETIME #9", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2100, pairing: "仙台炙烤魚・清爽炸豬排（沾鹽）", storage: "仙台站／宮城地酒專賣店（相對容易原價入手！）", routeKeys: ["TPE_SDJ"] },
+      { id: "sk_hiroki", reg: "tohoku", pref: "福島", brand: "飛露喜／寫樂（しゃらく）", brewery: "廣木酒造／宮泉銘醸", style: "特別純米／純米吟釀", flavor: "會津雙璧！果香與米旨完美通透平衡，搭餐零死角", bucket: "UMAMI", rankTag: "東北必收雙璧", surv: "chill", survText: "🧊 須保冷防漏", jpy: 2600, pairing: "炭火烤雞・海鮮炊飯", storage: "福島／仙台／東京酒專", routeKeys: ["TPE_FKS", "TPE_SDJ"] },
+
+      // --- 北海道 (2) ---
+      { id: "sk_kamikawa", reg: "hokkaido", pref: "北海道", brand: "上川大雪／三千櫻", brewery: "上川大雪酒造／三千櫻酒造", style: "純米大吟釀（北海道彗星／吟風米）", flavor: "大雪山雪融伏流水釀造，清冽透明帶淡雅瓜果香", bucket: "UMAMI", rankTag: "北國新銳王牌", surv: "chill", survText: "🧊 建議保冷防漏", jpy: 2700, pairing: "北海道帆立貝・海膽・甜蝦", storage: "新千歲機場物產館／札幌大丸酒窖易入手", routeKeys: ["CTS", "TPE_CTS", "TPE_AKJ"] },
+      { id: "sk_otokoyama", reg: "hokkaido", pref: "北海道", brand: "國士無雙／男山 純米大吟釀", brewery: "高砂酒造／男山酒造", style: "旭川淡麗辛口經典", flavor: "銳利爽朗、極搭鮮甜北海道螃蟹與海鮮的雪國名酒", bucket: "UMAMI", rankTag: "機場免稅常備", surv: "ambient", survText: "🟢 可常溫托運", jpy: 3200, pairing: "毛蟹・烤花魚・成吉思汗以外海鮮餐", storage: "旭川酒造／新千歲＆函館機場免稅", routeKeys: ["CTS", "TPE_CTS", "TPE_HKD", "TPE_AKJ"] }
     ];
 
-    let SAKE_REGION = "kyushu";
-    let SAKE_FLAVOR = "ALL";
+    // --- 1. Upgrade 4-Stage switchAppMode (radar / atlas / studio / journal) ---
+    const _origSwitchAppModeV7 = switchAppMode;
+    switchAppMode = function(mode) {
+      document.getElementById("modeAtlasBtn")?.classList.toggle("active", mode === "atlas");
+      const atlasEl = document.getElementById("atlasShell");
+      if (atlasEl) atlasEl.style.display = mode === "atlas" ? "block" : "none";
+      if (mode === "atlas") {
+        APP_MODE = "atlas";
+        ["modeRadarBtn", "modeStudioBtn", "modeJournalBtn"].forEach(id => document.getElementById(id)?.classList.remove("active"));
+        document.getElementById("radarShell").style.display = "none";
+        document.getElementById("studioShell").style.display = "none";
+        document.getElementById("journalShell").style.display = "none";
+        document.getElementById("stBottomNav").style.display = "none";
+        document.getElementById("compareDock").style.display = "none";
+        renderSakeAtlas();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        _origSwitchAppModeV7(mode);
+      }
+    };
+
+    // --- 2. Dual View Depth (Brief 3-Second Decision Mode vs Commander Full Radar) ---
+    function setRadarDepth(depth) {
+      V7_RADAR_DEPTH = depth === "commander" ? "commander" : "brief";
+      try { localStorage.setItem(V7_DEPTH_KEY, V7_RADAR_DEPTH); } catch (_) {}
+      applyRadarDepthUI();
+    }
+
+    function toggleRadarDepth() {
+      setRadarDepth(V7_RADAR_DEPTH === "brief" ? "commander" : "brief");
+      if (V7_RADAR_DEPTH === "commander") {
+        setTimeout(() => document.getElementById("commanderWorkspace")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+
+    function applyRadarDepthUI() {
+      const isBrief = V7_RADAR_DEPTH === "brief";
+      document.getElementById("depthBriefBtn")?.classList.toggle("active", isBrief);
+      document.getElementById("depthCommanderBtn")?.classList.toggle("active", !isBrief);
+      const cw = document.getElementById("commanderWorkspace");
+      if (cw) cw.style.display = isBrief ? "none" : "block";
+      const barTxt = document.getElementById("v7CommanderBarText");
+      const barBtn = document.getElementById("v7ToggleCommanderBtn");
+      if (barTxt && barBtn) {
+        barTxt.textContent = isBrief
+          ? "目前為「簡約決策模式」，已收合完整航線矩陣、60 天走勢圖與清倉解析，幫家人 3 秒看懂本日重點。"
+          : "目前為「指揮官完整戰情模式」，下方已展開全航線矩陣、60 天趨勢、清倉月曆與 9 城三層策展。";
+        barBtn.textContent = isBrief ? "展開指揮官完整戰情室 ↓" : "收合回簡約決策模式 ↑";
+      }
+    }
+
+    function jumpToCommanderRoute(routeKey, presetName) {
+      if (presetName) applyPreset(presetName);
+      setRadarDepth("commander");
+      selectRoute(routeKey);
+      setTimeout(() => {
+        const el = document.getElementById("inspectorPanel") || document.getElementById("commanderWorkspace");
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 90);
+    }
+
+    function findRouteMemoryHint(routeKey) {
+      const list = (typeof TRAVELOGUES !== "undefined" && TRAVELOGUES.length) ? TRAVELOGUES : FALLBACK_TRAVELOGUES;
+      const hit = list.find(t => (t.route_keys || []).includes(routeKey));
+      if (!hit) return "";
+      const nextItem = (hit.memories || []).find(m => m.tag === "next");
+      if (nextItem) return `✦ 足跡遺珠反哺：上次 ${hit.dates.slice(0, 7)} 造訪過「${hit.city_zh}」，尚有遺珠「${nextItem.name}」待解鎖！`;
+      const rev = (hit.memories || []).find(m => m.tag === "revisit");
+      if (rev) return `✦ 過往足跡參考：${hit.dates.slice(0, 7)} 曾訪「${hit.city_zh}」（必回訪：${rev.name}）`;
+      return "";
+    }
+
+    function renderV7DecisionStudio() {
+      const grid = document.getElementById("v7DecisionGrid");
+      if (!grid || !DASH?.routes?.length) return;
+      const routes = DASH.routes;
+      const sRoutes = routes.filter(r => r.grade === "S").sort((a, b) => b.score - a.score);
+      const pulseEl = document.getElementById("v7STierPulse");
+      if (pulseEl) pulseEl.textContent = sRoutes.length ? `✦ 今日 S 臻選 ${sRoutes.length} 條` : `今日最高 A 級甜價`;
+
+      // Card 1: Top Pick (S-tier champion or highest score)
+      const pick1 = sRoutes[0] || [...routes].sort((a, b) => b.score - a.score)[0];
+      const pkg1 = (() => {
+        const nightly = Math.round(pick1.hotel_price / 50) * 50;
+        const total = pick1.real_cost * 2 + nightly * pick1.nights;
+        return { total, perPax: Math.round(total / 2), nightly };
+      })();
+
+      // Card 2: Mother-Daughter Exam/Grad Window (avoiding 5/15-16 exam & 6/8-11 grad)
+      const gradPool = routes.filter(r => r.travel_window?.code === "grad_mother_daughter" && !r.school_conflict);
+      const pick2 = gradPool.sort((a, b) => b.score - a.score)[0] || routes.find(r => r.key === "NRT") || routes[1] || pick1;
+      const pkg2 = (() => {
+        const nightly = Math.round(pick2.hotel_price / 50) * 50;
+        const total = pick2.real_cost * 2 + nightly * pick2.nights;
+        return { total, perPax: Math.round(total / 2), nightly };
+      })();
+
+      // Card 3: Family 5-Pax 1-Homestay Best Value (preferring 5-7 days)
+      const famPool = routes.filter(r => (r.trip_days || 6) >= 5 && (r.trip_days || 6) <= 7);
+      const famCand = famPool.length ? famPool : routes;
+      const pick3 = [...famCand].sort((a, b) => {
+        const ha = Math.min(Math.max(Math.round(a.hotel_price / 50) * 50, 3200), 5000);
+        const hb = Math.min(Math.max(Math.round(b.hotel_price / 50) * 50, 3200), 5000);
+        return (a.real_cost * 5 + ha * a.nights) - (b.real_cost * 5 + hb * b.nights);
+      })[0];
+      const pkg3 = (() => {
+        const nightly = Math.min(Math.max(Math.round(pick3.hotel_price / 50) * 50, 3200), 5000);
+        const total = pick3.real_cost * 5 + nightly * pick3.nights;
+        return { total, perPax: Math.round(total / 5), nightly };
+      })();
+
+      const cards = [
+        {
+          eyebrow: "01・本日 S 級質感首選",
+          badge: pick1.grade === "S" ? `✦ S 臻選・省 ${pick1.discount_pct || 15}%` : `${pick1.grade}級・${pick1.score}分`,
+          badgeCls: pick1.grade === "S" ? "b-s" : "b-a",
+          isS: pick1.grade === "S",
+          route: pick1,
+          stayDesc: `2人 1 房質感旅宿・${pick1.nights}晚`,
+          pkg: pkg1,
+          preset: "couple",
+          story: `${pick1.dep_date.slice(5)}～${pick1.ret_date.slice(5)}（${pick1.trip_days}天・請${pick1.leave_days ?? "-"}天）｜${pick1.airline}｜${pick1.climate?.label || "適遊季"}。${pick1.is_record_low ? "創監控史低，最值得先看。" : "目前整體 CP 評分奪冠。"}`,
+          memory: findRouteMemoryHint(pick1.key)
+        },
+        {
+          eyebrow: "02・母女考後／畢後專屬窗",
+          badge: pick2.school_conflict ? `⚠ ${pick2.school_conflict}` : "✓ 避開會考＆畢典",
+          badgeCls: pick2.school_conflict ? "b-s" : "b-grad",
+          isS: pick2.grade === "S",
+          route: pick2,
+          stayDesc: `母女 2 人 1 房・${pick2.nights}晚`,
+          pkg: pkg2,
+          preset: "mother_daughter",
+          story: `${pick2.dep_date.slice(5)}～${pick2.ret_date.slice(5)}（${pick2.trip_days}天）｜${pick2.airline}｜${pick2.travel_window?.badge || "考後黃金檔"}。免搶暑假天價，節奏優雅不累人。`,
+          memory: findRouteMemoryHint(pick2.key)
+        },
+        {
+          eyebrow: "03・全家 5 人說走就走（1戶民宿）",
+          badge: `${pick3.trip_days}天節奏剛好`,
+          badgeCls: "b-a",
+          isS: pick3.grade === "S",
+          route: pick3,
+          stayDesc: `全家 5 人・1 戶整層民宿 ${pick3.nights}晚`,
+          pkg: pkg3,
+          preset: "family5",
+          story: `${pick3.dep_date.slice(5)}～${pick3.ret_date.slice(5)}｜${pick3.airline}｜單戶整層住一起（估宿 ${fmtShort(pkg3.nightly)}/晚），比拆訂兩間飯店省近半預算。`,
+          memory: findRouteMemoryHint(pick3.key) || "✦ 家族實戰經驗：5 人同行優先選單戶整層公寓，天數鎖定 5–7 天最剛好。"
+        }
+      ];
+
+      grid.innerHTML = cards.map(c => {
+        const r = c.route;
+        const hasStudio = !!CURATION?.cities?.[r.key];
+        return `<article class="v7-pick-card ${c.isS ? 'is-s-tier' : ''}">
+          <div class="v7-pick-eyebrow">
+            <span>${c.eyebrow}</span>
+            <span class="badge ${c.badgeCls}">${c.badge}</span>
+          </div>
+          <div class="v7-pick-city serif">${r.origin_name} ➔ ${r.name} <span style="font-size:0.76rem;font-family:sans-serif;font-weight:600;color:var(--muted);">${r.origin}✈${r.dest}</span></div>
+          <div class="v7-pick-price-box">
+            <div>
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:700;">${c.stayDesc}</div>
+              <div class="v7-pick-total nums">${fmt(c.pkg.total)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.69rem;color:var(--muted);">人均含宿</div>
+              <div class="nums" style="font-size:0.95rem;font-weight:700;">${fmtShort(c.pkg.perPax)}</div>
+            </div>
+          </div>
+          <div class="v7-pick-story">${c.story}</div>
+          ${c.memory ? `<div class="v7-pick-memory">${c.memory}</div>` : ""}
+          <div class="v7-pick-actions">
+            <button class="btn active" onclick="jumpToCommanderRoute('${r.key}','${c.preset}')">看完整試算 ➔</button>
+            ${hasStudio
+              ? `<button class="btn" onclick="openCityInStudio('${r.key}')">5分頁手冊</button>`
+              : `<a class="btn" style="text-align:center;text-decoration:none;" href="${r.flight_url || '#'}" target="_blank" rel="noopener">查即時航班</a>`
+            }
+          </div>
+        </article>`;
+      }).join("");
+      applyRadarDepthUI();
+    }
+
+    // --- 3. Interactive 1-Map 3-Layer Japan Atlas ---
+    function setAtlasLayer(layer) {
+      ATLAS_LAYER = layer;
+      document.getElementById("alLayerSake")?.classList.toggle("active", layer === "sake");
+      document.getElementById("alLayerFlight")?.classList.toggle("active", layer === "flight");
+      document.getElementById("alLayerFootprint")?.classList.toggle("active", layer === "footprint");
+      document.getElementById("saLayerSakePane").style.display = layer === "sake" ? "block" : "none";
+      document.getElementById("saLayerFlightPane").style.display = layer === "flight" ? "block" : "none";
+      document.getElementById("saLayerFootprintPane").style.display = layer === "footprint" ? "block" : "none";
+      renderSakeAtlas();
+    }
 
     function selectSakeRegion(regId) {
       SAKE_REGION = regId;
+      if (SAKE_FLAVOR === "NATIONWIDE") setSakeFlavorFilter("ALL");
       renderSakeAtlas();
     }
 
     function setSakeFlavorFilter(bucket) {
       SAKE_FLAVOR = bucket;
-      document.querySelectorAll("#sakeAtlasSection .sa-toolbar .btn").forEach(b => {
+      document.querySelectorAll("#saLayerSakePane .sa-toolbar .btn").forEach(b => {
         b.classList.toggle("active", b.dataset.sf === bucket);
       });
       renderSakeAtlasCards();
+    }
+
+    function getRegionFlights(regObj) {
+      const rKeys = new Set(regObj.routes || []);
+      const live = (DASH?.routes || []).filter(r => rKeys.has(r.key));
+      const clr = (typeof getAllClearanceDeals === "function" ? getAllClearanceDeals() : []).filter(d => {
+        const code = d.dest || "";
+        return (regObj.routes || []).some(rk => rk.endsWith(code) && code.length === 3);
+      });
+      return { live, clr };
+    }
+
+    function getRegionFootprints(regObj) {
+      const list = (typeof TRAVELOGUES !== "undefined" && TRAVELOGUES.length) ? TRAVELOGUES : FALLBACK_TRAVELOGUES;
+      const kws = regObj.fpKeys || [];
+      return list.filter(t => {
+        if (t.region !== "jp") return false;
+        const hay = `${t.title || ""} ${t.city_zh || ""} ${t.summary || ""}`;
+        return kws.some(kw => hay.includes(kw));
+      });
     }
 
     function renderSakeAtlas() {
@@ -7090,38 +7789,109 @@
       const lbl = document.getElementById("saActiveRegionLabel");
       if (lbl) lbl.textContent = regObj.label;
 
-      document.querySelectorAll("#sakeAtlasSection .map-zone").forEach(z => {
-        z.classList.toggle("active", z.id === "mz-" + SAKE_REGION);
+      const mapTitle = document.getElementById("saMapTitle");
+      const mapLegend = document.getElementById("saMapLegend");
+      const topBadge = document.getElementById("alTopMetricBadge");
+
+      // Update SVG zones based on active layer
+      let visitedRegionCount = 0;
+      const jpTripsTotal = ((typeof TRAVELOGUES !== "undefined" && TRAVELOGUES.length) ? TRAVELOGUES : FALLBACK_TRAVELOGUES).filter(t => t.region === "jp").length;
+
+      SAKE_ATLAS_REGIONS.forEach(r => {
+        const z = document.getElementById("mz-" + r.id);
+        if (!z) return;
+        z.classList.remove("active", "layer-s", "layer-a", "layer-visited", "layer-unvisited");
+        if (r.id === SAKE_REGION) z.classList.add("active");
+
+        if (ATLAS_LAYER === "flight") {
+          const { live, clr } = getRegionFlights(r);
+          if (live.some(x => x.grade === "S") || clr.length) z.classList.add("layer-s");
+          else if (live.some(x => x.grade === "A")) z.classList.add("layer-a");
+        } else if (ATLAS_LAYER === "footprint") {
+          const fps = getRegionFootprints(r);
+          if (fps.length) { z.classList.add("layer-visited"); visitedRegionCount += 1; }
+          else z.classList.add("layer-unvisited");
+        }
       });
 
+      if (ATLAS_LAYER === "sake") {
+        if (mapTitle) mapTitle.textContent = "日本 8 大產區・全國清酒風土圖";
+        if (mapLegend) mapLegend.textContent = "點擊任一產區切換酒單；可篩選常溫托運或加入 1.5L 免稅行李酒單。";
+        if (topBadge) topBadge.textContent = `✦ 全國 ${SAKE_ATLAS_ITEMS.length} 款精選・含 TOP 10`;
+      } else if (ATLAS_LAYER === "flight") {
+        if (mapTitle) mapTitle.textContent = "日本 8 大產區・當日機票熱度圖";
+        if (mapLegend) mapLegend.textContent = "鎏金區塊＝今日有 S 級甜價或清倉團票；松石綠＝A 級達標。";
+        if (topBadge) topBadge.textContent = `✈ 即時連動 ${DASH?.routes?.length || 0} 條航線`;
+      } else {
+        if (mapTitle) mapTitle.textContent = "日本 8 大產區・家族制霸成就圖";
+        if (mapLegend) mapLegend.textContent = "焙茶金＝家族已踏足產區；淺灰＝待解鎖下一塊拼圖。";
+        if (topBadge) topBadge.textContent = `📍 已制霸 ${visitedRegionCount} / 8 區・日本 ${jpTripsTotal} 趟`;
+      }
+
+      // Render 8 region selector buttons with layer-aware sub-metrics
       const grid = document.getElementById("saRegionGrid");
       if (grid) {
         grid.innerHTML = SAKE_ATLAS_REGIONS.map(r => {
-          const cnt = SAKE_ATLAS_ITEMS.filter(x => x.reg === r.id).length;
+          let kicker = "";
+          if (ATLAS_LAYER === "sake") {
+            const cnt = SAKE_ATLAS_ITEMS.filter(x => x.reg === r.id).length;
+            const hasTop = SAKE_ATLAS_ITEMS.some(x => x.reg === r.id && x.rankTag.includes("SAKETIME"));
+            kicker = `${cnt} 款精選${hasTop ? " · ✦含榜單" : ""}`;
+          } else if (ATLAS_LAYER === "flight") {
+            const { live, clr } = getRegionFlights(r);
+            const minP = live.length ? Math.min(...live.map(x => x.real_cost)) : null;
+            kicker = minP ? `落地 ${fmtShort(minP)}起${clr.length ? ` · 清倉${clr.length}` : ""}` : (clr.length ? `清倉 ${clr.length} 筆` : "無直飛報價");
+          } else {
+            const fps = getRegionFootprints(r);
+            kicker = fps.length ? `★ 已訪 ${fps.length} 趟` : "待解鎖拼圖";
+          }
           return `<button class="sa-reg-btn ${r.id === SAKE_REGION ? 'active' : ''}" onclick="selectSakeRegion('${r.id}')">
-            <span class="sa-reg-k">${cnt} 款精選</span>
+            <span class="sa-reg-k">${kicker}</span>
             <span class="sa-reg-n">${r.label}</span>
             <span class="sa-reg-c">${r.sub}</span>
           </button>`;
         }).join("");
       }
-      renderSakeAtlasCards();
+
+      if (ATLAS_LAYER === "sake") {
+        renderDutyFreeBar();
+        renderSakeAtlasCards();
+      } else if (ATLAS_LAYER === "flight") {
+        renderAtlasFlightPane(regObj);
+      } else {
+        renderAtlasFootprintPane(regObj, visitedRegionCount, jpTripsTotal);
+      }
+    }
+
+    function findBestRouteForSake(routeKeys) {
+      if (!DASH?.routes?.length || !routeKeys?.length) return null;
+      const hits = DASH.routes.filter(r => routeKeys.includes(r.key));
+      if (!hits.length) return null;
+      return hits.sort((a, b) => a.real_cost - b.real_cost)[0];
     }
 
     function renderSakeAtlasCards() {
       const box = document.getElementById("saCardsGrid");
       if (!box) return;
       const q = (document.getElementById("saSearch")?.value || "").trim().toLowerCase();
+      const crossRegion = !!q || SAKE_FLAVOR === "NATIONWIDE" || SAKE_FLAVOR === "TOP10";
       const rows = SAKE_ATLAS_ITEMS.filter(item => {
-        if (!q && item.reg !== SAKE_REGION) return false;
+        if (!crossRegion && item.reg !== SAKE_REGION) return false;
         if (SAKE_FLAVOR === "TOP10" && !item.rankTag.includes("SAKETIME")) return false;
-        if (!["ALL", "TOP10"].includes(SAKE_FLAVOR) && item.bucket !== SAKE_FLAVOR) return false;
-        if (q && !`${item.pref}${item.brand}${item.brewery}${item.style}${item.flavor}${item.rankTag}`.toLowerCase().includes(q)) return false;
+        if (SAKE_FLAVOR === "AMBIENT" && item.surv !== "ambient") return false;
+        if (["AROMATIC", "UMAMI", "SHOCHU"].includes(SAKE_FLAVOR) && item.bucket !== SAKE_FLAVOR) return false;
+        if (q && !`${item.pref}${item.brand}${item.brewery}${item.style}${item.flavor}${item.rankTag}${item.pairing}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
+      const fxJpy = DASH?.fx_rates?.JPY || 0.212;
       box.innerHTML = rows.length ? rows.map(item => {
         const isTop = item.rankTag.includes("SAKETIME");
+        const survCls = item.surv === "ambient" ? "surv-ambient" : (item.surv === "local" ? "surv-local" : "surv-chill");
+        const bestR = findBestRouteForSake(item.routeKeys);
+        const twdEst = Math.round((item.jpy || 2500) * fxJpy);
+        const inBagQty = SAKE_BAG.filter(b => b.id === item.id).reduce((s, b) => s + b.qty, 0);
+
         return `<article class="sa-card ${isTop ? 'is-top10' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
             <div>
@@ -7130,17 +7900,344 @@
             </div>
             <span class="badge ${isTop ? 'b-s' : 'b-a'}">${item.rankTag}</span>
           </div>
-          <div class="sa-meta-line"><span>${item.brewery}</span><span>${item.style}</span></div>
+          <div class="sa-meta-line"><span>${item.brewery}</span><span class="nums">參考 ¥${(item.jpy || 2500).toLocaleString()} (≈$${twdEst})</span></div>
+          <div style="font-size:0.74rem;color:var(--ink-soft);font-weight:600;">${item.style}</div>
+          <div><span class="badge ${survCls}">${item.survText}</span></div>
           <div style="font-size:0.79rem;color:var(--ink-soft);">風味：${item.flavor}</div>
-          <div class="sa-pairing">搭餐：${item.pairing}</div>
+          <div class="sa-pairing">無牛搭餐：${item.pairing}</div>
+          ${bestR ? `<div class="sa-flight-link">
+            <span>✈ 最近航點：<strong>${bestR.origin_name}➔${bestR.name}</strong> <span class="nums">${fmtShort(bestR.real_cost)}</span></span>
+            <button class="btn" style="padding:2px 7px;font-size:0.68rem;" onclick="switchAppMode('radar');jumpToCommanderRoute('${bestR.key}')">看機票</button>
+          </div>` : ""}
           <div class="sa-storage">${item.storage}</div>
+          <div class="sa-card-actions">
+            <button class="btn ${inBagQty ? 'active' : ''}" style="flex:1;padding:5px 8px;font-size:0.74rem;" onclick="addSakeToBag('${item.id}')">${inBagQty ? `已入酒單 ×${inBagQty}（再＋1）` : '＋ 行李酒單 (720ml)'}</button>
+            <a class="btn" style="padding:5px 9px;font-size:0.74rem;text-decoration:none;" href="${gmapUrl(item.brewery + ' ' + item.pref + ' 日本酒')}" target="_blank" rel="noopener">找酒專</a>
+          </div>
         </article>`;
-      }).join("") : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">目前篩選條件下無符合酒款，可切換「全部酒款」或清空搜尋。</div>`;
+      }).join("") : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">目前篩選條件下無符合酒款，可點「全國 42 款總覽」或清空搜尋。</div>`;
     }
 
+    // --- 4. 1.5L Duty-Free Baggage Calculator ---
+    function saveSakeBag() {
+      try { localStorage.setItem(V7_BAG_KEY, JSON.stringify(SAKE_BAG)); } catch (_) {}
+    }
+
+    function addSakeToBag(sakeId) {
+      const found = SAKE_BAG.find(x => x.id === sakeId);
+      if (found) found.qty += 1;
+      else SAKE_BAG.push({ id: sakeId, qty: 1, ml: 720 });
+      saveSakeBag();
+      renderDutyFreeBar();
+      renderSakeAtlasCards();
+    }
+
+    function removeSakeFromBag(sakeId) {
+      const idx = SAKE_BAG.findIndex(x => x.id === sakeId);
+      if (idx >= 0) {
+        if (SAKE_BAG[idx].qty > 1) SAKE_BAG[idx].qty -= 1;
+        else SAKE_BAG.splice(idx, 1);
+      }
+      saveSakeBag();
+      renderDutyFreeBar();
+      renderSakeAtlasCards();
+    }
+
+    function clearSakeBag() {
+      SAKE_BAG = [];
+      saveSakeBag();
+      renderDutyFreeBar();
+      renderSakeAtlasCards();
+    }
+
+    function renderDutyFreeBar() {
+      const adults = Number(document.getElementById("dfAdultsSel")?.value) || 2;
+      const limitMl = adults * 1500;
+      const fxJpy = DASH?.fx_rates?.JPY || 0.212;
+      let totalMl = 0, totalBottles = 0, totalJpy = 0;
+
+      const chipsHtml = SAKE_BAG.map(b => {
+        const it = SAKE_ATLAS_ITEMS.find(x => x.id === b.id);
+        if (!it) return "";
+        const ml = b.qty * (b.ml || 720);
+        totalMl += ml;
+        totalBottles += b.qty;
+        totalJpy += b.qty * (it.jpy || 2500);
+        return `<span class="df-chip">${it.pref}・${it.brand} ×${b.qty} (${ml}mL) <button onclick="removeSakeFromBag('${b.id}')" title="減 1 瓶">−</button></span>`;
+      }).join("");
+
+      const pct = Math.min(100, Math.round((totalMl / limitMl) * 100));
+      const over = totalMl > limitMl;
+      const bar = document.getElementById("saDutyFreeBar");
+      if (bar) bar.classList.toggle("over-limit", over);
+
+      const fill = document.getElementById("dfMeterFill");
+      if (fill) fill.style.width = pct + "%";
+
+      const badge = document.getElementById("dfStatusBadge");
+      if (badge) {
+        badge.className = "badge nums " + (over ? "b-hotel-hi" : "b-a");
+        badge.textContent = `${totalMl.toLocaleString()} / ${limitMl.toLocaleString()} mL（${totalBottles}瓶）`;
+      }
+
+      const hint = document.getElementById("dfHintText");
+      if (hint) {
+        if (!totalBottles) hint.textContent = "尚未挑選酒款，點下方酒卡「＋ 行李酒單 (720ml)」即可自動累加免稅額度與台幣估價。";
+        else if (over) hint.textContent = `⚠ 已超額 ${(totalMl - limitMl).toLocaleString()} mL！入境台灣超額酒類須走紅線主動申報課稅。`;
+        else hint.textContent = `✓ 在免稅安全範圍內，尚餘 ${(limitMl - totalMl).toLocaleString()} mL（還可再帶 ${Math.floor((limitMl - totalMl) / 720)} 瓶 720ml）。`;
+      }
+
+      const estEl = document.getElementById("dfCostEst");
+      if (estEl) estEl.textContent = `參考 ¥${totalJpy.toLocaleString()}（≈ NT$ ${Math.round(totalJpy * fxJpy).toLocaleString()}）`;
+
+      const listEl = document.getElementById("dfBagList");
+      if (listEl) listEl.innerHTML = chipsHtml;
+    }
+
+    async function copySakeBagList() {
+      if (!SAKE_BAG.length) { alert("行李酒單目前為空，請先點酒卡加入！"); return; }
+      const adults = Number(document.getElementById("dfAdultsSel")?.value) || 2;
+      const fxJpy = DASH?.fx_rates?.JPY || 0.212;
+      let totalMl = 0, totalJpy = 0;
+      const lines = SAKE_BAG.map(b => {
+        const it = SAKE_ATLAS_ITEMS.find(x => x.id === b.id);
+        if (!it) return "";
+        totalMl += b.qty * 720;
+        totalJpy += b.qty * (it.jpy || 2500);
+        return `• [${it.pref}] ${it.brand}（${it.style}）×${b.qty}｜${it.survText}｜${it.storage}`;
+      }).filter(Boolean);
+      const txt = `🍶 【日本尋酒採買清單｜${adults}位大人免稅額 ${adults * 1.5}L】\n累計：${totalMl} mL｜參考 ¥${totalJpy.toLocaleString()} (≈ NT$ ${Math.round(totalJpy * fxJpy).toLocaleString()})\n\n${lines.join("\n")}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        alert("已複製尋酒採買清單，可直接貼進 LINE 群組或備忘錄！");
+      } catch (_) {
+        alert(txt);
+      }
+    }
+
+    function renderAtlasFlightPane(regObj) {
+      const titleEl = document.getElementById("saFlightTitle");
+      if (titleEl) titleEl.textContent = `${regObj.label}・今日直飛與清倉熱度`;
+      const box = document.getElementById("saFlightCards");
+      if (!box) return;
+      const { live, clr } = getRegionFlights(regObj);
+
+      const cards = [
+        ...live.map(r => {
+          const pkg = calcRoutePackage(r);
+          return `<article class="sa-card ${r.grade === 'S' ? 'is-top10' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong class="serif" style="font-size:1.05rem;">${r.origin_name} ➔ ${r.name}</strong>
+              <span class="badge b-${r.grade.toLowerCase()}">${r.grade === 'S' ? '✦ S 臻選' : r.grade + '級'} ${r.score}</span>
+            </div>
+            <div class="sa-meta-line nums"><span>${r.dep_date.slice(5)}~${r.ret_date.slice(5)} (${r.trip_days}天)</span><span>${r.airline}</span></div>
+            <div style="font-size:1.15rem;font-weight:800;color:${r.grade === 'S' ? 'var(--gold-accent)' : 'var(--teal)'};" class="nums">落地 ${fmt(r.real_cost)}/人</div>
+            <div style="font-size:0.75rem;color:var(--ink-soft);" class="nums">${PAX}人 ${stayUnitLabel()} 機＋酒全包：<strong>${fmt(pkg.pkgTotal)}</strong></div>
+            <div class="sa-pairing">${r.advice || r.climate?.tip || ""}</div>
+            <div class="sa-card-actions">
+              <button class="btn active" style="flex:1;" onclick="switchAppMode('radar');jumpToCommanderRoute('${r.key}')">展開戰情詳情 ➔</button>
+              ${CURATION?.cities?.[r.key] ? `<button class="btn" onclick="openCityInStudio('${r.key}')">5分頁手冊</button>` : ""}
+            </div>
+          </article>`;
+        }),
+        ...clr.map(d => `<article class="sa-card is-top10">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong class="serif">${d.origin_name} ➔ ${d.dest_name}</strong>
+            <span class="badge b-s">清倉票${d.seats != null ? ` 剩${d.seats}席` : ""}</span>
+          </div>
+          <div class="sa-meta-line nums"><span>${d.dep_date}~${d.ret_date} (${d.trip_days}天)</span><span>${d.airline}</span></div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--terra);" class="nums">台中落地 ${fmt(d.real_cost)}/人（票面 ${fmtShort(d.price)}）</div>
+          <div class="sa-card-actions">
+            <button class="btn active" style="flex:1;" onclick="inspectClearanceDeal('${d.id}')">剖析防雷＆分享</button>
+          </div>
+        </article>`)
+      ];
+
+      box.innerHTML = cards.length ? cards.join("") : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">「${regObj.label}」本日暫無監控直飛報價，可點其他亮燈產區或回戰情室貼上清倉貼文！</div>`;
+    }
+
+    function renderAtlasFootprintPane(regObj, visitedRegionCount, jpTripsTotal) {
+      const pct = Math.round((visitedRegionCount / 8) * 100);
+      document.getElementById("fpProgressBadge").textContent = `${visitedRegionCount} / 8 區制霸（${pct}%）`;
+      document.getElementById("fpMeterFill").style.width = pct + "%";
+      document.getElementById("fpSummaryText").textContent = `家族累計日本自由行 ${jpTripsTotal} 趟！目前檢視「${regObj.label}」歷史足跡：`;
+
+      const box = document.getElementById("saFootprintCards");
+      if (!box) return;
+      const fps = getRegionFootprints(regObj);
+      box.innerHTML = fps.length ? fps.map(t => `<article class="sa-card is-top10">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span class="badge b-a">${t.party_type || "家族行"}</span>
+          <span class="nums" style="font-size:0.72rem;color:var(--muted);">${t.dates}</span>
+        </div>
+        <strong class="serif" style="font-size:1rem;">${t.title}</strong>
+        <div style="font-size:0.76rem;color:var(--ink-soft);">${(t.summary || "").slice(0, 92)}...</div>
+        <div class="sa-card-actions">
+          <button class="btn active" style="flex:1;" onclick="openSpecificJournalTrip('${t.id}')">打開完整遊記＆相簿 ➔</button>
+        </div>
+      </article>`).join("") : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">「${regObj.label}」尚未解鎖！這正是下一趟家族拼圖的好去處，切換「圖層 B」馬上看看有沒有甜價機票。</div>`;
+    }
+
+    function openSpecificJournalTrip(tripId) {
+      ACTIVE_JOURNAL_ID = tripId;
+      switchAppMode("journal");
+      setTimeout(() => selectJournalTrip(tripId), 80);
+    }
+
+    // --- 5. Pocket Travel Utility Modal (Japanese Dietary Card + Tax-Free Calc) ---
+    function openPocketToolsModal(tab = "diet") {
+      document.getElementById("pocketToolsBg").style.display = "flex";
+      switchPocketTab(tab);
+    }
+
+    function closePocketToolsModal() {
+      document.getElementById("pocketToolsBg").style.display = "none";
+    }
+
+    function switchPocketTab(tab) {
+      document.getElementById("ptTabDiet").classList.toggle("active", tab === "diet");
+      document.getElementById("ptTabTax").classList.toggle("active", tab === "tax");
+      document.getElementById("ptPaneDiet").style.display = tab === "diet" ? "block" : "none";
+      document.getElementById("ptPaneTax").style.display = tab === "tax" ? "block" : "none";
+      if (tab === "tax") calcPocketTax();
+    }
+
+    function toggleDietFontSize() {
+      const card = document.getElementById("dietCardJp");
+      const isXl = card.classList.toggle("is-xl");
+      document.getElementById("dietSizeBtn").textContent = isXl ? "標準字體" : "放大字體";
+    }
+
+    function setPocketJpy(val) {
+      document.getElementById("ptJpyInput").value = String(val);
+      calcPocketTax();
+    }
+
+    function calcPocketTax() {
+      const fx = DASH?.fx_rates?.JPY || 0.212;
+      document.getElementById("ptFxRateLbl").textContent = fx.toFixed(4);
+      const jpy = Number(document.getElementById("ptJpyInput")?.value) || 0;
+      const jpyFree = Math.round(jpy / 1.1);
+      const twdIncl = Math.round(jpy * fx);
+      const twdFree = Math.round(jpyFree * fx);
+      document.getElementById("ptTwdIncl").textContent = "NT$ " + twdIncl.toLocaleString();
+      document.getElementById("ptTwdFree").textContent = "NT$ " + twdFree.toLocaleString();
+      document.getElementById("ptJpyFree").textContent = `免稅 ¥${jpyFree.toLocaleString()}（省 NT$ ${(twdIncl - twdFree).toLocaleString()}）`;
+      const st = document.getElementById("ptTaxStatus");
+      if (!jpy) {
+        st.textContent = "請輸入金額";
+        st.style.color = "var(--muted)";
+      } else if (jpy >= 5500) {
+        st.textContent = "✓ 已達 ¥5,500 免稅門檻";
+        st.style.color = "var(--teal)";
+      } else {
+        st.textContent = `差 ¥${(5500 - jpy).toLocaleString()} 達免稅門檻`;
+        st.style.color = "var(--terra)";
+      }
+      const netCard = Math.round(twdFree * 0.985);
+      document.getElementById("ptCardNet").textContent = jpy
+        ? `免稅價刷 3% 海外回饋卡（扣 1.5% 手續費）淨成本約 NT$ ${netCard.toLocaleString()}。`
+        : "刷海外回饋 3% 卡扣 1.5% 手續費後，實際約再省 1.5%。";
+    }
+
+    // Hook into renderAll so v7 Decision Studio & Atlas stay live-synced with data & presets
+    const _origRenderAllV7 = renderAll;
+    renderAll = function() {
+      _origRenderAllV7();
+      renderV7DecisionStudio();
+      if (APP_MODE === "atlas") renderSakeAtlas();
+    };
+
+    // URL deep link support for ?mode=atlas
+    const _origHandleDeepV7 = handleUrlDeepLink;
+    handleUrlDeepLink = function() {
+      _origHandleDeepV7();
+      try {
+        const qMode = (new URLSearchParams(window.location.search).get("mode") || "").toLowerCase();
+        if (qMode === "atlas") switchAppMode("atlas");
+      } catch (_) {}
+    };
+
+    applyRadarDepthUI();
     renderSakeAtlas();
+
   </script>
-    <!-- Built-in Photo Lightbox Modal (supports 380+ photos with Prev/Next & keyboard arrows) -->
+    
+  <!-- v7.0 隨身工具箱（日文餐桌忌口卡 ＋ 現場免稅匯率快算器） -->
+  <div class="pocket-bg" id="pocketToolsBg" onclick="if(event.target===this) closePocketToolsModal()">
+    <div class="pocket-box">
+      <div class="pocket-head">
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn active" id="ptTabDiet" onclick="switchPocketTab('diet')">日文餐桌忌口卡</button>
+          <button class="btn" id="ptTabTax" onclick="switchPocketTab('tax')">現場免稅＆匯率快算</button>
+        </div>
+        <button class="btn" style="background:rgba(255,255,255,0.14);color:#FFF;border-color:rgba(255,255,255,0.25);" onclick="closePocketToolsModal()">關閉 ✕</button>
+      </div>
+      <div class="pocket-body">
+        <div id="ptPaneDiet">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.75rem;color:var(--muted);">在日本餐廳／居酒屋／溫泉旅館直接把此畫面給店員看即可</span>
+            <button class="btn" id="dietSizeBtn" onclick="toggleDietFontSize()">放大字體</button>
+          </div>
+          <div class="diet-card-jp" id="dietCardJp">
+            <div style="font-size:0.85em;color:#7C776F;font-weight:700;">お店の方へ（致日本餐廳工作人員）</div>
+            <div style="font-size:1.25em;font-weight:800;margin:4px 0 8px;">すみません、食事の制限があります。</div>
+            <div class="diet-row-no">
+              ❌ 牛肉（ビーフ）・牛エキス・内臓（ホルモン・レバーなど）は食べられません。<br/>
+              <span style="font-size:0.78em;font-weight:500;color:#6B3B2B;">（不能吃牛肉、牛骨／牛萃取高湯，以及任何動物內臟）</span>
+            </div>
+            <div class="diet-row-no">
+              ❌ トマト・トマトソースは苦手です。<br/>
+              <span style="font-size:0.78em;font-weight:500;color:#6B3B2B;">（不吃生番茄與番茄醬汁）</span>
+            </div>
+            <div class="diet-row-no" style="background:#F4EDE0;border-left-color:#8C6B43;">
+              🧂 とんかつ等の濃いソースはかけずに「別添え」または「塩」でお願いします。<br/>
+              <span style="font-size:0.78em;font-weight:500;color:#5D482C;">（炸豬排等請不要淋厚重醬汁，改另附或沾鹽巴原味）</span>
+            </div>
+            <div class="diet-row-ok">
+              ⭕ 豚肉・鶏肉・魚介類（お刺身・焼き魚）・卵・野菜は大好きです！<br/>
+              よろしくお願いいたします。ありがとうございます。<br/>
+              <span style="font-size:0.78em;font-weight:500;color:#1D4742;">（豬肉、雞肉、海鮮魚類、蛋、蔬菜都非常喜歡，非常感謝！）</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="ptPaneTax" style="display:none;">
+          <div style="font-size:0.77rem;color:var(--muted);margin-bottom:8px;">即時使用戰情室日幣匯率：<strong class="nums" id="ptFxRateLbl">0.212</strong>（滿 ¥5,500 含稅即達日本免稅門檻）</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input class="st-input nums" type="number" id="ptJpyInput" placeholder="輸入日幣含稅價格（例：12800）" oninput="calcPocketTax()" style="font-size:1.05rem;font-weight:700;" />
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn" onclick="setPocketJpy(1800)">¥1,800</button>
+            <button class="btn" onclick="setPocketJpy(5500)">¥5,500 免稅門檻</button>
+            <button class="btn" onclick="setPocketJpy(11000)">¥11,000</button>
+            <button class="btn" onclick="setPocketJpy(33000)">¥33,000</button>
+            <button class="btn" onclick="setPocketJpy(55000)">¥55,000</button>
+          </div>
+          <div class="tax-grid">
+            <div class="tax-cell">
+              <div style="font-size:0.71rem;color:var(--muted);">含稅折合台幣</div>
+              <div class="nums" style="font-size:1.25rem;font-weight:800;margin-top:3px;" id="ptTwdIncl">NT$ 0</div>
+            </div>
+            <div class="tax-cell" style="border-color:var(--teal);background:var(--teal-soft);">
+              <div style="font-size:0.71rem;color:var(--teal);font-weight:700;">10% 免稅後台幣</div>
+              <div class="nums" style="font-size:1.25rem;font-weight:800;color:var(--teal);margin-top:3px;" id="ptTwdFree">NT$ 0</div>
+              <div class="nums" style="font-size:0.7rem;color:var(--teal);" id="ptJpyFree">免稅 ¥0</div>
+            </div>
+            <div class="tax-cell" style="grid-column:1/-1;">
+              <div style="display:flex;justify-content:space-between;font-size:0.76rem;">
+                <span>免稅門檻檢核（一般物品／消耗品滿 ¥5,500）</span>
+                <strong id="ptTaxStatus" style="color:var(--muted);">請輸入金額</strong>
+              </div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="ptCardNet">刷海外回饋 3% 卡扣 1.5% 手續費後，實際約再省 1.5%。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Built-in Photo Lightbox Modal (supports 380+ photos with Prev/Next & keyboard arrows) -->
   <div class="jn-lightbox-bg" id="jnLightboxBg" onclick="if(event.target===this) closePhotoLightbox()">
     <div class="jn-lightbox-box">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
