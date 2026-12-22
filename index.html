@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中質感旅行機酒戰情室 v6.0 ｜ Travel Concierge</title>
+  <title>台中質感旅行機酒戰情室 v6.1 ｜ Travel Concierge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -585,7 +585,7 @@
     }
   
     /* ==========================================
-       v6.0 精品三層行程策展誌（Editorial Curation Atelier）
+       v6.1 精品三層行程策展誌（Editorial Curation Atelier）
        ========================================== */
     .curation-preview {
       margin: 10px 0 12px;
@@ -771,7 +771,7 @@
 
   
     /* ==========================================
-       v6.0 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
+       v6.1 氣候燈號・並排PK比較盒・不同點進出・整趟花費・自訂目標筆記
        ========================================== */
     .b-cli-golden { background: var(--teal-soft); color: var(--teal); }
     .b-cli-indoor { background: var(--sand-soft); color: var(--sand); }
@@ -961,7 +961,7 @@
 
   
     /* ==========================================
-       v6.0 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
+       v6.1 旗艦雙模式切換器 ＋ 4 大行程專屬美學風格（5 分頁互動行程手冊）
        ========================================== */
     .mode-switch {
       display: inline-flex;
@@ -1265,7 +1265,7 @@
 
   
     /* ==========================================
-       v6.0 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
+       v6.1 旅人四大風物誌 ＋ 主題結構動態化 ＋ 三軌旗艦匯出＆旅遊誌列印排版
        ========================================== */
     .pillar-panel {
       margin-top: 18px;
@@ -1340,7 +1340,7 @@
     #printZineSheet { display: none; }
     @media print {
       body { background: #FFFFFF !important; color: #1C232B !important; }
-      .lock-overlay, .masthead, #radarShell, #studioShell, .st-bottom-nav-wrap,
+      .lock-overlay, .masthead, #radarShell, #studioShell, #journalShell, .st-bottom-nav-wrap,
       .st-modal-bg, .compare-dock, .pk-modal-backdrop, footer { display: none !important; }
       #printZineSheet { display: block !important; max-width: 100%; padding: 0; font-family: "Noto Sans TC", sans-serif; }
       .pz-cover {
@@ -1360,7 +1360,7 @@
 
 
     /* ==========================================
-       v6.0 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
+       v6.1 雙軌清倉月曆・貼文一貼即解析・折扣碼效期與淨價試算
        ========================================== */
     .cal-view-wrap {
       display: none;
@@ -1548,6 +1548,152 @@
       .cal-cell { min-height: 60px; padding: 3px; }
       .cal-deal { font-size: 0.6rem; }
     }
+
+    /* ==========================================
+       v6.1 電商計畫票條・過往足跡反哺卡・足跡遊記典藏館
+       ========================================== */
+    .plan-deals-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--border-strong);
+      display: none;
+    }
+    .plan-deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .plan-deal-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--sand);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .memory-ref-box {
+      display: none;
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sand-soft), var(--surface-warm));
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--sand);
+      font-size: 0.77rem;
+    }
+    #journalShell { display: none; }
+    .jn-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .jn-calib-bar {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+    .jn-workspace {
+      display: grid;
+      grid-template-columns: minmax(270px, 0.85fr) minmax(0, 1.45fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .jn-list { display: flex; flex-direction: column; gap: 10px; }
+    .jn-trip-card {
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 15px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+    .jn-trip-card:hover { transform: translateY(-1px); border-color: var(--teal); }
+    .jn-trip-card.active { background: var(--surface-warm); box-shadow: 0 0 0 2px var(--teal-soft); }
+    .jn-trip-card.th-heritage_craft { border-left-color: #A67647; }
+    .jn-trip-card.th-storybook { border-left-color: #C46A5B; }
+    .jn-trip-card.th-tropical_resort { border-left-color: #1E6B7B; }
+    .jn-reader {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .jn-reader-head {
+      background: var(--navy-header);
+      color: #F7F4EF;
+      padding: 18px 22px;
+    }
+    .jn-reader-body { padding: 18px 22px 22px; }
+    .jn-budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin: 8px 0 14px;
+      background: var(--surface-warm);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .jn-budget-table th, .jn-budget-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .jn-budget-table th { background: var(--bg-subtle); font-size: 0.72rem; color: var(--muted); }
+    .jn-mem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .jn-mem-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.77rem;
+    }
+    .tag-revisit { background: var(--teal-soft); color: var(--teal); }
+    .tag-avoid { background: var(--terra-soft); color: var(--terra); }
+    .tag-next { background: var(--plum-soft); color: var(--plum); }
+    .jn-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .jn-thumbs img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 960px) {
+      .jn-workspace { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1575,13 +1721,14 @@
     <header class="masthead">
       <div class="brand">
         <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.0</span></h1>
+        <h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v6.1</span></h1>
         <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
       </div>
       <div class="header-right">
         <div class="mode-switch" role="tablist">
           <button class="mode-tab active" id="modeRadarBtn" onclick="switchAppMode('radar')">機酒戰情室</button>
           <button class="mode-tab" id="modeStudioBtn" onclick="switchAppMode('studio')">5分頁互動行程</button>
+          <button class="mode-tab" id="modeJournalBtn" onclick="switchAppMode('journal')">足跡遊記</button>
         </div>
         <div id="fxChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         <button class="btn" id="themeBtn" onclick="toggleTheme()">夜航艙</button>
@@ -1723,7 +1870,7 @@
           <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
           <button class="btn" id="parserToggleBtn" onclick="toggleClearanceParser()" style="border-color:var(--terra);color:var(--terra);">＋ 貼上清倉文秒算</button>
         </div>
-        <!-- v6.0 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
+        <!-- v6.1 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
         <div class="parser-panel" id="clearanceParserPanel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <div>
@@ -1733,6 +1880,7 @@
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn" onclick="fillSampleClearancePost('single')">載入星宇單篇範例</button>
               <button class="btn" onclick="fillSampleClearancePost('batch')">載入傑弟批次範例</button>
+              <button class="btn" onclick="fillSampleClearancePost('openjaw')">載入虎航不同點範例</button>
               <button class="btn" onclick="toggleClearanceParser()">收合</button>
             </div>
           </div>
@@ -1766,6 +1914,13 @@
             <span style="font-size:0.7rem;color:var(--muted);">橘邊＝清倉團票｜綠邊＝散客掃描｜虛線＝近期參考</span>
           </div>
           <div class="cal-grid" id="calGrid"></div>
+          <div class="plan-deals-wrap" id="planDealsWrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong class="serif" style="font-size:0.88rem;">電商直結計畫機票（KKday 等・多日期區間・已排除售罄）</strong>
+              <span class="badge b-b" id="planDealsCount">0 檔可訂</span>
+            </div>
+            <div class="plan-deals-grid" id="planDealsGrid"></div>
+          </div>
         </div>
       </div>
 
@@ -1830,6 +1985,13 @@
               <button class="curation-jump" onclick="scrollToAtelier()">展開完整三層行程 ↓</button>
             </div>
             <div style="font-size:0.78rem;color:var(--ink-soft);" id="bpCurText">-</div>
+          </div>
+          <div class="memory-ref-box" id="bpMemoryRef">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+              <strong style="color:var(--sand);" id="bpMemTitle">✦ 過往足跡參考</strong>
+              <button class="curation-jump" style="color:var(--sand);" id="bpMemJumpBtn" onclick="openMatchedJournal()">開啟完整遊記 ➔</button>
+            </div>
+            <div id="bpMemBody" style="color:var(--ink-soft);">-</div>
           </div>
 
           <div class="personal-box">
@@ -2014,6 +2176,7 @@
               <option value="tropical_resort">南洋度假風</option>
             </select>
             <button class="st-m-btn add" onclick="openExportCenterModal()">匯出PDF / 行事曆 / 分享</button>
+            <button class="st-m-btn" style="background:var(--st-warn-soft);" onclick="archiveStudioToJournal()">結案轉遊記</button>
             <button class="st-m-btn" onclick="document.getElementById('stImportFile').click()">還原</button>
             <input type="file" id="stImportFile" accept=".json" style="display:none;" onchange="importStudioJson(event)" />
           </div>
@@ -2205,6 +2368,35 @@
       </div>
     </section>
 
+    <!-- ==================== v6.1 家族足跡遊記典藏館 ==================== -->
+    <section id="journalShell">
+      <div class="jn-topbar">
+        <div>
+          <div class="brand-kicker">Family Travelogue Archive・家族足跡與回訪記憶庫</div>
+          <h2 class="serif" style="margin:2px 0 0;font-size:1.25rem;">歷史遊記典藏館（實花校正 × 回訪防雷 × 零膨脹圖庫）</h2>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+          <select class="filter-input" id="jnFilterParty" onchange="renderJournalAll()">
+            <option value="ALL">全部同行型態</option>
+            <option value="雙人">雙人／夫妻慢旅</option>
+            <option value="全家">全家親子行</option>
+            <option value="溫泉">溫泉度假</option>
+          </select>
+          <button class="btn active" onclick="openAddJournalModal()">＋ 新增遊記</button>
+          <button class="btn" onclick="exportTraveloguesJson()">匯出 travelogues.json</button>
+          <button class="btn" onclick="document.getElementById('jnImportFile').click()">匯入</button>
+          <input type="file" id="jnImportFile" accept=".json" style="display:none;" onchange="importTraveloguesJson(event)" />
+        </div>
+      </div>
+
+      <div class="jn-calib-bar" id="jnCalibBar"></div>
+
+      <div class="jn-workspace">
+        <div class="jn-list" id="jnTripList"></div>
+        <article class="jn-reader" id="jnReader"></article>
+      </div>
+    </section>
+
     <div class="st-modal-bg" id="stModalBg" onclick="if(event.target===this) closeStudioModal()">
       <div class="st-modal-box">
         <div class="st-sec-title" style="margin-bottom:12px;">
@@ -2215,7 +2407,7 @@
       </div>
     </div>
 
-    <footer>TAICHUNG TRAVEL CONCIERGE v6.0 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+    <footer>TAICHUNG TRAVEL CONCIERGE v6.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
   </div>
 
 
@@ -3499,7 +3691,7 @@
 
 
     // ==========================================
-    // v6.0 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
+    // v6.1 ADAPTIVE 5-TAB INTERACTIVE TRAVEL STUDIO ENGINE
     // ==========================================
     let APP_MODE = "radar";
     let STUDIO_CITY = "NRT";
@@ -4365,7 +4557,7 @@
 
 
     // ==========================================
-    // v6.0 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
+    // v6.1 FLAGSHIP UPGRADE: 4-PILLAR TREASURES + THEME PACE + 3-TRACK EXPORT + LINE DEEP LINK
     // ==========================================
     let ATELIER_PILLAR = "restaurants";
     let STUDIO_PILLAR = "restaurants";
@@ -4612,7 +4804,7 @@
 
       document.getElementById("printZineSheet").innerHTML = `
         <div class="pz-cover">
-          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.0 ｜ ${city.studio?.theme_label || ""}</div>
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">TAICHUNG TRAVEL CONCIERGE v6.1 ｜ ${city.studio?.theme_label || ""}</div>
           <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${st.tripTitle}（${city.city_zh}・${city.prefecture}）</h1>
           <div style="font-size:9.5pt;color:#444;">${st.tripSub}</div>
           <div style="font-size:8.5pt;color:#245953;margin-top:6px;font-weight:700;">出發日：${st.depDate} ｜ 航班參考：${city.studio?.flight_note || "-"} ｜ 記帳累計：NT$ ${Math.round(twdSum).toLocaleString()}</div>
@@ -4666,7 +4858,7 @@
           }
         });
       });
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.0//ZH",...events,"END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TaichungTravelConcierge//v6.1//ZH",...events,"END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = `full_trip_${STUDIO_CITY}_${st.depDate || "2027"}.ics`;
@@ -4761,7 +4953,7 @@
 
 
     // ==========================================
-    // v6.0 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
+    // v6.1 雙軌清倉引擎（FB/LINE 貼文秒解析 ＋ 月曆航司/席次/落地切換 ＋ 折扣碼效期與淨價試算）
     // ==========================================
     let CAL_VIEW_ON = false;
     let CAL_YEAR = 2026;
@@ -4844,6 +5036,8 @@
       const ta = document.getElementById("clearancePasteInput");
       if (kind === "single") {
         ta.value = `✈️搭星宇 東京5天機票 11800\n🚨限量6席 只賣到今天\n💵：11,800/席 📅：12/28\n老K清倉機票\n▶️去程 JX1800 桃園 10:00 ➔ 成田14:10\n▶️回程 JX801 成田 13:45 ➔ 桃園 16:50\n✅含稅 ✅含機上餐 均為現金價\n🎒含托運行李23公斤/件+手提行李7公斤\n🌟訂單一經確認無法退款、改期、換人`;
+      } else if (kind === "openjaw") {
+        ta.value = `12/09 虎航 | 大分進／佐賀出 5日 | IT750 / IT247 | 6999→4 | 含託運20kg+手提10kg\n11/26 虎航 | 小松進／名古屋出 5日 | IT252 / IT209 | 9888→2 | 含託運20kg`;
       } else {
         ta.value = `12/26 虎航 | 石垣島5日 | 4999→2\n12/26 華航 | 高雄高松6日 | 7999→8\n12/28 星宇航空 | 東京5日 | 11800→6\n12/31 樂桃 | 名古屋5日 | 9800→3\n12/31 長榮 | 小松5日 | 12800→8`;
       }
@@ -4905,10 +5099,22 @@
         else if (/松山|TSA/.test(chunk)) { originCode = "TSA"; originName = "松山"; }
 
         let destName = "日本", destCode = "TYO", region = "jp", hotelBase = 4000;
-        for (const [cname, iata, reg, hb] of CITY_DICT_V6) {
-          if (chunk.includes(cname)) {
-            destName = cname; destCode = iata; region = reg; hotelBase = hb;
-            break;
+        let retDestName = "", retDestCode = "", isOpenJaw = false;
+        const ojMatch = chunk.match(/([\u4e00-\u9fff]{2,4})進[／/、\s➔→-]*([\u4e00-\u9fff]{2,4})出/);
+        if (ojMatch) {
+          const inHit = CITY_DICT_V6.find(([cn]) => ojMatch[1].includes(cn) || cn.includes(ojMatch[1]));
+          const outHit = CITY_DICT_V6.find(([cn]) => ojMatch[2].includes(cn) || cn.includes(ojMatch[2]));
+          if (inHit) { [destName, destCode, region, hotelBase] = inHit; }
+          if (outHit && outHit[1] !== destCode) {
+            retDestName = outHit[0]; retDestCode = outHit[1]; isOpenJaw = true;
+            hotelBase = Math.round((hotelBase + outHit[3]) / 100) * 50;
+          }
+        } else {
+          for (const [cname, iata, reg, hb] of CITY_DICT_V6) {
+            if (chunk.includes(cname)) {
+              destName = cname; destCode = iata; region = reg; hotelBase = hb;
+              break;
+            }
           }
         }
 
@@ -4951,6 +5157,9 @@
           origin_name: originName,
           dest: destCode,
           dest_name: destName,
+          ret_dest: retDestCode,
+          ret_dest_name: retDestName,
+          is_open_jaw: isOpenJaw,
           region,
           airline,
           airline_short: airlineShort,
@@ -4998,7 +5207,7 @@
         if (!d.has_bag) risks.push("廉航未含託運(+2,200)");
         return `<div class="parsed-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <strong>${d.origin_name}(${d.origin}) ➔ ${d.dest_name} ｜ ${d.airline} ${d.flight_nos ? `(${d.flight_nos})` : ""}</strong>
+            <strong>${d.origin_name}(${d.origin}) ➔ ${d.is_open_jaw ? `${d.dest_name}進/${d.ret_dest_name}出` : d.dest_name} ${d.is_open_jaw ? '<span class="badge b-grad">不同點進出</span> ' : ''}｜ ${d.airline} ${d.flight_nos ? `(${d.flight_nos})` : ""}</strong>
             <div>
               ${d.seats != null ? `<span class="badge ${d.seats <= 3 ? 'b-s' : 'b-b'}">剩 ${d.seats} 席</span>` : '<span class="badge b-b">清倉票</span>'}
               <span class="badge b-a">${d.dep_date.slice(5)}~${d.ret_date.slice(5)} (${d.trip_days}天)</span>
@@ -5047,7 +5256,7 @@
       if (d.today_only) risks.push("限時快閃（只賣今天）");
       if (!d.has_bag) risks.push("廉航票價未明列託運行李，已自動加計 $2,200/人");
 
-      openStudioModal(`清倉團票剖析｜${d.origin_name}➔${d.dest_name}`, `
+      openStudioModal(`清倉團票剖析｜${d.origin_name}➔${d.is_open_jaw ? `${d.dest_name}進/${d.ret_dest_name}出` : d.dest_name}`, `
         <div style="display:flex;flex-direction:column;gap:8px;font-size:0.8rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong>${d.airline} ${d.flight_nos || ""}</strong>
@@ -5195,7 +5404,7 @@
               ? `<span class="seat-tag ${it.seats <= 3 ? 'seat-hot' : 'seat-warn'}">剩${it.seats}</span>`
               : `<span class="seat-tag seat-warn">清倉</span>`;
             return `<div class="cal-deal is-clearance" onclick="inspectClearanceDeal('${it.id}')">
-              <strong>${it.dest_name}</strong> ${fmtShort(shownPrice)}${seatHtml}<br/>
+              <strong>${it.is_open_jaw ? `${it.dest_name}/${it.ret_dest_name}` : it.dest_name}</strong> ${fmtShort(shownPrice)}${seatHtml}<br/>
               <span style="color:var(--muted);">${it.airline_short || it.airline.slice(0, 2)}・${it.origin_name}${it.trip_days}日</span>
             </div>`;
           }
@@ -5344,6 +5553,518 @@
       _origRenderInspectorV60();
       renderPromoDrawer();
     };
+    // ==========================================
+    // v6.1 電商計畫票渲染 ＋ 家族足跡遊記典藏館 ＋ 雙向閉環連動
+    // ==========================================
+    const JOURNAL_STORAGE_KEY = "rmq_travelogues_v61";
+    const FALLBACK_TRAVELOGUES = [{"id":"trip_2026_09_ngo","title":"名古屋・犬山 5 日雙人慢旅","dates":"2026-09-07 ~ 2026-09-11","days":5,"nights":4,"pax":2,"party_type":"雙人慢旅","theme":"heritage_craft","city_zh":"名古屋・犬山","route_keys":["NGO"],"region":"jp","flight_note":"台灣虎航 IT778 / IT779（台中 RMQ 往返名古屋 NGO）","album_url":"","thumbs":[],"summary":"台中虎航直飛中部最輕鬆的一趟雙人小旅行，從榮町精品街與丸善文具，一路住進犬山英迪格感受木曾川晨霧與白帝之湯，最後在中部機場收編山崎煙燻威士忌滿載回台。","budget":{"est_flight":18500,"act_flight":17800,"est_hotel":18000,"act_hotel":19600,"est_local":15000,"act_local":16200},"stays":[{"name":"犬山英迪格酒店（Hotel Indigo Inuyama Urakuen Garden）","verdict":"revisit","note":"木曾川與國寶犬山城視野極佳，白帝之湯溫泉質感滿分"},{"name":"西鐵 Hotel Croom 名古屋","verdict":"revisit","note":"位置方便且附頂樓大浴場，逛完榮町直接泡湯解疲勞"},{"name":"Hotel MYSTAYS 名古屋榮","verdict":"next","note":"首晚過渡經濟實惠，下次可全程集中大浴場或設計房型"}],"memories":[{"cat":"餐桌","name":"鰻と釜めし 九","tag":"revisit","note":"炭烤鰻魚飯與釜飯清爽無負擔，太太超喜歡"},{"cat":"餐桌","name":"新八食堂 / HARBS Lachic / Blue Bottle 中日大廈 / 客美多","tag":"revisit","note":"榮町步行圈的完美正餐與午茶動線"},{"cat":"採買選物","name":"丸善文具名古屋本店（OHTO CR01 / CR02 鋼珠筆與筆芯）","tag":"revisit","note":"樓層完整好試寫，下次去中部固定補筆芯"},{"cat":"採買選物","name":"中部國際機場免稅・山崎煙燻風味 第4批次（Smoky Batch）","tag":"revisit","note":"提早入關巡櫃撿到寶，假日搭伊比利豬小酌絕配"},{"cat":"景點","name":"犬山城下町・大須商店街・Hermès 名古屋榮店","tag":"revisit","note":"步調比東京大阪舒服許多，適合雙人慢逛"},{"cat":"景點","name":"覺王山「揚輝莊・聽松閣」＆有松絞染老街","tag":"next","note":"這趟時間留給犬山與榮町，下次直飛名古屋優先補完"}],"daily_logs":[{"day":"Day 1","title":"台中虎航 IT778 飛名古屋・榮町暖身","note":"抵達入住 MYSTAYS 名古屋榮，逛榮町與品嚐晚餐。"},{"day":"Day 2","title":"犬山城下町・入住犬山英迪格溫泉","note":"移動至犬山漫步城下町，入住英迪格享受白帝之湯露天風呂。"},{"day":"Day 3","title":"返榮町・丸善文具與精品巡禮","note":"退房回名古屋入住西鐵 Croom，逛 Hermès 榮店、丸善買 OHTO 筆具與 HARBS 午茶。"},{"day":"Day 4","title":"大須商店街・Blue Bottle 與鰻魚釜飯","note":"中日大廈藍瓶咖啡、大須散步與大啖鰻と釜めし 九。"},{"day":"Day 5","title":"中部機場免稅尋寶・虎航 IT779 回台中","note":"機場免稅入手山崎 Smoky Batch 第4批次，直飛返抵台中。"}]},{"id":"trip_2026_08_koj","title":"鹿兒島・指宿 8 日全家親子行","dates":"2026-08-20 ~ 2026-08-27","days":8,"nights":7,"pax":5,"party_type":"全家5人行","theme":"onsen_zen","city_zh":"鹿兒島・指宿","route_keys":["KMJ","TPE_KMI","TPE_KKJ","TPE_OIT"],"region":"jp","flight_note":"九州南端深度親子之旅（指宿半島＋鹿兒島市區＋職棒觀戰）","album_url":"","thumbs":[],"summary":"帶三個孩子玩遍南九州！體驗指宿天然砂浴與唐船峽冰涼流水素麵，還特地安排平和リース球場朝聖日職軟銀鷹賽事，並深入當地超市體驗在地採買樂趣。","budget":{"est_flight":52000,"act_flight":50500,"est_hotel":32000,"act_hotel":30800,"est_local":36000,"act_local":34500},"stays":[{"name":"Hotel Staytus（斯泰圖斯酒店）","verdict":"revisit","note":"5 人家庭行程住宿舒適，下次全家出遊優先找單戶整層民宿或公寓"},{"name":"昆特薩酒店鹿兒島天文館（Quintessa）","verdict":"revisit","note":"天文館生活圈覓食採買超方便"}],"memories":[{"cat":"景點","name":"指宿砂むし會館（天然熱砂浴）","tag":"revisit","note":"南九州獨一無二的體驗，大人小孩都印象深刻"},{"cat":"餐桌","name":"唐船峽流水素麵（旋轉式流水素麵）","tag":"revisit","note":"夏天盛夏超消暑，搭鹽烤鱒魚清爽美味"},{"cat":"景點","name":"平和リース球場（日職／軟銀鷹觀賽）","tag":"revisit","note":"現場看日職氣氛超棒，下次去福岡／北九州可再排一軍或二軍賽程"},{"cat":"採買選物","name":"Taiyo 武町店・SHIROYAMA STORE・山形屋 AMU WE 超市","tag":"revisit","note":"逛在地超市買季節水果、炸雞與宵夜比餐廳更自在"},{"cat":"景點","name":"長崎鼻・池田湖","tag":"revisit","note":"開聞岳海景視野遼闊，自駕路線順暢"},{"cat":"住宿","name":"全家 5 人拆訂兩間飯店較不方便","tag":"avoid","note":"日後全家 5 人出遊一律優先找「單一戶整層民宿／公寓」且行程精簡至 5–7 天"}],"daily_logs":[{"day":"Day 1–2","title":"抵達鹿兒島・天文館散策與在地超市採買","note":"入住天文館周邊，逛 Taiyo 武町店與 SHIROYAMA STORE 體驗在地超市文化。"},{"day":"Day 3–4","title":"指宿半島自駕・天然砂浴與唐船峽流水素麵","note":"體驗指宿砂浴、唐船峽吃冰涼流水素麵，順遊長崎鼻與池田湖看開聞岳。"},{"day":"Day 5–6","title":"平和リース球場看球・市區慢遊","note":"進場感受日本職棒球賽熱血氛圍，晚上逛山形屋 AMU WE 採買。"},{"day":"Day 7–8","title":"收心伴手禮採買・滿載返台","note":"整理全家 8 天滿滿回憶返台（也確認下次 5–7 天節奏最剛好）。"}]},{"id":"trip_2026_03_toya","title":"北海道・洞爺湖乃の風 溫泉慢旅","dates":"2026-03-30 ~ 2026-03-31","days":2,"nights":1,"pax":2,"party_type":"溫泉度假","theme":"onsen_zen","city_zh":"北海道・洞爺湖","route_keys":["CTS","TPE_CTS","TPE_HKD"],"region":"jp","flight_note":"北海道湖景溫泉渡假（預約飯店直達接駁巴士往返）","album_url":"","thumbs":[],"summary":"春末雪融之際入住洞爺湖畔首選溫泉飯店「乃の風リゾート」，頂樓無邊際天空露天風呂直面羊蹄山與洞爺湖景，接駁巴士直達省去拉車辛勞。","budget":{"est_flight":26000,"act_flight":25200,"est_hotel":12000,"act_hotel":12800,"est_local":8000,"act_local":7600},"stays":[{"name":"The Lake View Toya Nonokaze Resort（乃の風リゾート）","verdict":"revisit","note":"全室面湖＋頂樓天空露天風呂視野無敵，接駁巴士務必提早預約"}],"memories":[{"cat":"住宿","name":"乃の風頂樓無邊際天空露天風呂","tag":"revisit","note":"清晨泡湯看羊蹄山倒映洞爺湖，療癒指數破表"},{"cat":"交通","name":"飯店預約制接駁巴士","tag":"revisit","note":"從札幌輕鬆直達洞爺湖畔，省去冬季自駕壓力"},{"cat":"餐桌","name":"北海道海產與現煎帆立貝（避開牛肉與內臟料理）","tag":"revisit","note":"北海道海鮮與乳製品極鮮甜，選擇多完全不受飲食限制影響"},{"cat":"景點","name":"夏季煙火船／函館順遊線","tag":"next","note":"下次趁暑假或楓葉季再訪北海道，把洞爺湖接函館或富良野排進 6 日行程"}],"daily_logs":[{"day":"Day 1","title":"搭預約接駁巴士抵洞爺湖・入住乃の風","note":"辦理入住後直接上頂樓天空露天風呂看湖景，晚餐享用北海道鮮味料理。"},{"day":"Day 2","title":"清晨湖景晨湯・搭接駁車返程","note":"早起再泡一次晨湯看湖面晨光，從容退房搭接駁車離開。"}]}];
+    let TRAVELOGUES = [];
+    let ACTIVE_JOURNAL_ID = null;
+    let JOURNAL_MEM_FILTER = "ALL";
+    let MATCHED_JOURNAL_ID = null;
+
+    function initTravelogues(remoteList) {
+      let localList = null;
+      try { localList = JSON.parse(localStorage.getItem(JOURNAL_STORAGE_KEY) || "null"); } catch (_) { localList = null; }
+      const base = Array.isArray(remoteList) && remoteList.length ? remoteList : FALLBACK_TRAVELOGUES;
+      if (Array.isArray(localList) && localList.length) {
+        const map = new Map();
+        base.forEach(t => map.set(t.id, t));
+        localList.forEach(t => map.set(t.id, t));
+        TRAVELOGUES = [...map.values()];
+      } else {
+        TRAVELOGUES = JSON.parse(JSON.stringify(base));
+      }
+      TRAVELOGUES.sort((a, b) => String(b.dates || "").localeCompare(String(a.dates || "")));
+      if (!ACTIVE_JOURNAL_ID && TRAVELOGUES.length) ACTIVE_JOURNAL_ID = TRAVELOGUES[0].id;
+    }
+
+    function saveTraveloguesLocal() {
+      try { localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(TRAVELOGUES)); } catch (_) {}
+    }
+
+    function renderPlanDealsStrip() {
+      const wrap = document.getElementById("planDealsWrap");
+      const grid = document.getElementById("planDealsGrid");
+      if (!wrap || !grid) return;
+      const plans = Array.isArray(DASH?.clearance_plans) ? DASH.clearance_plans : [];
+      if (!plans.length) {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "block";
+      document.getElementById("planDealsCount").textContent = `${plans.length} 檔可訂`;
+      grid.innerHTML = plans.map(p => `
+        <div class="plan-deal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+            <strong>${p.origin_name}➔${p.dest_name}・${p.airline_short}</strong>
+            <span class="badge b-a">${p.source_name || "電商計畫票"}</span>
+          </div>
+          <div style="color:var(--muted);font-size:0.7rem;">${p.title || ""}</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:4px;">
+            <span class="nums">表面 <strong>${fmtShort(p.price)}</strong> ➔ 落地 <strong style="color:var(--terra);">${fmtShort(p.real_cost)}</strong></span>
+            <a class="btn" style="padding:2px 8px;font-size:0.68rem;text-decoration:none;" href="${p.source_url}" target="_blank" rel="noopener">直結 ↗</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderInspectorFootprintRef() {
+      const box = document.getElementById("bpMemoryRef");
+      if (!box) return;
+      const r = (DASH?.routes || []).find(x => x.key === SELECTED_KEY);
+      if (!r || !TRAVELOGUES.length) {
+        box.style.display = "none";
+        return;
+      }
+      const hit = TRAVELOGUES.find(t => (t.route_keys || []).includes(r.key))
+        || TRAVELOGUES.find(t => (t.city_zh || "").includes(r.name));
+      if (!hit) {
+        box.style.display = "none";
+        MATCHED_JOURNAL_ID = null;
+        return;
+      }
+      MATCHED_JOURNAL_ID = hit.id;
+      box.style.display = "block";
+      const b = hit.budget || {};
+      const actTot = (b.act_flight || 0) + (b.act_hotel || 0) + (b.act_local || 0);
+      const rev = (hit.memories || []).filter(m => m.tag === "revisit").slice(0, 2).map(m => m.name.split("（")[0]);
+      const nxt = (hit.memories || []).filter(m => m.tag === "next").slice(0, 1).map(m => m.name.split("（")[0]);
+      const avd = (hit.memories || []).filter(m => m.tag === "avoid").slice(0, 1).map(m => m.name);
+      document.getElementById("bpMemTitle").textContent = `✦ 過往足跡參考：${hit.title} (${hit.dates.slice(0, 7)})`;
+      document.getElementById("bpMemBody").innerHTML = [
+        actTot ? `<div class="nums">上次 ${hit.pax} 人 ${hit.days} 天實花合計 <strong>${fmt(actTot)}</strong>（人均 ${fmt(Math.round(actTot / Math.max(hit.pax || 1, 1)))}）</div>` : "",
+        rev.length ? `<div><span class="badge tag-revisit">★ 必回訪</span> ${rev.join("・")}</div>` : "",
+        nxt.length ? `<div style="margin-top:2px;"><span class="badge tag-next">◎ 下次補完</span> ${nxt.join("・")}</div>` : "",
+        avd.length ? `<div style="margin-top:2px;"><span class="badge tag-avoid">✕ 避開筆記</span> ${avd[0]}</div>` : ""
+      ].filter(Boolean).join("");
+    }
+
+    function openMatchedJournal() {
+      if (MATCHED_JOURNAL_ID) ACTIVE_JOURNAL_ID = MATCHED_JOURNAL_ID;
+      switchAppMode("journal");
+    }
+
+    function renderJournalCalibration() {
+      const bar = document.getElementById("jnCalibBar");
+      if (!bar) return;
+      const valid = TRAVELOGUES.filter(t => t.budget && (t.budget.act_hotel > 0 || t.budget.act_local > 0));
+      const totalTrips = TRAVELOGUES.length;
+      const revisitCnt = TRAVELOGUES.reduce((s, t) => s + (t.memories || []).filter(m => m.tag === "revisit").length, 0);
+      const nextCnt = TRAVELOGUES.reduce((s, t) => s + (t.memories || []).filter(m => m.tag === "next").length, 0);
+      let avgHotelNight = 0, avgLocalPaxDay = 0;
+      if (valid.length) {
+        const hNights = valid.reduce((s, t) => s + Math.max(t.nights || 1, 1), 0);
+        const hSum = valid.reduce((s, t) => s + Number(t.budget.act_hotel || 0), 0);
+        avgHotelNight = Math.round(hSum / Math.max(hNights, 1));
+        const pDays = valid.reduce((s, t) => s + Math.max((t.pax || 2) * (t.days || 5), 1), 0);
+        const lSum = valid.reduce((s, t) => s + Number(t.budget.act_local || 0), 0);
+        avgLocalPaxDay = Math.round(lSum / Math.max(pDays, 1));
+      }
+      bar.innerHTML = `
+        <div><div class="kpi-eyebrow">ARCHIVE・典藏旅程數</div><strong class="nums" style="font-size:1.05rem;">${totalTrips} 趟足跡</strong></div>
+        <div><div class="kpi-eyebrow">ACTUAL HOTEL・實付每晚均價</div><strong class="nums" style="font-size:1.05rem;color:var(--teal);">${avgHotelNight ? fmt(avgHotelNight) : "-"}</strong> <span style="color:var(--muted);font-size:0.7rem;">(基準 $3-5K)</span></div>
+        <div><div class="kpi-eyebrow">ACTUAL LOCAL・實花當地均/人/日</div><strong class="nums" style="font-size:1.05rem;color:var(--sand);">${avgLocalPaxDay ? fmt(avgLocalPaxDay) : "-"}</strong> <span style="color:var(--muted);font-size:0.7rem;">(日本估 $1,500)</span></div>
+        <div><div class="kpi-eyebrow">MEMORY BANK・回訪／待補完</div><strong class="nums" style="font-size:1.05rem;">★ ${revisitCnt} ・ ◎ ${nextCnt}</strong></div>
+      `;
+    }
+
+    function selectJournalTrip(id) {
+      ACTIVE_JOURNAL_ID = id;
+      JOURNAL_MEM_FILTER = "ALL";
+      renderJournalAll();
+    }
+
+    function setJournalMemFilter(tag) {
+      JOURNAL_MEM_FILTER = tag;
+      renderJournalReader();
+    }
+
+    function renderJournalAll() {
+      renderJournalCalibration();
+      const fParty = document.getElementById("jnFilterParty")?.value || "ALL";
+      const list = TRAVELOGUES.filter(t => fParty === "ALL" || String(t.party_type || "").includes(fParty));
+      const listEl = document.getElementById("jnTripList");
+      if (!list.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">此條件下無遊記紀錄</div>`;
+        document.getElementById("jnReader").innerHTML = "";
+        return;
+      }
+      if (!list.some(t => t.id === ACTIVE_JOURNAL_ID)) ACTIVE_JOURNAL_ID = list[0].id;
+      listEl.innerHTML = list.map(t => {
+        const b = t.budget || {};
+        const actTot = (b.act_flight || 0) + (b.act_hotel || 0) + (b.act_local || 0);
+        const revN = (t.memories || []).filter(m => m.tag === "revisit").length;
+        return `<div class="jn-trip-card th-${t.theme || 'onsen_zen'} ${t.id === ACTIVE_JOURNAL_ID ? 'active' : ''}" onclick="selectJournalTrip('${t.id}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge b-window">${t.party_type || (t.pax + "人行")}</span>
+            <span class="nums" style="font-size:0.73rem;color:var(--muted);">${t.dates}</span>
+          </div>
+          <div class="serif" style="font-size:1.02rem;font-weight:700;margin:5px 0 3px;">${t.title}</div>
+          <div style="font-size:0.75rem;color:var(--ink-soft);">${t.flight_note || t.city_zh}</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:0.74rem;">
+            <span class="nums" style="color:var(--teal);font-weight:700;">實花 ${actTot ? fmt(actTot) : "未填"}</span>
+            <span style="color:var(--muted);">★ ${revN} 必回訪・${t.days}天</span>
+          </div>
+        </div>`;
+      }).join("");
+      renderJournalReader();
+    }
+
+    function renderJournalReader() {
+      const el = document.getElementById("jnReader");
+      const t = TRAVELOGUES.find(x => x.id === ACTIVE_JOURNAL_ID);
+      if (!el || !t) return;
+      const b = t.budget || {};
+      const estTot = (b.est_flight || 0) + (b.est_hotel || 0) + (b.est_local || 0);
+      const actTot = (b.act_flight || 0) + (b.act_hotel || 0) + (b.act_local || 0);
+      const diffTot = actTot - estTot;
+      const diffTxt = estTot ? `${diffTot <= 0 ? "省 " + fmtShort(Math.abs(diffTot)) : "超 " + fmtShort(diffTot)}` : "-";
+
+      const mems = (t.memories || []).filter(m => JOURNAL_MEM_FILTER === "ALL" || m.tag === JOURNAL_MEM_FILTER);
+      const tagMap = { revisit: ["★ 必回訪", "tag-revisit"], avoid: ["✕ 踩雷避開", "tag-avoid"], next: ["◎ 下次補完", "tag-next"] };
+
+      const thumbsHtml = (t.thumbs || []).filter(Boolean).slice(0, 3).length
+        ? `<div class="jn-thumbs">${t.thumbs.filter(Boolean).slice(0, 3).map(u => `<img src="${u}" alt="旅途縮圖" loading="lazy" />`).join("")}</div>`
+        : "";
+
+      el.innerHTML = `
+        <div class="jn-reader-head">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:0.7rem;letter-spacing:0.16em;color:#D2B892;font-weight:700;">TRAVELOGUE ・ ${t.dates} ・ ${t.pax} 人 ${t.days} 天</div>
+              <h2 class="serif" style="margin:4px 0 4px;font-size:1.34rem;">${t.title}</h2>
+              <div style="font-size:0.8rem;color:#D8D2C7;">${t.flight_note || ""}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${t.album_url ? `<a class="btn" style="text-decoration:none;" href="${t.album_url}" target="_blank" rel="noopener">開啟 Google 相簿 ↗</a>` : `<button class="btn" onclick="editJournalAlbum('${t.id}')">＋ 綁定相簿連結</button>`}
+              <button class="btn" onclick="printJournalPdf('${t.id}')">列印遊記 PDF</button>
+            </div>
+          </div>
+        </div>
+        <div class="jn-reader-body">
+          <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ink-soft);">${t.summary || ""}</p>
+          ${thumbsHtml}
+
+          <div style="font-size:0.8rem;font-weight:700;color:var(--ink);margin-top:8px;">行前預估 vs 實際花費對照（人均實花 ${fmt(Math.round(actTot / Math.max(t.pax || 1, 1)))}）</div>
+          <table class="jn-budget-table nums">
+            <thead><tr><th>項目</th><th>行前預估</th><th>實際花費</th><th>差異</th></tr></thead>
+            <tbody>
+              <tr><td>機票總額</td><td>${fmt(b.est_flight)}</td><td><strong>${fmt(b.act_flight)}</strong></td><td>${b.est_flight ? fmtShort((b.act_flight || 0) - b.est_flight) : "-"}</td></tr>
+              <tr><td>住宿總額 (${t.nights || 1}晚)</td><td>${fmt(b.est_hotel)}</td><td><strong>${fmt(b.act_hotel)}</strong></td><td>${b.est_hotel ? fmtShort((b.act_hotel || 0) - b.est_hotel) : "-"}</td></tr>
+              <tr><td>當地餐飲交通雜支</td><td>${fmt(b.est_local)}</td><td><strong>${fmt(b.act_local)}</strong></td><td>${b.est_local ? fmtShort((b.act_local || 0) - b.est_local) : "-"}</td></tr>
+              <tr style="background:var(--bg-subtle);font-weight:700;"><td>整趟總計</td><td>${fmt(estTot)}</td><td style="color:var(--teal);">${fmt(actTot)}</td><td>${diffTxt}</td></tr>
+            </tbody>
+          </table>
+
+          ${(t.stays || []).length ? `
+            <div style="font-size:0.8rem;font-weight:700;margin:12px 0 6px;">旅宿實住評價</div>
+            <div class="jn-mem-grid">${t.stays.map(s => {
+              const [lbl, cls] = tagMap[s.verdict] || tagMap.revisit;
+              return `<div class="jn-mem-card"><div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:3px;"><strong>${s.name}</strong><span class="badge ${cls}">${lbl}</span></div><div style="color:var(--ink-soft);font-size:0.74rem;">${s.note || ""}</div></div>`;
+            }).join("")}</div>
+          ` : ""}
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 6px;flex-wrap:wrap;">
+            <strong style="font-size:0.84rem;">回訪記憶庫（反哺下次找票與行程）</strong>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              ${[["ALL","全部"],["revisit","★ 必回訪"],["avoid","✕ 踩雷避開"],["next","◎ 下次補完"]].map(([k, lb]) =>
+                `<button class="btn ${JOURNAL_MEM_FILTER === k ? 'active' : ''}" style="padding:3px 9px;font-size:0.72rem;" onclick="setJournalMemFilter('${k}')">${lb}</button>`
+              ).join("")}
+              <button class="btn" style="padding:3px 9px;font-size:0.72rem;" onclick="openAddMemoryModal('${t.id}')">＋ 新增記憶</button>
+            </div>
+          </div>
+          <div class="jn-mem-grid">${mems.map(m => {
+            const [lbl, cls] = tagMap[m.tag] || tagMap.revisit;
+            return `<div class="jn-mem-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px;">
+                <span class="badge b-window">${m.cat || "紀錄"}</span>
+                <span class="badge ${cls}">${lbl}</span>
+              </div>
+              <div style="font-weight:700;margin-bottom:2px;">${m.name}</div>
+              <div style="color:var(--ink-soft);font-size:0.74rem;">${m.note || ""}</div>
+            </div>`;
+          }).join("") || '<div style="font-size:0.76rem;color:var(--muted);">此篩選下尚無記憶項目</div>'}</div>
+
+          <div style="font-size:0.84rem;font-weight:700;margin:16px 0 8px;">每日足跡摘要</div>
+          <div class="day-list">${(t.daily_logs || []).map(d => `
+            <div class="day-row">
+              <div class="day-badge nums">${d.day}</div>
+              <div><div class="day-title">${d.title}</div><div class="day-plan">${d.note || ""}</div></div>
+            </div>
+          `).join("")}</div>
+        </div>
+      `;
+    }
+
+    function editJournalAlbum(tripId) {
+      const t = TRAVELOGUES.find(x => x.id === tripId);
+      if (!t) return;
+      openStudioModal("綁定外部相簿與輕量縮圖", `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input class="st-input" id="mJnAlb" placeholder="Google Photos 相簿分享連結（https://photos.app.goo.gl/...）" value="${t.album_url || ""}" />
+          <input class="st-input" id="mJnTh1" placeholder="選填：縮圖網址 1（建議 WebP 外部連結，不佔 Git 空間）" value="${(t.thumbs || [])[0] || ""}" />
+          <input class="st-input" id="mJnTh2" placeholder="選填：縮圖網址 2" value="${(t.thumbs || [])[1] || ""}" />
+          <input class="st-input" id="mJnTh3" placeholder="選填：縮圖網址 3" value="${(t.thumbs || [])[2] || ""}" />
+          <button class="st-btn-main" onclick="saveJournalAlbum('${tripId}')">儲存相簿連結</button>
+        </div>
+      `);
+    }
+
+    function saveJournalAlbum(tripId) {
+      const t = TRAVELOGUES.find(x => x.id === tripId);
+      if (!t) return;
+      t.album_url = document.getElementById("mJnAlb").value.trim();
+      t.thumbs = [
+        document.getElementById("mJnTh1").value.trim(),
+        document.getElementById("mJnTh2").value.trim(),
+        document.getElementById("mJnTh3").value.trim()
+      ].filter(Boolean);
+      saveTraveloguesLocal();
+      closeStudioModal();
+      renderJournalReader();
+    }
+
+    function openAddMemoryModal(tripId) {
+      openStudioModal("新增回訪記憶標籤", `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select class="st-input" id="mMemCat"><option>餐桌</option><option>住宿</option><option>採買選物</option><option>景點</option><option>交通</option></select>
+            <select class="st-input" id="mMemTag"><option value="revisit">★ 必回訪</option><option value="next">◎ 下次補完</option><option value="avoid">✕ 踩雷避開</option></select>
+          </div>
+          <input class="st-input" id="mMemName" placeholder="地點／餐廳／伴手名稱" />
+          <input class="st-input" id="mMemNote" placeholder="實測心得或避雷提醒" />
+          <button class="st-btn-main" onclick="saveNewMemory('${tripId}')">加入記憶庫</button>
+        </div>
+      `);
+    }
+
+    function saveNewMemory(tripId) {
+      const t = TRAVELOGUES.find(x => x.id === tripId);
+      const name = document.getElementById("mMemName").value.trim();
+      if (!t || !name) return;
+      (t.memories = t.memories || []).unshift({
+        cat: document.getElementById("mMemCat").value,
+        tag: document.getElementById("mMemTag").value,
+        name,
+        note: document.getElementById("mMemNote").value.trim()
+      });
+      saveTraveloguesLocal();
+      closeStudioModal();
+      renderJournalAll();
+      renderInspectorFootprintRef();
+    }
+
+    function openAddJournalModal() {
+      openStudioModal("新增一趟家族遊記", `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input class="st-input" id="mNJTitle" placeholder="標題（例：2027 東京迪士尼 6 日母女圓夢行）" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input class="st-input" id="mNJDates" placeholder="日期（例：2027-05-16 ~ 2027-05-21）" />
+            <input class="st-input" id="mNJCity" placeholder="城市（例：東京）" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+            <input class="st-input" type="number" id="mNJPax" placeholder="人數" value="2" />
+            <input class="st-input" type="number" id="mNJDays" placeholder="天數" value="5" />
+            <input class="st-input" id="mNJKeys" placeholder="航線碼(如 NRT)" value="NRT" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+            <input class="st-input" type="number" id="mNJFl" placeholder="實花機票$" value="20000" />
+            <input class="st-input" type="number" id="mNJHo" placeholder="實花住宿$" value="18000" />
+            <input class="st-input" type="number" id="mNJLo" placeholder="實花當地$" value="15000" />
+          </div>
+          <input class="st-input" id="mNJSum" placeholder="一句話旅程總結" />
+          <button class="st-btn-main" onclick="saveNewJournal()">建立遊記</button>
+        </div>
+      `);
+    }
+
+    function saveNewJournal() {
+      const title = document.getElementById("mNJTitle").value.trim();
+      if (!title) return;
+      const days = Math.max(Number(document.getElementById("mNJDays").value) || 5, 1);
+      const pax = Math.max(Number(document.getElementById("mNJPax").value) || 2, 1);
+      const keys = (document.getElementById("mNJKeys").value || "").toUpperCase().split(/[,\s]+/).filter(Boolean);
+      const trip = {
+        id: "trip_" + Date.now(),
+        title,
+        dates: document.getElementById("mNJDates").value.trim() || new Date().toISOString().slice(0, 10),
+        days, nights: Math.max(days - 1, 1), pax,
+        party_type: pax >= 4 ? `全家${pax}人行` : "雙人慢旅",
+        theme: "onsen_zen",
+        city_zh: document.getElementById("mNJCity").value.trim() || title.slice(0, 4),
+        route_keys: keys,
+        region: "jp",
+        flight_note: "",
+        album_url: "",
+        thumbs: [],
+        summary: document.getElementById("mNJSum").value.trim(),
+        budget: {
+          est_flight: 0, act_flight: Number(document.getElementById("mNJFl").value) || 0,
+          est_hotel: 0, act_hotel: Number(document.getElementById("mNJHo").value) || 0,
+          est_local: 0, act_local: Number(document.getElementById("mNJLo").value) || 0
+        },
+        stays: [], memories: [], daily_logs: []
+      };
+      TRAVELOGUES.unshift(trip);
+      ACTIVE_JOURNAL_ID = trip.id;
+      saveTraveloguesLocal();
+      closeStudioModal();
+      renderJournalAll();
+    }
+
+    function archiveStudioToJournal() {
+      if (!STUDIO_STATE) return;
+      const city = CURATION?.cities?.[STUDIO_CITY];
+      const st = STUDIO_STATE;
+      const days = st.days || [];
+      let actFlight = 0, actHotel = 0, actLocal = 0;
+      (st.expenses || []).forEach(e => {
+        const twd = Math.round(Number(e.amount || 0) * getStudioFxToTwd(e.curr));
+        if (e.cat === "住宿") actHotel += twd;
+        else if (e.cat === "交通" && /機票|航空/.test(e.title || "")) actFlight += twd;
+        else actLocal += twd;
+      });
+      const staysSeen = [...new Set(days.map(d => d.stay).filter(s => s && !s.includes("溫暖的家")))];
+      const trip = {
+        id: "trip_arc_" + Date.now(),
+        title: `${st.tripTitle || city?.city_zh}（結案遊記）`,
+        dates: `${st.depDate || "2027-05-16"}（共 ${days.length} 天）`,
+        days: days.length || 5,
+        nights: Math.max((days.length || 5) - 1, 1),
+        pax: PAX || 2,
+        party_type: (PAX || 2) >= 4 ? `全家${PAX}人行` : "雙人慢旅",
+        theme: st.theme || "onsen_zen",
+        city_zh: city?.city_zh || STUDIO_CITY,
+        route_keys: [STUDIO_CITY],
+        region: "jp",
+        flight_note: city?.studio?.flight_note || "",
+        album_url: "",
+        thumbs: [],
+        summary: st.tripSub || "由 5 分頁互動行程手冊一鍵封存轉入，可繼續補充實住評價與回訪記憶標籤。",
+        budget: { est_flight: 0, act_flight: actFlight, est_hotel: 0, act_hotel: actHotel, est_local: 0, act_local: actLocal },
+        stays: staysSeen.map(s => ({ name: s, verdict: "revisit", note: "由行程手冊自動帶入" })),
+        memories: (st.wishlist || []).slice(0, 6).map(w => ({ cat: w.cat || "景點", name: w.title, tag: "revisit", note: w.note || "" })),
+        daily_logs: days.map(d => ({
+          day: d.label,
+          title: d.title,
+          note: (d.items || []).filter(i => i.type === "spot").map(i => i.name).join(" ➔ ")
+        }))
+      };
+      TRAVELOGUES.unshift(trip);
+      ACTIVE_JOURNAL_ID = trip.id;
+      saveTraveloguesLocal();
+      switchAppMode("journal");
+      alert("已將本次行程與記帳一鍵封存為新遊記！可點「匯出 travelogues.json」永久同步回 GitHub 倉庫。");
+    }
+
+    function exportTraveloguesJson() {
+      const payload = { schema_version: 6, updated_at: new Date().toISOString().slice(0, 10), trips: TRAVELOGUES };
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      a.download = "travelogues.json";
+      a.click();
+    }
+
+    function importTraveloguesJson(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const arr = Array.isArray(parsed) ? parsed : parsed?.trips;
+          if (Array.isArray(arr) && arr.length) {
+            TRAVELOGUES = arr;
+            ACTIVE_JOURNAL_ID = arr[0].id;
+            saveTraveloguesLocal();
+            renderJournalAll();
+            alert(`已成功匯入 ${arr.length} 篇家族遊記！`);
+          }
+        } catch (_) { alert("travelogues.json 格式錯誤"); }
+      };
+      reader.readAsText(file);
+      ev.target.value = "";
+    }
+
+    function printJournalPdf(tripId) {
+      const t = TRAVELOGUES.find(x => x.id === tripId);
+      if (!t) return;
+      const b = t.budget || {};
+      const actTot = (b.act_flight || 0) + (b.act_hotel || 0) + (b.act_local || 0);
+      const memRows = (t.memories || []).map(m =>
+        `<tr><td>${m.cat}</td><td><strong>${m.name}</strong></td><td>${m.tag === "revisit" ? "★ 必回訪" : (m.tag === "avoid" ? "✕ 避開" : "◎ 下次補完")}</td><td>${m.note || ""}</td></tr>`
+      ).join("");
+      const dayRows = (t.daily_logs || []).map(d =>
+        `<div class="pz-day"><strong>${d.day}｜${d.title}</strong><div style="font-size:9pt;margin-top:3px;color:#444;">${d.note || ""}</div></div>`
+      ).join("");
+      document.getElementById("printZineSheet").innerHTML = `
+        <div class="pz-cover">
+          <div style="font-size:8.5pt;letter-spacing:0.16em;color:#8C6B43;font-weight:700;">FAMILY TRAVELOGUE ARCHIVE v6.1</div>
+          <h1 style="margin:4px 0;font-family:'Noto Serif TC',serif;font-size:18pt;">${t.title}</h1>
+          <div style="font-size:9.5pt;color:#444;">${t.dates} ・ ${t.pax} 人 ${t.days} 天 ・ ${t.flight_note || ""}</div>
+          <div style="font-size:9pt;color:#245953;margin-top:6px;font-weight:700;">總實花：${fmt(actTot)}（機 ${fmt(b.act_flight)}｜宿 ${fmt(b.act_hotel)}｜當地 ${fmt(b.act_local)}）</div>
+        </div>
+        <div class="pz-sec"><div class="pz-h">一、旅程總覽與每日足跡</div><p style="font-size:9.5pt;">${t.summary || ""}</p>${dayRows}</div>
+        <div class="pz-sec"><div class="pz-h">二、回訪記憶庫（必回訪・踩雷避開・下次補完）</div>
+          <table class="pz-table"><thead><tr><th>類別</th><th>名稱</th><th>標籤</th><th>心得筆記</th></tr></thead><tbody>${memRows}</tbody></table>
+        </div>
+      `;
+      setTimeout(() => window.print(), 120);
+    }
+
+    // Wire 3-way App Mode switch (radar / studio / journal)
+    const _origSwitchAppModeV61 = switchAppMode;
+    switchAppMode = function(mode) {
+      document.getElementById("modeJournalBtn").classList.toggle("active", mode === "journal");
+      document.getElementById("journalShell").style.display = mode === "journal" ? "block" : "none";
+      if (mode === "journal") {
+        APP_MODE = "journal";
+        document.getElementById("modeRadarBtn").classList.remove("active");
+        document.getElementById("modeStudioBtn").classList.remove("active");
+        document.getElementById("radarShell").style.display = "none";
+        document.getElementById("studioShell").style.display = "none";
+        document.getElementById("stBottomNav").style.display = "none";
+        document.getElementById("compareDock").style.display = "none";
+        if (!TRAVELOGUES.length) initTravelogues(null);
+        renderJournalAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        _origSwitchAppModeV61(mode);
+      }
+    };
+
+    const _origRenderCalV61 = renderClearanceCalendar;
+    renderClearanceCalendar = function() {
+      _origRenderCalV61();
+      renderPlanDealsStrip();
+    };
+
+    const _origRenderInspectorV61 = renderInspector;
+    renderInspector = function() {
+      _origRenderInspectorV61();
+      renderInspectorFootprintRef();
+    };
+
+    const _origLoadDataV61 = loadData;
+    loadData = async function() {
+      try {
+        const tRes = await fetch("./travelogues.json?t=" + Date.now());
+        if (tRes.ok) {
+          const tData = await tRes.json();
+          initTravelogues(Array.isArray(tData) ? tData : tData?.trips);
+        } else {
+          initTravelogues(null);
+        }
+      } catch (_) {
+        initTravelogues(null);
+      }
+      await _origLoadDataV61();
+      renderInspectorFootprintRef();
+      const qMode = new URLSearchParams(window.location.search).get("mode");
+      if (qMode === "journal") switchAppMode("journal");
+    };
+
     initTheme();
     checkLock();
   </script>

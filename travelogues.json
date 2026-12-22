@@ -1,0 +1,291 @@
+{
+  "schema_version": 6,
+  "updated_at": "2026-12-22",
+  "trips": [
+    {
+      "id": "trip_2026_09_ngo",
+      "title": "名古屋・犬山 5 日雙人慢旅",
+      "dates": "2026-09-07 ~ 2026-09-11",
+      "days": 5,
+      "nights": 4,
+      "pax": 2,
+      "party_type": "雙人慢旅",
+      "theme": "heritage_craft",
+      "city_zh": "名古屋・犬山",
+      "route_keys": [
+        "NGO"
+      ],
+      "region": "jp",
+      "flight_note": "台灣虎航 IT778 / IT779（台中 RMQ 往返名古屋 NGO）",
+      "album_url": "",
+      "thumbs": [],
+      "summary": "台中虎航直飛中部最輕鬆的一趟雙人小旅行，從榮町精品街與丸善文具，一路住進犬山英迪格感受木曾川晨霧與白帝之湯，最後在中部機場收編山崎煙燻威士忌滿載回台。",
+      "budget": {
+        "est_flight": 18500,
+        "act_flight": 17800,
+        "est_hotel": 18000,
+        "act_hotel": 19600,
+        "est_local": 15000,
+        "act_local": 16200
+      },
+      "stays": [
+        {
+          "name": "犬山英迪格酒店（Hotel Indigo Inuyama Urakuen Garden）",
+          "verdict": "revisit",
+          "note": "木曾川與國寶犬山城視野極佳，白帝之湯溫泉質感滿分"
+        },
+        {
+          "name": "西鐵 Hotel Croom 名古屋",
+          "verdict": "revisit",
+          "note": "位置方便且附頂樓大浴場，逛完榮町直接泡湯解疲勞"
+        },
+        {
+          "name": "Hotel MYSTAYS 名古屋榮",
+          "verdict": "next",
+          "note": "首晚過渡經濟實惠，下次可全程集中大浴場或設計房型"
+        }
+      ],
+      "memories": [
+        {
+          "cat": "餐桌",
+          "name": "鰻と釜めし 九",
+          "tag": "revisit",
+          "note": "炭烤鰻魚飯與釜飯清爽無負擔，太太超喜歡"
+        },
+        {
+          "cat": "餐桌",
+          "name": "新八食堂 / HARBS Lachic / Blue Bottle 中日大廈 / 客美多",
+          "tag": "revisit",
+          "note": "榮町步行圈的完美正餐與午茶動線"
+        },
+        {
+          "cat": "採買選物",
+          "name": "丸善文具名古屋本店（OHTO CR01 / CR02 鋼珠筆與筆芯）",
+          "tag": "revisit",
+          "note": "樓層完整好試寫，下次去中部固定補筆芯"
+        },
+        {
+          "cat": "採買選物",
+          "name": "中部國際機場免稅・山崎煙燻風味 第4批次（Smoky Batch）",
+          "tag": "revisit",
+          "note": "提早入關巡櫃撿到寶，假日搭伊比利豬小酌絕配"
+        },
+        {
+          "cat": "景點",
+          "name": "犬山城下町・大須商店街・Hermès 名古屋榮店",
+          "tag": "revisit",
+          "note": "步調比東京大阪舒服許多，適合雙人慢逛"
+        },
+        {
+          "cat": "景點",
+          "name": "覺王山「揚輝莊・聽松閣」＆有松絞染老街",
+          "tag": "next",
+          "note": "這趟時間留給犬山與榮町，下次直飛名古屋優先補完"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1",
+          "title": "台中虎航 IT778 飛名古屋・榮町暖身",
+          "note": "抵達入住 MYSTAYS 名古屋榮，逛榮町與品嚐晚餐。"
+        },
+        {
+          "day": "Day 2",
+          "title": "犬山城下町・入住犬山英迪格溫泉",
+          "note": "移動至犬山漫步城下町，入住英迪格享受白帝之湯露天風呂。"
+        },
+        {
+          "day": "Day 3",
+          "title": "返榮町・丸善文具與精品巡禮",
+          "note": "退房回名古屋入住西鐵 Croom，逛 Hermès 榮店、丸善買 OHTO 筆具與 HARBS 午茶。"
+        },
+        {
+          "day": "Day 4",
+          "title": "大須商店街・Blue Bottle 與鰻魚釜飯",
+          "note": "中日大廈藍瓶咖啡、大須散步與大啖鰻と釜めし 九。"
+        },
+        {
+          "day": "Day 5",
+          "title": "中部機場免稅尋寶・虎航 IT779 回台中",
+          "note": "機場免稅入手山崎 Smoky Batch 第4批次，直飛返抵台中。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2026_08_koj",
+      "title": "鹿兒島・指宿 8 日全家親子行",
+      "dates": "2026-08-20 ~ 2026-08-27",
+      "days": 8,
+      "nights": 7,
+      "pax": 5,
+      "party_type": "全家5人行",
+      "theme": "onsen_zen",
+      "city_zh": "鹿兒島・指宿",
+      "route_keys": [
+        "KMJ",
+        "TPE_KMI",
+        "TPE_KKJ",
+        "TPE_OIT"
+      ],
+      "region": "jp",
+      "flight_note": "九州南端深度親子之旅（指宿半島＋鹿兒島市區＋職棒觀戰）",
+      "album_url": "",
+      "thumbs": [],
+      "summary": "帶三個孩子玩遍南九州！體驗指宿天然砂浴與唐船峽冰涼流水素麵，還特地安排平和リース球場朝聖日職軟銀鷹賽事，並深入當地超市體驗在地採買樂趣。",
+      "budget": {
+        "est_flight": 52000,
+        "act_flight": 50500,
+        "est_hotel": 32000,
+        "act_hotel": 30800,
+        "est_local": 36000,
+        "act_local": 34500
+      },
+      "stays": [
+        {
+          "name": "Hotel Staytus（斯泰圖斯酒店）",
+          "verdict": "revisit",
+          "note": "5 人家庭行程住宿舒適，下次全家出遊優先找單戶整層民宿或公寓"
+        },
+        {
+          "name": "昆特薩酒店鹿兒島天文館（Quintessa）",
+          "verdict": "revisit",
+          "note": "天文館生活圈覓食採買超方便"
+        }
+      ],
+      "memories": [
+        {
+          "cat": "景點",
+          "name": "指宿砂むし會館（天然熱砂浴）",
+          "tag": "revisit",
+          "note": "南九州獨一無二的體驗，大人小孩都印象深刻"
+        },
+        {
+          "cat": "餐桌",
+          "name": "唐船峽流水素麵（旋轉式流水素麵）",
+          "tag": "revisit",
+          "note": "夏天盛夏超消暑，搭鹽烤鱒魚清爽美味"
+        },
+        {
+          "cat": "景點",
+          "name": "平和リース球場（日職／軟銀鷹觀賽）",
+          "tag": "revisit",
+          "note": "現場看日職氣氛超棒，下次去福岡／北九州可再排一軍或二軍賽程"
+        },
+        {
+          "cat": "採買選物",
+          "name": "Taiyo 武町店・SHIROYAMA STORE・山形屋 AMU WE 超市",
+          "tag": "revisit",
+          "note": "逛在地超市買季節水果、炸雞與宵夜比餐廳更自在"
+        },
+        {
+          "cat": "景點",
+          "name": "長崎鼻・池田湖",
+          "tag": "revisit",
+          "note": "開聞岳海景視野遼闊，自駕路線順暢"
+        },
+        {
+          "cat": "住宿",
+          "name": "全家 5 人拆訂兩間飯店較不方便",
+          "tag": "avoid",
+          "note": "日後全家 5 人出遊一律優先找「單一戶整層民宿／公寓」且行程精簡至 5–7 天"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1–2",
+          "title": "抵達鹿兒島・天文館散策與在地超市採買",
+          "note": "入住天文館周邊，逛 Taiyo 武町店與 SHIROYAMA STORE 體驗在地超市文化。"
+        },
+        {
+          "day": "Day 3–4",
+          "title": "指宿半島自駕・天然砂浴與唐船峽流水素麵",
+          "note": "體驗指宿砂浴、唐船峽吃冰涼流水素麵，順遊長崎鼻與池田湖看開聞岳。"
+        },
+        {
+          "day": "Day 5–6",
+          "title": "平和リース球場看球・市區慢遊",
+          "note": "進場感受日本職棒球賽熱血氛圍，晚上逛山形屋 AMU WE 採買。"
+        },
+        {
+          "day": "Day 7–8",
+          "title": "收心伴手禮採買・滿載返台",
+          "note": "整理全家 8 天滿滿回憶返台（也確認下次 5–7 天節奏最剛好）。"
+        }
+      ]
+    },
+    {
+      "id": "trip_2026_03_toya",
+      "title": "北海道・洞爺湖乃の風 溫泉慢旅",
+      "dates": "2026-03-30 ~ 2026-03-31",
+      "days": 2,
+      "nights": 1,
+      "pax": 2,
+      "party_type": "溫泉度假",
+      "theme": "onsen_zen",
+      "city_zh": "北海道・洞爺湖",
+      "route_keys": [
+        "CTS",
+        "TPE_CTS",
+        "TPE_HKD"
+      ],
+      "region": "jp",
+      "flight_note": "北海道湖景溫泉渡假（預約飯店直達接駁巴士往返）",
+      "album_url": "",
+      "thumbs": [],
+      "summary": "春末雪融之際入住洞爺湖畔首選溫泉飯店「乃の風リゾート」，頂樓無邊際天空露天風呂直面羊蹄山與洞爺湖景，接駁巴士直達省去拉車辛勞。",
+      "budget": {
+        "est_flight": 26000,
+        "act_flight": 25200,
+        "est_hotel": 12000,
+        "act_hotel": 12800,
+        "est_local": 8000,
+        "act_local": 7600
+      },
+      "stays": [
+        {
+          "name": "The Lake View Toya Nonokaze Resort（乃の風リゾート）",
+          "verdict": "revisit",
+          "note": "全室面湖＋頂樓天空露天風呂視野無敵，接駁巴士務必提早預約"
+        }
+      ],
+      "memories": [
+        {
+          "cat": "住宿",
+          "name": "乃の風頂樓無邊際天空露天風呂",
+          "tag": "revisit",
+          "note": "清晨泡湯看羊蹄山倒映洞爺湖，療癒指數破表"
+        },
+        {
+          "cat": "交通",
+          "name": "飯店預約制接駁巴士",
+          "tag": "revisit",
+          "note": "從札幌輕鬆直達洞爺湖畔，省去冬季自駕壓力"
+        },
+        {
+          "cat": "餐桌",
+          "name": "北海道海產與現煎帆立貝（避開牛肉與內臟料理）",
+          "tag": "revisit",
+          "note": "北海道海鮮與乳製品極鮮甜，選擇多完全不受飲食限制影響"
+        },
+        {
+          "cat": "景點",
+          "name": "夏季煙火船／函館順遊線",
+          "tag": "next",
+          "note": "下次趁暑假或楓葉季再訪北海道，把洞爺湖接函館或富良野排進 6 日行程"
+        }
+      ],
+      "daily_logs": [
+        {
+          "day": "Day 1",
+          "title": "搭預約接駁巴士抵洞爺湖・入住乃の風",
+          "note": "辦理入住後直接上頂樓天空露天風呂看湖景，晚餐享用北海道鮮味料理。"
+        },
+        {
+          "day": "Day 2",
+          "title": "清晨湖景晨湯・搭接駁車返程",
+          "note": "早起再泡一次晨湯看湖面晨光，從容退房搭接駁車離開。"
+        }
+      ]
+    }
+  ]
+}

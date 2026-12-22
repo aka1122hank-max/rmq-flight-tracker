@@ -35,7 +35,7 @@ DASHBOARD_URL_ENV = (
 CHART_BASE_URL_ENV = os.environ.get("CHART_BASE_URL", "").strip()
 
 # ==========================================
-# 1. 旗艦 v6.0 核心策略、真實落地成本與精品住宿參數
+# 1. 旗艦 v6.1 核心策略、真實落地成本與精品住宿參數
 # ==========================================
 LEDGER_FILE = "price_ledger.json"
 LEGACY_HISTORY_FILE = "sent_history.json"
@@ -480,25 +480,180 @@ def detect_school_conflict(dep_str, ret_str, time_slot="", airline=""):
 CORE_CURATION_KEYS = ["TAK", "KMJ", "NGO", "NRT", "DAD", "HAN", "TPE_KKJ", "TPE_OIT", "TPE_KMQ"]
 
 
-def load_clearance_deals(now_tw):
-    """載入選配之台灣清倉／計畫機票檔（clearance_deals.json），自動濾除已過期航班（0 SerpApi 消耗）"""
+def load_clearance_bundle(now_tw):
+    """載入 clearance_deals.json 完整包（deals 確定日期清倉 ＋ plan_deals 電商多日期方案 ＋ sources 健康度）"""
+    empty = {"deals": [], "plan_deals": [], "sources": [], "updated_at": ""}
     if not os.path.exists(CLEARANCE_DEALS_FILE):
-        return []
+        return empty
     try:
         with open(CLEARANCE_DEALS_FILE, "r", encoding="utf-8") as f:
             raw = json.load(f)
-        items = raw.get("deals", raw) if isinstance(raw, dict) else raw
-        if not isinstance(items, list):
-            return []
         today_str = now_tw.strftime("%Y-%m-%d")
-        return [d for d in items if isinstance(d, dict) and str(d.get("dep_date", "")) >= today_str]
+        if isinstance(raw, list):
+            deals = [d for d in raw if isinstance(d, dict) and str(d.get("dep_date", "")) >= today_str]
+            return {"deals": deals, "plan_deals": [], "sources": [], "updated_at": ""}
+        if not isinstance(raw, dict):
+            return empty
+        raw_deals = raw.get("deals") or []
+        deals = [d for d in raw_deals if isinstance(d, dict) and str(d.get("dep_date", "")) >= today_str]
+        plan_deals = [p for p in (raw.get("plan_deals") or []) if isinstance(p, dict)]
+        sources = raw.get("sources") or []
+        return {
+            "deals": deals,
+            "plan_deals": plan_deals,
+            "sources": sources,
+            "updated_at": str(raw.get("updated_at") or ""),
+        }
     except Exception:
-        return []
+        return empty
+
+
+def load_clearance_deals(now_tw):
+    return load_clearance_bundle(now_tw)["deals"]
+
+
+def match_clearance_benchmark(deal):
+    """將清倉票（含單點與 Open-Jaw 不同點進出）對應到 ROUTES 目標價與行情基準（台中視角落地價）"""
+    origin = str(deal.get("origin") or "TPE").upper()
+    dest = str(deal.get("dest") or "").upper()
+    ret_dest = str(deal.get("ret_dest") or "").upper()
+
+    def _find_route(d_code):
+        if not d_code:
+            return None, None
+        # 1. 同出發地精準匹配
+        for rk, r in ROUTES.items():
+            if r["origin"] == origin and (r["dest"] == d_code or d_code in (r.get("alt_dests") or [])):
+                return rk, r
+        # 2. 跨出發地同目的匹配（例如高雄/台南/桃園對標該航點基準）
+        for rk, r in ROUTES.items():
+            if r["dest"] == d_code or d_code in (r.get("alt_dests") or []):
+                return rk, r
+        return None, None
+
+    rk1, r1 = _find_route(dest)
+    rk2, r2 = _find_route(ret_dest) if ret_dest and ret_dest != dest else (None, None)
+
+    def _bench_for(r):
+        if not r:
+            return None
+        b = calc_route_benchmarks(r)
+        return b["real_target"], b["real_market"], BOUTIQUE_HOTEL_BASELINE.get(
+            next((k for k, v in ROUTES.items() if v is r), ""), 3900
+        )
+
+    b1 = _bench_for(r1)
+    b2 = _bench_for(r2)
+    if b1 and b2:
+        real_target = int(round((b1[0] + b2[0]) / 2.0))
+        real_market = int(round((b1[1] + b2[1]) / 2.0))
+        hotel_base = int(round((b1[2] + b2[2]) / 2.0 / 50.0) * 50)
+    elif b1:
+        real_target, real_market, hotel_base = b1
+    else:
+        reg = deal.get("region", "jp")
+        real_target = 10500 if reg == "jp" else (8800 if reg == "sea" else 9500)
+        real_market = 12500 if reg == "jp" else (10800 if reg == "sea" else 11200)
+        hotel_base = int(deal.get("hotel_price") or 3800)
+
+    real_cost = int(deal.get("real_cost") or deal.get("price") or 0)
+    discount_pct = round((real_market - real_cost) / real_market * 100) if real_market > 0 else 0
+    return {
+        "matched_key": rk1,
+        "real_target": real_target,
+        "real_market": real_market,
+        "hotel_base": hotel_base,
+        "discount_pct": discount_pct,
+        "target_diff": real_target - real_cost,
+    }
+
+
+def should_notify_clearance(sent_records, clr_key, real_cost, seats):
+    """清倉急單專用防洗版冷卻：48h 內僅在再降 >= $500 或席次驟降至 <= 4 席時破例重推"""
+    if IGNORE_COOLDOWN:
+        return True, "強制重推"
+    if clr_key not in sent_records:
+        return True, "首次急單"
+    rec = sent_records[clr_key]
+    try:
+        sent_at = datetime.fromisoformat(rec["sent_at"])
+        hours = (datetime.now(timezone.utc) - sent_at).total_seconds() / 3600
+        if hours >= COOLDOWN_HOURS:
+            return True, "冷卻期滿"
+        prev_real = int(rec.get("real_cost", rec.get("price", 0)) or 0)
+        if prev_real > 0 and real_cost <= prev_real - PRICE_DROP_OVERRIDE:
+            return True, f"再降${prev_real - real_cost:,}"
+        prev_seats = rec.get("seats")
+        if seats is not None and prev_seats is not None and int(seats) < int(prev_seats) and int(seats) <= 4:
+            return True, f"席次驟降({prev_seats}➔{seats})"
+    except Exception:
+        return True, "急單通知"
+    return False, "48h冷卻中"
+
+
+def evaluate_clearance_alerts(clearance_deals, sent_records, now_tw):
+    """篩選達標清倉急單（落地價 <= 目標價 或 低於行情 >= 15%）並檢查獨立冷卻"""
+    triggered = []
+    pending_updates = {}
+    today_str = now_tw.strftime("%Y-%m-%d")
+
+    for d in clearance_deals or []:
+        dep_date = str(d.get("dep_date") or "")
+        if not dep_date or dep_date < today_str:
+            continue
+        real_cost = int(d.get("real_cost") or d.get("price") or 0)
+        if real_cost <= 0:
+            continue
+        bm = match_clearance_benchmark(d)
+        hit_price = (real_cost <= bm["real_target"]) or (bm["discount_pct"] >= 15)
+        if not hit_price:
+            continue
+
+        seats = d.get("seats")
+        urgent_reasons = []
+        if real_cost <= bm["real_target"]:
+            urgent_reasons.append(f"破目標省${bm['real_target'] - real_cost:,}")
+        elif bm["discount_pct"] >= 15:
+            urgent_reasons.append(f"低於行情{bm['discount_pct']}%")
+        if seats is not None and int(seats) <= 4:
+            urgent_reasons.append(f"僅剩{seats}席")
+        if d.get("today_only"):
+            urgent_reasons.append("限時今日")
+        if d.get("deadline"):
+            urgent_reasons.append(str(d["deadline"]))
+        if dep_date == "2027-05-16":
+            urgent_reasons.append("5/16考後黃金檔")
+
+        al_short = str(d.get("airline_short") or d.get("airline") or "AIR")
+        dest_sig = f"{d.get('dest')}_{d.get('ret_dest')}" if d.get("ret_dest") else str(d.get("dest"))
+        clr_key = f"clr_{dep_date}_{d.get('origin')}_{dest_sig}_{al_short}"
+
+        ok, reason = should_notify_clearance(sent_records, clr_key, real_cost, seats)
+        if not ok:
+            print(f"  ↳ 清倉急單 48h 冷卻略過 ({clr_key})")
+            continue
+
+        triggered.append({
+            "deal": d,
+            "bench": bm,
+            "urgent_reasons": urgent_reasons,
+            "notify_reason": reason,
+            "clr_key": clr_key,
+        })
+        pending_updates[clr_key] = {
+            "price": int(d.get("price") or real_cost),
+            "real_cost": real_cost,
+            "seats": seats,
+            "sent_at": datetime.now(timezone.utc).isoformat(),
+        }
+
+    triggered.sort(key=lambda x: (-x["bench"]["discount_pct"], x["deal"].get("real_cost", 999999)))
+    return triggered, pending_updates
 
 
 def restore_stale_route_from_ledger(key, route, ledger, now_tw, max_age_days=CORE_STALE_DAYS):
     """
-    安全版 7 天快取沿用（v6.0）：
+    安全版 7 天快取沿用（v6.1）：
     - 絕不偽造「今天+28天」假日期，也絕不重複沿用 stale_cache 導致無限續命
     - 僅沿用帶有真實 dep_date / ret_date / airline 且尚未過期（dep_date > 今日）的實測快照
     """
@@ -1478,7 +1633,7 @@ IATA_AIRLINE_ZH = {
 
 def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
     """
-    旗艦 v6.0 併發＋黑名單 Travelpayouts (Aviasales v3) 直飛廣掃：
+    旗艦 v6.1 併發＋黑名單 Travelpayouts (Aviasales v3) 直飛廣掃：
     - 移除無效 grouped_prices 第二層（避免 250s 逾時拖垮流程）
     - 8 線併發查詢 + 連續未命中黑名單跳過（每 TP_MISS_SKIP_DAYS 天再探測）
     - 放寬跨月與 limit=30、支援 alt_dests（如 BKK+DMK）
@@ -1880,7 +2035,7 @@ def _overlaps_sniper_blackout(dep_dt, ret_dt):
 
 
 def pick_sniper_dates(route, now_tw):
-    """專案檔期狙擊表（v6.0）：優先鎖定 2027/5/16 考後午飛東京虎航，並自動繞開春節、黃金週與撞期禁區"""
+    """專案檔期狙擊表（v6.1）：優先鎖定 2027/5/16 考後午飛東京虎航，並自動繞開春節、黃金週與撞期禁區"""
     base_today = now_tw.replace(hour=0, minute=0, second=0, microsecond=0)
     if route.get("exam_dream"):
         exam_dep = datetime(2027, 5, 16, tzinfo=TW_TZ)
@@ -2337,9 +2492,9 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
         )
 
     sup = (
-        f"TAICHUNG TRAVEL CONCIERGE v6.0 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
+        f"TAICHUNG TRAVEL CONCIERGE v6.1 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
         if use_zh
-        else f"TAICHUNG TRAVEL CONCIERGE v6.0 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
+        else f"TAICHUNG TRAVEL CONCIERGE v6.1 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
     )
     fig.suptitle(sup, color=INK_NAVY, fontsize=13.0, fontweight="bold", y=0.965)
     plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.925])
@@ -2351,7 +2506,7 @@ def generate_weekly_chart(all_evaluated, ledger, now_tw):
 
 
 # ==========================================
-# 10B. 旗艦 v6.0：4 大主題專屬「插畫封面圖」生成器（cards/hero_<KEY>.png）
+# 10B. 旗艦 v6.1：4 大主題專屬「插畫封面圖」生成器（cards/hero_<KEY>.png）
 # ==========================================
 def generate_theme_hero_cards(notify_items, curation_cities, now_tw):
     """為本次推播的深度策展城即時繪製專屬風格封面圖（繪本／湯煙／工藝／南洋），供 LINE Flex Hero 呈現"""
@@ -2533,7 +2688,7 @@ def generate_theme_hero_cards(notify_items, curation_cities, now_tw):
 
 
 # ==========================================
-# 11. LINE 旗艦 v6.0 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
+# 11. LINE 旗艦 v6.1 登機證精品圖卡（和紙暖白 × 深松綠 × 陶土橘）
 # ==========================================
 def make_pill(text, bg_color, text_color):
     return {
@@ -3275,6 +3430,202 @@ def build_flight_bubble(item, updated_at, quota_left, line_quota_str, dashboard_
     return bubble
 
 
+def build_clearance_urgent_bubble(alert_obj, updated_at, dashboard_url=""):
+    """v6.1 清倉急單獨立單卡（陶土紅頂欄・剩餘席次・台中真實落地 vs 表面價・不可退改防雷條）"""
+    d = alert_obj["deal"]
+    bm = alert_obj["bench"]
+    reasons = alert_obj["urgent_reasons"]
+
+    origin_name = d.get("origin_name") or "桃園"
+    origin_code = d.get("origin") or "TPE"
+    dest_name = d.get("dest_name") or d.get("dest") or "日本"
+    dest_code = d.get("dest") or "TYO"
+    ret_dest_name = d.get("ret_dest_name") or ""
+    ret_dest_code = d.get("ret_dest") or ""
+    is_oj = bool(d.get("is_open_jaw") or (ret_dest_code and ret_dest_code != dest_code))
+
+    route_title = (
+        f"{origin_name} ➔ {dest_name}進 / {ret_dest_name or ret_dest_code}出"
+        if is_oj
+        else f"{origin_name} ➔ {dest_name}"
+    )
+    kicker = (
+        f"FLASH OPEN-JAW・{origin_code}✈{dest_code}/{ret_dest_code}"
+        if is_oj
+        else f"FLASH CLEARANCE・{origin_code} ✈ {dest_code}"
+    )
+
+    price = int(d.get("price") or 0)
+    real_cost = int(d.get("real_cost") or price)
+    nights = int(d.get("nights") or max(int(d.get("trip_days") or 5) - 1, 1))
+    trip_days = int(d.get("trip_days") or (nights + 1))
+    hp = int(d.get("hotel_price") or bm["hotel_base"] or 3800)
+    pkg_2p = real_cost * 2 + hp * nights
+
+    seats = d.get("seats")
+    seat_pill_txt = f"僅剩 {seats} 席" if seats is not None else "限量清倉"
+    seat_pill_bg = "#FDECE6" if (seats is not None and int(seats) <= 3) else "#FEF3C7"
+    seat_pill_fg = "#A94424" if (seats is not None and int(seats) <= 3) else "#92400E"
+
+    dep_date = str(d.get("dep_date") or "")
+    ret_date = str(d.get("ret_date") or "")
+    date_line = format_date_range(dep_date, ret_date) if (dep_date and ret_date) else f"{dep_date}（{trip_days}天）"
+    leave_days = calc_leave_days(dep_date, ret_date) if (dep_date and ret_date) else None
+
+    fl_nos = d.get("flight_nos") or ""
+    t_slot = d.get("time_slot") or ""
+    airline_line = f"{d.get('airline') or '直飛航空'}{' ' + fl_nos if fl_nos else ''}{'・' + t_slot if t_slot else ''}"
+
+    bag_note = d.get("bag_note") or ("含託運行李" if d.get("has_bag") else "未含託運(已加$2,200試算)")
+    transfer_note = (
+        "台中直飛免接駁"
+        if origin_code == "RMQ"
+        else f"已含{origin_name}接駁 +${int(d.get('transfer_cost') or 2200):,}/人"
+    )
+    source_name = d.get("source_name") or "清倉來源"
+    source_url = d.get("source_url") or (dashboard_url if dashboard_url.startswith("http") else "https://www.alwaystravel.tw/clearance")
+
+    pills = [make_pill(" ｜ ".join(reasons[:2]) or "達標急單", "#FDECE6", "#A94424")]
+    if leave_days is not None:
+        pills.append(make_pill("免請假" if leave_days == 0 else f"請{leave_days}玩{trip_days}", "#E4F1EE", "#1E5650"))
+    if is_oj:
+        pills.append(make_pill("不同點進出", "#EFEBF3", "#584266"))
+
+    risk_parts = ["團體清倉票確認後不可退票、改期、換人"]
+    if d.get("deadline"):
+        risk_parts.append(f"截止：{d['deadline']}")
+    if d.get("cash_only"):
+        risk_parts.append("現金價")
+    risk_parts.append("建議先確認有位再訂房")
+
+    footer_btns = [
+        {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "sm",
+            "contents": [
+                {
+                    "type": "button",
+                    "style": "primary",
+                    "color": "#A94424",
+                    "height": "sm",
+                    "flex": 1,
+                    "action": {"type": "uri", "label": f"看{source_name[:5]}", "uri": source_url},
+                },
+                *(
+                    [{
+                        "type": "button",
+                        "style": "secondary",
+                        "height": "sm",
+                        "flex": 1,
+                        "action": {"type": "uri", "label": "開戰情月曆", "uri": dashboard_url},
+                    }]
+                    if dashboard_url and dashboard_url.startswith("http")
+                    else []
+                ),
+            ],
+        },
+        {
+            "type": "text",
+            "text": f"急單偵測 {updated_at} ｜ 來源：{source_name} ｜ 0 SerpApi 消耗",
+            "size": "xxs",
+            "color": "#A8A29E",
+            "align": "center",
+            "adjustMode": "shrink-to-fit",
+        },
+    ]
+
+    return {
+        "type": "bubble",
+        "size": "kilo",
+        "header": {
+            "type": "box",
+            "layout": "horizontal",
+            "backgroundColor": "#A94424",
+            "paddingAll": "11px",
+            "alignItems": "center",
+            "contents": [
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "flex": 1,
+                    "contents": [
+                        {"type": "text", "text": kicker, "color": "#FDE3D7", "size": "xxs", "weight": "bold", "adjustMode": "shrink-to-fit"},
+                        {"type": "text", "text": route_title, "color": "#FFFFFF", "weight": "bold", "size": "md", "adjustMode": "shrink-to-fit"},
+                    ],
+                },
+                make_pill(seat_pill_txt, seat_pill_bg, seat_pill_fg),
+            ],
+        },
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "xs",
+            "paddingAll": "12px",
+            "backgroundColor": "#FFFDF9",
+            "contents": [
+                {
+                    "type": "box",
+                    "layout": "horizontal",
+                    "spacing": "sm",
+                    "contents": [
+                        {
+                            "type": "box",
+                            "layout": "vertical",
+                            "flex": 1,
+                            "backgroundColor": "#F7F4EF",
+                            "cornerRadius": "8px",
+                            "paddingAll": "8px",
+                            "contents": [
+                                {"type": "text", "text": "台中真實落地", "size": "xxs", "color": "#78716C"},
+                                {"type": "text", "text": f"${real_cost:,}", "size": "lg", "weight": "bold", "color": "#A94424", "adjustMode": "shrink-to-fit"},
+                                {"type": "text", "text": f"表面 ${price:,} (目標${bm['real_target']:,})", "size": "xxs", "color": "#78716C", "adjustMode": "shrink-to-fit"},
+                            ],
+                        },
+                        {
+                            "type": "box",
+                            "layout": "vertical",
+                            "flex": 1,
+                            "backgroundColor": "#E4F1EE",
+                            "cornerRadius": "8px",
+                            "paddingAll": "8px",
+                            "contents": [
+                                {"type": "text", "text": "2人機＋酒估", "size": "xxs", "color": "#1E5650", "weight": "bold"},
+                                {"type": "text", "text": f"${pkg_2p:,}", "size": "lg", "weight": "bold", "color": "#1E5650", "adjustMode": "shrink-to-fit"},
+                                {"type": "text", "text": f"宿${hp:,}/晚×{nights}晚", "size": "xxs", "color": "#1E5650", "adjustMode": "shrink-to-fit"},
+                            ],
+                        },
+                    ],
+                },
+                {"type": "box", "layout": "horizontal", "spacing": "xs", "margin": "xs", "contents": pills[:3]},
+                {"type": "separator", "margin": "xs", "color": "#EADCD0"},
+                {"type": "text", "text": date_line, "size": "xs", "color": "#1C232B", "weight": "bold", "wrap": True},
+                {"type": "text", "text": airline_line, "size": "xs", "color": "#44403C", "wrap": True},
+                {"type": "text", "text": f"行李／成本：{bag_note}｜{transfer_note}", "size": "xxs", "color": "#245953", "weight": "bold", "wrap": True},
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#FDECE6",
+                    "cornerRadius": "8px",
+                    "paddingAll": "7px",
+                    "margin": "xs",
+                    "contents": [
+                        {"type": "text", "text": f"⚠ 防雷：{'；'.join(risk_parts)}", "size": "xxs", "color": "#9A3412", "weight": "bold", "wrap": True}
+                    ],
+                },
+            ],
+        },
+        "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "xs",
+            "paddingAll": "10px",
+            "backgroundColor": "#FAF4EE",
+            "contents": footer_btns,
+        },
+    }
+
+
 def verify_hero_image_accessible(url):
     if not url or not url.startswith("https://"):
         return False
@@ -3409,7 +3760,7 @@ def send_line_text(message):
 # ==========================================
 def build_dashboard_payload(
     all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label,
-    cb, health_payload, now_tw, clearance_deals=None
+    cb, health_payload, now_tw, clearance_bundle=None
 ):
     routes_data = []
     for x in sorted(all_evaluated, key=lambda z: z["eval"]["score"], reverse=True):
@@ -3492,7 +3843,9 @@ def build_dashboard_payload(
         "weekly_summary": weekly_summary,
         "arbitrage": arbitrage_pairs,
         "open_jaw": open_jaw_pairs,
-        "clearance_deals": clearance_deals or [],
+        "clearance_deals": (clearance_bundle or {}).get("deals", []),
+        "clearance_plans": (clearance_bundle or {}).get("plan_deals", []),
+        "clearance_sources": (clearance_bundle or {}).get("sources", []),
         "health": health_payload,
         "routes": routes_data,
         "route_meta": {
@@ -3764,6 +4117,18 @@ def run_scan_phase(defer_notify=False):
                 ),
             })
 
+    clearance_bundle = load_clearance_bundle(now_tw)
+    clr_alerts, clr_sent_updates = evaluate_clearance_alerts(clearance_bundle["deals"], sent_records, now_tw)
+    if clr_alerts:
+        clr_bubbles = [build_clearance_urgent_bubble(a, updated_at, dashboard_url) for a in clr_alerts[:6]]
+        line_messages.insert(0, {
+            "type": "flex",
+            "altText": f"⚡ 清倉急單達標！偵測到 {len(clr_alerts)} 筆低於目標價限量機位",
+            "contents": {"type": "carousel", "contents": clr_bubbles},
+        })
+        sent_records.update(clr_sent_updates)
+        print(f"⚡ 觸發 {len(clr_alerts)} 筆清倉急單 LINE 推播！")
+
     if isinstance(quota_after, int) and quota_after <= LOW_QUOTA_THRESHOLD:
         line_messages.append({
             "type": "text",
@@ -3790,9 +4155,8 @@ def run_scan_phase(defer_notify=False):
         "tiered_health": evaluate_tiered_health(all_evaluated, ledger, now_tw, bool(TRAVELPAYOUTS_TOKEN)),
         "missed_routes": missed_routes,
     }
-    clearance_deals = load_clearance_deals(now_tw)
     dashboard_payload = build_dashboard_payload(
-        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw, clearance_deals
+        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw, clearance_bundle
     )
 
     atomic_write_json(HEALTH_FILE, health_payload)
@@ -4010,9 +4374,9 @@ def run_replay_phase(defer_notify=False):
         "serpapi_left": quota_now,
         "line_quota": line_quota_str,
     }
-    clearance_deals = load_clearance_deals(now_tw)
+    clearance_bundle = load_clearance_bundle(now_tw)
     dashboard_payload = build_dashboard_payload(
-        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw, clearance_deals
+        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw, clearance_bundle
     )
     atomic_write_json(HEALTH_FILE, health_payload)
     atomic_write_json(DASHBOARD_DATA_FILE, dashboard_payload)
@@ -4024,12 +4388,60 @@ def run_replay_phase(defer_notify=False):
         send_line_messages(line_messages)
 
 
+def run_clearance_only_phase(defer_notify=False):
+    """v6.1 輕量急單模式（0 SerpApi / 0 Travelpayouts）：僅掃描清倉急單、更新 dashboard 清倉區塊並推送急單單卡"""
+    now_tw = datetime.now(TW_TZ)
+    updated_at = now_tw.strftime("%m/%d %H:%M")
+    dashboard_url, _ = resolve_public_urls(now_tw)
+    ledger = load_ledger()
+    sent_records = ledger["sent"]
+    bundle = load_clearance_bundle(now_tw)
+
+    clr_alerts, clr_sent_updates = evaluate_clearance_alerts(bundle["deals"], sent_records, now_tw)
+    print(
+        f"⚡ 清倉急單快掃完成（0 API 消耗）：確定日期 {len(bundle['deals'])} 筆、"
+        f"電商計畫票 {len(bundle['plan_deals'])} 筆、觸發急單 {len(clr_alerts)} 筆"
+    )
+
+    # 同步更新既有 dashboard_data.json 中的清倉區塊（不動原散客資料）
+    if os.path.exists(DASHBOARD_DATA_FILE):
+        try:
+            with open(DASHBOARD_DATA_FILE, "r", encoding="utf-8") as f:
+                dash = json.load(f)
+            dash["clearance_deals"] = bundle["deals"]
+            dash["clearance_plans"] = bundle["plan_deals"]
+            dash["clearance_sources"] = bundle["sources"]
+            dash["clearance_updated_at"] = bundle["updated_at"] or now_tw.strftime("%Y-%m-%d %H:%M")
+            atomic_write_json(DASHBOARD_DATA_FILE, dash)
+        except Exception as e:
+            print(f"  ↳ 更新 dashboard_data.json 清倉區略過：{e}")
+
+    line_messages = []
+    if clr_alerts:
+        clr_bubbles = [build_clearance_urgent_bubble(a, updated_at, dashboard_url) for a in clr_alerts[:6]]
+        line_messages.append({
+            "type": "flex",
+            "altText": f"⚡ 清倉急單達標！偵測到 {len(clr_alerts)} 筆低於目標價限量機位",
+            "contents": {"type": "carousel", "contents": clr_bubbles},
+        })
+        sent_records.update(clr_sent_updates)
+        save_ledger(ledger, now_tw)
+
+    if defer_notify:
+        atomic_write_json(PENDING_PAYLOAD_FILE, {"messages": line_messages})
+    elif line_messages:
+        send_line_messages(line_messages)
+        print(f"已發送 {len(line_messages)} 則清倉急單 LINE 推播！")
+
+
 def main():
-    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v6.0 Boutique Curation")
-    parser.add_argument("--phase", choices=["all", "scan", "notify", "replay"], default="all")
+    parser = argparse.ArgumentParser(description="RMQ Flight Radar Flagship v6.1 Boutique Curation")
+    parser.add_argument("--phase", choices=["all", "scan", "notify", "replay", "clearance-only"], default="all")
     args = parser.parse_args()
 
-    if args.phase == "replay":
+    if args.phase == "clearance-only":
+        run_clearance_only_phase(defer_notify=False)
+    elif args.phase == "replay":
         run_replay_phase(defer_notify=False)
     elif args.phase == "scan":
         if REPLAY_CACHED:
