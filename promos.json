@@ -1,0 +1,78 @@
+{
+  "schema_version": "7.4",
+  "updated_at": "2026-12-23",
+  "promos": [
+    {
+      "id": "p1",
+      "brand": "Trip.com",
+      "label": "機票 2% 折扣",
+      "code": "TRAVELERTW26F",
+      "kind": "flight",
+      "pct": 2,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "p2",
+      "brand": "Trip.com",
+      "label": "訂房 5% 折扣",
+      "code": "TRAVELERTW26H",
+      "kind": "hotel",
+      "pct": 5,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "p3",
+      "brand": "Trip.com",
+      "label": "票券 6% 折扣",
+      "code": "JAYDI26T",
+      "kind": "ticket",
+      "pct": 6,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "p4",
+      "brand": "易遊網",
+      "label": "機票 1% 折扣",
+      "code": "ezkolf1",
+      "kind": "flight",
+      "pct": 1,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "p5",
+      "brand": "易遊網",
+      "label": "飯店 3% 折扣",
+      "code": "ezkolh3",
+      "kind": "hotel",
+      "pct": 3,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "p6",
+      "brand": "KKday",
+      "label": "全站滿2500享92折",
+      "code": "KKJAYDI92",
+      "kind": "ticket",
+      "pct": 8,
+      "expires_at": "2027-03-31"
+    },
+    {
+      "id": "p7",
+      "brand": "KKday",
+      "label": "機票滿7000折300",
+      "code": "KKJAYP",
+      "kind": "flight",
+      "flat": 300,
+      "expires_at": "2027-03-31"
+    },
+    {
+      "id": "p8",
+      "brand": "Klook",
+      "label": "全站 92 折",
+      "code": "DECALL250",
+      "kind": "ticket",
+      "pct": 8,
+      "expires_at": "2026-12-31"
+    }
+  ]
+}
