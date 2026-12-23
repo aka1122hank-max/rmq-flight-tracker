@@ -39,8 +39,6 @@
     },
     "NGO": {
       "min_price": 7609,
-      "dep_date": "2026-12-07",
-      "ret_date": "2026-12-16",
       "recorded_at": "2026-12-06",
       "tp_last_probe": "2026-12-23",
       "tp_miss_streak": 3
@@ -83,8 +81,6 @@
     },
     "HAN": {
       "min_price": 5706,
-      "dep_date": "2026-12-13",
-      "ret_date": "2026-12-19",
       "recorded_at": "2026-12-06",
       "last_sniped": "2026-12-20",
       "tp_last_probe": "2026-12-22",
@@ -92,17 +88,9 @@
     },
     "TPE_HKD": {
       "min_price": 12208,
-      "dep_date": "2026-12-07",
-      "ret_date": "2026-12-15",
       "recorded_at": "2026-12-06",
       "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 3
-    },
-    "TPE_AOJ": {
-      "min_price": 18322,
-      "dep_date": "2026-12-07",
-      "ret_date": "2026-12-15",
-      "recorded_at": "2026-12-06"
     },
     "TPE_SDJ": {
       "min_price": 12054,
@@ -138,12 +126,6 @@
       "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 3
     },
-    "TPE_UKB": {
-      "min_price": 16043,
-      "dep_date": "2027-01-08",
-      "ret_date": "2027-01-14",
-      "recorded_at": "2026-12-06"
-    },
     "TPE_OKJ": {
       "min_price": 7562,
       "dep_date": "2026-12-31",
@@ -161,12 +143,6 @@
       "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 3
     },
-    "TPE_MYJ": {
-      "min_price": 16207,
-      "dep_date": "2026-12-24",
-      "ret_date": "2026-12-30",
-      "recorded_at": "2026-12-06"
-    },
     "TPE_KKJ": {
       "min_price": 8154,
       "dep_date": "2026-12-28",
@@ -177,8 +153,6 @@
     },
     "TPE_HSG": {
       "min_price": 5962,
-      "dep_date": "2026-12-13",
-      "ret_date": "2026-12-22",
       "recorded_at": "2026-12-08",
       "tp_last_probe": "2026-12-22",
       "tp_miss_streak": 3

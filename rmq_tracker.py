@@ -89,7 +89,12 @@ BOUTIQUE_HOTEL_BASELINE = {
 
 # 檔期與紅眼規則
 MONTH_ROLLOVER_DAY = 19            # 每月 19 號起自動滾動掃 [下月, 下下月]
+MIN_PREFERRED_DAYS = 5             # v8.1 嚴格鎖定 5–7 天行程區間
 MAX_PREFERRED_DAYS = 7             # 超過 7 天標記 ⚠️偏長 並扣評分
+CORE_COVERAGE_KEYS = {             # v8.1 核心覆蓋線（不因連 3 次 TP miss 整段跳過）
+    "OKA", "NGO", "TAK", "KMJ", "NRT", "CTS", "DAD", "PQC",
+    "TPE_KKJ", "TPE_OIT", "TPE_KMQ",
+}
 MIN_DAYS_AHEAD = 14                # 14 天內出發標記 ⚡即期
 OVERVIEW_WEEKDAYS = [5]            # auto 模式下週六推播完整戰情大盤 (0=週一..5=週六)
 
@@ -662,13 +667,18 @@ def restore_stale_route_from_ledger(key, route, ledger, now_tw, max_age_days=COR
         return None
     cutoff = (now_tw.date() - timedelta(days=max_age_days)).strftime("%Y-%m-%d")
     today_str = now_tw.strftime("%Y-%m-%d")
-    valid_recent = [
-        p for p in pts
-        if p.get("d", "") >= cutoff
-        and p.get("src") != "stale_cache"
-        and p.get("dep") and p.get("ret")
-        and str(p.get("dep")) > today_str
-    ]
+    valid_recent = []
+    for p in pts:
+        if p.get("d", "") < cutoff or p.get("src") == "stale_cache":
+            continue
+        dep_s = str(p.get("dep") or "")
+        ret_s = str(p.get("ret") or "")
+        if not dep_s or not ret_s or dep_s <= today_str:
+            continue
+        td_val = int(p.get("td") or calc_trip_days(dep_s, ret_s) or 0)
+        if td_val < MIN_PREFERRED_DAYS or td_val > MAX_PREFERRED_DAYS:
+            continue
+        valid_recent.append(p)
     if not valid_recent:
         return None
     last = valid_recent[-1]
@@ -703,6 +713,7 @@ def restore_stale_route_from_ledger(key, route, ledger, now_tw, max_age_days=COR
         "link": str(last.get("url") or f"https://www.google.com/travel/flights?q=Flights%20to%20{route['dest']}%20from%20{route['origin']}%20on%20{dep_date}%20through%20{ret_date}%20nonstop"),
         "source": "stale_cache",
         "stale_age_days": age_days,
+        "fetched_at": str(last.get("fa") or f"{last['d']} 09:00"),
         "cost": cost_info,
         "_sort_cost": cost_info["real_cost"],
     }
@@ -1314,6 +1325,45 @@ def atomic_write_json(path, payload):
     os.replace(tmp, path)
 
 
+def prune_ledger(ledger, now_tw):
+    """移除已停用航線鍵（如 TPE_AOJ/TPE_MYJ/TPE_UKB）與已過期的 dep_date，防止過期快取再度回流。"""
+    today_str = now_tw.strftime("%Y-%m-%d")
+    cutoff = (now_tw - timedelta(days=HISTORY_RETENTION_DAYS)).strftime("%Y-%m-%d")
+
+    raw_stats = ledger.get("stats", {}) or {}
+    cleaned_stats = {}
+    for rk, st in raw_stats.items():
+        if rk not in ROUTES or not isinstance(st, dict):
+            continue
+        st_copy = dict(st)
+        dep_s = st_copy.get("dep_date")
+        if dep_s and str(dep_s) <= today_str:
+            st_copy.pop("dep_date", None)
+            st_copy.pop("ret_date", None)
+        cleaned_stats[rk] = st_copy
+
+    cleaned_series = {}
+    for rk, pts in (ledger.get("series", {}) or {}).items():
+        if rk not in ROUTES or not isinstance(pts, list):
+            continue
+        kept = []
+        for p in pts:
+            if not isinstance(p, dict) or p.get("d", "") < cutoff:
+                continue
+            p_copy = dict(p)
+            dep_s = p_copy.get("dep")
+            if dep_s and str(dep_s) <= today_str:
+                p_copy.pop("dep", None)
+                p_copy.pop("ret", None)
+            kept.append(p_copy)
+        if kept:
+            cleaned_series[rk] = kept[-HISTORY_RETENTION_DAYS:]
+
+    ledger["stats"] = cleaned_stats
+    ledger["series"] = cleaned_series
+    return ledger
+
+
 def save_ledger(ledger, now_tw):
     now_utc = datetime.now(timezone.utc)
     cleaned_sent = {}
@@ -1325,19 +1375,14 @@ def save_ledger(ledger, now_tw):
         except Exception:
             continue
 
-    cutoff = (now_tw - timedelta(days=HISTORY_RETENTION_DAYS)).strftime("%Y-%m-%d")
-    cleaned_series = {}
-    for rk, pts in ledger.get("series", {}).items():
-        kept = [p for p in pts if p.get("d", "") >= cutoff]
-        if kept:
-            cleaned_series[rk] = kept[-HISTORY_RETENTION_DAYS:]
+    prune_ledger(ledger, now_tw)
 
     payload = {
         "schema_version": 4,
         "last_run": now_tw.strftime("%Y-%m-%d %H:%M"),
         "sent": cleaned_sent,
         "stats": ledger.get("stats", {}),
-        "series": cleaned_series,
+        "series": ledger.get("series", {}),
     }
     atomic_write_json(LEDGER_FILE, payload)
 
@@ -1380,6 +1425,8 @@ def update_series_and_quant(
             entry["h"] = hotel_price
             entry["hs"] = hotel_source
         if isinstance(meta_snap, dict):
+            snap_dep = str(meta_snap.get("dep_date") or "")
+            dep_valid = bool(snap_dep and "彈性" not in snap_dep and snap_dep > today_str)
             for k_src, k_dst in (
                 ("dep_date", "dep"),
                 ("ret_date", "ret"),
@@ -1387,7 +1434,10 @@ def update_series_and_quant(
                 ("time_slot", "ts"),
                 ("trip_days", "td"),
                 ("link", "url"),
+                ("fetched_at", "fa"),
             ):
+                if k_src in ("dep_date", "ret_date") and not dep_valid:
+                    continue
                 val = meta_snap.get(k_src)
                 if val and "彈性" not in str(val):
                     entry[k_dst] = val
@@ -1625,18 +1675,20 @@ def serpapi_get(params, metrics):
 IATA_AIRLINE_ZH = {
     "JX": "星宇航空", "IT": "台灣虎航", "BR": "長榮航空", "CI": "中華航空",
     "7G": "星悅航空", "VJ": "越捷航空", "VN": "越南航空", "KE": "大韓航空",
-    "TW": "德威航空", "MM": "樂桃航空", "TR": "酷航", "FD": "亞洲航空",
-    "SL": "泰獅航", "VZ": "泰越捷航空", "JL": "日本航空", "NH": "全日空",
-    "CX": "國泰航空", "TG": "泰國航空", "OZ": "韓亞航空", "GK": "捷星日本",
+    "TW": "德威航空", "MM": "樂桃航空", "TR": "酷航", "FD": "泰亞航",
+    "AK": "亞洲航空", "D7": "亞航 X", "Z2": "菲亞航", "LJ": "真航空",
+    "7C": "濟州航空", "BX": "釜山航空", "SL": "泰獅航", "VZ": "泰越捷航空",
+    "JL": "日本航空", "NH": "全日空", "CX": "國泰航空", "TG": "泰國航空",
+    "OZ": "韓亞航空", "GK": "捷星日本",
 }
 
 
 def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
     """
-    旗艦 v6.1 併發＋黑名單 Travelpayouts (Aviasales v3) 直飛廣掃：
+    旗艦 v8.1 併發＋核心線保護 Travelpayouts (Aviasales v3) 直飛廣掃：
     - 移除無效 grouped_prices 第二層（避免 250s 逾時拖垮流程）
-    - 8 線併發查詢 + 連續未命中黑名單跳過（每 TP_MISS_SKIP_DAYS 天再探測）
-    - 放寬跨月與 limit=30、支援 alt_dests（如 BKK+DMK）
+    - 8 線併發查詢 + 非核心線連續未命中跳過（CORE_COVERAGE_KEYS 永不整段跳過）
+    - 嚴格鎖定 5–7 天行程區間（MIN_PREFERRED_DAYS <= trip_days <= MAX_PREFERRED_DAYS）
     """
     windows = get_rolling_windows(now_tw, max(window_count, 2))
     dur_label = "標準5-7天"
@@ -1648,6 +1700,8 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
     stats_map = stats if isinstance(stats, dict) else {}
 
     def _should_skip_tp(rk):
+        if rk in CORE_COVERAGE_KEYS:
+            return False
         st = stats_map.get(rk) or {}
         streak = int(st.get("tp_miss_streak", 0) or 0)
         if streak < 3:
@@ -1668,8 +1722,10 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
         if not price or len(dep_raw) < 10 or len(ret_raw) < 10:
             return None
         dep_date, ret_date = dep_raw[:10], ret_raw[:10]
+        if dep_date <= today_str:
+            return None
         trip_days = calc_trip_days(dep_date, ret_date)
-        if trip_days < 3 or trip_days > MAX_PREFERRED_DAYS + 3:
+        if trip_days < MIN_PREFERRED_DAYS or trip_days > MAX_PREFERRED_DAYS:
             return None
         al_code = str(it.get("airline") or "").upper()
         airline = IATA_AIRLINE_ZH.get(al_code, al_code or "直飛航空")
@@ -1687,7 +1743,6 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
         dest_code = it.get("destination") or route["dest"]
         ref_slot = lookup_ref_timetable(route["origin"], dest_code, airline)
         lead_days = days_until_departure(dep_date)
-        dur_penalty = 2000 if trip_days > MAX_PREFERRED_DAYS + 1 else (1200 if trip_days < 4 else 0)
         return {
             "label": w_cfg["label"],
             "price": int(price),
@@ -1710,8 +1765,9 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
                 f"%20from%20{route['origin']}%20on%20{dep_date}%20through%20{ret_date}%20nonstop"
             ),
             "source": "travelpayouts",
+            "fetched_at": now_tw.strftime("%Y-%m-%d %H:%M"),
             "cost": cost_info,
-            "_sort_cost": cost_info["real_cost"] + dur_penalty,
+            "_sort_cost": cost_info["real_cost"],
         }
 
     tasks = []
@@ -1804,18 +1860,23 @@ def get_amadeus_token():
         return None
 
 
-def run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4):
-    """Amadeus 免費 2,000 次/月 GDS 即時傳航核價（星宇 RMQ→TAK/KMJ/DAD/PQC、星悅 TPE→KKJ）：0 次 SerpApi 消耗"""
+def run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4, cb_level=0):
+    """Amadeus 免費 2,000 次/月 GDS 即時核價（L1 優先補齊核心線／TPE VIP 缺口，0 次 SerpApi 消耗）"""
     auth = get_amadeus_token()
     if not auth:
         return []
     base_url, token = auth
-    fsc_targets = [k for k, r in ROUTES.items() if r.get("base_type") == "fsc" and r.get("sniper_tier", 0) > 0]
-    fsc_targets.sort(key=lambda k: (0 if not results.get(k) else 1, stats.get(k, {}).get("last_amadeus", "2000-01-01")))
-    hits = []
     today_str = now_tw.strftime("%Y-%m-%d")
+    core_missing = [k for k in ROUTES if k in CORE_COVERAGE_KEYS and not results.get(k)]
+    fsc_pool = [k for k, r in ROUTES.items() if r.get("base_type") == "fsc" and r.get("sniper_tier", 0) > 0]
+    targets = list(dict.fromkeys(core_missing + fsc_pool)) if cb_level >= 1 else list(dict.fromkeys(fsc_pool + core_missing))
+    targets.sort(key=lambda k: (
+        0 if (k in CORE_COVERAGE_KEYS and not results.get(k)) else (1 if not results.get(k) else 2),
+        stats.get(k, {}).get("last_amadeus", "2000-01-01"),
+    ))
+    hits = []
 
-    for rk in fsc_targets[:max_calls]:
+    for rk in targets[:max_calls]:
         route = ROUTES[rk]
         dep_date, ret_date = pick_sniper_dates(route, now_tw)
         stats.setdefault(rk, {})["last_amadeus"] = today_str
@@ -1854,9 +1915,13 @@ def run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_cal
                 dep_h = int(dep_hm[:2])
                 if dep_h < 6 or dep_h >= 23:
                     continue
+                if dep_date <= today_str:
+                    continue
+                trip_days = calc_trip_days(dep_date, ret_date)
+                if trip_days < MIN_PREFERRED_DAYS or trip_days > MAX_PREFERRED_DAYS:
+                    continue
                 cost_info = calc_real_cost(route, price, airline)
                 if best is None or cost_info["real_cost"] < best["cost"]["real_cost"]:
-                    trip_days = calc_trip_days(dep_date, ret_date)
                     lead_days = days_until_departure(dep_date)
                     best = {
                         "label": f"{int(dep_date[5:7])}月GDS",
@@ -1877,6 +1942,7 @@ def run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_cal
                         "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
                         "link": f"https://www.google.com/travel/flights?q=Flights%20to%20{route['dest']}%20from%20{route['origin']}%20on%20{dep_date}%20through%20{ret_date}%20nonstop",
                         "source": "amadeus",
+                        "fetched_at": now_tw.strftime("%Y-%m-%d %H:%M"),
                         "cost": cost_info,
                         "_sort_cost": cost_info["real_cost"],
                     }
@@ -1968,7 +2034,11 @@ def fetch_wide_explore(now_tw, cb, metrics):
 
                     dep_date = dest.get("start_date", "")
                     ret_date = dest.get("end_date", "")
+                    if not dep_date or not ret_date or dep_date <= now_tw.strftime("%Y-%m-%d"):
+                        continue
                     trip_days = calc_trip_days(dep_date, ret_date)
+                    if trip_days < MIN_PREFERRED_DAYS or trip_days > MAX_PREFERRED_DAYS:
+                        continue
                     lead_days = days_until_departure(dep_date)
 
                     raw_hotel = dest.get("hotel_price")
@@ -1977,7 +2047,7 @@ def fetch_wide_explore(now_tw, cb, metrics):
                     except Exception:
                         hotel_price = None
 
-                    sort_cost = cost_info["real_cost"] + (2500 if trip_days > MAX_PREFERRED_DAYS + 1 else 0)
+                    sort_cost = cost_info["real_cost"]
                     w_key = w_cfg["key"]
                     existing = results[rk].get(w_key)
                     if existing and sort_cost >= existing["_sort_cost"]:
@@ -2014,6 +2084,7 @@ def fetch_wide_explore(now_tw, cb, metrics):
                         "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
                         "link": direct_link,
                         "source": "explore",
+                        "fetched_at": now_tw.strftime("%Y-%m-%d %H:%M"),
                         "cost": cost_info,
                         "_sort_cost": sort_cost,
                     }
@@ -2042,7 +2113,8 @@ def pick_sniper_dates(route, now_tw):
         days_to_exam = (exam_dep - base_today).days
         # 提早至 165 天內即納入 5/16 專案狙擊，不再把 SerpApi 額度浪費在 1/31 春節天價！
         if 10 <= days_to_exam <= 165:
-            ret_dt = exam_dep + timedelta(days=7 if now_tw.day % 2 == 0 else 5)
+            # calc_trip_days 為含頭尾天數：+5=6天、+6=7天（嚴格鎖定 5–7 天）
+            ret_dt = exam_dep + timedelta(days=6 if now_tw.day % 2 == 0 else 5)
             return exam_dep.strftime("%Y-%m-%d"), ret_dt.strftime("%Y-%m-%d")
 
     lead_pool = [18, 32, 46, 60]
@@ -2171,6 +2243,8 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
                     continue
 
             trip_days = calc_trip_days(dep_date, ret_date)
+            if dep_date <= today_str or trip_days < MIN_PREFERRED_DAYS or trip_days > MAX_PREFERRED_DAYS:
+                continue
             lead_days = days_until_departure(dep_date)
             m_num = int(dep_date.split("-")[1])
             cand_obj = {
@@ -2192,6 +2266,7 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
                 "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
                 "link": gf_url,
                 "source": "sniper",
+                "fetched_at": now_tw.strftime("%Y-%m-%d %H:%M"),
                 "cost": cost_info,
                 "_sort_cost": cost_info["real_cost"],
             }
@@ -3815,6 +3890,8 @@ def build_dashboard_payload(
             "holiday": p.get("holiday"),
             "dest_peak": p.get("dest_peak"),
             "source": p["source"],
+            "fetched_at": p.get("fetched_at") or now_tw.strftime("%Y-%m-%d %H:%M"),
+            "stale_days": int(p.get("stale_age_days", 0) or 0) if p.get("source") == "stale_cache" else 0,
             "label": p["label"],
             "advice": ev["advice"],
             "climate": p.get("climate"),
@@ -3904,7 +3981,8 @@ def run_scan_phase(defer_notify=False):
             metrics["engines_used"].append(f"Travelpayouts免費廣掃({metrics.get('tp_hits', 0)}城)")
             print(f"🌐 已啟用 Travelpayouts 8線併發廣掃：命中 {metrics.get('tp_hits', 0)} 城（黑名單略過 {metrics.get('tp_skipped', 0)} 城，消耗 0 次 SerpApi！）")
             if AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET:
-                am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4)
+                am_cap = 8 if cb["level"] >= 1 else 4
+                am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=am_cap, cb_level=cb["level"])
                 metrics["engines_used"].append(f"Amadeus傳航({len(am_hits)}命中)")
             hybrid_cap = min(cb["sniper_cap"] or (1 if (quota_before or 0) > 8 else 0), 2)
             sniper_report = run_precision_sniper(results, stats, now_tw, hybrid_cap, metrics, active_keys)
@@ -3914,7 +3992,8 @@ def run_scan_phase(defer_notify=False):
             results, windows, dur_label, active_keys = fetch_wide_explore(now_tw, cb, metrics)
             metrics["engines_used"].append(f"SerpApi廣掃({len(get_serpapi_key_pool())}組池)")
             if AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET:
-                am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4)
+                am_cap = 8 if cb["level"] >= 1 else 4
+                am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=am_cap, cb_level=cb["level"])
                 metrics["engines_used"].append(f"Amadeus傳航({len(am_hits)}命中)")
             sniper_report = run_precision_sniper(results, stats, now_tw, cb["sniper_cap"], metrics, active_keys)
     except Exception as e:
@@ -3985,13 +4064,15 @@ def run_scan_phase(defer_notify=False):
                 st_rk["high_price_streak"] = 0
 
         if primary.get("source") != "stale_cache" and (prev_min_real is None or real_cost < prev_min_real):
-            stats.setdefault(key, {}).update({
+            upd = {
                 "min_price": price,
                 "min_real_cost": real_cost,
-                "dep_date": primary["dep_date"],
-                "ret_date": primary["ret_date"],
                 "recorded_at": today_str,
-            })
+            }
+            if primary.get("dep_date") and str(primary["dep_date"]) > today_str:
+                upd["dep_date"] = primary["dep_date"]
+                upd["ret_date"] = primary["ret_date"]
+            stats.setdefault(key, {}).update(upd)
 
         tag = " [史低]" if is_record_low else ""
         src_tag = " [補狙]" if primary["source"] == "sniper" else ""

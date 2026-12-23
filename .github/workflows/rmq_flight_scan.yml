@@ -27,6 +27,11 @@ on:
         required: false
         default: false
         type: boolean
+      run_clearance_scraper:
+        description: '手動啟用舊旅行社清倉爬蟲（預設關閉，免空轉）'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: rmq-flight-tracker
@@ -69,8 +74,10 @@ jobs:
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
           CHART_BASE_URL: ${{ vars.CHART_BASE_URL }}
         run: |
-          if [ -f clearance_scraper.py ]; then
-            python clearance_scraper.py || true
+          if [ "${{ inputs.run_clearance_scraper }}" = "true" ] || [ "${{ inputs.clearance_only }}" = "true" ]; then
+            if [ -f clearance_scraper.py ]; then
+              python clearance_scraper.py || true
+            fi
           fi
           if [ "${{ inputs.clearance_only }}" = "true" ]; then
             python rmq_tracker.py --phase clearance-only
