@@ -1,15 +1,15 @@
-/* Taichung Travel Concierge v8.1 — Offline PWA Service Worker (Modular JS/CSS + Self-Healing) */
-const CACHE_NAME = "rmq-travel-os-v81";
+/* Taichung Travel Concierge v8.1.1 — Offline PWA Service Worker (Network-First App Code + Zero Cache Tearing) */
+const CACHE_NAME = "rmq-travel-os-v811";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./js/core.js",
-  "./js/radar.js",
-  "./js/studio.js",
-  "./js/trends.js",
-  "./js/atlas_journal.js",
-  "./js/boot.js",
+  "./styles.css?v=811",
+  "./js/core.js?v=811",
+  "./js/radar.js?v=811",
+  "./js/studio.js?v=811",
+  "./js/trends.js?v=811",
+  "./js/atlas_journal.js?v=811",
+  "./js/boot.js?v=811",
   "./atlas_data.json",
   "./travel_curation.json",
   "./travelogues.json",
@@ -52,9 +52,10 @@ self.addEventListener("fetch", event => {
 
   const isSameOrigin = url.origin === self.location.origin;
   const isDataJson = isSameOrigin && url.pathname.endsWith(".json") && !url.pathname.endsWith("manifest.json");
+  const isAppCode = isSameOrigin && (url.pathname.endsWith(".js") || url.pathname.endsWith(".css")) && !url.pathname.endsWith("/sw.js");
   const isNav = req.mode === "navigate" || (isSameOrigin && (url.pathname.endsWith("/") || url.pathname.endsWith(".html")));
 
-  if (isNav || isDataJson) {
+  if (isNav || isDataJson || isAppCode) {
     event.respondWith(
       fetch(req)
         .then(res => {
@@ -69,6 +70,10 @@ self.addEventListener("fetch", event => {
           const cache = await caches.open(CACHE_NAME);
           if (isDataJson) {
             const hit = await cache.match(url.origin + url.pathname);
+            if (hit) return hit;
+          }
+          if (isAppCode) {
+            const hit = await cache.match(req) || await cache.match(url.origin + url.pathname, { ignoreSearch: true });
             if (hit) return hit;
           }
           const hit = await cache.match(req) || await cache.match("./index.html") || await cache.match("./");

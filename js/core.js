@@ -57,7 +57,8 @@
     let LEDGER = null;
     let PAX = 2;
     let ROOMS = 1;
-    let HOTEL_MULT = 1.0;
+    let HOTEL_TIER = "light";
+    let HOTEL_MULT = 2600 / 4600;
     let ACTIVE_PRESET = "couple";
     let SELECTED_KEY = null;
     let CHART = null;
@@ -593,7 +594,10 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("./sw.js", { scope: "./" })
-          .then(() => setTimeout(updatePwaConnectionBadge, 500))
+          .then(reg => {
+            if (reg && typeof reg.update === "function") reg.update().catch(() => {});
+            setTimeout(updatePwaConnectionBadge, 500);
+          })
           .catch(() => updatePwaConnectionBadge());
       }
       updatePwaConnectionBadge();
@@ -895,11 +899,11 @@
       const isOnline = navigator.onLine;
       const swReady = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
       const photoCnt = (typeof TRAVELOGUES !== "undefined" ? TRAVELOGUES : []).reduce((s, t) => s + (t.photos || []).length, 0);
-      openStudioModal("離線快取與同步自癒中心（v8.1）", `
+      openStudioModal("離線快取與同步自癒中心（v8.1.1）", `
         <div style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
           <div class="sync-card-grid">
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">目前連線</div><strong>${isOnline ? "🟢 線上連線中" : "✈ 離線模式"}</strong></div>
-            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.1 就緒" : "尚未啟動"}</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.1.1 就緒" : "尚未啟動"}</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">圖鑑模組</div><strong>${SAKE_ATLAS_ITEMS.length} 酒 / ${INTEREST_PINS.length} 釘</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">本機遊記相片</div><strong>${photoCnt} 張</strong></div>
           </div>
@@ -1185,6 +1189,7 @@
         case "ms-del": delStudioMilestone(Number(d.idx)); break;
         case "bag-preset": updateBaggageCfg({ checkedTotalKg: Number(d.kg) }); break;
         case "bag-add-g": updateBaggageCfg({ manualExtraG: (Number(BAGGAGE_CFG.manualExtraG) || 0) + Number(d.g) }); break;
+        case "add-shortlist-stay": addHotelShortlistItem(d.city); break;
         case "select-shortlist-stay": selectShortlistHomestay(d.city, d.id); break;
         case "del-shortlist-stay": deleteShortlistHomestay(d.city, d.id); break;
       }

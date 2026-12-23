@@ -142,8 +142,107 @@
       try { return JSON.parse(localStorage.getItem(HOTEL_OVERRIDE_KEY) || "{}") || {}; } catch (_) { return {}; }
     })();
 
+    function getHotelTierConfig(tierKey = HOTEL_TIER, stayType = STAY_TYPE, pax = PAX) {
+      const k = (tierKey === "boutique" || tierKey === "star") ? tierKey : "light";
+      if (stayType === "homestay") {
+        const paxPrefix = pax >= 5 ? "5人整層" : `${pax}人整層`;
+        const map = {
+          light: {
+            key: "light",
+            label: `輕旅（${paxPrefix} $5,000 以下・預設）`,
+            short: `輕旅（${paxPrefix} $5,000 以下）`,
+            anchor: 4500, floor: 3200, targetMin: 0, targetMax: 5000,
+            mult: 4500 / 4600, budgetDesc: "≤$5K"
+          },
+          boutique: {
+            key: "boutique",
+            label: `質感（${paxPrefix} $5,000–$6,000）`,
+            short: `質感（${paxPrefix} $5,000–$6,000）`,
+            anchor: 5500, floor: 4600, targetMin: 5000, targetMax: 6000,
+            mult: 5500 / 4600, budgetDesc: "$5–6K"
+          },
+          star: {
+            key: "star",
+            label: `星級（${paxPrefix} $6,000 以上）`,
+            short: `星級（${paxPrefix} $6,000 以上）`,
+            anchor: 7400, floor: 6200, targetMin: 6000, targetMax: 10000,
+            mult: 7400 / 4600, budgetDesc: "$6K+"
+          }
+        };
+        return map[k];
+      }
+      const map = {
+        light: {
+          key: "light",
+          label: "輕旅（$3,000 以下・預設）",
+          short: "輕旅（$3,000 以下）",
+          anchor: 2600, floor: 1600, targetMin: 0, targetMax: 3000,
+          mult: 2600 / 4600, budgetDesc: "≤$3K"
+        },
+        boutique: {
+          key: "boutique",
+          label: "質感（$3,000–$4,000）",
+          short: "質感（$3,000–$4,000）",
+          anchor: 3550, floor: 2600, targetMin: 3000, targetMax: 4000,
+          mult: 3550 / 4600, budgetDesc: "$3–4K"
+        },
+        star: {
+          key: "star",
+          label: "星級（$4,000 以上）",
+          short: "星級（$4,000 以上）",
+          anchor: 5000, floor: 4100, targetMin: 4000, targetMax: 6500,
+          mult: 5000 / 4600, budgetDesc: "$4K+"
+        }
+      };
+      return map[k];
+    }
+
+    function syncHotelTierOptions() {
+      const sel = document.getElementById("selHotelTier");
+      if (HOTEL_TIER !== "light" && HOTEL_TIER !== "boutique" && HOTEL_TIER !== "star") {
+        HOTEL_TIER = "light";
+      }
+      if (sel) {
+        ["light", "boutique", "star"].forEach(k => {
+          const opt = sel.querySelector(`option[value="${k}"]`);
+          if (opt) opt.textContent = getHotelTierConfig(k, STAY_TYPE, PAX).label;
+        });
+        sel.value = HOTEL_TIER;
+      }
+      HOTEL_MULT = getHotelTierConfig(HOTEL_TIER, STAY_TYPE, PAX).mult;
+    }
+
+    let _stayGuardBound = false;
+    function bindStayLinksGuard() {
+      if (_stayGuardBound) return;
+      _stayGuardBound = true;
+      document.addEventListener("click", ev => {
+        const a = ev.target.closest("#bpStayPlatforms a, #bpHotelLink");
+        if (!a) return;
+        const rawHref = a.getAttribute("href") || "";
+        if (!rawHref || rawHref === "#") {
+          const r = (DASH?.routes || []).find(x => x.key === SELECTED_KEY)
+            || (DASH?.routes || [])[0]
+            || (typeof DEMO_DASH !== "undefined" ? DEMO_DASH.routes?.[0] : null);
+          if (!r) return;
+          const urls = buildStayPlatformUrls(r, PAX);
+          const idMap = {
+            bpLinkBooking: urls.booking,
+            bpLinkAirbnb: urls.airbnb,
+            bpLinkAgoda: urls.agoda,
+            bpLinkGHotels: urls.googleHotels,
+            bpHotelLink: urls.googleHotels,
+          };
+          Object.entries(idMap).forEach(([id, u]) => {
+            const el = document.getElementById(id);
+            if (el) el.href = u;
+          });
+        }
+      }, true);
+    }
+
     function _hotelOverrideSlot(routeKey) {
-      return `${routeKey}:${STAY_TYPE}:${PAX}`;
+      return `${routeKey}:${STAY_TYPE}:${PAX}:${HOTEL_TIER}`;
     }
     function getHotelNightlyOverride(routeKey) {
       const v = Number(HOTEL_NIGHTLY_OVERRIDES[_hotelOverrideSlot(routeKey)] || 0);
@@ -188,19 +287,10 @@
     }
 
     function calcRoutePackage(r, withLocal = false) {
-      const baseHotel = Number(r.hotel_price) || 3800;
-      let defaultNightly;
-      if (STAY_TYPE === "homestay") {
-        // v8.1: 2 parents + 3 teens all count as adult beds; remove old $5,000 cap
-        const paxFactor = PAX >= 5 ? 1.85 : (PAX === 4 ? 1.55 : (PAX === 3 ? 1.3 : 1.0));
-        const scaled = Math.round((baseHotel * HOTEL_MULT * paxFactor) / 50) * 50;
-        const floor = r.region === "sea"
-          ? (PAX >= 5 ? 4200 : (PAX === 4 ? 3600 : 2400))
-          : (PAX >= 5 ? 5800 : (PAX === 4 ? 4600 : 3200));
-        defaultNightly = Math.max(scaled, floor);
-      } else {
-        defaultNightly = Math.round((baseHotel * HOTEL_MULT) / 50) * 50;
-      }
+      const tier = getHotelTierConfig(HOTEL_TIER, STAY_TYPE, PAX);
+      const baseHotel = Number(r.hotel_price) || 4600;
+      const scaled = Math.round((baseHotel * tier.mult) / 50) * 50;
+      const defaultNightly = Math.max(scaled, tier.floor);
       const ov = getHotelNightlyOverride(r.key);
       const nightly = ov > 0 ? ov : defaultNightly;
       const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
@@ -210,6 +300,9 @@
       const baseTotal = flightTotal + hotelTotal;
       const grandTotal = withLocal ? baseTotal + local.total : baseTotal;
       return {
+        tier,
+        targetMax: tier.targetMax,
+        isExpensive: nightly > tier.targetMax,
         nightly,
         defaultNightly,
         isOverridden: ov > 0,
@@ -238,7 +331,7 @@
       if (!Number.isFinite(n) || n < 1000) return;
       setHotelNightlyOverride(SELECTED_KEY, n);
       const slEl = document.getElementById("bpHotelSlider");
-      if (slEl) slEl.value = String(Math.min(Math.max(getHotelNightlyOverride(SELECTED_KEY), Number(slEl.min) || 2000), Number(slEl.max) || 25000));
+      if (slEl) slEl.value = String(Math.min(Math.max(getHotelNightlyOverride(SELECTED_KEY), Number(slEl.min) || 1500), Number(slEl.max) || 25000));
       renderInspector();
       renderList();
     }
@@ -308,7 +401,7 @@
               <label><input type="checkbox" id="hsElevator" /> 電梯</label>
             </div>
             <input class="st-input" id="hsNote" placeholder="備註（例：可寄放行李、2 衛浴、含停車位）" />
-            <button type="button" class="st-btn-main" onclick="addHotelShortlistItem('${escapeHtml(ck)}')">＋ 加入候選比較</button>
+            <button type="button" class="st-btn-main" data-act="add-shortlist-stay" data-city="${escapeHtml(ck)}">＋ 加入候選比較</button>
           </div>`;
 
       openStudioModal(`候選民宿 3 選 1 對比卡｜${escapeHtml(cityName)}（${items.length}/3）`, cardsHtml + formHtml);
@@ -410,6 +503,7 @@
       }
       document.getElementById("selPax").value = String(PAX);
       document.getElementById("selStayMode").value = STAY_TYPE === "homestay" ? "1_homestay" : `${ROOMS}_hotel`;
+      syncHotelTierOptions();
       renderAll();
     }
 
@@ -419,7 +513,9 @@
       if (mode === "1_homestay") { ROOMS = 1; STAY_TYPE = "homestay"; }
       else if (mode === "2_hotel") { ROOMS = 2; STAY_TYPE = "hotel"; }
       else { ROOMS = 1; STAY_TYPE = "hotel"; }
-      HOTEL_MULT = Number(document.getElementById("selHotelTier").value) || 1.0;
+      const rawTier = document.getElementById("selHotelTier").value;
+      HOTEL_TIER = (rawTier === "boutique" || rawTier === "star") ? rawTier : "light";
+      syncHotelTierOptions();
       document.querySelectorAll(".preset-pill").forEach(el => el.classList.remove("active"));
       renderAll();
     }
@@ -466,6 +562,7 @@
     }
 
     function renderAll() {
+      syncHotelTierOptions();
       renderHeaderAndKpis();
       renderArbitrage();
       renderOpenJaw();
@@ -484,7 +581,8 @@
       const h = DASH.health || {};
       const cb = DASH.circuit_breaker || {};
       const ws = DASH.weekly_summary || {};
-      const tierText = HOTEL_MULT < 0.9 ? "精選輕旅 ($2.5-3.8K)" : (HOTEL_MULT > 1.2 ? "奢華渡假 ($5-7.5K)" : "質感旅宿 ($3-5K)");
+      const tier = getHotelTierConfig(HOTEL_TIER, STAY_TYPE, PAX);
+      const tierText = tier.short;
 
       document.getElementById("updatedMeta").textContent =
         `最後更新 ${DASH.updated_at} ｜ 窗口 ${(DASH.windows || []).join("・")}（${DASH.duration_bucket || "-"}）`;
@@ -493,6 +591,13 @@
         : "（已含廉航行李 +$2,200、桃園接駁 +$2,200/人）";
       document.getElementById("scenarioNote").textContent =
         `目前試算：${PAX} 人・${stayUnitLabel()}・${tierText}${gradHint}`;
+
+      const kpiEye = document.getElementById("kpiHotelEyebrow");
+      if (kpiEye) {
+        kpiEye.textContent = STAY_TYPE === "homestay"
+          ? `FAMILY STAY・${tier.short} 水位`
+          : `BOUTIQUE STAY・${tier.short} 水位`;
+      }
 
       const fx = DASH.fx_rates || {};
       const fxEl = document.getElementById("fxChips");
@@ -515,7 +620,7 @@
 
         const sweetCount = routes.filter(r => {
           const n = calcRoutePackage(r).nightly;
-          return n >= 3000 && n <= 5000;
+          return tier.key === "star" ? (n >= tier.targetMin && n <= tier.targetMax) : (n <= tier.targetMax);
         }).length;
         const liveCount = routes.filter(r => r.hotel_source === "live").length;
         document.getElementById("kpiHotel").textContent = `${sweetCount} / ${routes.length} 城達標`;
@@ -668,7 +773,7 @@
         const gCls = "b-" + r.grade.toLowerCase();
         const isSel = r.key === SELECTED_KEY;
         const twCls = r.travel_window.code === "grad_mother_daughter" ? "b-grad" : "b-window";
-        const hotelHi = STAY_TYPE === "homestay" ? pkg.nightly > (PAX >= 5 ? 11000 : 8000) : pkg.nightly > 5000;
+        const hotelHi = pkg.nightly > pkg.targetMax;
         const momTxt = r.momentum_pct != null ? `${r.momentum_pct > 0 ? "↗+" : "↘"}${r.momentum_pct}%` : "平穩";
         const fresh = getFreshnessBadge(r);
 
@@ -784,18 +889,17 @@
         ? `+${fmt(pkg.local.total)}`
         : `估 +${fmtShort(pkg.local.total)}`;
 
-      const hotelThreshold = STAY_TYPE === "homestay" ? (PAX >= 5 ? 11000 : 8000) : 5000;
-      const hotelOver = pkg.nightly > hotelThreshold;
+      const hotelOver = pkg.nightly > pkg.targetMax;
       const srcLabel = pkg.isOverridden ? "自訂試算" : r.hotel_source_label;
-      const budgetTag = STAY_TYPE === "homestay"
-        ? (hotelOver ? `偏高（整層參考≤${fmtShort(hotelThreshold)}）` : `${PAX}人整層合理`)
-        : (hotelOver ? "超$5K預算" : "符合$3-5K");
+      const budgetTag = hotelOver
+        ? `超 ${fmtShort(pkg.targetMax)} 預算`
+        : `符合 ${pkg.tier.budgetDesc}`;
       document.getElementById("bpHotelNote").textContent = `${fmtShort(pkg.nightly)}/晚（${srcLabel}・${budgetTag}）`;
       document.getElementById("bpHotelNote").style.color = hotelOver ? "var(--terra)" : "var(--teal)";
 
       const slEl = document.getElementById("bpHotelSlider");
       if (slEl && document.activeElement !== slEl) {
-        slEl.value = String(Math.min(Math.max(pkg.nightly, Number(slEl.min) || 2000), Number(slEl.max) || 25000));
+        slEl.value = String(Math.min(Math.max(pkg.nightly, Number(slEl.min) || 1500), Number(slEl.max) || 25000));
       }
       const numEl = document.getElementById("bpHotelNum");
       if (numEl && document.activeElement !== numEl) {
