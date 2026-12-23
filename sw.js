@@ -1,12 +1,20 @@
-/* Taichung Travel Concierge v7.3 — Offline PWA Service Worker (Modular Atlas + Self-Healing) */
-const CACHE_NAME = "rmq-travel-os-v73";
+/* Taichung Travel Concierge v7.4 — Offline PWA Service Worker (Modular JS/CSS + Self-Healing) */
+const CACHE_NAME = "rmq-travel-os-v74";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./styles.css",
+  "./js/core.js",
+  "./js/radar.js",
+  "./js/studio.js",
+  "./js/trends.js",
+  "./js/atlas_journal.js",
+  "./js/boot.js",
   "./atlas_data.json",
   "./travel_curation.json",
   "./travelogues.json",
   "./trends_data.json",
+  "./promos.json",
   "./dashboard_data.json",
   "./price_ledger.json",
   "./manifest.json",
