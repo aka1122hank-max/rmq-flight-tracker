@@ -503,6 +503,7 @@
       }).join("");
       renderStudioHero();
       renderStudioHomeStats();
+      renderStudioMilestones();
       renderStudioItinerary();
       renderStudioTodos();
       renderStudioExpenses();
@@ -544,6 +545,37 @@
       `;
 
       document.getElementById("stTimeline").innerHTML = (day.items || []).map((it, idx) => {
+        if (it.type === "split") {
+          const mapHref = it.meetPlace ? gmapUrl(it.meetPlace) : "";
+          return `<div class="st-split-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div>
+                <span class="st-time-tag">${escapeHtml(it.time || "彈性")}</span>
+                <span class="badge b-s" style="margin-left:5px;">兵分兩路</span>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button class="st-m-btn" onclick="moveStudioItem(${idx},-1)">↑</button>
+                <button class="st-m-btn" onclick="moveStudioItem(${idx},1)">↓</button>
+                <button class="st-m-btn" onclick="openStudioItemModal('split',${idx})">編輯</button>
+                <button class="st-m-btn del" onclick="delStudioItem(${idx})">刪除</button>
+              </div>
+            </div>
+            <div class="st-split-grid">
+              <div class="st-split-col group-a">
+                <strong style="color:#8C6B43;">A 組｜${escapeHtml(it.groupALabel || "媽媽＋高一姊姊（逛街／追星）")}</strong>
+                <div style="margin-top:3px;">${escapeHtml(it.groupAPlan || "待填寫")}</div>
+              </div>
+              <div class="st-split-col group-b">
+                <strong style="color:var(--teal);">B 組｜${escapeHtml(it.groupBLabel || "爸爸＋兄弟（戶外／球場／動漫）")}</strong>
+                <div style="margin-top:3px;">${escapeHtml(it.groupBPlan || "待填寫")}</div>
+              </div>
+            </div>
+            <div class="st-split-meet">
+              <span>📍 集合：${escapeHtml(it.meetTime || "未定時間")} ｜ ${escapeHtml(it.meetPlace || "未定集合點")}</span>
+              ${mapHref ? `<a class="btn active" style="padding:2px 9px;font-size:0.7rem;text-decoration:none;" href="${escapeHtml(mapHref)}" target="_blank" rel="noopener">Google 地圖</a>` : ""}
+            </div>
+          </div>`;
+        }
         if (it.type === "transport") {
           return `<div class="st-trans">
             <span class="st-trans-tag">${escapeHtml(it.mode)}</span>
@@ -620,6 +652,21 @@
             <button class="st-btn-main sec" onclick="saveStudioItem('transport', ${editIdx})">儲存交通段</button>
           </div>
         `);
+      } else if (type === "split") {
+        openStudioModal(ex ? "編輯兵分兩路分組時段" : "新增兵分兩路分組時段", `
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <input class="st-input" id="mSpTime" placeholder="分組開始時間（例：13:30）" value="${escapeHtml(ex?.time || "13:30")}" />
+            <input class="st-input" id="mSpALbl" placeholder="A 組名稱" value="${escapeHtml(ex?.groupALabel || "媽媽＋高一姊姊（逛街／追星）")}" />
+            <input class="st-input" id="mSpAPlan" placeholder="A 組行程（例：澀谷 Tower Records・3COINS・藥妝）" value="${escapeHtml(ex?.groupAPlan || "")}" />
+            <input class="st-input" id="mSpBLbl" placeholder="B 組名稱" value="${escapeHtml(ex?.groupBLabel || "爸爸＋兄弟（戶外／球場／動漫）")}" />
+            <input class="st-input" id="mSpBPlan" placeholder="B 組行程（例：mont-bell・Alpen・東京巨蛋周邊）" value="${escapeHtml(ex?.groupBPlan || "")}" />
+            <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:7px;">
+              <input class="st-input" id="mSpMeetTime" placeholder="集合時間（例：17:30）" value="${escapeHtml(ex?.meetTime || "17:30")}" />
+              <input class="st-input" id="mSpMeetPlace" placeholder="集合地點（可開地圖）" value="${escapeHtml(ex?.meetPlace || "")}" />
+            </div>
+            <button class="st-btn-main" onclick="saveStudioItem('split', ${editIdx})">儲存分組時段</button>
+          </div>
+        `);
       } else {
         openStudioModal(ex ? "編輯景點卡片" : "新增景點卡片", `
           <div style="display:flex;flex-direction:column;gap:8px;">
@@ -636,7 +683,18 @@
       const arr = STUDIO_STATE.days[STUDIO_DAY].items;
       const obj = type === "transport"
         ? { type: "transport", mode: document.getElementById("mTMode").value, route: document.getElementById("mTRoute").value.trim() || "移動段", duration: document.getElementById("mTDur").value.trim() || "約 15 分鐘" }
-        : { type: "spot", time: document.getElementById("mSTime").value.trim() || "彈性", name: document.getElementById("mSName").value.trim() || "新景點", stay: document.getElementById("mSStay").value.trim(), note: document.getElementById("mSNote").value.trim() };
+        : (type === "split"
+            ? {
+                type: "split",
+                time: document.getElementById("mSpTime").value.trim() || "彈性",
+                groupALabel: document.getElementById("mSpALbl").value.trim() || "媽媽＋高一姊姊（逛街／追星）",
+                groupAPlan: document.getElementById("mSpAPlan").value.trim() || "自由逛街行程",
+                groupBLabel: document.getElementById("mSpBLbl").value.trim() || "爸爸＋兄弟（戶外／球場／動漫）",
+                groupBPlan: document.getElementById("mSpBPlan").value.trim() || "自由探索行程",
+                meetTime: document.getElementById("mSpMeetTime").value.trim() || "17:30",
+                meetPlace: document.getElementById("mSpMeetPlace").value.trim() || "飯店大廳"
+              }
+            : { type: "spot", time: document.getElementById("mSTime").value.trim() || "彈性", name: document.getElementById("mSName").value.trim() || "新景點", stay: document.getElementById("mSStay").value.trim(), note: document.getElementById("mSNote").value.trim() });
       if (editIdx !== null && editIdx >= 0) arr[editIdx] = obj;
       else arr.push(obj);
       saveStudioState(); closeStudioModal(); renderStudioItinerary();
@@ -1238,4 +1296,105 @@
           wrap.appendChild(editBtn);
         }
       }
+    }
+
+
+    // --- v8.0 Pre-trip Key Milestones Countdown Bar (stored in STUDIO_STATE.milestones) ---
+    function offsetDateStr(baseYmd, deltaDays) {
+      const base = (baseYmd && /^\d{4}-\d{2}-\d{2}$/.test(baseYmd))
+        ? new Date(baseYmd + "T00:00:00")
+        : new Date(Date.now() + 30 * 86400000);
+      const dt = new Date(base.getTime() + deltaDays * 86400000);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+    function buildDefaultMilestones(depDateStr) {
+      return [
+        { id: "ms_concert", title: "演唱會抽選／取票確認", date: offsetDateStr(depDateStr, -60), done: false },
+        { id: "ms_park", title: "樂園門票與熱門餐廳開放訂位", date: offsetDateStr(depDateStr, -45), done: false },
+        { id: "ms_bag", title: "廉航加購託運行李截止檢核", date: offsetDateStr(depDateStr, -7), done: false },
+        { id: "ms_esim", title: "開通 5 人份日本 eSIM／漫遊方案", date: offsetDateStr(depDateStr, -3), done: false },
+        { id: "ms_vjw", title: "起飛前 72h 填妥 Visit Japan Web", date: offsetDateStr(depDateStr, -2), done: false }
+      ];
+    }
+    function ensureStudioMilestones() {
+      if (!STUDIO_STATE) return [];
+      if (!Array.isArray(STUDIO_STATE.milestones)) {
+        STUDIO_STATE.milestones = buildDefaultMilestones(STUDIO_STATE.depDate || "2027-05-16");
+      }
+      return STUDIO_STATE.milestones;
+    }
+    function calcMilestoneDaysLeft(ymd) {
+      if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const target = new Date(ymd + "T00:00:00").getTime();
+      return Math.round((target - today) / 86400000);
+    }
+    function renderStudioMilestones() {
+      const box = document.getElementById("stMilestonesCard");
+      if (!box || !STUDIO_STATE) return;
+      const raw = ensureStudioMilestones();
+      const enriched = raw.map((m, i) => ({ ...m, _idx: i, _days: calcMilestoneDaysLeft(m.date) }));
+      enriched.sort((a, b) => {
+        const ua = !a.done && a._days !== null && a._days <= 7 ? 0 : (a.done ? 2 : 1);
+        const ub = !b.done && b._days !== null && b._days <= 7 ? 0 : (b.done ? 2 : 1);
+        if (ua !== ub) return ua - ub;
+        return (a._days ?? 9999) - (b._days ?? 9999);
+      });
+      const urgentCnt = enriched.filter(m => !m.done && m._days !== null && m._days <= 7).length;
+      const doneCnt = enriched.filter(m => m.done).length;
+      box.innerHTML = `
+        <div class="st-sec-title" style="margin-bottom:4px;">
+          <span>⏳ 行前關鍵節點倒數 ${urgentCnt ? `<span class="badge b-s" style="margin-left:4px;">⚠ ${urgentCnt} 項 7 天內到期</span>` : ""}</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span style="font-size:0.71rem;color:var(--st-muted);">${doneCnt}/${enriched.length}</span>
+            <button type="button" class="st-m-btn add" onclick="openStudioMilestoneModal()">＋ 新增</button>
+          </div>
+        </div>
+        <div class="ms-list">
+          ${enriched.length ? enriched.map(m => {
+            const urgent = !m.done && m._days !== null && m._days <= 7;
+            const dTxt = m._days === null ? (m.date || "未定") : (m._days < 0 ? `已過 ${Math.abs(m._days)} 天` : (m._days === 0 ? "就是今天" : `倒數 ${m._days} 天`));
+            return `<div class="ms-row ${urgent ? "ms-urgent" : ""} ${m.done ? "ms-done" : ""}">
+              <input type="checkbox" ${m.done ? "checked" : ""} data-act="ms-toggle" data-idx="${m._idx}" style="width:16px;height:16px;cursor:pointer;" />
+              <div style="flex:1;min-width:0;">
+                <div class="ms-title" style="font-weight:700;">${escapeHtml(m.title)}</div>
+                <div style="font-size:0.68rem;color:var(--muted);" class="nums">${escapeHtml(m.date || "")}</div>
+              </div>
+              <span class="ms-days nums" style="color:${urgent ? "var(--terra)" : "var(--teal)"};">${escapeHtml(dTxt)}</span>
+              <button type="button" class="st-m-btn del" data-act="ms-del" data-idx="${m._idx}" title="刪除">✕</button>
+            </div>`;
+          }).join("") : `<div style="font-size:0.75rem;color:var(--muted);">尚無里程碑，點右上角新增。</div>`}
+        </div>`;
+    }
+    function toggleStudioMilestone(idx) {
+      const list = ensureStudioMilestones();
+      if (!list[idx]) return;
+      list[idx].done = !list[idx].done;
+      saveStudioState();
+      renderStudioMilestones();
+    }
+    function delStudioMilestone(idx) {
+      const list = ensureStudioMilestones();
+      list.splice(idx, 1);
+      saveStudioState();
+      renderStudioMilestones();
+    }
+    function openStudioMilestoneModal() {
+      openStudioModal("新增行前關鍵倒數節點", `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input class="st-input" id="mMsTitle" placeholder="里程碑名稱（例：搶預約人氣拉麵／加購行李）" />
+          <input class="st-input" type="date" id="mMsDate" value="${offsetDateStr(STUDIO_STATE?.depDate, -7)}" />
+          <button class="st-btn-main" onclick="saveStudioMilestone()">新增倒數節點</button>
+        </div>`);
+    }
+    function saveStudioMilestone() {
+      const title = (document.getElementById("mMsTitle").value || "").trim();
+      const date = document.getElementById("mMsDate").value || "";
+      if (!title) { showToast("請填寫里程碑名稱", "warn"); return; }
+      ensureStudioMilestones().push({ id: "ms_" + Date.now().toString(36), title, date, done: false });
+      saveStudioState();
+      closeStudioModal();
+      renderStudioMilestones();
+      showToast("已新增行前倒數節點 ✓", "ok");
     }

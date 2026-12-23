@@ -1,6 +1,6 @@
 {
   "schema_version": "7.2",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "regions": [
     {
       "id": "kyushu",
@@ -1377,6 +1377,112 @@
       "routeKeys": [
         "CTS",
         "TPE_CTS"
+      ]
+    },
+    {
+      "id": "ip_tyo_tower",
+      "reg": "kanto",
+      "track": "oshi",
+      "pref": "東京",
+      "cityKey": "NRT",
+      "title": "澀谷 Tower Records 旗艦店（K-POP／日版限定專輯）",
+      "badge": "追星旗艦",
+      "season": "全年",
+      "desc": "多層樓大型唱片行，設有大型偶像牆、日版限定特典與應援簽名牆，常舉辦限定特展。",
+      "tip": "澀谷站ハチ公口步行約 3 分鐘；熱門發行週建議避開下班人潮，先確認是否支援免稅。",
+      "query": "Tower Records Shibuya Tokyo",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND"
+      ]
+    },
+    {
+      "id": "ip_tyo_harajuku",
+      "reg": "kanto",
+      "track": "oshi",
+      "pref": "東京",
+      "cityKey": "NRT",
+      "title": "原宿竹下通・快閃應援＆3COINS 推し活專區",
+      "badge": "快閃小物",
+      "season": "全年",
+      "desc": "原宿周邊聚集話題選物、應援扇／小卡透明保護套與期間快閃店，適合母女順逛。",
+      "tip": "JR 原宿站竹下口直出即可開始逛；週末午後較擠，上午前往拍照與挑貨最輕鬆。",
+      "query": "3COINS+plus Harajuku Tokyo",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND"
+      ]
+    },
+    {
+      "id": "ip_tyo_shinokubo",
+      "reg": "kanto",
+      "track": "oshi",
+      "pref": "東京",
+      "cityKey": "NRT",
+      "title": "新大久保韓流街（K-POP 周邊／人生四格）",
+      "badge": "韓流朝聖",
+      "season": "全年",
+      "desc": "集結官方周邊選物店、韓流拍貼機、彩妝小物與無骨蜂蜜炸雞／起司熱狗等人氣小吃。",
+      "tip": "JR 山手線「新大久保站」出站即達主街；點餐時仍留意避開牛肉與內臟料理。",
+      "query": "Shin-Okubo Korea Town Tokyo",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND"
+      ]
+    },
+    {
+      "id": "ip_tyo_kbooks",
+      "reg": "kanto",
+      "track": "oshi",
+      "pref": "東京",
+      "cityKey": "NRT",
+      "title": "池袋 K-Books ＆ 乙女路周邊尋寶基地",
+      "badge": "周邊補完",
+      "season": "全年",
+      "desc": "涵蓋偶像、舞台、動漫分類齊全的專賣店聚落，適合尋找絕版徽章、立牌與小卡保護殼。",
+      "tip": "池袋站東口步行約 8 分鐘；建議先列好成員名稱與款式圖片，方便現場快速核對。",
+      "query": "K-BOOKS Ikebukuro Tokyo",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND"
+      ]
+    },
+    {
+      "id": "ip_tyo_dome_oshi",
+      "reg": "kanto",
+      "track": "oshi",
+      "pref": "東京",
+      "cityKey": "NRT",
+      "title": "東京巨蛋周邊・演唱會物販與應援動線",
+      "badge": "巨蛋物販",
+      "season": "巡演檔期",
+      "desc": "大型日韓巡演指標場館，周邊結合 LaQua 商場與餐飲設施，方便排隊前後休息補給。",
+      "tip": "地鐵後樂園站或 JR 水道橋站步行 5 分鐘；物販常採整理券制，請提前查詢官方公告。",
+      "query": "Tokyo Dome City",
+      "routeKeys": [
+        "NRT",
+        "TPE_NRT",
+        "TPE_HND"
+      ]
+    },
+    {
+      "id": "ip_kix_oshi_namba",
+      "reg": "kansai",
+      "track": "oshi",
+      "pref": "大阪",
+      "cityKey": "TPE_KIX",
+      "title": "大阪難波・日本橋推し活周邊聚落",
+      "badge": "關西尋寶",
+      "season": "全年",
+      "desc": "串聯難波商圈、Tower Records 難波與日本橋專賣街，一次補齊專輯、應援包與痛包掛飾。",
+      "tip": "地鐵難波／日本橋站步行圈；屬於關西航點，加入願望清單時可透過城市選擇器指定手冊。",
+      "query": "Nipponbashi Namba Osaka",
+      "routeKeys": [
+        "TPE_KIX"
       ]
     }
   ],
