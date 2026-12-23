@@ -1,5 +1,5 @@
-/* Taichung Travel Concierge v8.0 — Offline PWA Service Worker (Modular JS/CSS + Self-Healing) */
-const CACHE_NAME = "rmq-travel-os-v80";
+/* Taichung Travel Concierge v8.1 — Offline PWA Service Worker (Modular JS/CSS + Self-Healing) */
+const CACHE_NAME = "rmq-travel-os-v81";
 const CORE_ASSETS = [
   "./",
   "./index.html",

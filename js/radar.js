@@ -135,11 +135,74 @@
       };
     }
 
+    // --- v8.1 Hotel Nightly Override, Freshness Badge & 4-Platform Stay Links ---
+    const HOTEL_OVERRIDE_KEY = "rmq_hotel_override_v81";
+    const HOTEL_SHORTLIST_KEY = "rmq_hotel_shortlist_v81";
+    let HOTEL_NIGHTLY_OVERRIDES = (() => {
+      try { return JSON.parse(localStorage.getItem(HOTEL_OVERRIDE_KEY) || "{}") || {}; } catch (_) { return {}; }
+    })();
+
+    function _hotelOverrideSlot(routeKey) {
+      return `${routeKey}:${STAY_TYPE}:${PAX}`;
+    }
+    function getHotelNightlyOverride(routeKey) {
+      const v = Number(HOTEL_NIGHTLY_OVERRIDES[_hotelOverrideSlot(routeKey)] || 0);
+      return Number.isFinite(v) && v > 0 ? v : 0;
+    }
+    function setHotelNightlyOverride(routeKey, val) {
+      const num = Math.round(Number(val) / 50) * 50;
+      if (!Number.isFinite(num) || num <= 0) delete HOTEL_NIGHTLY_OVERRIDES[_hotelOverrideSlot(routeKey)];
+      else HOTEL_NIGHTLY_OVERRIDES[_hotelOverrideSlot(routeKey)] = Math.min(Math.max(num, 1000), 50000);
+      try { localStorage.setItem(HOTEL_OVERRIDE_KEY, JSON.stringify(HOTEL_NIGHTLY_OVERRIDES)); } catch (_) {}
+    }
+
+    function getFreshnessBadge(r) {
+      const sd = (typeof r?.stale_days === "number" && Number.isFinite(r.stale_days))
+        ? r.stale_days
+        : (r?.source === "stale_cache" ? parseInt((r?.label || "").match(/(\d+)d/)?.[1] || "2", 10) : 0);
+      const fa = r?.fetched_at || "";
+      if (sd <= 0 && r?.source !== "stale_cache") {
+        return { cls: "b-fresh-live", text: "即時", title: fa ? `更新於 ${fa}` : "當日即時報價" };
+      }
+      if (sd <= 2) {
+        const dTxt = Math.max(sd, 1);
+        return { cls: "b-fresh-cache", text: `快取 ${dTxt} 天`, title: fa ? `抓取於 ${fa}（${dTxt} 天前快取）` : "近期快取" };
+      }
+      return { cls: "b-fresh-stale", text: "已逾 48h", title: fa ? `抓取於 ${fa}（${sd} 天前）` : "超過 48 小時未更新" };
+    }
+
+    function buildStayPlatformUrls(r, pax) {
+      const dep = r?.dep_date || "";
+      const ret = r?.ret_date || "";
+      const nights = Math.max(Number(r?.nights) || 4, 1);
+      const p = Math.max(Number(pax) || 2, 1);
+      const city = String(r?.name || "").trim();
+      const enc = encodeURIComponent;
+      const stayLabel = (STAY_TYPE === "homestay" || p >= 4) ? "整層公寓 民宿" : "飯店";
+      return {
+        booking: `https://www.booking.com/searchresults.zh-tw.html?ss=${enc(city)}&checkin=${enc(dep)}&checkout=${enc(ret)}&group_adults=${p}&no_rooms=1&group_children=0&nflt=${enc("ht_id=201;ht_id=220")}`,
+        airbnb: `https://www.airbnb.com.tw/s/${enc(city)}/homes?checkin=${enc(dep)}&checkout=${enc(ret)}&adults=${p}&room_types%5B%5D=Entire%20home%2Fapt`,
+        agoda: `https://www.agoda.com/zh-tw/search?textToSearch=${enc(city)}&checkIn=${enc(dep)}&los=${nights}&adults=${p}&rooms=1&children=0`,
+        googleHotels: `https://www.google.com/travel/hotels?q=${enc(`${city} ${stayLabel} ${p}人 ${dep} to ${ret}`)}`,
+      };
+    }
+
     function calcRoutePackage(r, withLocal = false) {
-      const rawNightly = Math.round((r.hotel_price * HOTEL_MULT) / 50) * 50;
-      const nightly = (STAY_TYPE === "homestay" && HOTEL_MULT === 1.0)
-        ? Math.min(Math.max(rawNightly, 3200), 5000)
-        : rawNightly;
+      const baseHotel = Number(r.hotel_price) || 3800;
+      let defaultNightly;
+      if (STAY_TYPE === "homestay") {
+        // v8.1: 2 parents + 3 teens all count as adult beds; remove old $5,000 cap
+        const paxFactor = PAX >= 5 ? 1.85 : (PAX === 4 ? 1.55 : (PAX === 3 ? 1.3 : 1.0));
+        const scaled = Math.round((baseHotel * HOTEL_MULT * paxFactor) / 50) * 50;
+        const floor = r.region === "sea"
+          ? (PAX >= 5 ? 4200 : (PAX === 4 ? 3600 : 2400))
+          : (PAX >= 5 ? 5800 : (PAX === 4 ? 4600 : 3200));
+        defaultNightly = Math.max(scaled, floor);
+      } else {
+        defaultNightly = Math.round((baseHotel * HOTEL_MULT) / 50) * 50;
+      }
+      const ov = getHotelNightlyOverride(r.key);
+      const nightly = ov > 0 ? ov : defaultNightly;
       const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
       const hotelTotal = nightly * r.nights * units;
       const flightTotal = r.real_cost * PAX;
@@ -148,6 +211,8 @@
       const grandTotal = withLocal ? baseTotal + local.total : baseTotal;
       return {
         nightly,
+        defaultNightly,
+        isOverridden: ov > 0,
         units,
         hotelTotal,
         flightTotal,
@@ -156,6 +221,172 @@
         pkgTotal: grandTotal,
         perPax: Math.round(grandTotal / PAX)
       };
+    }
+
+    function onHotelNightlySlider(val) {
+      if (!SELECTED_KEY) return;
+      setHotelNightlyOverride(SELECTED_KEY, val);
+      const numEl = document.getElementById("bpHotelNum");
+      if (numEl) numEl.value = String(getHotelNightlyOverride(SELECTED_KEY));
+      renderInspector();
+      renderList();
+    }
+
+    function onHotelNightlyInput(val) {
+      if (!SELECTED_KEY) return;
+      const n = Number(val);
+      if (!Number.isFinite(n) || n < 1000) return;
+      setHotelNightlyOverride(SELECTED_KEY, n);
+      const slEl = document.getElementById("bpHotelSlider");
+      if (slEl) slEl.value = String(Math.min(Math.max(getHotelNightlyOverride(SELECTED_KEY), Number(slEl.min) || 2000), Number(slEl.max) || 25000));
+      renderInspector();
+      renderList();
+    }
+
+    function resetHotelNightlyOverride() {
+      if (!SELECTED_KEY) return;
+      delete HOTEL_NIGHTLY_OVERRIDES[_hotelOverrideSlot(SELECTED_KEY)];
+      try { localStorage.setItem(HOTEL_OVERRIDE_KEY, JSON.stringify(HOTEL_NIGHTLY_OVERRIDES)); } catch (_) {}
+      renderInspector();
+      renderList();
+      if (typeof showToast === "function") showToast("已還原預設住宿估價");
+    }
+
+    // --- v8.1 Candidate Homestay 3-Pick-1 Comparison Card (rmq_hotel_shortlist_v81) ---
+    function loadHotelShortlist() {
+      try { return JSON.parse(localStorage.getItem(HOTEL_SHORTLIST_KEY) || "{}") || {}; } catch (_) { return {}; }
+    }
+    function saveHotelShortlist(map) {
+      try { localStorage.setItem(HOTEL_SHORTLIST_KEY, JSON.stringify(map || {})); } catch (_) {}
+    }
+    function updateShortlistBadgeCount(cityKey) {
+      const cntEl = document.getElementById("bpShortlistCount");
+      if (!cntEl) return;
+      const list = loadHotelShortlist()[cityKey || SELECTED_KEY] || [];
+      cntEl.textContent = String(list.length);
+    }
+    function openHotelShortlistModal(cityKey) {
+      const ck = cityKey || SELECTED_KEY || "NRT";
+      const r = (DASH?.routes || []).find(x => x.key === ck);
+      const cityName = r?.name || CURATION?.cities?.[ck]?.city_zh || ck;
+      const nights = Math.max(Number(r?.nights) || 4, 1);
+      const allMap = loadHotelShortlist();
+      const items = allMap[ck] || [];
+      const cardsHtml = items.length ? `<div class="hs-grid">${items.map(it => {
+        const total = Number(it.nightly || 0) * nights;
+        const amenHtml = (it.amenities || []).map(a => `<span class="badge b-b" style="font-size:0.65rem;">${escapeHtml(a)}</span>`).join("");
+        return `<div class="hs-card ${it.selected ? "is-selected" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+            <strong class="serif" style="font-size:0.86rem;">${escapeHtml(it.name)}</strong>
+            ${it.selected ? '<span class="badge b-fresh-live">已選定</span>' : ""}
+          </div>
+          <div style="color:var(--muted);font-size:0.71rem;">${escapeHtml(it.address || "未填寫地址")}</div>
+          <div class="nums" style="font-weight:700;color:var(--teal);">NT$ ${Number(it.nightly || 0).toLocaleString()} / 晚 <span style="font-weight:500;color:var(--muted);font-size:0.7rem;">（${nights}晚約 NT$ ${total.toLocaleString()}）</span></div>
+          <div style="font-size:0.72rem;color:var(--ink-soft);">🚶 距車站步行 ${it.walkMin ? escapeHtml(String(it.walkMin)) + " 分" : "未填"}</div>
+          <div class="hs-tags">${amenHtml || '<span style="font-size:0.68rem;color:var(--muted);">未勾選設備</span>'}</div>
+          ${it.note ? `<div style="font-size:0.7rem;color:var(--muted);">${escapeHtml(it.note)}</div>` : ""}
+          <div style="display:flex;gap:6px;margin-top:auto;padding-top:4px;">
+            <button type="button" class="st-btn-main" style="flex:1;padding:6px 8px;font-size:0.72rem;" data-act="select-shortlist-stay" data-city="${escapeHtml(ck)}" data-id="${escapeHtml(it.id)}">✓ 選定此民宿</button>
+            <button type="button" class="btn" style="padding:5px 8px;font-size:0.7rem;" data-act="del-shortlist-stay" data-city="${escapeHtml(ck)}" data-id="${escapeHtml(it.id)}">刪除</button>
+          </div>
+        </div>`;
+      }).join("")}</div>` : `<div style="padding:12px;text-align:center;color:var(--muted);font-size:0.78rem;background:var(--surface-warm);border-radius:10px;margin-bottom:10px;">尚未加入 ${escapeHtml(cityName)} 的候選民宿，最多可並排比較 3 間。</div>`;
+
+      const formHtml = items.length >= 3
+        ? `<div style="font-size:0.74rem;color:var(--muted);padding-top:8px;border-top:1px dashed var(--border-strong);">已達 3 間候選上限，請先刪除其中一間再新增。</div>`
+        : `<div class="hs-form">
+            <strong style="font-size:0.78rem;">＋ 新增候選民宿（${escapeHtml(cityName)}）</strong>
+            <input class="st-input" id="hsName" placeholder="民宿／整層公寓名稱（必填）" />
+            <input class="st-input" id="hsAddr" placeholder="日文地址或車站周邊說明（會帶入司機卡）" />
+            <div class="hs-row-2">
+              <input class="st-input nums" type="number" id="hsNightly" placeholder="每晚總價 NT$（例：9200）" min="500" step="100" />
+              <input class="st-input nums" type="number" id="hsWalk" placeholder="距車站步行分鐘（例：6）" min="1" max="60" />
+            </div>
+            <div class="hs-checks">
+              <label><input type="checkbox" id="hsWasher" checked /> 洗衣機</label>
+              <label><input type="checkbox" id="hsKitchen" checked /> 廚房</label>
+              <label><input type="checkbox" id="hsElevator" /> 電梯</label>
+            </div>
+            <input class="st-input" id="hsNote" placeholder="備註（例：可寄放行李、2 衛浴、含停車位）" />
+            <button type="button" class="st-btn-main" onclick="addHotelShortlistItem('${escapeHtml(ck)}')">＋ 加入候選比較</button>
+          </div>`;
+
+      openStudioModal(`候選民宿 3 選 1 對比卡｜${escapeHtml(cityName)}（${items.length}/3）`, cardsHtml + formHtml);
+    }
+    function addHotelShortlistItem(cityKey) {
+      const ck = cityKey || SELECTED_KEY || "NRT";
+      const name = (document.getElementById("hsName")?.value || "").trim();
+      if (!name) { if (typeof showToast === "function") showToast("請填寫民宿名稱", "err"); return; }
+      const address = (document.getElementById("hsAddr")?.value || "").trim();
+      const nightly = Math.max(0, Number(document.getElementById("hsNightly")?.value) || 0);
+      const walkMin = Math.max(0, Number(document.getElementById("hsWalk")?.value) || 0);
+      const amenities = [];
+      if (document.getElementById("hsWasher")?.checked) amenities.push("洗衣機");
+      if (document.getElementById("hsKitchen")?.checked) amenities.push("廚房");
+      if (document.getElementById("hsElevator")?.checked) amenities.push("電梯");
+      const note = (document.getElementById("hsNote")?.value || "").trim();
+
+      const allMap = loadHotelShortlist();
+      const list = allMap[ck] || [];
+      if (list.length >= 3) { if (typeof showToast === "function") showToast("每座城市最多保留 3 間候選"); return; }
+      list.push({ id: "hs_" + Date.now(), name, address, nightly, walkMin, amenities, note, selected: false });
+      allMap[ck] = list;
+      saveHotelShortlist(allMap);
+      updateShortlistBadgeCount(ck);
+      openHotelShortlistModal(ck);
+      if (typeof showToast === "function") showToast(`已加入候選「${name}」`, "ok");
+    }
+    function deleteShortlistHomestay(cityKey, itemId) {
+      const allMap = loadHotelShortlist();
+      allMap[cityKey] = (allMap[cityKey] || []).filter(it => it.id !== itemId);
+      saveHotelShortlist(allMap);
+      updateShortlistBadgeCount(cityKey);
+      openHotelShortlistModal(cityKey);
+    }
+    function selectShortlistHomestay(cityKey, itemId) {
+      const allMap = loadHotelShortlist();
+      const list = allMap[cityKey] || [];
+      const item = list.find(it => it.id === itemId);
+      if (!item) return;
+      list.forEach(it => { it.selected = (it.id === itemId); });
+      allMap[cityKey] = list;
+      saveHotelShortlist(allMap);
+
+      const r = (DASH?.routes || []).find(x => x.key === cityKey);
+      const cityName = r?.name || CURATION?.cities?.[cityKey]?.city_zh || cityKey;
+      const taxiKey = (typeof CUSTOM_TAXI_KEY !== "undefined") ? CUSTOM_TAXI_KEY : "rmq_custom_taxi_hotel_v72";
+      const taxiObj = {
+        name_jp: item.name,
+        addr_jp: item.address || `${cityName}（請點下方地圖開啟導航）`,
+        tel: "",
+        note: [
+          item.walkMin ? `距車站步行 ${item.walkMin} 分` : "",
+          (item.amenities || []).join("・"),
+          item.note || ""
+        ].filter(Boolean).join("｜")
+      };
+      try { localStorage.setItem(taxiKey, JSON.stringify(taxiObj)); } catch (_) {}
+      if (typeof populateTaxiHotelSelect === "function") populateTaxiHotelSelect();
+
+      // Sync daily stay into Studio (load target city so STUDIO_STATE is initialized even if never opened)
+      const targetStudioCity = (CURATION?.cities?.[cityKey]) ? cityKey : (STUDIO_CITY || "NRT");
+      if (typeof loadStudioCity === "function") {
+        if (STUDIO_CITY !== targetStudioCity || !STUDIO_STATE) loadStudioCity(targetStudioCity);
+      }
+      if (STUDIO_STATE && Array.isArray(STUDIO_STATE.days)) {
+        STUDIO_STATE.days.forEach(d => { d.stay = item.name; });
+        if (typeof saveStudioState === "function") saveStudioState();
+        if (typeof renderStudioItinerary === "function" && APP_MODE === "studio") renderStudioItinerary();
+      }
+
+      if (item.nightly > 0) {
+        setHotelNightlyOverride(cityKey, item.nightly);
+      }
+      updateShortlistBadgeCount(cityKey);
+      renderInspector();
+      renderList();
+      openHotelShortlistModal(cityKey);
+      if (typeof showToast === "function") showToast(`已選定「${item.name}」並寫入司機飯店卡與每日住宿 ✓`, "ok");
     }
 
     function applyPreset(name) {
@@ -374,7 +605,13 @@
       </svg>`;
     }
 
-    function getFilteredRoutes() {
+    let _routeSearchTimer = null;
+    function onRouteSearchInput() {
+      clearTimeout(_routeSearchTimer);
+      _routeSearchTimer = setTimeout(() => renderList(), 120);
+    }
+
+    function getFilteredRoutesWithPkg() {
       const fOrigin = document.getElementById("fOrigin").value;
       const fRegion = document.getElementById("fRegion").value;
       const fWindow = document.getElementById("fWindow").value;
@@ -382,7 +619,7 @@
       const fSort = document.getElementById("fSort").value;
       const fSearch = document.getElementById("fSearch").value.trim().toLowerCase();
 
-      let list = [...(DASH.routes || [])].filter(r => {
+      const list = [...(DASH.routes || [])].filter(r => {
         if (fOrigin !== "ALL" && r.origin !== fOrigin) return false;
         if (fRegion !== "ALL" && r.region !== fRegion) return false;
         if (fWindow !== "ALL" && r.travel_window?.code !== fWindow) return false;
@@ -395,18 +632,25 @@
         return true;
       });
 
+      const pkgMap = new Map();
+      list.forEach(r => pkgMap.set(r.key, calcRoutePackage(r)));
+
       list.sort((a, b) => {
-        if (fSort === "pkg_total") return calcRoutePackage(a).pkgTotal - calcRoutePackage(b).pkgTotal;
+        if (fSort === "pkg_total") return pkgMap.get(a.key).pkgTotal - pkgMap.get(b.key).pkgTotal;
         if (fSort === "real_cost") return a.real_cost - b.real_cost;
-        if (fSort === "hotel_price") return calcRoutePackage(a).nightly - calcRoutePackage(b).nightly;
+        if (fSort === "hotel_price") return pkgMap.get(a.key).nightly - pkgMap.get(b.key).nightly;
         if (fSort === "leave_days") return (a.leave_days ?? 99) - (b.leave_days ?? 99);
         return b.score - a.score;
       });
-      return list;
+      return { list, pkgMap };
+    }
+
+    function getFilteredRoutes() {
+      return getFilteredRoutesWithPkg().list;
     }
 
     function renderList() {
-      const list = getFilteredRoutes();
+      const { list, pkgMap } = getFilteredRoutesWithPkg();
       document.getElementById("rowCount").textContent = list.length;
       const container = document.getElementById("routeList");
 
@@ -420,12 +664,13 @@
       }
 
       container.innerHTML = list.map(r => {
-        const pkg = calcRoutePackage(r);
+        const pkg = pkgMap.get(r.key) || calcRoutePackage(r);
         const gCls = "b-" + r.grade.toLowerCase();
         const isSel = r.key === SELECTED_KEY;
         const twCls = r.travel_window.code === "grad_mother_daughter" ? "b-grad" : "b-window";
-        const hotelHi = pkg.nightly > 5000;
+        const hotelHi = STAY_TYPE === "homestay" ? pkg.nightly > (PAX >= 5 ? 11000 : 8000) : pkg.nightly > 5000;
         const momTxt = r.momentum_pct != null ? `${r.momentum_pct > 0 ? "↗+" : "↘"}${r.momentum_pct}%` : "平穩";
+        const fresh = getFreshnessBadge(r);
 
         const cli = r.climate || { code: "golden", short: "黃金季" };
         const cliCls = "b-cli-" + (cli.code || "golden");
@@ -439,6 +684,7 @@
               <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                 <span class="route-iata">${r.origin} ✈ ${escapeHtml(r.dest)}</span>
                 <span class="badge ${gCls}">${r.grade === 'S' ? '✦ S 臻選' : r.grade + '級'}</span>
+                <span class="badge ${fresh.cls}" title="${escapeHtml(fresh.title)}">${escapeHtml(fresh.text)}</span>
                 <span class="badge ${cliCls}">${cli.short}</span>
                 <span class="badge ${twCls}">${r.travel_window.short}</span>
                 ${r.school_conflict ? `<span class="badge b-s">⚠ ${r.school_conflict}</span>` : ''}
@@ -462,7 +708,7 @@
             <span class="col-label">${PAX}人 ${stayUnitLabel()} 機＋酒全包</span>
             <span class="col-pkg nums ${r.grade === 'S' ? 'hot' : ''}">${fmt(pkg.pkgTotal)}</span>
             <span class="col-sub nums">
-              宿 ${fmtShort(pkg.nightly)}/晚
+              宿 ${fmtShort(pkg.nightly)}/晚${pkg.isOverridden ? "✎" : ""}
               <span class="badge ${hotelHi ? 'b-hotel-hi' : 'b-hotel-ok'}" style="padding:0 5px;font-size:0.65rem;">${r.hotel_source_label}</span>
             </span>
           </div>
@@ -501,6 +747,13 @@
       const gCls = "b-" + r.grade.toLowerCase();
 
       document.getElementById("bpCodes").textContent = `${r.origin} ✈ ${escapeHtml(r.dest)}`;
+      const fresh = getFreshnessBadge(r);
+      const freshEl = document.getElementById("bpFreshBadge");
+      if (freshEl) {
+        freshEl.className = "badge " + fresh.cls;
+        freshEl.textContent = fresh.text;
+        freshEl.title = fresh.title;
+      }
       const badgeEl = document.getElementById("bpGradeBadge");
       badgeEl.className = "badge " + gCls;
       badgeEl.textContent = `${r.grade === "S" ? "✦ S 臻選" : r.grade + "級"}・${r.score}分`;
@@ -531,9 +784,28 @@
         ? `+${fmt(pkg.local.total)}`
         : `估 +${fmtShort(pkg.local.total)}`;
 
-      const hotelNote = `${fmtShort(pkg.nightly)}/晚（${r.hotel_source_label}・${pkg.nightly > 5000 ? "超$5K預算" : "符合$3-5K"}）`;
-      document.getElementById("bpHotelNote").textContent = hotelNote;
-      document.getElementById("bpHotelNote").style.color = pkg.nightly > 5000 ? "var(--terra)" : "var(--teal)";
+      const hotelThreshold = STAY_TYPE === "homestay" ? (PAX >= 5 ? 11000 : 8000) : 5000;
+      const hotelOver = pkg.nightly > hotelThreshold;
+      const srcLabel = pkg.isOverridden ? "自訂試算" : r.hotel_source_label;
+      const budgetTag = STAY_TYPE === "homestay"
+        ? (hotelOver ? `偏高（整層參考≤${fmtShort(hotelThreshold)}）` : `${PAX}人整層合理`)
+        : (hotelOver ? "超$5K預算" : "符合$3-5K");
+      document.getElementById("bpHotelNote").textContent = `${fmtShort(pkg.nightly)}/晚（${srcLabel}・${budgetTag}）`;
+      document.getElementById("bpHotelNote").style.color = hotelOver ? "var(--terra)" : "var(--teal)";
+
+      const slEl = document.getElementById("bpHotelSlider");
+      if (slEl && document.activeElement !== slEl) {
+        slEl.value = String(Math.min(Math.max(pkg.nightly, Number(slEl.min) || 2000), Number(slEl.max) || 25000));
+      }
+      const numEl = document.getElementById("bpHotelNum");
+      if (numEl && document.activeElement !== numEl) {
+        numEl.value = String(pkg.nightly);
+      }
+      const rstBtn = document.getElementById("bpHotelResetBtn");
+      if (rstBtn) {
+        rstBtn.style.opacity = pkg.isOverridden ? "1" : "0.55";
+        rstBtn.disabled = !pkg.isOverridden;
+      }
 
       const ticketSum = r.price * PAX;
       const bagSum = (r.bag_cost || 0) * PAX;
@@ -579,14 +851,23 @@
       document.getElementById("bpAdvice").textContent = r.advice || "點擊下方按鈕即時核對時刻與質感旅宿空房。";
       updateInspectorCurationPreview(r);
       document.getElementById("bpFlightLink").href = r.flight_url || "https://www.google.com/travel/flights";
+
+      const stayUrls = buildStayPlatformUrls(r, PAX);
       const hLink = document.getElementById("bpHotelLink");
-      if (STAY_TYPE === "homestay") {
-        hLink.href = r.hotel_family_url || r.hotel_url || "https://www.google.com/travel/hotels";
-        hLink.textContent = "挑全家民宿／公寓";
-      } else {
-        hLink.href = r.hotel_url || "https://www.google.com/travel/hotels";
-        hLink.textContent = "挑質感飯店";
+      if (hLink) {
+        hLink.href = stayUrls.googleHotels;
+        hLink.textContent = STAY_TYPE === "homestay" ? `挑 ${PAX} 人整層民宿` : "挑質感飯店";
       }
+      const elBk = document.getElementById("bpLinkBooking");
+      const elAb = document.getElementById("bpLinkAirbnb");
+      const elAg = document.getElementById("bpLinkAgoda");
+      const elGh = document.getElementById("bpLinkGHotels");
+      if (elBk) elBk.href = stayUrls.booking;
+      if (elAb) elAb.href = stayUrls.airbnb;
+      if (elAg) elAg.href = stayUrls.agoda;
+      if (elGh) elGh.href = stayUrls.googleHotels;
+
+      updateShortlistBadgeCount(r.key);
 
       renderChart();
     

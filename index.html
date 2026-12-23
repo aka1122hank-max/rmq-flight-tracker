@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>台中質感旅行戰情室 v8.0 ｜ Flagship Travel OS</title>
+<title>台中質感旅行戰情室 v8.1 ｜ Flagship Travel OS</title>
 <meta name="theme-color" content="#1C232B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -43,7 +43,7 @@
 <header class="masthead">
 <div class="brand">
 <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.0</span></h1>
+<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.1</span></h1>
 <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
 </div>
 <div class="header-right">
@@ -221,7 +221,7 @@
 <option value="hotel_price">排序：質感宿每晚最低</option>
 <option value="leave_days">排序：請假天數最少</option>
 </select>
-<input class="filter-input" type="text" id="fSearch" placeholder="搜尋城市 / 航空..." style="width:140px;" oninput="renderList()" />
+<input class="filter-input" type="text" id="fSearch" placeholder="搜尋城市 / 航空..." style="width:140px;" oninput="onRouteSearchInput()" />
 <button class="btn s-filter-btn" id="sGradeOnlyBtn" onclick="toggleSGradeOnly()">✦ 只看 S 臻選</button>
 <button class="btn" id="curatedOnlyBtn" onclick="toggleCuratedOnly()">✦ 僅看策展 9 城</button>
 <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
@@ -286,7 +286,10 @@
 <div class="bp-header">
 <div class="bp-route-line">
 <span class="bp-codes serif" id="bpCodes">RMQ ✈ TAK</span>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+<span id="bpFreshBadge" class="badge b-fresh-live">即時</span>
 <span id="bpGradeBadge" class="badge b-s">S 臻選神價</span>
+</div>
 </div>
 <div class="bp-city-row">
 <span id="bpCityName">台中 ➔ 高松</span>
@@ -331,6 +334,18 @@
 </div>
 <div class="stack-bar" id="bpStackBar"></div>
 <div class="breakdown-legend nums" id="bpLegend"></div>
+<div class="bp-hotel-slider-box" id="bpHotelSliderBox">
+<div class="bp-hotel-slider-head">
+<span>每晚住宿實測試算（連動折扣碼與機＋酒總價）</span>
+<button type="button" class="btn" id="bpHotelResetBtn" style="padding:2px 8px;font-size:0.68rem;" onclick="resetHotelNightlyOverride()">還原預設</button>
+</div>
+<div class="bp-hotel-slider-row">
+<input type="range" id="bpHotelSlider" min="2000" max="25000" step="100" oninput="onHotelNightlySlider(this.value)" aria-label="每晚住宿估價滑桿" />
+<span style="font-size:0.72rem;color:var(--muted);">NT$</span>
+<input type="number" class="bp-hotel-num nums" id="bpHotelNum" min="1000" max="50000" step="100" oninput="onHotelNightlyInput(this.value)" aria-label="每晚住宿估價輸入" />
+<span style="font-size:0.72rem;color:var(--muted);">/晚</span>
+</div>
+</div>
 
 <div style="font-size:0.74rem;font-weight:700;color:var(--ink-soft);">請假微日曆（橘紅＝週末／國定假日）</div>
 <div class="cal-strip" id="bpCalStrip"></div>
@@ -377,6 +392,13 @@
 <a class="cta-btn cta-primary" id="bpFlightLink" href="#" target="_blank" rel="noopener">查即時航班</a>
 <a class="cta-btn cta-secondary" id="bpHotelLink" href="#" target="_blank" rel="noopener">挑質感飯店</a>
 </div>
+<div class="bp-stay-platforms" id="bpStayPlatforms">
+<a class="bp-stay-chip" id="bpLinkBooking" href="#" target="_blank" rel="noopener">Booking.com</a>
+<a class="bp-stay-chip" id="bpLinkAirbnb" href="#" target="_blank" rel="noopener">Airbnb 整層</a>
+<a class="bp-stay-chip" id="bpLinkAgoda" href="#" target="_blank" rel="noopener">Agoda</a>
+<a class="bp-stay-chip" id="bpLinkGHotels" href="#" target="_blank" rel="noopener">Google Hotels</a>
+</div>
+<button type="button" class="btn" style="width:100%;margin-top:8px;" id="bpShortlistBtn" onclick="openHotelShortlistModal()">🏠 候選民宿 3 選 1 對比卡（<span id="bpShortlistCount">0</span>/3）</button>
 <button class="btn" style="width:100%;margin-top:8px;" id="bpCopyQuoteBtn" onclick="copyInquiryTemplate()">複製詢價／揪團公版（自動帶入航線與機酒估算）</button>
 <div class="promo-savings-bar" id="bpPromoSavingsBar">
 <span>套用有效折扣碼估省</span>
@@ -1051,7 +1073,7 @@
 </div>
 </div>
 
-<footer>TAICHUNG TRAVEL CONCIERGE v8.0 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+<footer>TAICHUNG TRAVEL CONCIERGE v8.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
 </div>
 
 
