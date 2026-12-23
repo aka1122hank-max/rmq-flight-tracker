@@ -2758,3 +2758,270 @@ font-size: 0.76rem;
 .hs-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .hs-checks { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.75rem; color: var(--ink-soft); }
 
+/* ==========================================
+   v8.2 Flagship Field Enhancements Styles
+   ========================================== */
+.promo-retired-notice {
+  font-size: 0.74rem;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px dashed var(--terra);
+  background: var(--terra-soft);
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.promo-expired-details {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+  font-size: 0.73rem;
+}
+.promo-expired-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 700;
+}
+.badge-exp-soon {
+  background: var(--gold-soft);
+  color: #8F6012;
+  border: 1px solid var(--gold-border);
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+[data-theme="cabin"] .badge-exp-soon {
+  background: rgba(217, 164, 65, 0.22);
+  color: #F0CA7A;
+}
+
+/* Vault Backup / Restore */
+.vault-box {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1.5px dashed var(--border-strong);
+}
+.vault-preview {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  font-size: 0.75rem;
+}
+
+/* Quick Stay Bar (Brief Mode) */
+.quick-stay-bar {
+  background: var(--surface);
+  border: 1px solid var(--gold-border);
+  border-radius: 16px;
+  padding: 12px 15px;
+  margin: 0 0 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.qs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.qs-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+.qs-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Japanese Packaging Label Red-Flag Card */
+.label-card-jp {
+  background: #FFFDF8;
+  color: #1C232B;
+  border: 2px solid #245953;
+  border-radius: 16px;
+  padding: 16px 15px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.label-card-jp.is-xl { font-size: 1.2rem; }
+[data-theme="cabin"] .label-card-jp { background: #F6F2EB; }
+.label-block {
+  border-radius: 11px;
+  padding: 9px 11px;
+  border-left: 5px solid #B85C38;
+  background: #FCEEE9;
+}
+.label-block.offal {
+  border-left-color: #8F4A2B;
+  background: #F7EAE2;
+}
+.label-block.tomato {
+  border-left-color: #B47B1E;
+  background: #FAF2DF;
+}
+.label-block.safe {
+  border-left-color: #245953;
+  background: #E7F2F0;
+}
+.label-block-title {
+  font-weight: 800;
+  margin-bottom: 3px;
+  color: #1C232B;
+}
+.label-jp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.label-jp-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(28, 35, 43, 0.14);
+  font-weight: 700;
+  font-size: 0.92em;
+  color: #1C232B;
+}
+
+/* Airport Charter vs Express Rail Calculator */
+.tf-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.tf-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tf-field label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.tf-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.tf-res-box {
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 9px;
+  font-size: 0.72rem;
+}
+.tf-res-box.best {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+.tf-res-box strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+.tf-verdict {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .tf-result-grid { grid-template-columns: 1fr; }
+}
+
+/* Studio Field Ops: Park DPA Timer & Concert Meetup Card */
+.st-field-ops-sum {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.st-field-ops-sum::-webkit-details-marker { display: none; }
+.field-ops-sec {
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+.field-ops-sec:last-child { margin-bottom: 0; }
+.park-timer-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin: 8px 0;
+}
+.park-timer-display.park-timer-ready {
+  border-color: #B47B1E;
+  background: var(--gold-soft);
+  box-shadow: 0 2px 10px rgba(180, 123, 30, 0.22);
+}
+.concert-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0;
+  font-size: 0.76rem;
+}
+@media (max-width: 520px) {
+  .concert-checks { grid-template-columns: 1fr; }
+}
+.concert-modal-card {
+  background: #FFFDF8;
+  color: #1C232B;
+  border: 2.5px solid #1C232B;
+  border-radius: 16px;
+  padding: 18px 16px;
+  line-height: 1.6;
+}
+.concert-modal-landmark {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F4EDE0;
+  border-left: 5px solid #B47B1E;
+  font-size: 1.18rem;
+  font-weight: 800;
+}

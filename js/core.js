@@ -311,6 +311,8 @@
       if (tab === "taxi") {
         populateTaxiHotelSelect();
         if (TAXI_HOTEL_DIRECTORY.length <= BUILTIN_TAXI_HOTELS.length) preloadTaxiDirectory(); // works before unlock; no UI side effects
+        if (typeof loadTransferCalcInputs === "function") loadTransferCalcInputs();
+        if (typeof calcAirportTransfer === "function") calcAirportTransfer();
       }
       if (tab === "tax") {
         const targetCity = getActiveTargetCityKey();
@@ -324,22 +326,27 @@
 
     let DIET_CARD_MODE = "food";
     function switchDietCardMode(mode) {
-      DIET_CARD_MODE = mode === "seat" ? "seat" : "food";
+      DIET_CARD_MODE = (mode === "seat" || mode === "label") ? mode : "food";
       const food = document.getElementById("dietCardJp");
       const seat = document.getElementById("seatCardJp");
+      const label = document.getElementById("labelCardJp");
       if (food) food.style.display = DIET_CARD_MODE === "food" ? "block" : "none";
       if (seat) seat.style.display = DIET_CARD_MODE === "seat" ? "block" : "none";
+      if (label) label.style.display = DIET_CARD_MODE === "label" ? "flex" : "none";
       document.getElementById("dietModeFoodBtn")?.classList.toggle("active", DIET_CARD_MODE === "food");
       document.getElementById("dietModeSeatBtn")?.classList.toggle("active", DIET_CARD_MODE === "seat");
+      document.getElementById("dietModeLabelBtn")?.classList.toggle("active", DIET_CARD_MODE === "label");
     }
 
     function toggleDietFontSize() {
       const food = document.getElementById("dietCardJp");
       const seat = document.getElementById("seatCardJp");
-      const active = DIET_CARD_MODE === "seat" ? seat : food;
+      const label = document.getElementById("labelCardJp");
+      const active = DIET_CARD_MODE === "seat" ? seat : (DIET_CARD_MODE === "label" ? label : food);
       const isXl = active ? active.classList.toggle("is-xl") : false;
       if (food) food.classList.toggle("is-xl", isXl);
       if (seat) seat.classList.toggle("is-xl", isXl);
+      if (label) label.classList.toggle("is-xl", isXl);
       document.getElementById("dietSizeBtn").textContent = isXl ? "標準字體" : "放大字體";
     }
 
@@ -894,16 +901,129 @@
 
     // Hook LINE Sync button inside Export Center Modal too
 
-    // --- M1-B: Offline Cache & Self-Healing Sync Center ---
+    // --- M1-B: Offline Cache & Self-Healing Sync Center + v8.2 Full-Site Data Vault ---
+    let PENDING_VAULT_RESTORE = null;
+
+    function buildFullVaultBackupPayload() {
+      const storage = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || !k.startsWith("rmq_") || k === LOCK_STORAGE_KEY) continue;
+          storage[k] = localStorage.getItem(k);
+        }
+      } catch (_) {}
+      const keys = Object.keys(storage);
+      return {
+        schema_version: "8.2",
+        exported_at: new Date().toISOString(),
+        key_count: keys.length,
+        storage,
+      };
+    }
+
+    function exportFullVaultBackup() {
+      const payload = buildFullVaultBackupPayload();
+      window._LAST_VAULT_BACKUP = payload;
+      const now = new Date();
+      const ymd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const filename = `rmq_travel_os_backup_${ymd}.json`;
+      try {
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`已匯出 ${payload.key_count} 項個人資料備份 ✓`, "ok");
+      } catch (_) {
+        showToast("匯出失敗，請重試", "err");
+      }
+      return payload;
+    }
+
+    function validateVaultBackupPayload(parsed) {
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+      if (!parsed.storage || typeof parsed.storage !== "object" || Array.isArray(parsed.storage)) return null;
+      const forbidden = new Set([LOCK_STORAGE_KEY, "__proto__", "constructor", "prototype"]);
+      const entries = [];
+      for (const k of Object.keys(parsed.storage)) {
+        if (!Object.prototype.hasOwnProperty.call(parsed.storage, k)) continue;
+        if (typeof k !== "string" || !k.startsWith("rmq_") || forbidden.has(k)) continue;
+        const rawVal = parsed.storage[k];
+        if (rawVal === undefined || rawVal === null) continue;
+        const strVal = typeof rawVal === "string" ? rawVal : JSON.stringify(rawVal);
+        entries.push([k, strVal]);
+      }
+      return entries.length ? entries : null;
+    }
+
+    function handleVaultRestoreFile(ev) {
+      const file = ev?.target?.files?.[0];
+      const preview = document.getElementById("vaultRestorePreview");
+      if (!file || !preview) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          const entries = validateVaultBackupPayload(parsed);
+          if (!entries) {
+            PENDING_VAULT_RESTORE = null;
+            preview.innerHTML = `<div class="vault-preview" style="border-color:var(--terra);background:var(--terra-soft);">備份檔格式不符或無有效的 <code>rmq_*</code> 資料可還原。</div>`;
+            return;
+          }
+          PENDING_VAULT_RESTORE = entries;
+          const sampleKeys = entries.slice(0, 5).map(([k]) => escapeHtml(k)).join("、");
+          const more = entries.length > 5 ? ` 等 ${entries.length} 項` : "";
+          preview.innerHTML = `<div class="vault-preview">
+            <div><strong>準備覆寫還原 ${entries.length} 項資料</strong>（匯出時間：${escapeHtml(parsed.exported_at || "未標註")}）</div>
+            <div style="font-size:0.69rem;color:var(--muted);margin:4px 0 8px;">將寫入：${sampleKeys}${more}（已排除解鎖權杖與危險鍵名）</div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="st-btn-main" data-act="vault-confirm-restore" style="flex:1;padding:6px 10px;font-size:0.75rem;">✓ 確認覆寫還原</button>
+              <button type="button" class="btn" data-act="vault-cancel-restore" style="padding:6px 10px;font-size:0.75rem;">取消</button>
+            </div>
+          </div>`;
+        } catch (_) {
+          PENDING_VAULT_RESTORE = null;
+          preview.innerHTML = `<div class="vault-preview" style="border-color:var(--terra);background:var(--terra-soft);">無法解析 JSON 檔案，請確認選擇的是 Travel OS 匯出的備份檔。</div>`;
+        }
+        ev.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmVaultRestore() {
+      if (!PENDING_VAULT_RESTORE || !PENDING_VAULT_RESTORE.length) return;
+      const entries = PENDING_VAULT_RESTORE;
+      try {
+        entries.forEach(([k, v]) => localStorage.setItem(k, v));
+      } catch (_) {}
+      PENDING_VAULT_RESTORE = null;
+      const preview = document.getElementById("vaultRestorePreview");
+      if (preview) preview.innerHTML = "";
+      showToast(`已還原 ${entries.length} 項個人資料，正在重新載入...`, "ok");
+      setTimeout(() => location.reload(), 650);
+    }
+
+    function cancelVaultRestore() {
+      PENDING_VAULT_RESTORE = null;
+      const preview = document.getElementById("vaultRestorePreview");
+      if (preview) preview.innerHTML = "";
+    }
+
     function openOfflineSyncCenter() {
       const isOnline = navigator.onLine;
       const swReady = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
       const photoCnt = (typeof TRAVELOGUES !== "undefined" ? TRAVELOGUES : []).reduce((s, t) => s + (t.photos || []).length, 0);
-      openStudioModal("離線快取與同步自癒中心（v8.1.1）", `
+      const vaultCnt = buildFullVaultBackupPayload().key_count;
+      openStudioModal("離線快取與同步自癒中心（v8.2）", `
         <div style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
           <div class="sync-card-grid">
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">目前連線</div><strong>${isOnline ? "🟢 線上連線中" : "✈ 離線模式"}</strong></div>
-            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.1.1 就緒" : "尚未啟動"}</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.2 就緒" : "尚未啟動"}</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">圖鑑模組</div><strong>${SAKE_ATLAS_ITEMS.length} 酒 / ${INTEREST_PINS.length} 釘</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">本機遊記相片</div><strong>${photoCnt} 張</strong></div>
           </div>
@@ -911,6 +1031,15 @@
             <button class="st-btn-main" onclick="forceRefreshPwaCache()">↻ 強制更新最新版網頁與報價（保留本機行程 edits）</button>
             <button class="st-btn-main sec" onclick="resetJournalCacheFromGitHub()">🔄 以 GitHub 最新 travelogues.json 重載遊記（清掉殘留舊圖）</button>
             <button class="st-btn-main tri" onclick="closeStudioModal();createStudioSyncLink()">📲 產生 LINE 同步連結給家人</button>
+          </div>
+          <div class="vault-box">
+            <div style="font-weight:800;font-size:0.84rem;color:var(--ink);margin-bottom:6px;">🔐 全站資料保險箱（備份／還原）<span class="badge b-b" style="margin-left:6px;">目前 ${vaultCnt} 項</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+              <button type="button" class="st-btn-main" id="vaultExportBtn" onclick="exportFullVaultBackup()" style="padding:7px 9px;font-size:0.74rem;">⬇ 匯出全站備份（JSON）</button>
+              <label class="st-btn-main sec" style="padding:7px 9px;font-size:0.74rem;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;">⬆ 一鍵還原備份<input type="file" id="vaultRestoreFile" accept=".json" style="display:none;" onchange="handleVaultRestoreFile(event)" /></label>
+            </div>
+            <div id="vaultRestorePreview"></div>
+            <div style="font-size:0.69rem;color:var(--muted);margin-top:6px;">自動打包行程、記帳、清酒袋、行李配重、候選民宿、團購候補、選物與遊記等全部 <code>rmq_*</code> 資料；刻意排除解鎖權杖 <code>rmq_radar_unlocked_v1</code>。</div>
           </div>
           <div style="font-size:0.71rem;color:var(--muted);margin-top:8px;">手機沒有 F12 時，點上方按鈕即可立即清除舊版 Service Worker 快取並抓回 GitHub 最新資料。</div>
         </div>
@@ -1022,6 +1151,105 @@
       populateTaxiHotelSelect();
       document.getElementById("taxiHotelSelect").value = "__custom__";
       onSelectTaxiHotel();
+    }
+
+    // --- v8.2 5-Pax Airport Charter vs. Express Rail Calculator (rmq_transfer_calc_v82) ---
+    const TRANSFER_CALC_KEY = "rmq_transfer_calc_v82";
+    const TRANSFER_PRESETS = {
+      NRT: { label: "成田 NRT ➔ 市區", railJpy: 2700, charterJpy: 22000, pax: 5, bags: 4 },
+      KIX: { label: "關西 KIX ➔ 難波/梅田", railJpy: 1600, charterJpy: 18000, pax: 5, bags: 4 },
+      NGO: { label: "中部 NGO ➔ 名古屋榮", railJpy: 1430, charterJpy: 16000, pax: 5, bags: 4 },
+      FUK_OKA: { label: "福岡/沖繩 短程市區", railJpy: 500, charterJpy: 4800, pax: 5, bags: 4 },
+    };
+
+    function switchTaxiPaneMode(mode) {
+      const isTransfer = mode === "transfer";
+      const cardPane = document.getElementById("taxiCardPane");
+      const tfPane = document.getElementById("taxiTransferPane");
+      if (cardPane) cardPane.style.display = isTransfer ? "none" : "block";
+      if (tfPane) tfPane.style.display = isTransfer ? "block" : "none";
+      document.getElementById("taxiModeCardBtn")?.classList.toggle("active", !isTransfer);
+      document.getElementById("taxiModeTransferBtn")?.classList.toggle("active", isTransfer);
+      if (isTransfer) {
+        loadTransferCalcInputs();
+        calcAirportTransfer();
+      }
+    }
+
+    function loadTransferCalcInputs() {
+      const paxEl = document.getElementById("tfPax");
+      if (!paxEl) return;
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(TRANSFER_CALC_KEY) || "null"); } catch (_) {}
+      if (!saved || typeof saved !== "object") return;
+      if (paxEl && saved.pax) paxEl.value = String(saved.pax);
+      const rEl = document.getElementById("tfRailJpy");
+      const cEl = document.getElementById("tfCharterJpy");
+      const bEl = document.getElementById("tfBags");
+      if (rEl && saved.railJpy) rEl.value = String(saved.railJpy);
+      if (cEl && saved.charterJpy) cEl.value = String(saved.charterJpy);
+      if (bEl && saved.bags != null) bEl.value = String(saved.bags);
+    }
+
+    function applyTransferPreset(code) {
+      const p = TRANSFER_PRESETS[code] || TRANSFER_PRESETS.NRT;
+      const paxEl = document.getElementById("tfPax");
+      const rEl = document.getElementById("tfRailJpy");
+      const cEl = document.getElementById("tfCharterJpy");
+      const bEl = document.getElementById("tfBags");
+      if (paxEl) paxEl.value = String(p.pax);
+      if (rEl) rEl.value = String(p.railJpy);
+      if (cEl) cEl.value = String(p.charterJpy);
+      if (bEl) bEl.value = String(p.bags);
+      document.querySelectorAll("[data-act='tf-preset']").forEach(el => {
+        el.classList.toggle("active", el.dataset.airport === code);
+      });
+      calcAirportTransfer();
+    }
+
+    function calcAirportTransfer() {
+      const pax = Math.max(1, Number(document.getElementById("tfPax")?.value) || 5);
+      const railJpy = Math.max(0, Number(document.getElementById("tfRailJpy")?.value) || 0);
+      const charterJpy = Math.max(0, Number(document.getElementById("tfCharterJpy")?.value) || 0);
+      const bags = Math.max(0, Number(document.getElementById("tfBags")?.value) || 0);
+      const fx = Number(DASH?.fx_rates?.JPY) || 0.212;
+
+      const fxLbl = document.getElementById("tfFxLbl");
+      if (fxLbl) fxLbl.textContent = fx.toFixed(4);
+
+      const railTotalTwd = Math.round(railJpy * pax * fx);
+      const charterTotalTwd = Math.round(charterJpy * fx);
+      const diffTwd = charterTotalTwd - railTotalTwd;
+      const perPaxDiff = Math.round(diffTwd / pax);
+
+      const rOut = document.getElementById("tfRailTwd");
+      const cOut = document.getElementById("tfCharterTwd");
+      const dOut = document.getElementById("tfPerPaxDiff");
+      const vOut = document.getElementById("tfVerdictBox");
+      if (rOut) rOut.textContent = `NT$ ${railTotalTwd.toLocaleString()}`;
+      if (cOut) cOut.textContent = `NT$ ${charterTotalTwd.toLocaleString()}`;
+      if (dOut) {
+        dOut.textContent = perPaxDiff > 0
+          ? `+NT$ ${perPaxDiff.toLocaleString()}/人`
+          : (perPaxDiff < 0 ? `省 NT$ ${Math.abs(perPaxDiff).toLocaleString()}/人` : "同價");
+      }
+      document.getElementById("tfRailBox")?.classList.toggle("best", charterTotalTwd > railTotalTwd);
+      document.getElementById("tfCharterBox")?.classList.toggle("best", charterTotalTwd <= railTotalTwd);
+
+      if (vOut) {
+        if (perPaxDiff <= 0) {
+          vOut.textContent = `🎉 必選包車！${pax} 人包車比搭鐵路還省 NT$ ${Math.abs(diffTwd).toLocaleString()}，${bags} 件大行李免上下樓梯直達民宿。`;
+        } else if (perPaxDiff <= 450) {
+          vOut.textContent = `🚐 推薦包車！每人僅多 NT$ ${perPaxDiff.toLocaleString()} 即可點對點免搬 ${bags} 件大行李直達民宿，5 人家庭最省力。`;
+        } else if (bags >= 4) {
+          vOut.textContent = `⚖️ 折衷評估：鐵路省 NT$ ${diffTwd.toLocaleString()}（每人省 NT$ ${perPaxDiff.toLocaleString()}），但拖 ${bags} 件大行李轉乘較累，雨天或晚班機仍建議包車。`;
+        } else {
+          vOut.textContent = `🚄 鐵路較省：${pax} 人搭特急可省 NT$ ${diffTwd.toLocaleString()}（每人省 NT$ ${perPaxDiff.toLocaleString()}），輕裝出發很划算。`;
+        }
+      }
+      try {
+        localStorage.setItem(TRANSFER_CALC_KEY, JSON.stringify({ pax, railJpy, charterJpy, bags }));
+      } catch (_) {}
     }
 
     // Hook switchPocketTab to support 'taxi' & update quick-log city badge
@@ -1192,5 +1420,13 @@
         case "add-shortlist-stay": addHotelShortlistItem(d.city); break;
         case "select-shortlist-stay": selectShortlistHomestay(d.city, d.id); break;
         case "del-shortlist-stay": deleteShortlistHomestay(d.city, d.id); break;
+        case "vault-confirm-restore": confirmVaultRestore(); break;
+        case "vault-cancel-restore": cancelVaultRestore(); break;
+        case "tf-preset": applyTransferPreset(d.airport); break;
+        case "park-start": startParkTimer(d.label, Number(d.mins)); break;
+        case "park-custom": startCustomParkTimer(); break;
+        case "park-reset": resetParkTimer(); break;
+        case "concert-check": toggleConcertCheck(Number(d.idx)); break;
+        case "concert-modal": openConcertMeetupModal(); break;
       }
     });
