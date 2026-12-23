@@ -217,7 +217,7 @@
       if (_stayGuardBound) return;
       _stayGuardBound = true;
       document.addEventListener("click", ev => {
-        const a = ev.target.closest("#bpStayPlatforms a, #bpHotelLink");
+        const a = ev.target.closest("#bpStayPlatforms a, #qsStayPlatforms a, #bpHotelLink");
         if (!a) return;
         const rawHref = a.getAttribute("href") || "";
         if (!rawHref || rawHref === "#") {
@@ -231,6 +231,10 @@
             bpLinkAirbnb: urls.airbnb,
             bpLinkAgoda: urls.agoda,
             bpLinkGHotels: urls.googleHotels,
+            qsLinkBooking: urls.booking,
+            qsLinkAirbnb: urls.airbnb,
+            qsLinkAgoda: urls.agoda,
+            qsLinkGHotels: urls.googleHotels,
             bpHotelLink: urls.googleHotels,
           };
           Object.entries(idMap).forEach(([id, u]) => {
@@ -239,6 +243,53 @@
           });
         }
       }, true);
+    }
+
+    function renderQuickStayBar() {
+      const bar = document.getElementById("quickStayBar");
+      if (!bar) return;
+      const r = (DASH?.routes || []).find(x => x.key === SELECTED_KEY)
+        || (DASH?.routes || [])[0]
+        || (typeof DEMO_DASH !== "undefined" ? DEMO_DASH.routes?.[0] : null);
+      if (!r) return;
+
+      const titleEl = document.getElementById("qsRouteTitle");
+      if (titleEl) {
+        const depS = String(r.dep_date || "").slice(5);
+        const retS = String(r.ret_date || "").slice(5);
+        titleEl.textContent = `${r.origin_name} ➔ ${r.name}${depS && retS ? `｜${depS}~${retS}` : ""}`;
+      }
+      const fresh = getFreshnessBadge(r);
+      const freshEl = document.getElementById("qsFreshBadge");
+      if (freshEl) {
+        freshEl.className = "badge " + fresh.cls;
+        freshEl.textContent = fresh.text;
+        freshEl.title = fresh.title;
+      }
+      const modeBadge = document.getElementById("qsPaxModeBadge");
+      if (modeBadge) {
+        modeBadge.textContent = STAY_TYPE === "homestay" ? `${PAX}人整層` : `${PAX}人輕旅`;
+      }
+      const toggleBtn = document.getElementById("qsTogglePaxBtn");
+      if (toggleBtn) {
+        toggleBtn.textContent = STAY_TYPE === "homestay" ? "切換 2 人輕旅" : "切換 5 人整層";
+      }
+      const urls = buildStayPlatformUrls(r, PAX);
+      const bk = document.getElementById("qsLinkBooking");
+      const ab = document.getElementById("qsLinkAirbnb");
+      const ag = document.getElementById("qsLinkAgoda");
+      const gh = document.getElementById("qsLinkGHotels");
+      if (bk) bk.href = urls.booking;
+      if (ab) ab.href = urls.airbnb;
+      if (ag) ag.href = urls.agoda;
+      if (gh) gh.href = urls.googleHotels;
+
+      const qsCnt = document.getElementById("qsShortlistCount");
+      if (qsCnt) qsCnt.textContent = String((loadHotelShortlist()[r.key] || []).length);
+    }
+
+    function toggleQuickStayPaxMode() {
+      applyPreset(STAY_TYPE === "homestay" ? "couple" : "family5");
     }
 
     function _hotelOverrideSlot(routeKey) {
@@ -353,10 +404,11 @@
       try { localStorage.setItem(HOTEL_SHORTLIST_KEY, JSON.stringify(map || {})); } catch (_) {}
     }
     function updateShortlistBadgeCount(cityKey) {
+      const cnt = String((loadHotelShortlist()[cityKey || SELECTED_KEY] || []).length);
       const cntEl = document.getElementById("bpShortlistCount");
-      if (!cntEl) return;
-      const list = loadHotelShortlist()[cityKey || SELECTED_KEY] || [];
-      cntEl.textContent = String(list.length);
+      if (cntEl) cntEl.textContent = cnt;
+      const qsEl = document.getElementById("qsShortlistCount");
+      if (qsEl) qsEl.textContent = cnt;
     }
     function openHotelShortlistModal(cityKey) {
       const ck = cityKey || SELECTED_KEY || "NRT";
@@ -574,6 +626,7 @@
       renderHealth();
     
       renderV7DecisionStudio();
+      renderQuickStayBar();
       if (APP_MODE === "atlas") renderSakeAtlas();
     }
 
@@ -972,6 +1025,7 @@
       if (elGh) elGh.href = stayUrls.googleHotels;
 
       updateShortlistBadgeCount(r.key);
+      renderQuickStayBar();
 
       renderChart();
     
@@ -2103,23 +2157,66 @@
       renderPlanDealsStrip();
     }
 
-    function isPromoExpired(p) {
-      if (!p.expires_at) return false;
-      const today = new Date().toISOString().slice(0, 10);
-      return p.expires_at < today;
+    function getLocalTodayYmd() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    function promoExpiryNoticeHtml() {
-      const today = new Date().toISOString().slice(0, 10);
-      const defaultCodes = new Set(DEFAULT_PROMOS.map(p => p.code));
-      const yearEnd = USER_PROMOS.filter(p => p.expires_at === "2026-12-31" && defaultCodes.has(p.code));
-      if (!yearEnd.length) return "";
-      if (today > "2026-12-31") {
-        return `<div class="promo-notice" style="font-size:0.74rem;margin-bottom:8px;padding:8px 10px;border:1px dashed var(--gold-accent);border-radius:10px;color:var(--ink-soft);">
-          2026 年度折扣碼已到期。<button class="btn active" style="margin-left:6px;padding:2px 9px;font-size:0.72rem;" onclick="openAddPromoPrompt()">待補 2027 Q1 新碼</button></div>`;
+    function getPromoDaysLeft(p) {
+      const exp = String(p?.expires_at || "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(exp)) return null;
+      const todayStr = getLocalTodayYmd();
+      const t0 = new Date(todayStr + "T00:00:00").getTime();
+      const t1 = new Date(exp + "T00:00:00").getTime();
+      return Math.round((t1 - t0) / 86400000);
+    }
+
+    function isPromoExpired(p) {
+      const d = getPromoDaysLeft(p);
+      return d !== null && d < 0;
+    }
+
+    function isPromoExpiringSoon(p) {
+      const d = getPromoDaysLeft(p);
+      return d !== null && d >= 0 && d <= 14;
+    }
+
+    function promoExpiryNoticeHtml(expiredCnt) {
+      const parts = [];
+      if (expiredCnt > 0) {
+        parts.push(`<div class="promo-retired-notice" id="promoRetiredNotice">
+          <span>已有 ${expiredCnt} 組折扣碼過期並自動停用，可更新 <code>promos.json</code> 或點下方新增 2027 Q1 新碼</span>
+          <button type="button" class="btn active" style="padding:2px 9px;font-size:0.71rem;" onclick="openAddPromoPrompt()">＋ 新增 2027 Q1 新碼</button>
+        </div>`);
       }
-      return `<div class="promo-notice" style="font-size:0.74rem;margin-bottom:8px;padding:8px 10px;border:1px dashed var(--gold-accent);border-radius:10px;color:var(--ink-soft);">
-        ⏳ ${yearEnd.length} 組預設折扣碼將於 2026-12-31 到期，可提前到各平台確認 2027 新碼並更新。</div>`;
+      const today = getLocalTodayYmd();
+      const defaultCodes = new Set(DEFAULT_PROMOS.map(p => p.code));
+      const yearEndActive = USER_PROMOS.filter(p => !isPromoExpired(p) && p.expires_at === "2026-12-31" && defaultCodes.has(p.code));
+      if (yearEndActive.length && today <= "2026-12-31") {
+        parts.push(`<div class="promo-notice" style="font-size:0.74rem;margin-bottom:8px;padding:8px 10px;border:1px dashed var(--gold-accent);border-radius:10px;color:var(--ink-soft);">
+          ⏳ ${yearEndActive.length} 組預設折扣碼將於 2026-12-31 到期，可提前到各平台確認 2027 新碼並更新。</div>`);
+      }
+      return parts.join("");
+    }
+
+    function renderPromoRowHtml(p, exp) {
+      const daysLeft = getPromoDaysLeft(p);
+      const soon = !exp && daysLeft !== null && daysLeft >= 0 && daysLeft <= 14;
+      const soonBadge = soon
+        ? `<span class="badge-exp-soon">${daysLeft === 0 ? "今日到期" : `剩 ${daysLeft} 天`}</span>`
+        : "";
+      return `<div class="promo-row ${exp ? 'expired' : ''}">
+        <div>
+          <strong>${escapeHtml(p.brand)}</strong> <span style="color:var(--muted);font-size:0.71rem;">${escapeHtml(p.label)}</span>${soonBadge}
+          <div style="font-size:0.66rem;color:${exp ? 'var(--terra)' : 'var(--muted)'};">${exp ? '已過期' : '有效至'} ${escapeHtml(p.expires_at || '長期')}</div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:center;">
+          <button class="btn" style="padding:2px 7px;font-size:0.7rem;" data-act="copy-promo" data-code="${escapeHtml(p.code)}" ${exp ? 'disabled' : ''}>${escapeHtml(p.code)}</button>
+        </div>
+      </div>`;
     }
 
     function renderPromoDrawer() {
@@ -2127,23 +2224,23 @@
       if (!box) return;
       const showExp = document.getElementById("chkShowExpiredPromos")?.checked;
       const activeList = USER_PROMOS.filter(p => !isPromoExpired(p));
+      const expiredList = USER_PROMOS.filter(p => isPromoExpired(p));
       document.getElementById("promoActiveCount").textContent = `有效 ${activeList.length} 組`;
 
-      const displayList = showExp ? USER_PROMOS : activeList;
-      box.innerHTML = promoExpiryNoticeHtml() + (displayList.length ? displayList.map(p => {
-        const exp = isPromoExpired(p);
-        return `<div class="promo-row ${exp ? 'expired' : ''}">
-          <div>
-            <strong>${escapeHtml(p.brand)}</strong> <span style="color:var(--muted);font-size:0.71rem;">${escapeHtml(p.label)}</span>
-            <div style="font-size:0.66rem;color:${exp ? 'var(--terra)' : 'var(--muted)'};">${exp ? '已過期' : '有效至'} ${p.expires_at || '長期'}</div>
-          </div>
-          <div style="display:flex;gap:4px;align-items:center;">
-            <button class="btn" style="padding:2px 7px;font-size:0.7rem;" data-act="copy-promo" data-code="${escapeHtml(p.code)}">${escapeHtml(p.code)}</button>
-          </div>
-        </div>`;
-      }).join("") : `<div style="font-size:0.74rem;color:var(--muted);padding:4px 0;">目前無尚未過期的折扣碼，可點「＋自訂折扣碼」新增最新月度碼。</div>`);
+      const activeHtml = activeList.length
+        ? activeList.map(p => renderPromoRowHtml(p, false)).join("")
+        : `<div style="font-size:0.74rem;color:var(--muted);padding:4px 0;">目前無尚未過期的折扣碼，可點「＋自訂折扣碼」新增最新月度碼。</div>`;
 
-      // Compute dynamic net savings for selected route!
+      const expiredHtml = expiredList.length
+        ? `<details class="promo-expired-details" id="promoExpiredDetails" ${showExp ? "open" : ""}>
+            <summary>已過期折扣碼（${expiredList.length} 組，待換季更新）</summary>
+            <div class="promo-grid">${expiredList.map(p => renderPromoRowHtml(p, true)).join("")}</div>
+          </details>`
+        : "";
+
+      box.innerHTML = promoExpiryNoticeHtml(expiredList.length) + activeHtml + expiredHtml;
+
+      // Compute dynamic net savings strictly from ACTIVE (non-expired) promos!
       const r = (DASH?.routes || []).find(x => x.key === SELECTED_KEY);
       const bar = document.getElementById("bpPromoSavingsBar");
       if (!r || !bar) return;

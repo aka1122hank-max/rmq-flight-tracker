@@ -504,6 +504,7 @@
       renderStudioHero();
       renderStudioHomeStats();
       renderStudioMilestones();
+      if (typeof renderStudioFieldOps === "function") renderStudioFieldOps();
       renderStudioItinerary();
       renderStudioTodos();
       renderStudioExpenses();
@@ -1397,4 +1398,182 @@
       closeStudioModal();
       renderStudioMilestones();
       showToast("已新增行前倒數節點 ✓", "ok");
+    }
+
+    // --- v8.2 Field Ops: Park DPA/PP Cooldown Timer (rmq_park_timer_v82) & Concert Offline Meetup Card ---
+    const PARK_TIMER_KEY = "rmq_park_timer_v82";
+    let _parkTimerInterval = null;
+
+    function loadParkTimer() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(PARK_TIMER_KEY) || "null");
+        return (obj && typeof obj === "object" && Number(obj.targetTs) > 0) ? obj : null;
+      } catch (_) { return null; }
+    }
+    function saveParkTimer(obj) {
+      try {
+        if (!obj) localStorage.removeItem(PARK_TIMER_KEY);
+        else localStorage.setItem(PARK_TIMER_KEY, JSON.stringify(obj));
+      } catch (_) {}
+    }
+    function ensureParkTimerTicker() {
+      if (_parkTimerInterval) return;
+      _parkTimerInterval = setInterval(() => tickParkTimer(), 1000);
+    }
+    function startParkTimer(label, mins) {
+      const m = Math.max(1, Math.min(Number(mins) || 60, 720));
+      const obj = { label: String(label || "DPA"), targetTs: Date.now() + m * 60000, durationMin: m };
+      saveParkTimer(obj);
+      ensureParkTimerTicker();
+      renderStudioFieldOps();
+      tickParkTimer();
+      showToast(`已啟動「${obj.label}」${m} 分鐘倒數 ✓`, "ok");
+    }
+    function startCustomParkTimer() {
+      const val = Number(document.getElementById("parkCustomMins")?.value) || 0;
+      if (val < 1 || val > 720) { showToast("請輸入 1–720 分鐘", "warn"); return; }
+      startParkTimer("自訂冷卻", val);
+    }
+    function resetParkTimer() {
+      saveParkTimer(null);
+      renderStudioFieldOps();
+      showToast("已重置樂園倒數計時器");
+    }
+    function tickParkTimer() {
+      const box = document.getElementById("parkTimerDisplay");
+      const badge = document.getElementById("stFieldOpsBadge");
+      const timer = loadParkTimer();
+      if (!timer) {
+        if (badge) badge.textContent = "現場工具";
+        if (box) {
+          box.classList.remove("park-timer-ready");
+          box.innerHTML = `<span style="font-size:0.76rem;color:var(--muted);">尚未啟動冷卻倒數</span>`;
+        }
+        return;
+      }
+      const nextDt = new Date(timer.targetTs);
+      const hhmm = `${String(nextDt.getHours()).padStart(2, "0")}:${String(nextDt.getMinutes()).padStart(2, "0")}`;
+      const diffMs = timer.targetTs - Date.now();
+      if (diffMs <= 0) {
+        if (badge) badge.textContent = "🔔 可抽下一張";
+        if (box) {
+          box.classList.add("park-timer-ready");
+          box.innerHTML = `<div><strong style="color:#8F6012;">🔔 已達冷卻時間，可抽下一張！</strong><div style="font-size:0.7rem;color:var(--muted);">${escapeHtml(timer.label)}・原定 ${hhmm} 解鎖</div></div><button type="button" class="btn" style="padding:3px 8px;font-size:0.71rem;" data-act="park-reset">清除</button>`;
+        }
+        return;
+      }
+      const totalSec = Math.ceil(diffMs / 1000);
+      const mm = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const ss = String(totalSec % 60).padStart(2, "0");
+      if (badge) badge.textContent = `⏱ ${mm}:${ss}`;
+      if (box) {
+        box.classList.remove("park-timer-ready");
+        box.innerHTML = `<div><strong class="nums" style="color:var(--teal);">${escapeHtml(timer.label)}・剩餘 ${mm}:${ss}</strong><div style="font-size:0.7rem;color:var(--muted);">下次可抽時間 <strong class="nums">${hhmm}</strong></div></div><button type="button" class="btn" style="padding:3px 8px;font-size:0.71rem;" data-act="park-reset">重置</button>`;
+      }
+    }
+
+    const CONCERT_CHECK_LABELS = [
+      "電子票 App 登入確認",
+      "行動電源（隨身登機）",
+      "應援扇／手燈與備用電池",
+      "物販整理券與入場門號確認"
+    ];
+    function ensureConcertCard() {
+      if (!STUDIO_STATE) return null;
+      if (!STUDIO_STATE.concertCard || typeof STUDIO_STATE.concertCard !== "object") {
+        STUDIO_STATE.concertCard = {
+          checks: [false, false, false, false],
+          venue: "東京巨蛋 Tokyo Dome",
+          landmark: "22 號門外廣場階梯下",
+          backupTime: "散場後 30 分鐘",
+          emergencyNote: "散場人潮擁擠易斷訊，請直接至集合地標會合"
+        };
+      }
+      if (!Array.isArray(STUDIO_STATE.concertCard.checks)) {
+        STUDIO_STATE.concertCard.checks = [false, false, false, false];
+      }
+      return STUDIO_STATE.concertCard;
+    }
+    function toggleConcertCheck(idx) {
+      const cc = ensureConcertCard();
+      if (!cc) return;
+      cc.checks[idx] = !cc.checks[idx];
+      saveStudioState();
+      renderStudioFieldOps();
+    }
+    function updateConcertField(field, val) {
+      const cc = ensureConcertCard();
+      if (!cc) return;
+      cc[field] = String(val || "").trim();
+      saveStudioState();
+    }
+    function openConcertMeetupModal() {
+      const cc = ensureConcertCard();
+      if (!cc) return;
+      const gmap = gmapUrl(`${cc.venue || ""} ${cc.landmark || ""}`);
+      openStudioModal("🎤 演唱會離線集合卡（5 人大字版）", `
+        <div class="concert-modal-card">
+          <div style="font-size:0.78rem;color:#7C776F;font-weight:700;">場館 / VENUE</div>
+          <div style="font-size:1.15rem;font-weight:800;">${escapeHtml(cc.venue || "未填寫場館")}</div>
+          <div class="concert-modal-landmark">
+            <div style="font-size:0.7rem;color:#8F6012;font-weight:700;margin-bottom:2px;">📍 散場指定集合地標</div>
+            ${escapeHtml(cc.landmark || "未填寫地標")}
+          </div>
+          <div style="font-size:0.9rem;margin-bottom:6px;"><strong>⏰ 備用集合時間：</strong>${escapeHtml(cc.backupTime || "散場後 30 分鐘")}</div>
+          <div style="font-size:0.84rem;color:#4A4843;margin-bottom:12px;"><strong>⚠ 緊急備註：</strong>${escapeHtml(cc.emergencyNote || "散場易斷訊，請直接前往集合點")}</div>
+          <a class="st-btn-main" style="display:block;text-align:center;text-decoration:none;" href="${escapeHtml(gmap)}" target="_blank" rel="noopener">開啟 Google 地圖導航集合點</a>
+        </div>
+      `);
+    }
+
+    function renderStudioFieldOps() {
+      const body = document.getElementById("stFieldOpsBody");
+      if (!body || !STUDIO_STATE) return;
+      const cc = ensureConcertCard();
+      const checksHtml = CONCERT_CHECK_LABELS.map((lbl, idx) =>
+        `<label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" ${cc.checks[idx] ? "checked" : ""} data-act="concert-check" data-idx="${idx}" style="width:15px;height:15px;" />
+          <span>${escapeHtml(lbl)}</span>
+        </label>`
+      ).join("");
+      body.innerHTML = `
+        <div class="field-ops-sec">
+          <div style="font-weight:800;font-size:0.82rem;margin-bottom:6px;">🎢 樂園 DPA / 優先入場卡（PP）冷卻倒數</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn active" style="padding:4px 9px;font-size:0.73rem;" data-act="park-start" data-label="DPA" data-mins="60">DPA 已刷（+60分）</button>
+            <button type="button" class="btn" style="padding:4px 9px;font-size:0.73rem;" data-act="park-start" data-label="PP 優先卡" data-mins="120">PP 優先卡已刷（+120分）</button>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <input class="st-input nums" type="number" id="parkCustomMins" placeholder="分鐘" min="1" max="720" style="width:68px;padding:4px 6px;font-size:0.73rem;" />
+              <button type="button" class="btn" style="padding:4px 8px;font-size:0.73rem;" data-act="park-custom">啟動</button>
+            </div>
+          </div>
+          <div class="park-timer-display" id="parkTimerDisplay"></div>
+        </div>
+        <div class="field-ops-sec">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:0.82rem;">🎤 演唱會應援檢核 ＆ 5 人離線集合卡</strong>
+            <button type="button" class="btn active" style="padding:3px 9px;font-size:0.72rem;" data-act="concert-modal">展開全螢幕離線集合卡</button>
+          </div>
+          <div class="concert-checks">${checksHtml}</div>
+          <div class="tf-form-grid" style="margin-bottom:0;">
+            <div class="tf-field">
+              <label>場館名稱</label>
+              <input class="st-input" id="ccVenue" value="${escapeHtml(cc.venue)}" oninput="updateConcertField('venue', this.value)" />
+            </div>
+            <div class="tf-field">
+              <label>備用集合時間</label>
+              <input class="st-input" id="ccBackupTime" value="${escapeHtml(cc.backupTime)}" oninput="updateConcertField('backupTime', this.value)" />
+            </div>
+            <div class="tf-field" style="grid-column:1/-1;">
+              <label>散場指定集合地標</label>
+              <input class="st-input" id="ccLandmark" value="${escapeHtml(cc.landmark)}" oninput="updateConcertField('landmark', this.value)" />
+            </div>
+            <div class="tf-field" style="grid-column:1/-1;">
+              <label>緊急備註</label>
+              <input class="st-input" id="ccEmergencyNote" value="${escapeHtml(cc.emergencyNote)}" oninput="updateConcertField('emergencyNote', this.value)" />
+            </div>
+          </div>
+        </div>`;
+      ensureParkTimerTicker();
+      tickParkTimer();
     }

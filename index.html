@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>台中質感旅行戰情室 v8.1.1 ｜ Flagship Travel OS</title>
+<title>台中質感旅行戰情室 v8.2 ｜ Flagship Travel OS</title>
 <meta name="theme-color" content="#1C232B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./styles.css?v=811" />
+<link rel="stylesheet" href="./styles.css?v=820" />
 </head>
 <body>
 <!-- Passcode Lock Overlay -->
@@ -43,7 +43,7 @@
 <header class="masthead">
 <div class="brand">
 <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.1.1</span></h1>
+<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.2</span></h1>
 <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
 </div>
 <div class="header-right">
@@ -87,6 +87,26 @@
 <button class="btn" onclick="switchAppMode('atlas')">✦ 逛全日本互動地圖誌</button>
 <button class="btn active" id="v7ToggleCommanderBtn" onclick="toggleRadarDepth()">展開指揮官完整戰情室 ↓</button>
 </div>
+</div>
+</section>
+
+<section class="quick-stay-bar" id="quickStayBar">
+<div class="qs-head">
+<div class="qs-info">
+<span class="badge b-a" id="qsPaxModeBadge">2人輕旅</span>
+<strong class="serif" id="qsRouteTitle">載入推薦航線中...</strong>
+<span class="badge b-fresh-live" id="qsFreshBadge">即時</span>
+</div>
+<div class="qs-actions">
+<button type="button" class="btn" id="qsTogglePaxBtn" onclick="toggleQuickStayPaxMode()">切換 5 人整層</button>
+<button type="button" class="btn active" id="qsShortlistBtn" onclick="openHotelShortlistModal()">🏠 候選民宿 3 選 1 對比卡（<span id="qsShortlistCount">0</span>/3）</button>
+</div>
+</div>
+<div class="bp-stay-platforms" id="qsStayPlatforms">
+<a class="bp-stay-chip" id="qsLinkBooking" href="#" target="_blank" rel="noopener">Booking.com</a>
+<a class="bp-stay-chip" id="qsLinkAirbnb" href="#" target="_blank" rel="noopener">Airbnb 整層</a>
+<a class="bp-stay-chip" id="qsLinkAgoda" href="#" target="_blank" rel="noopener">Agoda</a>
+<a class="bp-stay-chip" id="qsLinkGHotels" href="#" target="_blank" rel="noopener">Google Hotels</a>
 </div>
 </section>
 
@@ -823,6 +843,13 @@
 <!-- TAB 1: HOME (Hero + Dynamic Weather Layer — Hidden on Tabs 2-5!) -->
 <div class="st-tab-view active" id="stab-home">
 <div class="st-card" id="stMilestonesCard"></div>
+<details class="st-card st-field-ops" id="stFieldOpsCard">
+<summary class="st-field-ops-sum">
+<span>🎢 樂園 DPA 倒數 ＆ 🎤 演唱會離線集合卡</span>
+<span class="badge b-a" id="stFieldOpsBadge">現場工具</span>
+</summary>
+<div id="stFieldOpsBody" style="margin-top:10px;"></div>
+</details>
 <div class="st-hero-frame">
 <div class="st-hero-canvas">
 <div class="st-hero-badges">
@@ -1073,7 +1100,7 @@
 </div>
 </div>
 
-<footer>TAICHUNG TRAVEL CONCIERGE v8.1.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+<footer>TAICHUNG TRAVEL CONCIERGE v8.2 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
 </div>
 
 
@@ -1118,6 +1145,7 @@
 <div style="display:flex;gap:6px;flex-wrap:wrap;">
 <button type="button" class="btn active" id="dietModeFoodBtn" onclick="switchDietCardMode('food')">🍽️ 餐桌忌口卡</button>
 <button type="button" class="btn" id="dietModeSeatBtn" onclick="switchDietCardMode('seat')">👨‍👩‍👧‍👦 5 人家庭候位卡</button>
+<button type="button" class="btn" id="dietModeLabelBtn" onclick="switchDietCardMode('label')">🔍 包裝原料排雷卡</button>
 </div>
 <button class="btn" id="dietSizeBtn" onclick="toggleDietFontSize()">放大字體</button>
 </div>
@@ -1153,6 +1181,56 @@
 <div class="diet-row-no" style="margin-top:8px;background:#F4EDE0;border-left-color:#8C6B43;font-size:0.9em;">
 順番待ちの名前はローマ字で書きます。ありがとうございます。<br/>
 <span style="font-size:0.8em;font-weight:500;color:#5D482C;">（候位登記我會寫英文拼音，非常感謝！）</span>
+</div>
+</div>
+<div class="label-card-jp" id="labelCardJp" style="display:none;">
+<div style="font-size:0.8em;color:#7C776F;font-weight:700;">超商／超市／伴手禮背面原材料 3 秒排雷對照表</div>
+<div class="label-block">
+<div class="label-block-title">❌ 牛肉與牛高湯地雷</div>
+<div class="label-jp-chips">
+<span class="label-jp-chip">牛肉</span>
+<span class="label-jp-chip">ビーフ</span>
+<span class="label-jp-chip">ビーフエキス（牛萃取）</span>
+<span class="label-jp-chip">牛脂</span>
+<span class="label-jp-chip">コンソメ</span>
+<span class="label-jp-chip">ブイヨン（常含牛高湯）</span>
+<span class="label-jp-chip">デミグラス</span>
+<span class="label-jp-chip">フォンドボー</span>
+</div>
+</div>
+<div class="label-block offal">
+<div class="label-block-title">❌ 內臟地雷</div>
+<div class="label-jp-chips">
+<span class="label-jp-chip">もつ</span>
+<span class="label-jp-chip">ホルモン</span>
+<span class="label-jp-chip">レバー（肝）</span>
+<span class="label-jp-chip">ハツ（心）</span>
+<span class="label-jp-chip">タン（舌）</span>
+<span class="label-jp-chip">ミノ</span>
+<span class="label-jp-chip">センマイ</span>
+<span class="label-jp-chip">砂肝</span>
+</div>
+</div>
+<div class="label-block tomato">
+<div class="label-block-title">❌ 番茄地雷</div>
+<div class="label-jp-chips">
+<span class="label-jp-chip">トマト</span>
+<span class="label-jp-chip">トマトペースト</span>
+<span class="label-jp-chip">トマトピューレ</span>
+<span class="label-jp-chip">ケチャップ</span>
+<span class="label-jp-chip">リコピン</span>
+</div>
+</div>
+<div class="label-block safe">
+<div class="label-block-title">✅ 安心常見關鍵字</div>
+<div class="label-jp-chips">
+<span class="label-jp-chip">豚肉</span>
+<span class="label-jp-chip">鶏肉</span>
+<span class="label-jp-chip">魚介</span>
+<span class="label-jp-chip">かつおだし（柴魚高湯）</span>
+<span class="label-jp-chip">昆布だし</span>
+<span class="label-jp-chip">塩味</span>
+</div>
 </div>
 </div>
 </div>
@@ -1257,6 +1335,11 @@
 </div>
 
 <div id="ptPaneTaxi" style="display:none;">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;">
+<button type="button" class="btn active" id="taxiModeCardBtn" onclick="switchTaxiPaneMode('card')">🚖 司機飯店卡</button>
+<button type="button" class="btn" id="taxiModeTransferBtn" onclick="switchTaxiPaneMode('transfer')">🚐 包車 vs. 鐵路試算</button>
+</div>
+<div id="taxiCardPane">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;">
 <select class="st-input" id="taxiHotelSelect" onchange="onSelectTaxiHotel()" style="flex:1;min-width:190px;padding:6px 9px;"></select>
 <button class="btn" id="taxiSizeBtn" onclick="toggleTaxiFontSize()">放大字體</button>
@@ -1285,6 +1368,49 @@
 <input class="st-input" id="txCustomNote" placeholder="備註地標（例：小倉駅新幹線口すぐ）" />
 <button type="button" class="btn active" onclick="saveCustomTaxiHotel()">儲存並立即顯示</button>
 </div>
+</div>
+</div>
+<div id="taxiTransferPane" style="display:none;">
+<div style="font-size:0.74rem;color:var(--muted);margin-bottom:8px;">離線可用 10 秒損益快算（匯率：<strong class="nums" id="tfFxLbl">0.2120</strong>，單程參考值可自由微調）</div>
+<div class="tf-presets">
+<button type="button" class="btn active" data-act="tf-preset" data-airport="NRT">成田 NRT</button>
+<button type="button" class="btn" data-act="tf-preset" data-airport="KIX">關西 KIX</button>
+<button type="button" class="btn" data-act="tf-preset" data-airport="NGO">中部 NGO</button>
+<button type="button" class="btn" data-act="tf-preset" data-airport="FUK_OKA">福岡 / 沖繩</button>
+</div>
+<div class="tf-form-grid">
+<div class="tf-field">
+<label>同行人數</label>
+<input class="st-input nums" type="number" id="tfPax" value="5" min="1" max="12" oninput="calcAirportTransfer()" />
+</div>
+<div class="tf-field">
+<label>大行李件數</label>
+<input class="st-input nums" type="number" id="tfBags" value="4" min="0" max="15" oninput="calcAirportTransfer()" />
+</div>
+<div class="tf-field">
+<label>單程鐵路＋轉乘（¥ / 人）</label>
+<input class="st-input nums" type="number" id="tfRailJpy" value="2700" min="0" step="100" oninput="calcAirportTransfer()" />
+</div>
+<div class="tf-field">
+<label>9 人座包車單程（¥）</label>
+<input class="st-input nums" type="number" id="tfCharterJpy" value="22000" min="0" step="500" oninput="calcAirportTransfer()" />
+</div>
+</div>
+<div class="tf-result-grid">
+<div class="tf-res-box" id="tfRailBox">
+<span style="color:var(--muted);">鐵路總價</span>
+<strong class="nums" id="tfRailTwd">-</strong>
+</div>
+<div class="tf-res-box" id="tfCharterBox">
+<span style="color:var(--muted);">包車總價</span>
+<strong class="nums" id="tfCharterTwd">-</strong>
+</div>
+<div class="tf-res-box">
+<span style="color:var(--muted);">每人平均價差</span>
+<strong class="nums" id="tfPerPaxDiff">-</strong>
+</div>
+</div>
+<div class="tf-verdict" id="tfVerdictBox">-</div>
 </div>
 </div>
 </div>
@@ -1317,11 +1443,11 @@
 </div>
 </div>
 <div id="printZineSheet"></div>
-<script src="./js/core.js?v=811"></script>
-<script src="./js/radar.js?v=811"></script>
-<script src="./js/studio.js?v=811"></script>
-<script src="./js/trends.js?v=811"></script>
-<script src="./js/atlas_journal.js?v=811"></script>
-<script src="./js/boot.js?v=811"></script>
+<script src="./js/core.js?v=820"></script>
+<script src="./js/radar.js?v=820"></script>
+<script src="./js/studio.js?v=820"></script>
+<script src="./js/trends.js?v=820"></script>
+<script src="./js/atlas_journal.js?v=820"></script>
+<script src="./js/boot.js?v=820"></script>
 </body>
 </html>
