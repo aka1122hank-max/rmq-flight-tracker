@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>台中質感旅行戰情室 v8.1 ｜ Flagship Travel OS</title>
+<title>台中質感旅行戰情室 v8.1.1 ｜ Flagship Travel OS</title>
 <meta name="theme-color" content="#1C232B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./styles.css" />
+<link rel="stylesheet" href="./styles.css?v=811" />
 </head>
 <body>
 <!-- Passcode Lock Overlay -->
@@ -43,7 +43,7 @@
 <header class="masthead">
 <div class="brand">
 <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.1</span></h1>
+<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.1.1</span></h1>
 <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
 </div>
 <div class="header-right">
@@ -119,9 +119,9 @@
 </label>
 <label class="ctrl-box">預算檔次
 <select id="selHotelTier" onchange="onCustomConfig()">
-<option value="0.82">輕旅 ($2.5-3.8K)</option>
-<option value="1.0" selected>質感 ($3-5K 預設)</option>
-<option value="1.45">奢華 ($5-7.5K)</option>
+<option value="light" selected>輕旅（$3,000 以下・預設）</option>
+<option value="boutique">質感（$3,000–$4,000）</option>
+<option value="star">星級（$4,000 以上）</option>
 </select>
 </label>
 </div>
@@ -144,7 +144,7 @@
 <div class="kpi-sub" id="kpiFloorSub">-</div>
 </div>
 <div class="card">
-<div class="kpi-eyebrow">BOUTIQUE STAY・$3-5K 質感宿水位</div>
+<div class="kpi-eyebrow" id="kpiHotelEyebrow">BOUTIQUE STAY・輕旅（$3,000 以下）水位</div>
 <div class="kpi-val nums" id="kpiHotel">-</div>
 <div class="kpi-sub" id="kpiHotelSub">-</div>
 </div>
@@ -183,7 +183,7 @@
 <!-- Master-Detail Concierge Workspace -->
 <div class="sec-head">
 <h2 class="serif">全航線機＋酒全包矩陣（<span class="nums" id="rowCount">0</span> 條）</h2>
-<span class="sec-hint" id="scenarioNote">目前試算：2 人・1 房・質感旅宿 ($3,000–5,000/晚)</span>
+<span class="sec-hint" id="scenarioNote">目前試算：2 人・1 房・輕旅（$3,000 以下）</span>
 </div>
 
 <section class="workspace">
@@ -340,7 +340,7 @@
 <button type="button" class="btn" id="bpHotelResetBtn" style="padding:2px 8px;font-size:0.68rem;" onclick="resetHotelNightlyOverride()">還原預設</button>
 </div>
 <div class="bp-hotel-slider-row">
-<input type="range" id="bpHotelSlider" min="2000" max="25000" step="100" oninput="onHotelNightlySlider(this.value)" aria-label="每晚住宿估價滑桿" />
+<input type="range" id="bpHotelSlider" min="1500" max="25000" step="100" oninput="onHotelNightlySlider(this.value)" aria-label="每晚住宿估價滑桿" />
 <span style="font-size:0.72rem;color:var(--muted);">NT$</span>
 <input type="number" class="bp-hotel-num nums" id="bpHotelNum" min="1000" max="50000" step="100" oninput="onHotelNightlyInput(this.value)" aria-label="每晚住宿估價輸入" />
 <span style="font-size:0.72rem;color:var(--muted);">/晚</span>
@@ -1073,7 +1073,7 @@
 </div>
 </div>
 
-<footer>TAICHUNG TRAVEL CONCIERGE v8.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+<footer>TAICHUNG TRAVEL CONCIERGE v8.1.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
 </div>
 
 
@@ -1317,11 +1317,11 @@
 </div>
 </div>
 <div id="printZineSheet"></div>
-<script src="./js/core.js"></script>
-<script src="./js/radar.js"></script>
-<script src="./js/studio.js"></script>
-<script src="./js/trends.js"></script>
-<script src="./js/atlas_journal.js"></script>
-<script src="./js/boot.js"></script>
+<script src="./js/core.js?v=811"></script>
+<script src="./js/radar.js?v=811"></script>
+<script src="./js/studio.js?v=811"></script>
+<script src="./js/trends.js?v=811"></script>
+<script src="./js/atlas_journal.js?v=811"></script>
+<script src="./js/boot.js?v=811"></script>
 </body>
 </html>

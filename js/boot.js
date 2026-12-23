@@ -1,6 +1,8 @@
 // v7.4 js/boot.js — Unified Startup Order (loaded last after all modules)
 initTheme();
 applyRadarDepthUI();
+if (typeof syncHotelTierOptions === "function") syncHotelTierOptions();
+if (typeof bindStayLinksGuard === "function") bindStayLinksGuard();
 initPwaOfflineEngine();
 captureIncomingSyncHash();
 checkLock();
