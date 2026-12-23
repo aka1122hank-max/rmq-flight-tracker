@@ -1246,6 +1246,7 @@
 
       const listEl = document.getElementById("dfBagList");
       if (listEl) listEl.innerHTML = chipsHtml;
+      if (typeof renderBaggageConsole === "function") renderBaggageConsole();
     }
 
     async function copySakeBagList() {
@@ -1373,7 +1374,7 @@
       if (!p) return;
       const targetKey = forcedCity || (CURATION?.cities?.[p.cityKey] ? p.cityKey : null);
       if (!targetKey) { openCityHandbookPicker("pin", pinId, `「${p.title}」所屬航點 ${p.cityKey}（${p.pref}）尚無專屬城市手冊`); return; }
-      const catMap = { luxury: "購物", npb: "景點", treasure: "購物" };
+      const catMap = { luxury: "購物", npb: "景點", treasure: "購物", oshi: "購物" };
       const tag = (p.cityKey !== targetKey) ? `［${p.pref}］` : "";
       quickAddTreasureToStudio(targetKey, "wish", p.title, catMap[p.track] || "景點", p.pref, `${tag}${p.badge}｜${p.tip}`);
     }
@@ -1409,7 +1410,7 @@
 
       const rows = INTEREST_PINS.filter(p => {
         if (!crossRegion && p.reg !== SAKE_REGION) return false;
-        if (["luxury", "npb", "treasure"].includes(INTEREST_TRACK) && p.track !== INTEREST_TRACK) return false;
+        if (["luxury", "npb", "treasure", "oshi"].includes(INTEREST_TRACK) && p.track !== INTEREST_TRACK) return false;
         if (q && !`${p.pref}${p.title}${p.badge}${p.desc}${p.tip}${p.season}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -1417,7 +1418,8 @@
       const trackMeta = {
         luxury: { label: "精品退稅", cls: "b-tr-luxury", cardCls: "is-luxury" },
         npb: { label: "日職球場", cls: "b-tr-npb", cardCls: "is-npb" },
-        treasure: { label: "文具扭蛋", cls: "b-tr-treasure", cardCls: "is-treasure" }
+        treasure: { label: "文具扭蛋", cls: "b-tr-treasure", cardCls: "is-treasure" },
+        oshi: { label: "⭐ 追星應援", cls: "b-tr-oshi", cardCls: "is-oshi" }
       };
 
       box.innerHTML = rows.length ? rows.map(p => {
@@ -1518,7 +1520,8 @@
           const hasLux = items.some(x => x.track === "luxury");
           const hasNpb = items.some(x => x.track === "npb");
           const hasTr = items.some(x => x.track === "treasure");
-          const tagStr = [hasLux ? "精品" : "", hasNpb ? "球場" : "", hasTr ? "尋寶" : ""].filter(Boolean).join("・");
+          const hasOshi = items.some(x => x.track === "oshi");
+          const tagStr = [hasLux ? "精品" : "", hasNpb ? "球場" : "", hasTr ? "尋寶" : "", hasOshi ? "追星" : ""].filter(Boolean).join("・");
           return `<button class="sa-reg-btn ${r.id === SAKE_REGION ? 'active' : ''}" onclick="selectSakeRegion('${r.id}')">
             <span class="sa-reg-k">${items.length} 釘 · ${tagStr}</span>
             <span class="sa-reg-n">${r.label}</span>
@@ -1613,7 +1616,8 @@
       const trackMeta = {
         luxury: { label: "精品退稅", cls: "b-tr-luxury", cardCls: "is-luxury" },
         npb: { label: "日職球場", cls: "b-tr-npb", cardCls: "is-npb" },
-        treasure: { label: "文具扭蛋", cls: "b-tr-treasure", cardCls: "is-treasure" }
+        treasure: { label: "文具扭蛋", cls: "b-tr-treasure", cardCls: "is-treasure" },
+        oshi: { label: "⭐ 追星應援", cls: "b-tr-oshi", cardCls: "is-oshi" }
       };
       const pinHtml = pins.length ? pins.map(p => {
         const tm = trackMeta[p.track] || trackMeta.treasure;

@@ -321,9 +321,24 @@
       if (tab === "shop") renderShopCard();
     }
 
+    let DIET_CARD_MODE = "food";
+    function switchDietCardMode(mode) {
+      DIET_CARD_MODE = mode === "seat" ? "seat" : "food";
+      const food = document.getElementById("dietCardJp");
+      const seat = document.getElementById("seatCardJp");
+      if (food) food.style.display = DIET_CARD_MODE === "food" ? "block" : "none";
+      if (seat) seat.style.display = DIET_CARD_MODE === "seat" ? "block" : "none";
+      document.getElementById("dietModeFoodBtn")?.classList.toggle("active", DIET_CARD_MODE === "food");
+      document.getElementById("dietModeSeatBtn")?.classList.toggle("active", DIET_CARD_MODE === "seat");
+    }
+
     function toggleDietFontSize() {
-      const card = document.getElementById("dietCardJp");
-      const isXl = card.classList.toggle("is-xl");
+      const food = document.getElementById("dietCardJp");
+      const seat = document.getElementById("seatCardJp");
+      const active = DIET_CARD_MODE === "seat" ? seat : food;
+      const isXl = active ? active.classList.toggle("is-xl") : false;
+      if (food) food.classList.toggle("is-xl", isXl);
+      if (seat) seat.classList.toggle("is-xl", isXl);
       document.getElementById("dietSizeBtn").textContent = isXl ? "標準字體" : "放大字體";
     }
 
@@ -369,10 +384,170 @@
         st.textContent = `差 ¥${(5500 - amtIn).toLocaleString()} 達免稅門檻`;
         st.style.color = "var(--terra)";
       }
-      const netCard = Math.round(twdFree * 0.985);
+      const netPct = getPayCardNetPct();
+      const netCard = Math.round(twdFree * (1 - netPct / 100));
       document.getElementById("ptCardNet").textContent = amtIn
-        ? `${isJpy ? "免稅價" : "含稅價"}刷 3% 海外回饋卡（扣 1.5% 手續費）淨成本約 NT$ ${netCard.toLocaleString()}。`
-        : "刷海外回饋 3% 卡扣 1.5% 手續費後，實際約再省 1.5%。";
+        ? `${isJpy ? "免稅價" : "含稅價"}依海外淨回饋 ${netPct.toFixed(1)}% 試算，刷卡實付約 NT$ ${netCard.toLocaleString()}。`
+        : `目前設定海外刷卡淨回饋 ${netPct.toFixed(1)}%（總回饋 − 1.5% 手續費）。`;
+
+      renderPayCompare(freeAmt, fx, isJpy, curr);
+      renderTaxSealWarning();
+    }
+
+    // --- v8.0 Card vs. Cash Quick Compare (rmq_pay_pref_v80) ---
+    const PAY_PREF_KEY = "rmq_pay_pref_v80";
+    let PAY_PREF = { cashRate: "", cardNetPct: 1.5 };
+    try {
+      const savedPay = JSON.parse(localStorage.getItem(PAY_PREF_KEY) || "null");
+      if (savedPay && typeof savedPay === "object") {
+        PAY_PREF = {
+          cashRate: savedPay.cashRate === "" || savedPay.cashRate == null ? "" : String(savedPay.cashRate),
+          cardNetPct: isFinite(Number(savedPay.cardNetPct)) ? Number(savedPay.cardNetPct) : 1.5
+        };
+      }
+    } catch (_) {}
+
+    function savePayPref() {
+      try { localStorage.setItem(PAY_PREF_KEY, JSON.stringify(PAY_PREF)); } catch (_) {}
+    }
+    function getPayCardNetPct() {
+      const v = Number(PAY_PREF.cardNetPct);
+      return isFinite(v) ? Math.max(-5, Math.min(20, v)) : 1.5;
+    }
+    function syncPayPrefInputs() {
+      const cr = document.getElementById("ptCashRate");
+      const cp = document.getElementById("ptCardNetPct");
+      if (cr && document.activeElement !== cr) cr.value = PAY_PREF.cashRate;
+      if (cp && document.activeElement !== cp) cp.value = String(PAY_PREF.cardNetPct);
+    }
+    function onPayPrefInput() {
+      PAY_PREF.cashRate = (document.getElementById("ptCashRate")?.value || "").trim();
+      const rawPct = document.getElementById("ptCardNetPct")?.value;
+      PAY_PREF.cardNetPct = rawPct === "" ? 1.5 : Number(rawPct);
+      savePayPref();
+      calcPocketTax();
+    }
+    function renderPayCompare(amt, liveFx, isJpy, curr) {
+      const box = document.getElementById("ptPayCompare");
+      if (!box) return;
+      syncPayPrefInputs();
+      const cashFx = (isJpy && Number(PAY_PREF.cashRate) > 0) ? Number(PAY_PREF.cashRate) : liveFx;
+      const netPct = getPayCardNetPct();
+      const cashTwd = Math.round(amt * cashFx);
+      const cardTwd = Math.round(amt * liveFx * (1 - netPct / 100));
+      const diff = Math.abs(cashTwd - cardTwd);
+      const cardBest = cardTwd <= cashTwd;
+      const label = amt > 0
+        ? (diff === 0 ? "兩種方式成本相近" : `建議${cardBest ? "刷卡" : "付現"}，省約 NT$ ${diff.toLocaleString()}`)
+        : "輸入上方金額即並排比較刷卡與付現";
+      box.innerHTML = `<div class="pay-compare-grid">
+        <div class="pay-opt ${amt > 0 && !cardBest ? "best" : ""}">
+          <span>付現 NT$（均價 ${cashFx.toFixed(isJpy ? 4 : 5)}）</span>
+          <strong class="nums">NT$ ${cashTwd.toLocaleString()}</strong>
+        </div>
+        <div class="pay-opt ${amt > 0 && cardBest ? "best" : ""}">
+          <span>刷卡實付（淨回饋 ${netPct.toFixed(1)}%）</span>
+          <strong class="nums">NT$ ${cardTwd.toLocaleString()}</strong>
+        </div>
+      </div>
+      <div style="font-size:0.72rem;color:var(--teal);font-weight:700;margin-top:5px;">${escapeHtml(label)}</div>`;
+    }
+    function renderTaxSealWarning() {
+      const warnEl = document.getElementById("ptSealWarn");
+      if (!warnEl) return;
+      const hasCons = !!document.getElementById("ptCatConsumable")?.checked;
+      const hasGen = !!document.getElementById("ptCatGeneral")?.checked;
+      if (hasCons && hasGen) {
+        warnEl.innerHTML = `<div class="gb-seal-warn">⚠ <strong>防封袋提醒：</strong>同時購買「消耗品」與「一般品」建議分兩筆結帳，避免新鞋或外套與藥妝一起被封進免稅袋、在日本境內無法拆封使用。</div>`;
+      } else {
+        warnEl.innerHTML = "";
+      }
+    }
+
+    // --- v8.0 5-Person Baggage Weight Console (rmq_baggage_cfg_v80) ---
+    const BAGGAGE_CFG_KEY = "rmq_baggage_cfg_v80";
+    let BAGGAGE_CFG = { pax: 5, cabinPerPaxKg: 10, checkedTotalKg: 40, manualExtraG: 0 };
+    try {
+      const savedBag = JSON.parse(localStorage.getItem(BAGGAGE_CFG_KEY) || "null");
+      if (savedBag && typeof savedBag === "object") {
+        BAGGAGE_CFG = {
+          pax: Math.max(1, Math.min(10, Number(savedBag.pax) || 5)),
+          cabinPerPaxKg: Math.max(0, Math.min(20, Number(savedBag.cabinPerPaxKg) || 10)),
+          checkedTotalKg: Math.max(1, Math.min(200, Number(savedBag.checkedTotalKg) || 40)),
+          manualExtraG: Math.max(0, Math.round(Number(savedBag.manualExtraG) || 0))
+        };
+      }
+    } catch (_) {}
+
+    function saveBaggageCfg() {
+      try { localStorage.setItem(BAGGAGE_CFG_KEY, JSON.stringify(BAGGAGE_CFG)); } catch (_) {}
+    }
+    function updateBaggageCfg(patch) {
+      if (!patch || typeof patch !== "object") return;
+      if (patch.pax != null) BAGGAGE_CFG.pax = Math.max(1, Math.min(10, Number(patch.pax) || 5));
+      if (patch.cabinPerPaxKg != null) BAGGAGE_CFG.cabinPerPaxKg = Math.max(0, Math.min(20, Number(patch.cabinPerPaxKg) || 0));
+      if (patch.checkedTotalKg != null) BAGGAGE_CFG.checkedTotalKg = Math.max(1, Math.min(200, Number(patch.checkedTotalKg) || 20));
+      if (patch.manualExtraG != null) BAGGAGE_CFG.manualExtraG = Math.max(0, Math.round(Number(patch.manualExtraG) || 0));
+      saveBaggageCfg();
+      renderBaggageConsole();
+    }
+    function calcBaggageSummary() {
+      const sakeBottles = (typeof SAKE_BAG !== "undefined" ? SAKE_BAG : []).reduce((s, b) => s + (b.qty || 1), 0);
+      const sakeG = sakeBottles * 1250; // 720ml bottle incl. glass ~1,250g
+      let gbG = 0, gbCount = 0;
+      if (typeof GROUPBUY_PICKS !== "undefined" && typeof findTrendItem === "function") {
+        GROUPBUY_PICKS.forEach(id => {
+          const it = findTrendItem(id);
+          if (it) { gbG += Math.max(0, Number(it.weight_g) || 0); gbCount++; }
+        });
+      }
+      const manualG = Math.max(0, Math.round(Number(BAGGAGE_CFG.manualExtraG) || 0));
+      const totalG = sakeG + gbG + manualG;
+      const limitG = Math.max(1000, BAGGAGE_CFG.checkedTotalKg * 1000);
+      const pct = Math.round((totalG / limitG) * 100);
+      const level = pct > 95 ? "warn-95" : (pct > 80 ? "warn-80" : "ok");
+      const cabinTotalKg = BAGGAGE_CFG.pax * BAGGAGE_CFG.cabinPerPaxKg;
+      return { sakeBottles, sakeG, gbCount, gbG, manualG, totalG, limitG, pct, level, cabinTotalKg };
+    }
+    function renderBaggageConsole() {
+      const st = calcBaggageSummary();
+      const kg = g => (g / 1000).toFixed(2) + " kg";
+      const badgeCls = st.level === "warn-95" ? "b-s" : (st.level === "warn-80" ? "b-window" : "b-a");
+      const statusTxt = st.level === "warn-95" ? "🔴 接近超重！" : (st.level === "warn-80" ? "🟡 已逾 80%" : "🟢 餘裕充沛");
+      const consoleEl = document.getElementById("saBaggageConsole");
+      if (consoleEl) {
+        consoleEl.innerHTML = `
+          <div class="bag-head">
+            <div>
+              <strong class="serif" style="font-size:0.9rem;">🧳 5 人廉航行李配重總控台</strong>
+              <span class="badge ${badgeCls} nums" style="margin-left:6px;">${kg(st.totalG)} / ${BAGGAGE_CFG.checkedTotalKg} kg（${st.pct}%）${statusTxt}</span>
+            </div>
+            <span style="font-size:0.72rem;color:var(--muted);">手提額度：${BAGGAGE_CFG.pax} 人 × ${BAGGAGE_CFG.cabinPerPaxKg} kg = ${st.cabinTotalKg} kg</span>
+          </div>
+          <div class="bag-controls">
+            <span>託運總重：</span>
+            ${[20, 40, 60].map(k => `<button type="button" class="btn ${BAGGAGE_CFG.checkedTotalKg === k ? "active" : ""}" style="padding:2px 8px;font-size:0.71rem;" data-act="bag-preset" data-kg="${k}">${k}kg</button>`).join("")}
+            <label style="margin-left:6px;">手提/人(kg) <input type="number" min="0" max="20" style="width:48px;" value="${BAGGAGE_CFG.cabinPerPaxKg}" onchange="updateBaggageCfg({cabinPerPaxKg:this.value})" /></label>
+            <label style="margin-left:4px;">其他戰利品(kg) <input type="number" min="0" step="0.5" style="width:62px;" value="${(st.manualG / 1000).toFixed(1)}" onchange="updateBaggageCfg({manualExtraG:Math.round((Number(this.value)||0)*1000)})" /></label>
+            <button type="button" class="btn" style="padding:2px 7px;font-size:0.7rem;" data-act="bag-add-g" data-g="1000">+1kg</button>
+          </div>
+          <div class="bag-meter-track"><div class="bag-meter-fill ${st.level}" style="width:${Math.min(100, st.pct)}%;"></div></div>
+          <div class="bag-breakdown nums">
+            <span>清酒 ${st.sakeBottles} 瓶 ≈ ${kg(st.sakeG)}</span>
+            <span>團購候補 ${st.gbCount} 項 ≈ ${kg(st.gbG)}</span>
+            <span>其他戰利品 ≈ ${kg(st.manualG)}</span>
+          </div>`;
+      }
+      const miniEl = document.getElementById("trBaggageMini");
+      if (miniEl) {
+        miniEl.innerHTML = `<div class="bag-mini">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span><strong>🧳 託運配重連動：</strong>團購候補 ${st.gbCount} 項 (${kg(st.gbG)}) ＋ 清酒 ${st.sakeBottles} 瓶 (${kg(st.sakeG)}) ＋ 其他 (${kg(st.manualG)})</span>
+            <span class="badge ${badgeCls} nums">${kg(st.totalG)} / ${BAGGAGE_CFG.checkedTotalKg} kg（${st.pct}%）${statusTxt}</span>
+          </div>
+          <div class="bag-meter-track" style="height:7px;margin:5px 0 0;"><div class="bag-meter-fill ${st.level}" style="width:${Math.min(100, st.pct)}%;"></div></div>
+        </div>`;
+      }
     }
 
     // ==========================================
@@ -539,7 +714,7 @@
     async function createStudioSyncLink() {
       if (!STUDIO_STATE) loadStudioCity(SELECTED_KEY && CURATION?.cities?.[SELECTED_KEY] ? SELECTED_KEY : "NRT");
       const payload = {
-        v: 73,
+        v: 80,
         city: STUDIO_CITY,
         ts: new Date().toISOString().slice(0, 16).replace("T", " "),
         st: STUDIO_STATE,
@@ -547,7 +722,10 @@
         notes: CUSTOM_NOTES || {},
         budgetTargets: CUSTOM_BUDGET_TARGETS || {},
         customTaxi: loadCustomTaxiHotel() || null,
-        trends: USER_TRENDS || []
+        trends: USER_TRENDS || [],
+        groupbuyPicks: (typeof GROUPBUY_PICKS !== "undefined" ? GROUPBUY_PICKS : []),
+        baggageCfg: BAGGAGE_CFG,
+        payPref: PAY_PREF
       };
       try {
         const token = await encodeSyncPayload(payload);
@@ -607,6 +785,10 @@
         if (parsed.budgetTargets && typeof parsed.budgetTargets === "object") extras.push(`預算目標 ${Object.keys(parsed.budgetTargets).length} 筆`);
         if (parsed.customTaxi && parsed.customTaxi.name_jp) extras.push("自訂司機飯店卡");
         if (Array.isArray(parsed.trends) && parsed.trends.length) extras.push(`自建選物卡 ${parsed.trends.length} 張`);
+        if (Array.isArray(parsed.groupbuyPicks) && parsed.groupbuyPicks.length) extras.push(`團購候補 ${parsed.groupbuyPicks.length} 項`);
+        if (parsed.baggageCfg && typeof parsed.baggageCfg === "object") extras.push("行李配重設定");
+        if (parsed.payPref && typeof parsed.payPref === "object") extras.push("刷卡／現金設定");
+        if (Array.isArray(parsed.st?.milestones) && parsed.st.milestones.length) extras.push(`行前倒數 ${parsed.st.milestones.length} 項`);
 
         openStudioModal(`收到家人同步包｜${cityZh}`, `
           <div style="font-size:0.8rem;color:var(--ink-soft);">
@@ -687,6 +869,22 @@
           }));
         }
         if (Array.isArray(p.trends) && p.trends.length) mergeIncomingUserTrends(p.trends);
+        if (Array.isArray(p.groupbuyPicks) && typeof GROUPBUY_PICKS !== "undefined") {
+          GROUPBUY_PICKS = replace
+            ? [...new Set(p.groupbuyPicks.map(String))]
+            : [...new Set([...GROUPBUY_PICKS, ...p.groupbuyPicks.map(String)])];
+          if (typeof saveGroupbuyPicks === "function") saveGroupbuyPicks();
+        }
+        if (p.baggageCfg && typeof p.baggageCfg === "object") {
+          BAGGAGE_CFG = { ...BAGGAGE_CFG, ...p.baggageCfg };
+          saveBaggageCfg();
+        }
+        if (p.payPref && typeof p.payPref === "object") {
+          PAY_PREF = { ...PAY_PREF, ...p.payPref };
+          savePayPref();
+          syncPayPrefInputs();
+        }
+        if (typeof renderBaggageConsole === "function") renderBaggageConsole();
       } catch (_) {}
     }
 
@@ -697,11 +895,11 @@
       const isOnline = navigator.onLine;
       const swReady = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
       const photoCnt = (typeof TRAVELOGUES !== "undefined" ? TRAVELOGUES : []).reduce((s, t) => s + (t.photos || []).length, 0);
-      openStudioModal("離線快取與同步自癒中心（v7.4）", `
+      openStudioModal("離線快取與同步自癒中心（v8.0）", `
         <div style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
           <div class="sync-card-grid">
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">目前連線</div><strong>${isOnline ? "🟢 線上連線中" : "✈ 離線模式"}</strong></div>
-            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v7.4 就緒" : "尚未啟動"}</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.0 就緒" : "尚未啟動"}</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">圖鑑模組</div><strong>${SAKE_ATLAS_ITEMS.length} 酒 / ${INTEREST_PINS.length} 釘</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">本機遊記相片</div><strong>${photoCnt} 張</strong></div>
           </div>
@@ -883,21 +1081,38 @@
       }
       updateShopCard();
     }
+    let SHOP_SCENARIO = "general";
+    function setShopScenario(scene) {
+      SHOP_SCENARIO = ["general", "oshi", "apparel"].includes(scene) ? scene : "general";
+      document.querySelectorAll("#shopSceneBar button").forEach(b => {
+        b.classList.toggle("active", b.dataset.scene === SHOP_SCENARIO);
+      });
+      updateShopCard();
+    }
     function updateShopCard() {
       const v = id => (document.getElementById(id)?.value || "").trim();
       const brand = v("shopBrand"), name = v("shopNameJp"), model = v("shopModel");
       const box = document.getElementById("shopCardJp");
       if (!box) return;
       const title = [brand, name].filter(Boolean).join(" ") || "（上方輸入品牌與商品名稱）";
+      let sceneJp = "店頭に在庫はございますでしょうか。";
+      let sceneZh = "請問有現貨嗎？可以辦免稅嗎？護照在這裡。";
+      if (SHOP_SCENARIO === "oshi") {
+        sceneJp = "こちらの公式グッズ・限定盤、または購入特典（入場特典）の在庫はまだございますでしょうか。";
+        sceneZh = "追星應援：請問這項官方周邊、限定盤或購入特典還有庫存嗎？可以辦免稅嗎？";
+      } else if (SHOP_SCENARIO === "apparel") {
+        sceneJp = "こちらの商品の別のサイズや色違いの在庫はございますか。試着させていただいてもよろしいでしょうか。";
+        sceneZh = "服飾代購：請問還有其他尺寸或顏色嗎？方便試穿嗎？可以辦免稅嗎？";
+      }
       box.innerHTML = `
         <div style="font-size:0.72em;color:#7C776F;font-weight:700;">店員さんへ（致店員）</div>
         <div>恐れ入ります、こちらの商品を探しております。</div>
         <div class="big" style="margin:4px 0;">${escapeHtml(title)}</div>
         ${model ? `<div>型番：<strong>${escapeHtml(model)}</strong></div>` : ""}
-        <div>店頭に在庫はございますでしょうか。</div>
+        <div>${sceneJp}</div>
         <div>免税（Tax Free）でお会計をお願いできますか。パスポートをご用意しております。</div>
         <div style="font-size:0.8em;color:#4A4843;margin-top:6px;">ありがとうございます。よろしくお願いいたします。</div>
-        <div style="font-size:0.66em;color:#7C776F;margin-top:6px;font-weight:500;">（中文：請問有現貨嗎？可以辦免稅嗎？護照在這裡。）</div>`;
+        <div style="font-size:0.66em;color:#7C776F;margin-top:6px;font-weight:500;">（中文：${sceneZh}）</div>`;
     }
     function toggleShopFontSize() {
       const card = document.getElementById("shopCardJp");
@@ -958,5 +1173,17 @@
         case "wish-filter": setStudioWishFilter(d.key, d.v); break;
         case "jn-save-meta": saveJournalMeta(d.id); break;
         case "jn-del-trip": deleteJournalTrip(d.id); break;
+        case "tr-view": setTrendView(d.v); break;
+        case "tr-gb-cat": setTrendGbCat(d.v); break;
+        case "tr-gb-carry": setTrendGbCarry(d.v); break;
+        case "tr-gb-pick": toggleGroupbuyPick(d.id); break;
+        case "tr-gb-copy-line": copyGroupbuyLineCopy(); break;
+        case "tr-gb-csv": exportGroupbuyCsv(); break;
+        case "tr-gb-txt": copyGroupbuyPlainText(); break;
+        case "shop-scene": setShopScenario(d.scene); break;
+        case "ms-toggle": toggleStudioMilestone(Number(d.idx)); break;
+        case "ms-del": delStudioMilestone(Number(d.idx)); break;
+        case "bag-preset": updateBaggageCfg({ checkedTotalKg: Number(d.kg) }); break;
+        case "bag-add-g": updateBaggageCfg({ manualExtraG: (Number(BAGGAGE_CFG.manualExtraG) || 0) + Number(d.g) }); break;
       }
     });

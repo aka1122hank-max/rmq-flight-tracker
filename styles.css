@@ -2532,3 +2532,120 @@ font-size: 0.76rem;
 .badge-wt { background: var(--surface-warm); color: var(--muted); border: 1px solid var(--border); font-size: 0.67rem; }
 .badge-gb { background: var(--gold-soft); color: var(--gold-accent); border: 1px solid var(--gold-border); font-size: 0.67rem; font-weight: 700; }
 
+
+
+/* ==========================================
+   v8.0 Flagship Family OS Components
+   ========================================== */
+.tr-view-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tr-view-pill {
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-soft);
+  border-radius: 999px; padding: 7px 16px; font-size: 0.82rem; font-weight: 700;
+  cursor: pointer; transition: all 0.16s ease;
+}
+.tr-view-pill:hover { border-color: var(--gold-accent); color: var(--ink); }
+.tr-view-pill.active {
+  background: linear-gradient(135deg, #1C232B, #2D3947); color: #F6F2EB;
+  border-color: #B47B1E; box-shadow: 0 4px 12px rgba(28, 35, 43, 0.18);
+}
+[data-theme="cabin"] .tr-view-pill.active {
+  background: linear-gradient(135deg, #B47B1E, #D9A441); color: #101722; border-color: #E5C17A;
+}
+
+.gb-toolbar {
+  background: var(--surface); border: 1px solid var(--gold-border); border-radius: 14px;
+  padding: 11px 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.gb-toolbar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gb-toolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.gb-seal-warn {
+  background: var(--gold-soft); border: 1px solid var(--gold-border); border-left: 4px solid #B47B1E;
+  color: var(--ink); border-radius: 10px; padding: 8px 11px; font-size: 0.74rem; line-height: 1.5; margin-top: 6px;
+}
+.gb-compliance {
+  background: var(--surface-warm); border: 1px dashed var(--border-strong); border-radius: 12px;
+  padding: 9px 13px; margin-top: 12px; font-size: 0.73rem; color: var(--muted); line-height: 1.55;
+}
+.badge-consumable { background: var(--terra-soft); color: var(--terra); font-size: 0.66rem; }
+.badge-general { background: var(--teal-soft); color: var(--teal); font-size: 0.66rem; }
+.badge-light { background: var(--teal-soft); color: var(--teal); font-size: 0.66rem; }
+.badge-caution { background: var(--gold-soft); color: var(--gold-accent); border: 1px solid var(--gold-border); font-size: 0.66rem; }
+.sa-card.is-gb-picked { border-color: var(--gold-border); box-shadow: 0 0 0 1px var(--gold-border); }
+
+/* 5-Person Baggage Weight Console */
+.bag-console {
+  background: var(--surface-warm); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 14px; margin: 10px 0 12px;
+}
+.bag-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bag-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; font-size: 0.73rem; color: var(--ink-soft); }
+.bag-controls input, .bag-controls select { padding: 3px 7px; font-size: 0.73rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); }
+.bag-meter-track { height: 10px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--border); overflow: hidden; margin: 8px 0 6px; }
+.bag-meter-fill { height: 100%; border-radius: 999px; background: var(--teal); transition: width 0.25s ease, background 0.25s ease; }
+.bag-meter-fill.warn-80 { background: #D9A441; }
+.bag-meter-fill.warn-95 { background: #B85C38; }
+.bag-breakdown { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; color: var(--ink-soft); }
+.bag-mini {
+  background: var(--surface-warm); border: 1px solid var(--border); border-radius: 12px;
+  padding: 8px 12px; margin-bottom: 10px; font-size: 0.74rem;
+}
+
+/* Pre-trip Milestones Countdown Bar */
+.ms-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.ms-row {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+  border-radius: 10px; border: 1px solid var(--border); background: var(--st-bg, var(--surface-warm));
+  font-size: 0.78rem;
+}
+.ms-row.ms-urgent {
+  border-color: #B47B1E; background: var(--gold-soft); box-shadow: 0 2px 8px rgba(180, 123, 30, 0.14);
+}
+.ms-row.ms-done { opacity: 0.6; }
+.ms-row.ms-done .ms-title { text-decoration: line-through; }
+.ms-days { font-weight: 800; font-size: 0.72rem; white-space: nowrap; }
+
+/* Split-Group ("兵分兩路") Itinerary Card */
+.st-split-card {
+  background: var(--st-card); border: 1.5px solid var(--gold-border); border-radius: 14px;
+  padding: 11px 13px; margin-bottom: 10px; box-shadow: var(--st-shadow);
+}
+.st-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.st-split-col {
+  background: var(--surface-warm); border: 1px solid var(--border); border-radius: 10px;
+  padding: 8px 10px; font-size: 0.77rem; line-height: 1.5;
+}
+.st-split-col.group-a { border-left: 3px solid #B47B1E; }
+.st-split-col.group-b { border-left: 3px solid #245953; }
+.st-split-meet {
+  margin-top: 8px; padding: 7px 10px; border-radius: 9px; background: var(--teal-soft);
+  color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  flex-wrap: wrap; font-size: 0.75rem; font-weight: 700;
+}
+@media (max-width: 560px) { .st-split-grid { grid-template-columns: 1fr; } }
+
+/* Card vs. Cash Quick Compare */
+.pay-compare-box {
+  background: var(--surface-warm); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 12px; margin-top: 10px;
+}
+.pay-compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.pay-opt {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 7px 10px; font-size: 0.73rem;
+}
+.pay-opt.best { border-color: var(--teal); background: var(--teal-soft); }
+.pay-opt strong { display: block; font-size: 0.98rem; margin-top: 2px; }
+.tax-seal-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+
+/* 5-Person Seating Card */
+.seat-card-jp {
+  background: #FFFDF8; color: #1C232B; border: 2px solid #245953; border-radius: 16px;
+  padding: 18px 16px; font-size: 1rem; line-height: 1.65;
+}
+.seat-card-jp.is-xl { font-size: 1.28rem; }
+[data-theme="cabin"] .seat-card-jp { background: #F6F2EB; }
+
+/* Oshi Interest Track Badge & Card */
+.b-tr-oshi { background: rgba(122, 86, 138, 0.14); color: #6B477A; border: 1px solid rgba(122, 86, 138, 0.35); }
+[data-theme="cabin"] .b-tr-oshi { background: rgba(182, 148, 198, 0.2); color: #D7BDE2; border-color: rgba(182, 148, 198, 0.45); }
+.sa-card.is-oshi { border-top: 3px solid #7A568A; }
