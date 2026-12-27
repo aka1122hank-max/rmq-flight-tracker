@@ -272,8 +272,18 @@
       try {
         const sp = new URLSearchParams(window.location.search);
         const qCity = (sp.get("city") || "").toUpperCase();
+        const qRoute = (sp.get("route") || "").toUpperCase();
+        const qPax = Number(sp.get("pax") || 0);
         const qMode = (sp.get("mode") || "").toLowerCase();
-        if (qCity && CURATION?.cities?.[qCity]) {
+
+        if (qPax === 5 || qPax === 2) {
+          applyPreset(qPax === 5 ? "family5" : "couple");
+        }
+        if (qRoute && (DASH?.routes || []).some(r => r.key === qRoute)) {
+          switchAppMode("radar");
+          setRadarDepth("commander");
+          selectRoute(qRoute);
+        } else if (qCity && CURATION?.cities?.[qCity]) {
           SELECTED_KEY = qCity;
           ACTIVE_CURATION_KEY = qCity;
           renderAll();
@@ -1019,11 +1029,11 @@
       const swReady = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
       const photoCnt = (typeof TRAVELOGUES !== "undefined" ? TRAVELOGUES : []).reduce((s, t) => s + (t.photos || []).length, 0);
       const vaultCnt = buildFullVaultBackupPayload().key_count;
-      openStudioModal("離線快取與同步自癒中心（v8.2）", `
+      openStudioModal("離線快取與同步自癒中心（v8.3）", `
         <div style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
           <div class="sync-card-grid">
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">目前連線</div><strong>${isOnline ? "🟢 線上連線中" : "✈ 離線模式"}</strong></div>
-            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.2 就緒" : "尚未啟動"}</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.3 就緒" : "尚未啟動"}</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">圖鑑模組</div><strong>${SAKE_ATLAS_ITEMS.length} 酒 / ${INTEREST_PINS.length} 釘</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">本機遊記相片</div><strong>${photoCnt} 張</strong></div>
           </div>

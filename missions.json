@@ -1,0 +1,33 @@
+{
+  "schema_version": "8.3",
+  "updated_at": "2026-12-27",
+  "missions": [
+    {
+      "id": "m_cnx_cny",
+      "title": "2027 過年清邁 2 人輕旅",
+      "route_keys": ["TPE_CNX", "CNX"],
+      "target_window": "2027-02-08~2027-02-18",
+      "pax": 2,
+      "target_pkg_total": 38000,
+      "status": "hunting"
+    },
+    {
+      "id": "m_tyo_may",
+      "title": "2027/05 東京 5 人家庭",
+      "route_keys": ["NRT", "TPE_NRT", "TPE_HND"],
+      "target_window": "2027-05-14~2027-05-24",
+      "pax": 5,
+      "target_pkg_total": 75000,
+      "status": "hunting"
+    },
+    {
+      "id": "m_rmq_escape",
+      "title": "台中出發 5–6 天放空輕旅",
+      "route_keys": ["OKA", "DAD", "NGO", "TAK"],
+      "target_window": "2027-01-15~2027-04-30",
+      "pax": 2,
+      "target_pkg_total": 32000,
+      "status": "hunting"
+    }
+  ]
+}
