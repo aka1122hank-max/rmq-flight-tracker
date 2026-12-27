@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>台中質感旅行戰情室 v8.2 ｜ Flagship Travel OS</title>
+<title>台中質感旅行戰情室 v8.3 ｜ Flagship Travel OS</title>
 <meta name="theme-color" content="#1C232B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./styles.css?v=820" />
+<link rel="stylesheet" href="./styles.css?v=830" />
 </head>
 <body>
 <!-- Passcode Lock Overlay -->
@@ -43,7 +43,7 @@
 <header class="masthead">
 <div class="brand">
 <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.2</span></h1>
+<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.3</span></h1>
 <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
 </div>
 <div class="header-right">
@@ -110,6 +110,17 @@
 </div>
 </section>
 
+<section class="missions-strip" id="missionsStrip" aria-label="狙擊任務看板">
+<div class="missions-head">
+<div>
+<strong class="serif" style="font-size:0.95rem;">🎯 鎖定狙擊任務看板</strong>
+<span class="badge b-b" id="missionsCountBadge" style="margin-left:6px;">0 進行中</span>
+</div>
+<span style="font-size:0.71rem;color:var(--muted);">已開票可切換為確定日期查房模式</span>
+</div>
+<div class="missions-grid" id="missionsGrid"></div>
+</section>
+
 <div id="commanderWorkspace">
 
 
@@ -143,6 +154,10 @@
 <option value="boutique">質感（$3,000–$4,000）</option>
 <option value="star">星級（$4,000 以上）</option>
 </select>
+</label>
+<label class="ctrl-box ctrl-toggle-park" id="lblTpeFreePark" title="勾選後桃園機場停車費歸零，整車僅計來回油資過路 NT$ 1,000">
+<input type="checkbox" id="chkTpeFreePark" onchange="toggleTpeFreePark(this.checked)" />
+<span>🅿️ 信用卡免費停車</span>
 </label>
 </div>
 </section>
@@ -251,10 +266,11 @@
 <div class="parser-panel" id="clearanceParserPanel">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
 <div>
-<strong class="serif" style="font-size:0.98rem;">FB / LINE 清倉貼文・一貼即解析（0 API 消耗）</strong>
-<span class="badge b-s" style="margin-left:6px;">自動算台中真實落地價＋防雷</span>
+<strong class="serif" style="font-size:0.98rem;">貼文 3 秒裁判機・機酒套裝／清倉／A進B出（0 API 消耗）</strong>
+<span class="badge b-s" style="margin-left:6px;">自動 PK 戰情室自組價＋防雷</span>
 </div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;">
+<button class="btn" onclick="fillSampleClearancePost('package')">載入清邁機酒範例</button>
 <button class="btn" onclick="fillSampleClearancePost('single')">載入星宇單篇範例</button>
 <button class="btn" onclick="fillSampleClearancePost('batch')">載入傑弟批次範例</button>
 <button class="btn" onclick="fillSampleClearancePost('openjaw')">載入虎航不同點範例</button>
@@ -1100,7 +1116,7 @@
 </div>
 </div>
 
-<footer>TAICHUNG TRAVEL CONCIERGE v8.2 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+<footer>TAICHUNG TRAVEL CONCIERGE v8.3 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
 </div>
 
 
@@ -1443,11 +1459,11 @@
 </div>
 </div>
 <div id="printZineSheet"></div>
-<script src="./js/core.js?v=820"></script>
-<script src="./js/radar.js?v=820"></script>
-<script src="./js/studio.js?v=820"></script>
-<script src="./js/trends.js?v=820"></script>
-<script src="./js/atlas_journal.js?v=820"></script>
-<script src="./js/boot.js?v=820"></script>
+<script src="./js/core.js?v=830"></script>
+<script src="./js/radar.js?v=830"></script>
+<script src="./js/studio.js?v=830"></script>
+<script src="./js/trends.js?v=830"></script>
+<script src="./js/atlas_journal.js?v=830"></script>
+<script src="./js/boot.js?v=830"></script>
 </body>
 </html>

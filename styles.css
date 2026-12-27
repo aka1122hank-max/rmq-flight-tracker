@@ -3025,3 +3025,123 @@ font-size: 0.76rem;
   font-size: 1.18rem;
   font-weight: 800;
 }
+
+/* ==========================================
+   v8.3 Missions Strip, Free-Park Toggle, Early-Flight Badge & 3-Sec Referee
+   ========================================== */
+.missions-strip {
+  margin: 12px 0 14px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--gold-accent);
+  border-radius: 16px;
+}
+.missions-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.missions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+.mission-card {
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mission-card.is-booked {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+.mission-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mission-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.mission-price-line {
+  font-size: 0.8rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+.mission-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.mission-actions .btn {
+  padding: 3px 9px;
+  font-size: 0.71rem;
+}
+.ctrl-toggle-park {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.ctrl-toggle-park input {
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.b-early {
+  background: #EFEBF3;
+  color: #4A3B5C;
+  border: 1px solid rgba(74, 59, 92, 0.35);
+}
+.b-sig-buy { background: #E4F1EE; color: #1E5650; border: 1px solid rgba(30, 86, 80, 0.35); }
+.b-sig-watch { background: #F5EFE1; color: #8C6526; border: 1px solid rgba(140, 101, 38, 0.35); }
+.b-sig-hold { background: #ECEAE6; color: #64615B; border: 1px solid rgba(100, 97, 91, 0.25); }
+.referee-verdict {
+  margin-top: 7px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.referee-verdict.is-win {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid rgba(36, 89, 83, 0.35);
+}
+.referee-verdict.is-skip {
+  background: var(--terra-soft);
+  color: var(--terra);
+  border: 1px solid rgba(184, 92, 56, 0.35);
+}
+.referee-warn {
+  margin-top: 5px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--gold-soft);
+  color: #7A5210;
+  border: 1px solid var(--gold-border);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+[data-theme="cabin"] .b-early { background: rgba(140, 120, 175, 0.22); color: #DED4EC; }
+[data-theme="cabin"] .b-sig-buy { background: rgba(77, 166, 154, 0.22); color: #B8E5DE; }
+[data-theme="cabin"] .b-sig-watch { background: rgba(212, 169, 90, 0.22); color: #F2DCA8; }
+[data-theme="cabin"] .b-sig-hold { background: rgba(180, 180, 175, 0.16); color: #CFCBC4; }
+[data-theme="cabin"] .referee-warn { color: #F2DCA8; }
+@media print {
+  .missions-strip { display: none !important; }
+}
+
