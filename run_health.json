@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-26 09:14:59",
-  "mode": "overview",
+  "timestamp": "2026-12-27 09:15:23",
+  "mode": "alert",
   "circuit_breaker": {
     "level": 1,
     "label": "節流巡航",
     "sniper_cap": 0,
     "windows": 2,
-    "run_rmq_global": true,
-    "projected_end": 19,
+    "run_rmq_global": false,
+    "projected_end": 23,
     "next_renewal": "2027-01-06",
-    "days_left": 11
+    "days_left": 10
   },
-  "duration_sec": 4.4,
+  "duration_sec": 6.6,
   "api_calls": 1,
   "retries": 0,
   "engines_used": [
@@ -19,8 +19,8 @@
     "SerpApi精準核價(1次)"
   ],
   "serpapi_pool_size": 1,
-  "serpapi_left": 74,
-  "line_quota": "79/200",
+  "serpapi_left": 73,
+  "line_quota": "81/200",
   "windows": [
     "1月規劃",
     "2月規劃"
@@ -33,9 +33,7 @@
     "attempted": [
       "台中➔東京成田(2027-05-16)"
     ],
-    "hits": [
-      "台中➔東京成田"
-    ]
+    "hits": []
   },
   "tiered_health": {
     "tp_live_count": 7,
