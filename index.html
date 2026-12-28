@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>台中質感旅行戰情室 v8.3 ｜ Flagship Travel OS</title>
+<title>台中質感旅行戰情室 v8.3.1 ｜ Flagship Travel OS</title>
 <meta name="theme-color" content="#1C232B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./styles.css?v=830" />
+<link rel="stylesheet" href="./styles.css?v=831" />
 </head>
 <body>
 <!-- Passcode Lock Overlay -->
@@ -43,7 +43,7 @@
 <header class="masthead">
 <div class="brand">
 <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.3</span></h1>
+<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.3.1</span></h1>
 <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
 </div>
 <div class="header-right">
@@ -251,12 +251,14 @@
 </select>
 <select class="filter-input" id="fSort" onchange="renderList()">
 <option value="score">排序：CP 綜合評分</option>
+<option value="fsc_value">排序：傳航價差優勢</option>
 <option value="pkg_total">排序：機＋酒全包最低</option>
 <option value="real_cost">排序：單人機票落地最低</option>
 <option value="hotel_price">排序：質感宿每晚最低</option>
 <option value="leave_days">排序：請假天數最少</option>
 </select>
 <input class="filter-input" type="text" id="fSearch" placeholder="搜尋城市 / 航空..." style="width:140px;" oninput="onRouteSearchInput()" />
+<button class="btn fsc-filter-btn" id="fscOnlyBtn" onclick="toggleFscOnly()">✈️ 傳航推薦榜</button>
 <button class="btn s-filter-btn" id="sGradeOnlyBtn" onclick="toggleSGradeOnly()">✦ 只看 S 臻選</button>
 <button class="btn" id="curatedOnlyBtn" onclick="toggleCuratedOnly()">✦ 僅看策展 9 城</button>
 <button class="btn" id="calViewBtn" onclick="toggleCalView()">即期清艙月曆</button>
@@ -424,6 +426,7 @@
 <canvas id="mainChart"></canvas>
 </div>
 
+<div class="bp-fsc-box" id="bpFscBox" style="display:none;"></div>
 <div class="cta-row">
 <a class="cta-btn cta-primary" id="bpFlightLink" href="#" target="_blank" rel="noopener">查即時航班</a>
 <a class="cta-btn cta-secondary" id="bpHotelLink" href="#" target="_blank" rel="noopener">挑質感飯店</a>
@@ -1116,7 +1119,7 @@
 </div>
 </div>
 
-<footer>TAICHUNG TRAVEL CONCIERGE v8.3 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+<footer>TAICHUNG TRAVEL CONCIERGE v8.3.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
 </div>
 
 
@@ -1459,11 +1462,11 @@
 </div>
 </div>
 <div id="printZineSheet"></div>
-<script src="./js/core.js?v=830"></script>
-<script src="./js/radar.js?v=830"></script>
-<script src="./js/studio.js?v=830"></script>
-<script src="./js/trends.js?v=830"></script>
-<script src="./js/atlas_journal.js?v=830"></script>
-<script src="./js/boot.js?v=830"></script>
+<script src="./js/core.js?v=831"></script>
+<script src="./js/radar.js?v=831"></script>
+<script src="./js/studio.js?v=831"></script>
+<script src="./js/trends.js?v=831"></script>
+<script src="./js/atlas_journal.js?v=831"></script>
+<script src="./js/boot.js?v=831"></script>
 </body>
 </html>

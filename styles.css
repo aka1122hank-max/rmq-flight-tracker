@@ -3145,3 +3145,52 @@ font-size: 0.76rem;
   .missions-strip { display: none !important; }
 }
 
+/* ==========================================
+   v8.3.1 FSC Spread Capsules & Switch-to-FSC Callout
+   ========================================== */
+.b-fsc-direct { background: #E4F1EE; color: #1E5650; border: 1px solid rgba(30, 86, 80, 0.38); }
+.b-fsc-lccwin { background: #F5EFE1; color: #8C6526; border: 1px solid rgba(140, 101, 38, 0.35); }
+.b-fsc-better { background: #EFEBF3; color: #4A3B5C; border: 1px solid rgba(74, 59, 92, 0.38); }
+.b-fsc-invert { background: #FDECE6; color: #A94424; border: 1px solid rgba(169, 68, 36, 0.42); }
+.fsc-filter-btn.active { background: #1E5650; color: #FFFFFF; border-color: #1E5650; }
+.bp-fsc-box {
+  margin: 8px 0;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--surface-warm);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bp-fsc-box.is-alert {
+  background: var(--terra-soft);
+  border-color: rgba(169, 68, 36, 0.42);
+}
+.bp-fsc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bp-fsc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #1E5650;
+  color: #FFFFFF !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #1E5650;
+}
+.bp-fsc-btn:hover { opacity: 0.92; }
+[data-theme="cabin"] .b-fsc-direct { background: rgba(77, 166, 154, 0.22); color: #B8E5DE; }
+[data-theme="cabin"] .b-fsc-lccwin { background: rgba(212, 169, 90, 0.22); color: #F2DCA8; }
+[data-theme="cabin"] .b-fsc-better { background: rgba(140, 120, 175, 0.24); color: #DED4EC; }
+[data-theme="cabin"] .b-fsc-invert { background: rgba(217, 111, 74, 0.24); color: #F9CFC1; }
+
+

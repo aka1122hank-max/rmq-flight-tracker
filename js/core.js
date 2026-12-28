@@ -68,6 +68,7 @@
     let ACTIVE_CURATION_KEY = "TAK";
     let CURATED_ONLY = false;
     let S_GRADE_ONLY = false;
+    let FSC_ONLY = false;
     let STAY_TYPE = "hotel";
     let INCLUDE_LOCAL = false;
     let PINNED_KEYS = [];
@@ -1029,11 +1030,11 @@
       const swReady = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
       const photoCnt = (typeof TRAVELOGUES !== "undefined" ? TRAVELOGUES : []).reduce((s, t) => s + (t.photos || []).length, 0);
       const vaultCnt = buildFullVaultBackupPayload().key_count;
-      openStudioModal("離線快取與同步自癒中心（v8.3）", `
+      openStudioModal("離線快取與同步自癒中心（v8.3.1）", `
         <div style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
           <div class="sync-card-grid">
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">目前連線</div><strong>${isOnline ? "🟢 線上連線中" : "✈ 離線模式"}</strong></div>
-            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.3 就緒" : "尚未啟動"}</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.3.1 就緒" : "尚未啟動"}</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">圖鑑模組</div><strong>${SAKE_ATLAS_ITEMS.length} 酒 / ${INTEREST_PINS.length} 釘</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">本機遊記相片</div><strong>${photoCnt} 張</strong></div>
           </div>
