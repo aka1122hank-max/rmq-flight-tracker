@@ -1025,6 +1025,87 @@
       _routeSearchTimer = setTimeout(() => renderList(), 120);
     }
 
+    const FSC_BENCH_FALLBACK = {
+      OKA: 10500, NGO: 13000, TAK: 12500, KMJ: 13000, NRT: 14500, CTS: 17500,
+      DAD: 12000, HAN: 10500, PQC: 12000, CNX: 13500, ICN: 11500,
+      TPE_KKJ: 12500, TPE_OIT: 13000, TPE_KMQ: 13000,
+      TPE_BKK: 12500, TPE_CNX: 13500,
+      TPE_CTS: 17500, TPE_HKD: 15500, TPE_AKJ: 15500, TPE_SDJ: 14000,
+      TPE_HNA: 13500, TPE_AXT: 13500, TPE_FKS: 13500, TPE_KIJ: 13500,
+      TPE_IBR: 13500, TPE_NRT: 14500, TPE_HND: 14500, TPE_KIX: 13000,
+      TPE_OKJ: 12500, TPE_YGJ: 13000, TPE_KCZ: 13000, TPE_FUK: 13000,
+      TPE_HSG: 12500, TPE_KMI: 12500, TPE_ISG: 10000,
+    };
+
+    function getRouteFscMeta(r) {
+      if (!r) return { refPrice: 13000, refSource: "benchmark", spread: 0, verdict: "lcc_win", valueScore: 0, bestQuote: null };
+      if (r.fsc_verdict && r.fsc_ref_price != null && r.fsc_spread != null) {
+        return {
+          refPrice: Number(r.fsc_ref_price) || 13000,
+          refSource: r.fsc_ref_source || "benchmark",
+          spread: Number(r.fsc_spread) || 0,
+          verdict: r.fsc_verdict,
+          valueScore: Number(r.fsc_value_score) || 0,
+          switched: !!r.switched_from_inverted_lcc,
+          bestQuote: r.best_fsc_quote || null,
+        };
+      }
+      // Graceful fallback for older dashboard_data.json snapshots before next scan
+      const bench = Number(r.fsc_benchmark) || FSC_BENCH_FALLBACK[r.key] || Number(r.real_market) || 13000;
+      const real = Number(r.real_cost) || 0;
+      const isFsc = !!r.is_fsc;
+      let verdict = "fsc_direct";
+      let spread = bench - real;
+      if (!isFsc) {
+        if (spread <= 0) verdict = "lcc_inverted";
+        else if (spread <= 2000) verdict = "fsc_better";
+        else verdict = "lcc_win";
+      }
+      const discPct = bench > 0 ? ((bench - (isFsc ? real : bench)) / bench * 100) : 0;
+      const bonus = verdict === "fsc_direct" ? 15 : (verdict === "lcc_inverted" ? 12 : (verdict === "fsc_better" ? 8 : -20));
+      const valueScore = Math.max(0, Math.min(100, Math.round((50 + discPct * 1.4 + bonus + (r.priority ? 6 : 0)) * 10) / 10));
+      return {
+        refPrice: bench,
+        refSource: "benchmark",
+        spread: Math.round(spread),
+        verdict,
+        valueScore,
+        switched: false,
+        bestQuote: null,
+      };
+    }
+
+    function getFscSpreadCapsule(r) {
+      const m = getRouteFscMeta(r);
+      const absS = Math.abs(Math.round(m.spread)).toLocaleString();
+      if (m.verdict === "fsc_direct") {
+        return {
+          cls: "b-fsc-direct",
+          text: m.spread > 0 ? `✨ 傳航首選（比均價省 $${absS}）` : `✈️ 傳航直飛（均價 $${m.refPrice.toLocaleString()}）`,
+          meta: m,
+        };
+      }
+      if (m.verdict === "lcc_inverted") {
+        return {
+          cls: "b-fsc-invert",
+          text: `⚠️ 廉航倒掛（貴傳航 $${absS}）・建議直上傳航`,
+          meta: m,
+        };
+      }
+      if (m.verdict === "fsc_better") {
+        return {
+          cls: "b-fsc-better",
+          text: `✈️ 距傳航僅差 $${absS}・建議改買傳航`,
+          meta: m,
+        };
+      }
+      return {
+        cls: "b-fsc-lccwin",
+        text: `🏷️ 廉航省 $${absS}（vs 傳航）`,
+        meta: m,
+      };
+    }
+
     function getFilteredRoutesWithPkg() {
       const fOrigin = document.getElementById("fOrigin").value;
       const fRegion = document.getElementById("fRegion").value;
@@ -1042,6 +1123,10 @@
         if (fGrade === "B" && !["S", "A", "B"].includes(r.grade)) return false;
         if (CURATED_ONLY && !CURATION?.cities?.[r.key]) return false;
         if (S_GRADE_ONLY && r.grade !== "S") return false;
+        if (FSC_ONLY) {
+          const v = getRouteFscMeta(r).verdict;
+          if (!["fsc_direct", "fsc_better", "lcc_inverted"].includes(v)) return false;
+        }
         if (fSearch && !`${r.origin_name}${r.name}${r.airline}${r.dest}`.toLowerCase().includes(fSearch)) return false;
         return true;
       });
@@ -1050,6 +1135,7 @@
       list.forEach(r => pkgMap.set(r.key, calcRoutePackage(r)));
 
       list.sort((a, b) => {
+        if (fSort === "fsc_value" || FSC_ONLY) return getRouteFscMeta(b).valueScore - getRouteFscMeta(a).valueScore;
         if (fSort === "pkg_total") return pkgMap.get(a.key).pkgTotal - pkgMap.get(b.key).pkgTotal;
         if (fSort === "real_cost") return a.real_cost - b.real_cost;
         if (fSort === "hotel_price") return pkgMap.get(a.key).nightly - pkgMap.get(b.key).nightly;
@@ -1086,6 +1172,7 @@
         const momTxt = r.momentum_pct != null ? `${r.momentum_pct > 0 ? "↗+" : "↘"}${r.momentum_pct}%` : "平穩";
         const fresh = getFreshnessBadge(r);
         const sig = getActionSignalBadge(r.action_signal || (r.grade === "S" ? "buy" : (r.grade === "A" ? "watch" : "hold")));
+        const fscCap = getFscSpreadCapsule(r);
         const isEarlyTpe = Boolean((r.is_early_flight || /0[5-7]:\d{2}|08:[0-2]\d/.test(String(r.time_slot || ""))) && r.origin === "TPE");
 
         const cli = r.climate || { code: "golden", short: "黃金季" };
@@ -1093,6 +1180,7 @@
         const isPinned = PINNED_KEYS.includes(r.key);
         const cNote = CUSTOM_NOTES[r.key] || {};
         const customHit = cNote.target && Number(cNote.target) > 0 && pkg.realCostUnit <= Number(cNote.target);
+        const showRecordLow = Boolean(r.is_record_low) && r.grade !== "C" && !["lcc_inverted", "fsc_better"].includes(fscCap.meta.verdict);
 
         return `<article class="route-item ${r.grade === 'S' ? 'is-s-tier' : ''} ${isSel ? 'selected' : ''}" onclick="selectRoute('${r.key}')">
           <div class="route-head-cell">
@@ -1101,6 +1189,7 @@
                 <span class="route-iata">${r.origin} ✈ ${escapeHtml(r.dest)}</span>
                 <span class="badge ${gCls}">${r.grade === 'S' ? '✦ S 臻選' : r.grade + '級'}</span>
                 <span class="badge ${sig.cls}">${sig.text}</span>
+                <span class="badge ${fscCap.cls}" data-fsc-verdict="${fscCap.meta.verdict}">${escapeHtml(fscCap.text)}</span>
                 <span class="badge ${fresh.cls}" title="${escapeHtml(fresh.title)}">${escapeHtml(fresh.text)}</span>
                 ${isEarlyTpe ? '<span class="badge b-early">🌙 凌晨發車</span>' : ''}
                 ${r.has_peak_night ? `<span class="badge b-hotel-hi">連假/週六×${r.peak_nights_count || 1}晚</span>` : ''}
@@ -1109,7 +1198,7 @@
                 ${r.school_conflict ? `<span class="badge b-s">⚠ ${r.school_conflict}</span>` : ''}
                 ${customHit ? '<span class="badge b-custom-hit">★ 達自訂目標</span>' : ''}
                 ${CURATION?.cities?.[r.key] ? '<span class="badge b-curated">✦ 策展</span>' : ''}
-                ${r.is_record_low ? '<span class="badge b-s">史低</span>' : ''}
+                ${showRecordLow ? '<span class="badge b-s">史低</span>' : ''}
               </div>
               <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="event.stopPropagation();togglePin('${r.key}')">${isPinned ? '★ 已釘選' : '☆ 比較'}</button>
             </div>
@@ -1294,6 +1383,28 @@
       if (elAg) elAg.href = stayUrls.agoda;
       if (elGh) elGh.href = stayUrls.googleHotels;
 
+      const fscBox = document.getElementById("bpFscBox");
+      if (fscBox) {
+        const fscCap = getFscSpreadCapsule(r);
+        const fm = fscCap.meta;
+        const isSwitchRec = fm.verdict === "fsc_better" || fm.verdict === "lcc_inverted";
+        const refTag = fm.refSource === "live" ? "實測傳航參考" : "傳航常態均價";
+        const fscSearchUrl = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${r.dest} from ${r.origin} on ${r.dep_date} through ${r.ret_date} nonstop`)}`;
+        const liveQuoteHtml = fm.bestQuote
+          ? `<div style="font-size:0.73rem;color:var(--ink-soft);">同區間實測傳航：<strong>${escapeHtml(fm.bestQuote.airline)}</strong> ${escapeHtml(fm.bestQuote.dep_date.slice(5))}~${escapeHtml(fm.bestQuote.ret_date.slice(5))} 落地 <strong class="nums">${fmt(fm.bestQuote.real_cost)}</strong>${fm.bestQuote.time_quality_label ? `（${escapeHtml(fm.bestQuote.time_quality_label)}）` : ""}</div>`
+          : `<div style="font-size:0.72rem;color:var(--muted);">${refTag}：<strong class="nums">${fmt(fm.refPrice)}/人</strong>（含行李基準，無須另加託運）</div>`;
+        fscBox.style.display = "flex";
+        fscBox.className = "bp-fsc-box" + (isSwitchRec ? " is-alert" : "");
+        fscBox.innerHTML = `
+          <div class="bp-fsc-row">
+            <span class="badge ${fscCap.cls}" data-fsc-verdict="${fm.verdict}">${escapeHtml(fscCap.text)}</span>
+            <span class="nums" style="font-size:0.72rem;color:var(--muted);">傳航 CP ${fm.valueScore} 分</span>
+          </div>
+          ${liveQuoteHtml}
+          ${isSwitchRec ? `<div class="bp-fsc-row"><span style="font-size:0.72rem;color:var(--terra);font-weight:700;">這筆廉航優勢不明顯，建議直接比傳統航空！</span><a class="bp-fsc-btn" id="bpSwitchFscBtn" href="${fm.bestQuote?.link || fscSearchUrl}" target="_blank" rel="noopener">✈️ 改查傳統航空</a></div>` : ""}
+        `;
+      }
+
       updateShortlistBadgeCount(r.key);
       renderQuickStayBar();
 
@@ -1465,6 +1576,19 @@
         : '<span class="badge b-a">本次主動掃描零漏網</span>';
     }
 
+
+    function toggleFscOnly() {
+      FSC_ONLY = !FSC_ONLY;
+      document.getElementById("fscOnlyBtn")?.classList.toggle("active", FSC_ONLY);
+      if (FSC_ONLY) {
+        const sortEl = document.getElementById("fSort");
+        if (sortEl) sortEl.value = "fsc_value";
+      }
+      renderList();
+      if (typeof showToast === "function") {
+        showToast(FSC_ONLY ? "已切換至「✈️ 傳航推薦榜」（依傳航價差優勢排序）" : "已顯示全部航線");
+      }
+    }
 
     function toggleSGradeOnly() {
       S_GRADE_ONLY = !S_GRADE_ONLY;

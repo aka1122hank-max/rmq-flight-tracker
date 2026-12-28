@@ -16,9 +16,6 @@ import requests
 SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", "").strip()
 SERPAPI_API_KEYS_RAW = os.environ.get("SERPAPI_API_KEYS", "").strip()
 TRAVELPAYOUTS_TOKEN = os.environ.get("TRAVELPAYOUTS_TOKEN", "").strip()
-AMADEUS_CLIENT_ID = os.environ.get("AMADEUS_CLIENT_ID", "").strip()
-AMADEUS_CLIENT_SECRET = os.environ.get("AMADEUS_CLIENT_SECRET", "").strip()
-AMADEUS_ENV = os.environ.get("AMADEUS_ENV", "test").strip().lower()  # test / prod
 LINE_ACCESS_TOKEN = os.environ.get("LINE_ACCESS_TOKEN", "").strip()
 LINE_USER_ID = os.environ.get("LINE_USER_ID", "").strip()
 IGNORE_COOLDOWN = os.environ.get("IGNORE_COOLDOWN", "false").strip().lower() == "true"
@@ -195,49 +192,49 @@ OPEN_JAW_PAIRS = [
 # ==========================================
 ROUTES = {
     # --- 台中出發・日本 (RMQ) ---
-    "OKA": {"origin": "RMQ", "origin_name": "台中", "dest": "OKA", "name": "沖繩", "region": "jp", "base_type": "lcc", "target": 6500, "market": 7500, "sniper_tier": 0},
-    "NGO": {"origin": "RMQ", "origin_name": "台中", "dest": "NGO", "name": "名古屋", "region": "jp", "base_type": "lcc", "target": 7500, "market": 8500, "sniper_tier": 1, "sniper_wd": [4, 6, 1]},
-    "TAK": {"origin": "RMQ", "origin_name": "台中", "dest": "TAK", "name": "高松", "region": "jp", "base_type": "fsc", "target": 9500, "market": 10800, "sniper_tier": 1, "sniper_wd": [4, 6, 1]},
-    "KMJ": {"origin": "RMQ", "origin_name": "台中", "dest": "KMJ", "name": "熊本", "region": "jp", "base_type": "fsc", "target": 10500, "market": 12000, "sniper_tier": 1, "sniper_wd": [4, 6, 1]},
-    "NRT": {"origin": "RMQ", "origin_name": "台中", "dest": "NRT", "name": "東京成田", "region": "jp", "base_type": "lcc", "target": 7800, "market": 9800, "prefer_airline": "tigerair", "exam_dream": True, "sniper_tier": 1, "sniper_wd": [6, 1, 4]},
-    "CTS": {"origin": "RMQ", "origin_name": "台中", "dest": "CTS", "name": "札幌", "region": "jp", "base_type": "fsc", "target": 13500, "market": 15800, "sniper_tier": 0},
+    "OKA": {"origin": "RMQ", "origin_name": "台中", "dest": "OKA", "name": "沖繩", "region": "jp", "base_type": "lcc", "target": 6500, "market": 7500, "fsc_benchmark": 10500, "sniper_tier": 0},
+    "NGO": {"origin": "RMQ", "origin_name": "台中", "dest": "NGO", "name": "名古屋", "region": "jp", "base_type": "lcc", "target": 7500, "market": 8500, "fsc_benchmark": 13000, "sniper_tier": 1, "sniper_wd": [4, 6, 1]},
+    "TAK": {"origin": "RMQ", "origin_name": "台中", "dest": "TAK", "name": "高松", "region": "jp", "base_type": "fsc", "target": 9500, "market": 10800, "fsc_benchmark": 12500, "sniper_tier": 1, "sniper_wd": [4, 6, 1]},
+    "KMJ": {"origin": "RMQ", "origin_name": "台中", "dest": "KMJ", "name": "熊本", "region": "jp", "base_type": "fsc", "target": 10500, "market": 12000, "fsc_benchmark": 13000, "sniper_tier": 1, "sniper_wd": [4, 6, 1]},
+    "NRT": {"origin": "RMQ", "origin_name": "台中", "dest": "NRT", "name": "東京成田", "region": "jp", "base_type": "lcc", "target": 7800, "market": 9800, "fsc_benchmark": 14500, "prefer_airline": "tigerair", "exam_dream": True, "sniper_tier": 1, "sniper_wd": [6, 1, 4]},
+    "CTS": {"origin": "RMQ", "origin_name": "台中", "dest": "CTS", "name": "札幌", "region": "jp", "base_type": "fsc", "target": 13500, "market": 15800, "fsc_benchmark": 17500, "sniper_tier": 0},
 
     # --- 台中出發・越泰韓 (RMQ) ---
-    "DAD": {"origin": "RMQ", "origin_name": "台中", "dest": "DAD", "name": "峴港", "region": "sea", "base_type": "fsc", "target": 7200, "market": 9000, "sniper_tier": 1, "sniper_wd": [4, 5, 2]},
-    "HAN": {"origin": "RMQ", "origin_name": "台中", "dest": "HAN", "name": "河內", "region": "sea", "base_type": "lcc", "target": 5500, "market": 6800, "sniper_tier": 1, "sniper_wd": [4, 6, 2]},
-    "PQC": {"origin": "RMQ", "origin_name": "台中", "dest": "PQC", "name": "富國島", "region": "sea", "base_type": "fsc", "target": 8500, "market": 10500, "sniper_tier": 1, "sniper_wd": [4, 6, 2]},
-    "CNX": {"origin": "RMQ", "origin_name": "台中", "dest": "CNX", "name": "清邁", "region": "sea", "base_type": "lcc", "target": 7200, "market": 9200, "sniper_tier": 0},
-    "ICN": {"origin": "RMQ", "origin_name": "台中", "dest": "ICN", "name": "首爾仁川", "region": "kr", "base_type": "lcc", "target": 6500, "market": 7800, "sniper_tier": 0},
+    "DAD": {"origin": "RMQ", "origin_name": "台中", "dest": "DAD", "name": "峴港", "region": "sea", "base_type": "fsc", "target": 7200, "market": 9000, "fsc_benchmark": 12000, "sniper_tier": 1, "sniper_wd": [4, 5, 2]},
+    "HAN": {"origin": "RMQ", "origin_name": "台中", "dest": "HAN", "name": "河內", "region": "sea", "base_type": "lcc", "target": 5500, "market": 6800, "fsc_benchmark": 10500, "sniper_tier": 1, "sniper_wd": [4, 6, 2]},
+    "PQC": {"origin": "RMQ", "origin_name": "台中", "dest": "PQC", "name": "富國島", "region": "sea", "base_type": "fsc", "target": 8500, "market": 10500, "fsc_benchmark": 12000, "sniper_tier": 1, "sniper_wd": [4, 6, 2]},
+    "CNX": {"origin": "RMQ", "origin_name": "台中", "dest": "CNX", "name": "清邁", "region": "sea", "base_type": "lcc", "target": 7200, "market": 9200, "fsc_benchmark": 13500, "sniper_tier": 0},
+    "ICN": {"origin": "RMQ", "origin_name": "台中", "dest": "ICN", "name": "首爾仁川", "region": "kr", "base_type": "lcc", "target": 6500, "market": 7800, "fsc_benchmark": 11500, "sniper_tier": 0},
 
     # --- 桃園出發・VIP 優先關注（北九州 / 大分 / 小松）---
-    "TPE_KKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "KKJ", "name": "北九州", "region": "jp", "base_type": "fsc", "target": 7500, "market": 9200, "priority": True, "sniper_tier": 3, "sniper_wd": [3, 5, 0]},
-    "TPE_OIT": {"origin": "TPE", "origin_name": "桃園", "dest": "OIT", "name": "大分", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "priority": True, "sniper_tier": 3, "sniper_wd": [2, 5]},
-    "TPE_KMQ": {"origin": "TPE", "origin_name": "桃園", "dest": "KMQ", "name": "小松", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8500, "priority": True, "sniper_tier": 3, "sniper_wd": [3, 6]},
+    "TPE_KKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "KKJ", "name": "北九州", "region": "jp", "base_type": "fsc", "target": 7500, "market": 9200, "fsc_benchmark": 12500, "priority": True, "sniper_tier": 3, "sniper_wd": [3, 5, 0]},
+    "TPE_OIT": {"origin": "TPE", "origin_name": "桃園", "dest": "OIT", "name": "大分", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "fsc_benchmark": 13000, "priority": True, "sniper_tier": 3, "sniper_wd": [2, 5]},
+    "TPE_KMQ": {"origin": "TPE", "origin_name": "桃園", "dest": "KMQ", "name": "小松", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8500, "fsc_benchmark": 13000, "priority": True, "sniper_tier": 3, "sniper_wd": [3, 6]},
 
     # --- 桃園出發・泰國主力 (TPE) ---
-    "TPE_BKK": {"origin": "TPE", "origin_name": "桃園", "dest": "BKK", "alt_dests": ["DMK"], "sniper_dest": "BKK,DMK", "name": "曼谷", "region": "sea", "base_type": "lcc", "target": 6200, "market": 8000, "sniper_tier": 2, "sniper_wd": [4, 5, 1]},
-    "TPE_CNX": {"origin": "TPE", "origin_name": "桃園", "dest": "CNX", "name": "清邁", "region": "sea", "base_type": "lcc", "target": 6500, "market": 8500, "sniper_tier": 2, "sniper_wd": [4, 6, 1]},
+    "TPE_BKK": {"origin": "TPE", "origin_name": "桃園", "dest": "BKK", "alt_dests": ["DMK"], "sniper_dest": "BKK,DMK", "name": "曼谷", "region": "sea", "base_type": "lcc", "target": 6200, "market": 8000, "fsc_benchmark": 12500, "sniper_tier": 2, "sniper_wd": [4, 5, 1]},
+    "TPE_CNX": {"origin": "TPE", "origin_name": "桃園", "dest": "CNX", "name": "清邁", "region": "sea", "base_type": "lcc", "target": 6500, "market": 8500, "fsc_benchmark": 13500, "sniper_tier": 2, "sniper_wd": [4, 6, 1]},
 
     # --- 桃園出發・日本全線（保留 TPE_FUK）---
-    "TPE_CTS": {"origin": "TPE", "origin_name": "桃園", "dest": "CTS", "name": "札幌", "region": "jp", "base_type": "lcc", "target": 8500, "market": 11000, "sniper_tier": 0},
-    "TPE_HKD": {"origin": "TPE", "origin_name": "桃園", "dest": "HKD", "name": "函館", "region": "jp", "base_type": "lcc", "target": 7500, "market": 9500, "sniper_tier": 0},
-    "TPE_AKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "AKJ", "name": "旭川", "region": "jp", "base_type": "lcc", "target": 7500, "market": 9500, "sniper_tier": 0},
-    "TPE_SDJ": {"origin": "TPE", "origin_name": "桃園", "dest": "SDJ", "name": "仙台", "region": "jp", "base_type": "lcc", "target": 7000, "market": 9000, "sniper_tier": 0},
-    "TPE_HNA": {"origin": "TPE", "origin_name": "桃園", "dest": "HNA", "name": "花卷", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "sniper_tier": 0},
-    "TPE_AXT": {"origin": "TPE", "origin_name": "桃園", "dest": "AXT", "name": "秋田", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "sniper_tier": 0},
-    "TPE_FKS": {"origin": "TPE", "origin_name": "桃園", "dest": "FKS", "name": "福島", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "sniper_tier": 0},
-    "TPE_KIJ": {"origin": "TPE", "origin_name": "桃園", "dest": "KIJ", "name": "新潟", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "sniper_tier": 0},
-    "TPE_IBR": {"origin": "TPE", "origin_name": "桃園", "dest": "IBR", "name": "茨城", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "sniper_tier": 0},
-    "TPE_NRT": {"origin": "TPE", "origin_name": "桃園", "dest": "NRT", "name": "東京成田", "region": "jp", "base_type": "lcc", "target": 7000, "market": 9000, "sniper_tier": 0},
-    "TPE_HND": {"origin": "TPE", "origin_name": "桃園", "dest": "HND", "name": "東京羽田", "region": "jp", "base_type": "lcc", "target": 7500, "market": 9500, "sniper_tier": 0},
-    "TPE_KIX": {"origin": "TPE", "origin_name": "桃園", "dest": "KIX", "name": "大阪關西", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8500, "sniper_tier": 0},
-    "TPE_OKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "OKJ", "name": "岡山", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "sniper_tier": 0},
-    "TPE_YGJ": {"origin": "TPE", "origin_name": "桃園", "dest": "YGJ", "name": "米子", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "sniper_tier": 0},
-    "TPE_KCZ": {"origin": "TPE", "origin_name": "桃園", "dest": "KCZ", "name": "高知", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "sniper_tier": 0},
-    "TPE_FUK": {"origin": "TPE", "origin_name": "桃園", "dest": "FUK", "name": "福岡", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8500, "sniper_tier": 0},
-    "TPE_HSG": {"origin": "TPE", "origin_name": "桃園", "dest": "HSG", "name": "佐賀", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "sniper_tier": 0},
-    "TPE_KMI": {"origin": "TPE", "origin_name": "桃園", "dest": "KMI", "name": "宮崎", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "sniper_tier": 0},
-    "TPE_ISG": {"origin": "TPE", "origin_name": "桃園", "dest": "ISG", "name": "石垣島", "region": "jp", "base_type": "lcc", "target": 5000, "market": 6500, "sniper_tier": 0},
+    "TPE_CTS": {"origin": "TPE", "origin_name": "桃園", "dest": "CTS", "name": "札幌", "region": "jp", "base_type": "lcc", "target": 8500, "market": 11000, "fsc_benchmark": 17500, "sniper_tier": 0},
+    "TPE_HKD": {"origin": "TPE", "origin_name": "桃園", "dest": "HKD", "name": "函館", "region": "jp", "base_type": "lcc", "target": 7500, "market": 9500, "fsc_benchmark": 15500, "sniper_tier": 0},
+    "TPE_AKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "AKJ", "name": "旭川", "region": "jp", "base_type": "lcc", "target": 7500, "market": 9500, "fsc_benchmark": 15500, "sniper_tier": 0},
+    "TPE_SDJ": {"origin": "TPE", "origin_name": "桃園", "dest": "SDJ", "name": "仙台", "region": "jp", "base_type": "lcc", "target": 7000, "market": 9000, "fsc_benchmark": 14000, "sniper_tier": 0},
+    "TPE_HNA": {"origin": "TPE", "origin_name": "桃園", "dest": "HNA", "name": "花卷", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "fsc_benchmark": 13500, "sniper_tier": 0},
+    "TPE_AXT": {"origin": "TPE", "origin_name": "桃園", "dest": "AXT", "name": "秋田", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "fsc_benchmark": 13500, "sniper_tier": 0},
+    "TPE_FKS": {"origin": "TPE", "origin_name": "桃園", "dest": "FKS", "name": "福島", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "fsc_benchmark": 13500, "sniper_tier": 0},
+    "TPE_KIJ": {"origin": "TPE", "origin_name": "桃園", "dest": "KIJ", "name": "新潟", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "fsc_benchmark": 13500, "sniper_tier": 0},
+    "TPE_IBR": {"origin": "TPE", "origin_name": "桃園", "dest": "IBR", "name": "茨城", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "fsc_benchmark": 13500, "sniper_tier": 0},
+    "TPE_NRT": {"origin": "TPE", "origin_name": "桃園", "dest": "NRT", "name": "東京成田", "region": "jp", "base_type": "lcc", "target": 7000, "market": 9000, "fsc_benchmark": 14500, "sniper_tier": 0},
+    "TPE_HND": {"origin": "TPE", "origin_name": "桃園", "dest": "HND", "name": "東京羽田", "region": "jp", "base_type": "lcc", "target": 7500, "market": 9500, "fsc_benchmark": 14500, "sniper_tier": 0},
+    "TPE_KIX": {"origin": "TPE", "origin_name": "桃園", "dest": "KIX", "name": "大阪關西", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8500, "fsc_benchmark": 13000, "sniper_tier": 0},
+    "TPE_OKJ": {"origin": "TPE", "origin_name": "桃園", "dest": "OKJ", "name": "岡山", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "fsc_benchmark": 12500, "sniper_tier": 0},
+    "TPE_YGJ": {"origin": "TPE", "origin_name": "桃園", "dest": "YGJ", "name": "米子", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "fsc_benchmark": 13000, "sniper_tier": 0},
+    "TPE_KCZ": {"origin": "TPE", "origin_name": "桃園", "dest": "KCZ", "name": "高知", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8200, "fsc_benchmark": 13000, "sniper_tier": 0},
+    "TPE_FUK": {"origin": "TPE", "origin_name": "桃園", "dest": "FUK", "name": "福岡", "region": "jp", "base_type": "lcc", "target": 6500, "market": 8500, "fsc_benchmark": 13000, "sniper_tier": 0},
+    "TPE_HSG": {"origin": "TPE", "origin_name": "桃園", "dest": "HSG", "name": "佐賀", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "fsc_benchmark": 12500, "sniper_tier": 0},
+    "TPE_KMI": {"origin": "TPE", "origin_name": "桃園", "dest": "KMI", "name": "宮崎", "region": "jp", "base_type": "lcc", "target": 6000, "market": 7500, "fsc_benchmark": 12500, "sniper_tier": 0},
+    "TPE_ISG": {"origin": "TPE", "origin_name": "桃園", "dest": "ISG", "name": "石垣島", "region": "jp", "base_type": "lcc", "target": 5000, "market": 6500, "fsc_benchmark": 10000, "sniper_tier": 0},
 }
 
 VIP_KEYS = [k for k, r in ROUTES.items() if r.get("priority")]
@@ -505,6 +502,143 @@ def calc_route_benchmarks(route, trip_days=6):
         "real_target": route["target"] + base_bag + base_tpe,
         "real_market": route["market"] + base_bag + base_tpe,
     }
+
+
+def get_fsc_benchmark(route):
+    """取得該航線傳統航空常態落地參考價（優先用 ROUTES.fsc_benchmark，無則對齊 real_market）。"""
+    fb = route.get("fsc_benchmark")
+    if fb and int(fb) > 0:
+        return int(fb)
+    return int(calc_route_benchmarks(route)["real_market"])
+
+
+def _format_fsc_quote(cand):
+    if not cand:
+        return None
+    _, tq_label = calc_flight_time_quality(cand.get("time_slot", ""))
+    return {
+        "airline": cand.get("airline", "傳統航空"),
+        "price": int(cand.get("price") or 0),
+        "real_cost": int(cand["cost"]["real_cost"]),
+        "real_cost_5p": int(cand["cost"].get("real_cost_5p", cand["cost"]["real_cost"])),
+        "dep_date": cand.get("dep_date", ""),
+        "ret_date": cand.get("ret_date", ""),
+        "trip_days": int(cand.get("trip_days") or 6),
+        "time_slot": cand.get("time_slot", ""),
+        "time_quality_label": tq_label,
+        "link": cand.get("link", ""),
+    }
+
+
+def evaluate_fsc_spread_and_verdict(route, primary, all_cands):
+    """v8.3.1 零額外 API 雙軌裁決（LCC vs FSC）：
+    - 回傳 (updated_primary, fsc_info)
+    - fsc_verdict: fsc_direct | lcc_inverted | fsc_better | lcc_win
+    - 若主報價為廉航且 fsc_spread <= 0：
+      * 有實抓 best_fsc -> 直接切換為主報價傳航 (fsc_direct, switched_from_inverted_lcc=True)
+      * 無實抓 best_fsc -> 維持並標記 lcc_inverted (綜合分扣 15 分)
+    - 若主報價為廉航且 0 < fsc_spread <= 2000 -> fsc_better (綜合分扣 6 分)
+    - 若 fsc_spread > 2000 -> lcc_win
+    """
+    fsc_bench = get_fsc_benchmark(route)
+    fsc_cands = [c for c in (all_cands or []) if (c.get("cost") or {}).get("is_fsc")]
+    best_fsc_cand = min(fsc_cands, key=lambda c: c["cost"]["real_cost"]) if fsc_cands else None
+
+    if best_fsc_cand:
+        fsc_ref_price = int(best_fsc_cand["cost"]["real_cost"])
+        fsc_ref_source = "live"
+    else:
+        fsc_ref_price = fsc_bench
+        fsc_ref_source = "benchmark"
+
+    updated_primary = primary
+    switched = False
+    is_primary_fsc = bool((primary.get("cost") or {}).get("is_fsc"))
+    primary_real = int(primary["cost"]["real_cost"])
+
+    if not is_primary_fsc:
+        raw_spread = fsc_ref_price - primary_real
+        if raw_spread <= 0:
+            if best_fsc_cand is not None:
+                updated_primary = best_fsc_cand
+                switched = True
+                fsc_verdict = "fsc_direct"
+                fsc_spread = fsc_bench - int(best_fsc_cand["cost"]["real_cost"])
+                ref_for_score = int(best_fsc_cand["cost"]["real_cost"])
+            else:
+                fsc_verdict = "lcc_inverted"
+                fsc_spread = raw_spread  # negative or 0: LCC more expensive than FSC ref
+                ref_for_score = fsc_ref_price
+        elif raw_spread <= 2000:
+            fsc_verdict = "fsc_better"
+            fsc_spread = raw_spread
+            ref_for_score = fsc_ref_price
+        else:
+            fsc_verdict = "lcc_win"
+            fsc_spread = raw_spread
+            ref_for_score = fsc_ref_price
+    else:
+        fsc_verdict = "fsc_direct"
+        fsc_spread = fsc_bench - primary_real  # positive means FSC beats its own typical benchmark
+        ref_for_score = primary_real
+
+    tq_score, _ = calc_flight_time_quality(updated_primary.get("time_slot", ""))
+    bench_disc_pct = ((fsc_bench - ref_for_score) / fsc_bench * 100.0) if fsc_bench > 0 else 0.0
+    verdict_bonus = {
+        "fsc_direct": 15.0,
+        "lcc_inverted": 12.0,
+        "fsc_better": 8.0,
+        "lcc_win": -20.0,
+    }.get(fsc_verdict, 0.0)
+    fsc_value_score = round(
+        max(0.0, min(100.0, 50.0 + bench_disc_pct * 1.4 + tq_score + verdict_bonus + (6.0 if route.get("priority") else 0.0))),
+        1,
+    )
+
+    fsc_info = {
+        "fsc_benchmark": fsc_bench,
+        "fsc_ref_price": fsc_ref_price,
+        "fsc_ref_source": fsc_ref_source,
+        "fsc_spread": int(fsc_spread),
+        "fsc_verdict": fsc_verdict,
+        "fsc_value_score": fsc_value_score,
+        "switched_from_inverted_lcc": switched,
+        "best_fsc_quote": _format_fsc_quote(best_fsc_cand),
+    }
+    return updated_primary, fsc_info
+
+
+def build_fsc_ranking(all_evaluated):
+    """依 fsc_value_score 降冪產出最值得直接入手傳統航空的航線清單。"""
+    eligible = []
+    for x in (all_evaluated or []):
+        fi = x.get("fsc_info") or {}
+        verdict = fi.get("fsc_verdict", "")
+        if verdict not in ("fsc_direct", "lcc_inverted", "fsc_better"):
+            continue
+        r, p, ev = x["route"], x["primary"], x["eval"]
+        eligible.append({
+            "key": x["key"],
+            "origin_name": r["origin_name"],
+            "name": r["name"],
+            "airline": p["airline"],
+            "dep_date": p["dep_date"],
+            "ret_date": p["ret_date"],
+            "trip_days": p["trip_days"],
+            "real_cost": p["cost"]["real_cost"],
+            "real_cost_5p": p["cost"].get("real_cost_5p", p["cost"]["real_cost"]),
+            "fsc_ref_price": fi.get("fsc_ref_price"),
+            "fsc_ref_source": fi.get("fsc_ref_source"),
+            "fsc_spread": fi.get("fsc_spread"),
+            "fsc_verdict": verdict,
+            "fsc_value_score": fi.get("fsc_value_score", 0.0),
+            "switched_from_inverted_lcc": bool(fi.get("switched_from_inverted_lcc")),
+            "time_quality_label": ev.get("time_quality_label", "一般時段"),
+            "best_fsc_quote": fi.get("best_fsc_quote"),
+            "flight_url": p.get("link", ""),
+        })
+    eligible.sort(key=lambda z: (-z["fsc_value_score"], z["real_cost"]))
+    return eligible
 
 
 def calc_real_cost(route, price, airline_name, trip_days=6):
@@ -1907,7 +2041,7 @@ def serpapi_get(params, metrics):
 
 
 # ==========================================
-# 6B. 零 SerpApi 消耗替代資料引擎（Travelpayouts 免費廣掃 + Amadeus 傳航核價）
+# 6B. 零 SerpApi 消耗替代資料引擎（Travelpayouts 免費雙軌廣掃：LCC vs FSC）
 # ==========================================
 IATA_AIRLINE_ZH = {
     "JX": "星宇航空", "IT": "台灣虎航", "BR": "長榮航空", "CI": "中華航空",
@@ -1922,10 +2056,11 @@ IATA_AIRLINE_ZH = {
 
 def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
     """
-    旗艦 v8.1 併發＋核心線保護 Travelpayouts (Aviasales v3) 直飛廣掃：
+    旗艦 v8.3.1 併發＋核心線保護＋雙軌留存（LCC vs FSC）Travelpayouts (Aviasales v3) 直飛廣掃：
     - 移除無效 grouped_prices 第二層（避免 250s 逾時拖垮流程）
     - 8 線併發查詢 + 非核心線連續未命中跳過（CORE_COVERAGE_KEYS 永不整段跳過）
     - 嚴格鎖定 5–7 天行程區間（MIN_PREFERRED_DAYS <= trip_days <= MAX_PREFERRED_DAYS）
+    - 同包零額外消耗同時保留最佳廉航（best_lcc）與最佳傳統航空（best_fsc）
     """
     windows = get_rolling_windows(now_tw, max(window_count, 2))
     dur_label = "標準5-7天"
@@ -1967,10 +2102,6 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
         al_code = str(it.get("airline") or "").upper()
         airline = IATA_AIRLINE_ZH.get(al_code, al_code or "直飛航空")
         cost_info = calc_real_cost(route, int(price), airline, trip_days)
-        bench = calc_route_benchmarks(route, trip_days)
-        if route["origin"] == "TPE" and route["base_type"] == "lcc" and cost_info["is_fsc"]:
-            if cost_info["real_cost"] > bench["real_target"] + 1200:
-                return None
         dep_hm = dep_raw[11:16] if len(dep_raw) >= 16 else ""
         dep_h = int(dep_hm[:2]) if dep_hm and dep_hm[:2].isdigit() else None
         if dep_h is not None and (dep_h < 5 or dep_h >= 23):
@@ -2024,7 +2155,8 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
 
     def _worker(task):
         rk, route, w_cfg, origin, dest, ym = task
-        best_local = None
+        best_lcc = None
+        best_fsc = None
         try:
             resp = requests.get(
                 "https://api.travelpayouts.com/aviasales/v3/prices_for_dates",
@@ -2046,21 +2178,30 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
             if resp.ok:
                 for it in resp.json().get("data") or []:
                     cand = _build_cand(route, w_cfg, it)
-                    if cand and (best_local is None or cand["_sort_cost"] < best_local["_sort_cost"]):
-                        best_local = cand
+                    if not cand:
+                        continue
+                    if cand["cost"]["is_fsc"]:
+                        if best_fsc is None or cand["_sort_cost"] < best_fsc["_sort_cost"]:
+                            best_fsc = cand
+                    else:
+                        if best_lcc is None or cand["_sort_cost"] < best_lcc["_sort_cost"]:
+                            best_lcc = cand
         except Exception:
             pass
-        return rk, w_cfg["key"], best_local
+        return rk, w_cfg["key"], best_lcc, best_fsc
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         futs = [pool.submit(_worker, t) for t in tasks]
         for fut in as_completed(futs):
-            rk, w_key, cand = fut.result()
-            if not cand:
-                continue
-            prev = results[rk].get(w_key)
-            if prev is None or cand["_sort_cost"] < prev["_sort_cost"]:
-                results[rk][w_key] = cand
+            rk, w_key, lcc_cand, fsc_cand = fut.result()
+            if lcc_cand:
+                prev = results[rk].get(f"{w_key}_lcc")
+                if prev is None or lcc_cand["_sort_cost"] < prev["_sort_cost"]:
+                    results[rk][f"{w_key}_lcc"] = lcc_cand
+            if fsc_cand:
+                prev_f = results[rk].get(f"{w_key}_fsc")
+                if prev_f is None or fsc_cand["_sort_cost"] < prev_f["_sort_cost"]:
+                    results[rk][f"{w_key}_fsc"] = fsc_cand
 
     for rk in ROUTES:
         if _should_skip_tp(rk):
@@ -2075,122 +2216,6 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
     metrics["tp_hits"] = sum(1 for v in results.values() if v)
     metrics["tp_skipped"] = skipped_cnt
     return results, windows, dur_label, active_keys
-
-def get_amadeus_token():
-    if not AMADEUS_CLIENT_ID or not AMADEUS_CLIENT_SECRET:
-        return None
-    base = "https://api.amadeus.com" if AMADEUS_ENV == "prod" else "https://test.api.amadeus.com"
-    try:
-        resp = requests.post(
-            f"{base}/v1/security/oauth2/token",
-            data={
-                "grant_type": "client_credentials",
-                "client_id": AMADEUS_CLIENT_ID,
-                "client_secret": AMADEUS_CLIENT_SECRET,
-            },
-            timeout=15,
-        )
-        resp.raise_for_status()
-        return base, resp.json().get("access_token")
-    except Exception as e:
-        print(f"  ↳ Amadeus OAuth 略過：{e}")
-        return None
-
-
-def run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=4, cb_level=0):
-    """Amadeus 免費 2,000 次/月 GDS 即時核價（L1 優先補齊核心線／TPE VIP 缺口，0 次 SerpApi 消耗）"""
-    auth = get_amadeus_token()
-    if not auth:
-        return []
-    base_url, token = auth
-    today_str = now_tw.strftime("%Y-%m-%d")
-    core_missing = [k for k in ROUTES if k in CORE_COVERAGE_KEYS and not results.get(k)]
-    fsc_pool = [k for k, r in ROUTES.items() if r.get("base_type") == "fsc" and r.get("sniper_tier", 0) > 0]
-    targets = list(dict.fromkeys(core_missing + fsc_pool)) if cb_level >= 1 else list(dict.fromkeys(fsc_pool + core_missing))
-    targets.sort(key=lambda k: (
-        0 if (k in CORE_COVERAGE_KEYS and not results.get(k)) else (1 if not results.get(k) else 2),
-        stats.get(k, {}).get("last_amadeus", "2000-01-01"),
-    ))
-    hits = []
-
-    for rk in targets[:max_calls]:
-        route = ROUTES[rk]
-        dep_date, ret_date = pick_sniper_dates(route, now_tw)
-        stats.setdefault(rk, {})["last_amadeus"] = today_str
-        active_keys.add(rk)
-        try:
-            resp = requests.get(
-                f"{base_url}/v2/shopping/flight-offers",
-                headers={"Authorization": f"Bearer {token}"},
-                params={
-                    "originLocationCode": route["origin"],
-                    "destinationLocationCode": route["dest"],
-                    "departureDate": dep_date,
-                    "returnDate": ret_date,
-                    "adults": "1",
-                    "nonStop": "true",
-                    "currencyCode": "TWD",
-                    "max": "5",
-                },
-                timeout=20,
-            )
-            if not resp.ok:
-                continue
-            offers = resp.json().get("data") or []
-        except Exception:
-            continue
-
-        best = None
-        for off in offers:
-            try:
-                price = int(round(float(off["price"]["grandTotal"])))
-                itin_out = off["itineraries"][0]["segments"][0]
-                al_code = itin_out.get("carrierCode", "")
-                airline = IATA_AIRLINE_ZH.get(al_code, al_code or "直飛傳航")
-                dep_hm = str(itin_out["departure"]["at"])[11:16]
-                arr_hm = str(itin_out["arrival"]["at"])[11:16]
-                dep_h = int(dep_hm[:2])
-                if dep_h < 6 or dep_h >= 23:
-                    continue
-                if dep_date <= today_str:
-                    continue
-                trip_days = calc_trip_days(dep_date, ret_date)
-                if trip_days < MIN_PREFERRED_DAYS or trip_days > MAX_PREFERRED_DAYS:
-                    continue
-                cost_info = calc_real_cost(route, price, airline, trip_days)
-                if best is None or cost_info["real_cost"] < best["cost"]["real_cost"]:
-                    lead_days = days_until_departure(dep_date)
-                    best = {
-                        "label": f"{int(dep_date[5:7])}月GDS",
-                        "price": price,
-                        "dep_date": dep_date,
-                        "ret_date": ret_date,
-                        "trip_days": trip_days,
-                        "lead_days": lead_days,
-                        "airline": airline,
-                        "duration": "",
-                        "time_slot": f"{dep_hm}➔{arr_hm}",
-                        "is_ref_time": False,
-                        "hotel_price": None,
-                        "leave_days": calc_leave_days(dep_date, ret_date),
-                        "is_last_minute": lead_days < MIN_DAYS_AHEAD,
-                        "is_long_trip": trip_days > MAX_PREFERRED_DAYS,
-                        "holiday": detect_holiday(dep_date, ret_date),
-                        "dest_peak": detect_dest_peak(dep_date, ret_date, route["region"]),
-                        "link": f"https://www.google.com/travel/flights?q=Flights%20to%20{route['dest']}%20from%20{route['origin']}%20on%20{dep_date}%20through%20{ret_date}%20nonstop",
-                        "source": "amadeus",
-                        "fetched_at": now_tw.strftime("%Y-%m-%d %H:%M"),
-                        "cost": cost_info,
-                        "_sort_cost": cost_info["real_cost"],
-                    }
-            except Exception:
-                continue
-        if best:
-            results[rk]["amadeus"] = best
-            hits.append(f"{route['origin_name']}➔{route['name']}")
-    metrics["amadeus_hits"] = len(hits)
-    return hits
-
 
 # ==========================================
 # 7. 第一層：動態滾動雙月廣掃引擎 (Explore + 飯店實測擷取)
@@ -2464,6 +2489,7 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
         )
 
         best_cand = None
+        best_fsc = None
         best_preferred = None
         best_alt_carrier = None
         prefer_kw = (route.get("prefer_airline") or "").lower()
@@ -2490,9 +2516,6 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
             if dep_date <= today_str or trip_days < MIN_PREFERRED_DAYS or trip_days > MAX_PREFERRED_DAYS:
                 continue
             cost_info = calc_real_cost(route, int(price), airline, trip_days)
-            if route["origin"] == "TPE" and route["base_type"] == "lcc" and cost_info["is_fsc"]:
-                if cost_info["real_cost"] > bench["real_target"] + 800:
-                    continue
             lead_days = days_until_departure(dep_date)
             m_num = int(dep_date.split("-")[1])
             cand_obj = {
@@ -2519,6 +2542,10 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
                 "_sort_cost": cost_info["real_cost"],
             }
 
+            if cost_info["is_fsc"]:
+                if best_fsc is None or cost_info["real_cost"] < best_fsc["cost"]["real_cost"]:
+                    best_fsc = cand_obj
+
             if best_cand is None or cost_info["real_cost"] < best_cand["cost"]["real_cost"]:
                 best_cand = cand_obj
 
@@ -2539,6 +2566,8 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
                     f"{best_alt_carrier['airline']}${best_alt_carrier['cost']['real_cost']:,}"
                 )
 
+        if best_fsc:
+            results[rk]["sniper_fsc"] = best_fsc
         if best_cand:
             results[rk]["sniper"] = best_cand
             sniper_report["hits"].append(f"{route['origin_name']}➔{route['name']}")
@@ -2555,7 +2584,7 @@ def run_precision_sniper(results, stats, now_tw, sniper_cap, metrics, active_key
 # ==========================================
 # 9. 量化評級模型 (S / A / B / C)
 # ==========================================
-def score_and_grade(route, primary, is_record_low, quant):
+def score_and_grade(route, primary, is_record_low, quant, fsc_info=None):
     trip_days = primary.get("trip_days", 6)
     bench = calc_route_benchmarks(route, trip_days)
     real_cost = primary["cost"]["real_cost"]
@@ -2568,13 +2597,17 @@ def score_and_grade(route, primary, is_record_low, quant):
     tq_score, tq_label = calc_flight_time_quality(primary.get("time_slot", ""))
     is_early_flight = is_early_flight_slot(primary.get("time_slot", ""))
 
+    fsc_verdict = (fsc_info or {}).get("fsc_verdict", "")
+    # [史低] 防呆：若 fsc_verdict 為 lcc_inverted / fsc_better，直接禁止標記史低與領取史低加分
+    is_record_low_eff = bool(is_record_low) and fsc_verdict not in ("lcc_inverted", "fsc_better")
+
     score = 50.0
     score += max(-25.0, min(30.0, discount_pct * 1.4))
     score += max(-15.0, min(15.0, (target_diff / 1000.0) * 8.0))
     score += tq_score
-    if is_record_low:
+    if is_record_low_eff:
         score += 12.0
-    elif quant["pr_pct"] is not None and quant["pr_pct"] <= 15:
+    elif quant["pr_pct"] is not None and quant["pr_pct"] <= 15 and fsc_verdict not in ("lcc_inverted", "fsc_better"):
         score += 8.0
     if primary.get("holiday"):
         score += 5.0
@@ -2594,9 +2627,13 @@ def score_and_grade(route, primary, is_record_low, quant):
         score -= 4.0
     if primary.get("dest_peak"):
         score -= 3.0
+    if fsc_verdict == "lcc_inverted":
+        score -= 15.0
+    elif fsc_verdict == "fsc_better":
+        score -= 6.0
     score = round(max(0.0, min(100.0, score)), 1)
 
-    if (is_record_low and real_cost <= real_target * 1.05) or real_cost <= real_target * 0.92 or score >= 82:
+    if (is_record_low_eff and real_cost <= real_target * 1.05) or real_cost <= real_target * 0.92 or score >= 82:
         grade = "S"
         badge_text, badge_bg, badge_color = "S 臻選神價", "#FDECE6", "#A94424"
     elif real_cost <= real_target or score >= 68:
@@ -2609,8 +2646,13 @@ def score_and_grade(route, primary, is_record_low, quant):
         grade = "C"
         badge_text, badge_bg, badge_color = "C 偏高觀望", "#ECEAE6", "#64615B"
 
+    # [史低] 防呆：C 級禁止標記史低（同步扣回若有加到的史低分）
+    if grade == "C" and is_record_low_eff:
+        is_record_low_eff = False
+        score = round(max(0.0, score - 12.0), 1)
+
     pr_pct = quant.get("pr_pct")
-    if grade == "S" or (is_record_low and real_cost <= real_target * 1.05) or (pr_pct is not None and pr_pct <= 15 and real_cost <= real_target * 1.05):
+    if grade == "S" or (is_record_low_eff and real_cost <= real_target * 1.05) or (pr_pct is not None and pr_pct <= 15 and real_cost <= real_target * 1.05):
         action_signal = "buy"
     elif grade == "A" or score >= 62 or (quant.get("delta_prev") is not None and quant["delta_prev"] <= -300):
         action_signal = "watch"
@@ -2621,7 +2663,7 @@ def score_and_grade(route, primary, is_record_low, quant):
     if grade == "S":
         if primary["cost"]["is_fsc_inversion"]:
             advice = f"傳航倒掛神價（免加行李省 {max(discount_pct, 0)}%），適合【{tw_badge}】直接鎖定。"
-        elif is_record_low:
+        elif is_record_low_eff:
             advice = f"創監控以來真實成本新低（低於行情 {max(discount_pct, 0)}%），【{tw_badge}】優先出發。"
         else:
             advice = f"真實落地大幅擊穿目標價（省 {max(discount_pct, 0)}%），【{tw_badge}】強烈推薦。"
@@ -2638,6 +2680,10 @@ def score_and_grade(route, primary, is_record_low, quant):
         advice = f"真實成本高於行情 {abs(discount_pct)}%，目前偏貴建議先觀望。"
 
     warnings = []
+    if fsc_verdict == "lcc_inverted":
+        warnings.append(f"廉航倒掛貴傳航基準 ${abs(int(fsc_info.get('fsc_spread', 0))):,}，建議直上傳航")
+    elif fsc_verdict == "fsc_better":
+        warnings.append(f"距傳航僅差 ${int(fsc_info.get('fsc_spread', 0)):,}，建議改買傳航")
     if primary.get("school_conflict"):
         warnings.append(f"{primary['school_conflict']}（母女出遊請避開）")
     if primary.get("dest_peak"):
@@ -2654,6 +2700,7 @@ def score_and_grade(route, primary, is_record_low, quant):
     return {
         "grade": grade,
         "score": score,
+        "is_record_low_guarded": is_record_low_eff,
         "time_quality_score": tq_score,
         "time_quality_label": tq_label,
         "is_early_flight": is_early_flight,
@@ -3162,9 +3209,9 @@ def _build_route_deeplink(dashboard_url, route_key, pax=2):
 def build_daily_rank_overview(
     ranked_items, missions_status, coverage_hit, coverage_total,
     core_hit, core_total, cb, quota_left, line_quota_str,
-    updated_at, fx_rates, dashboard_url, now_tw,
+    updated_at, fx_rates, dashboard_url, now_tw, fsc_ranking=None,
 ):
-    """v8.3 Bubble 0：每日分數排名總覽卡（任務進度＋Top 5 降冪排名＋系統健康一行摘要＋直達 CTA）。"""
+    """v8.3.1 Bubble 0：每日分數排名總覽卡（任務進度＋Top 5 降冪去倒掛＋傳航入手推薦 Top 3＋系統健康一行摘要）。"""
     mmdd = now_tw.strftime("%m/%d")
     wd = WEEKDAYS_ZH[now_tw.weekday()]
     core_pct = round(core_hit / core_total * 100) if core_total else 0
@@ -3177,19 +3224,19 @@ def build_daily_rank_overview(
     # 🎯 鎖定任務進度
     active_m = [m for m in (missions_status or []) if m.get("status") != "booked"]
     m_lines = []
-    for m in active_m[:3]:
+    for m in active_m[:2]:
         b = m.get("best")
         if b:
             diff = b.get("diff_target")
             if diff is None:
                 diff_txt = ""
             elif diff <= 0:
-                diff_txt = f" 達標省${abs(diff):,}"
+                diff_txt = f" 省${abs(diff):,}"
             else:
                 diff_txt = f" 差${diff:,}"
-            m_lines.append(f"• {m['title'][:11]}：{b['score']:.0f}分｜${b['pkg_total']:,}{diff_txt}")
+            m_lines.append(f"• {m['title'][:10]}：{b['score']:.0f}分｜${b['pkg_total']:,}{diff_txt}")
         else:
-            m_lines.append(f"• {m['title'][:11]}：今日暫無命中")
+            m_lines.append(f"• {m['title'][:10]}：今日暫無命中")
     if not m_lines:
         m_lines.append("• 目前無進行中狙擊任務")
 
@@ -3199,7 +3246,7 @@ def build_daily_rank_overview(
             "layout": "vertical",
             "backgroundColor": "#F7F4EF",
             "cornerRadius": "8px",
-            "paddingAll": "8px",
+            "paddingAll": "7px",
             "contents": [
                 {"type": "text", "text": "🎯 鎖定任務進度", "size": "xxs", "weight": "bold", "color": "#245953"},
                 {"type": "text", "text": "\n".join(m_lines), "size": "xxs", "color": "#1C232B", "wrap": True, "margin": "xs"},
@@ -3214,11 +3261,24 @@ def build_daily_rank_overview(
     else:
         for idx, it in enumerate(top5, 1):
             r, p, ev = it["route"], it["primary"], it["eval"]
+            fi = it.get("fsc_info") or {}
+            fv = fi.get("fsc_verdict", "")
+            fsp = int(fi.get("fsc_spread") or 0)
             sig_lbl = _signal_emoji_label(ev.get("action_signal", "hold"))
             dp_lbl = _fmt_delta_prev(it)
             tq_lbl = ev.get("time_quality_label", "一般時段")
             early_tag = " 🌙早班" if (ev.get("is_early_flight") and r["origin"] == "TPE") else ""
-            row_line1 = f"{idx}. {r['origin_name']}➔{r['name']}｜{ev['score']:.0f}分 {sig_lbl}"
+            if fv == "fsc_direct":
+                fsc_tag = " ✈️傳航"
+            elif fv == "lcc_win" and fsp > 0:
+                fsc_tag = f" 省傳航${fsp / 1000:.1f}K"
+            elif fv == "fsc_better":
+                fsc_tag = " 差傳航少"
+            elif fv == "lcc_inverted":
+                fsc_tag = " ⚠️倒掛"
+            else:
+                fsc_tag = ""
+            row_line1 = f"{idx}. {r['origin_name']}➔{r['name']}｜{ev['score']:.0f}分 {sig_lbl}{fsc_tag}"
             row_line2 = f"   ${p['cost']['real_cost']:,} ({dp_lbl})｜{p['airline'][:5]}・{p['trip_days']}天・{tq_lbl}{early_tag}"
             body_contents.append({
                 "type": "box",
@@ -3231,8 +3291,32 @@ def build_daily_rank_overview(
                 ],
             })
 
+    # ✈️ 傳航入手推薦 Top 3
+    fsc_list = fsc_ranking if fsc_ranking is not None else build_fsc_ranking(ranked_items)
+    if fsc_list:
+        f_lines = []
+        for fi_item in fsc_list[:3]:
+            fv = fi_item.get("fsc_verdict")
+            if fv == "fsc_direct":
+                ref_txt = f"{fi_item['airline'][:4]}${fi_item['real_cost']:,}"
+            else:
+                ref_txt = f"改買傳航約${int(fi_item.get('fsc_ref_price') or 0):,}"
+            f_lines.append(f"• {fi_item['origin_name']}➔{fi_item['name']}：{ref_txt}（{fi_item['fsc_value_score']:.0f}分）")
+        body_contents.append({
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#E4F1EE",
+            "cornerRadius": "8px",
+            "paddingAll": "7px",
+            "margin": "xs",
+            "contents": [
+                {"type": "text", "text": "✈️ 傳航入手推薦 Top 3", "size": "xxs", "weight": "bold", "color": "#1E5650"},
+                {"type": "text", "text": "\n".join(f_lines), "size": "xxs", "color": "#1C232B", "wrap": True, "margin": "xs"},
+            ],
+        })
+
     fx_line = format_fx_banner(fx_rates)
-    health_line = f"{cov_warn}覆蓋 {coverage_hit}/{coverage_total}｜SerpApi 剩 {q_txt}(今日配額 {daily_b})｜LINE {line_quota_str}"
+    health_line = f"{cov_warn}覆蓋 {coverage_hit}/{coverage_total}｜SerpApi 剩 {q_txt}(配額{daily_b})｜LINE {line_quota_str}"
     body_contents.extend([
         {"type": "separator", "margin": "xs", "color": "#E5DDD0"},
         {"type": "text", "text": f"⚙️ {health_line}", "size": "xxs", "color": "#A94424" if cov_warn else "#78716C", "wrap": True},
@@ -3253,7 +3337,7 @@ def build_daily_rank_overview(
         })
     footer_contents.append({
         "type": "text",
-        "text": f"v8.3 日報 {updated_at} ｜ 單則 Carousel 直送",
+        "text": f"v8.3.1 日報 {updated_at} ｜ 單則 Carousel 直送",
         "size": "xxs",
         "color": "#A8A29E",
         "align": "center",
@@ -3304,16 +3388,22 @@ def assemble_daily_line_carousel(
     all_evaluated, missions_status, coverage_hit, coverage_total,
     core_hit, core_total, cb, quota_left, line_quota_str,
     updated_at, fx_rates, dashboard_url, hero_cards_map, now_tw,
-    max_bytes=MAX_FLEX_CAROUSEL_BYTES,
+    max_bytes=MAX_FLEX_CAROUSEL_BYTES, fsc_ranking=None,
 ):
-    """v8.3 嚴格產出單一 1 則 LINE Flex Carousel（<= 6 張 bubble 且 < 44 KB，超重自動精簡至 Top 4/3）。"""
-    ranked = sorted(all_evaluated or [], key=lambda x: x["eval"]["score"], reverse=True)
+    """v8.3.1 嚴格產出單一 1 則 LINE Flex Carousel（<= 6 張 bubble 且 < 44 KB，Top 5 自動將 lcc_inverted 降排）。"""
+    ranked = sorted(
+        all_evaluated or [],
+        key=lambda x: (
+            1 if (x.get("fsc_info") or {}).get("fsc_verdict") == "lcc_inverted" else 0,
+            -x["eval"]["score"],
+        ),
+    )
     card0 = build_daily_rank_overview(
         ranked, missions_status, coverage_hit, coverage_total,
         core_hit, core_total, cb, quota_left, line_quota_str,
-        updated_at, fx_rates, dashboard_url, now_tw,
+        updated_at, fx_rates, dashboard_url, now_tw, fsc_ranking=fsc_ranking,
     )
-    alt_text = f"✈️ 機票戰情日報（{now_tw.strftime('%m/%d')}）｜今日 Top {min(5, len(ranked))} 分數排行"
+    alt_text = f"✈️ 機票戰情日報（{now_tw.strftime('%m/%d')}）｜今日 Top {min(5, len(ranked))} ＆ 傳航推薦 Top 3"
     for top_n in (5, 4, 3, 2, 1, 0):
         route_bubbles = [
             build_flight_bubble(
@@ -4326,7 +4416,7 @@ def send_line_text(message):
 # ==========================================
 def build_dashboard_payload(
     all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label,
-    cb, health_payload, now_tw, clearance_bundle=None, missions_status=None
+    cb, health_payload, now_tw, clearance_bundle=None, missions_status=None, fsc_ranking=None
 ):
     routes_data = []
     for x in sorted(all_evaluated, key=lambda z: z["eval"]["score"], reverse=True):
@@ -4334,6 +4424,7 @@ def build_dashboard_payload(
         p = x["primary"]
         ev = x["eval"]
         q = x["quant"]
+        fi = x.get("fsc_info") or {}
         routes_data.append({
             "key": x["key"],
             "origin": r["origin"],
@@ -4358,6 +4449,14 @@ def build_dashboard_payload(
             "tpe_cost_5p": p["cost"].get("tpe_cost_5p", p["cost"]["tpe_cost"]),
             "is_fsc": p["cost"]["is_fsc"],
             "is_fsc_inversion": p["cost"]["is_fsc_inversion"],
+            "fsc_benchmark": fi.get("fsc_benchmark", get_fsc_benchmark(r)),
+            "fsc_ref_price": fi.get("fsc_ref_price", get_fsc_benchmark(r)),
+            "fsc_ref_source": fi.get("fsc_ref_source", "benchmark"),
+            "fsc_spread": fi.get("fsc_spread", 0),
+            "fsc_verdict": fi.get("fsc_verdict", "fsc_direct" if p["cost"]["is_fsc"] else "lcc_win"),
+            "fsc_value_score": fi.get("fsc_value_score", 0.0),
+            "switched_from_inverted_lcc": bool(fi.get("switched_from_inverted_lcc")),
+            "best_fsc_quote": fi.get("best_fsc_quote"),
             "real_target": ev["real_target"],
             "real_market": ev["real_market"],
             "discount_pct": ev["discount_pct"],
@@ -4404,7 +4503,7 @@ def build_dashboard_payload(
         })
 
     return {
-        "schema_version": 5,
+        "schema_version": 6,
         "updated_at": now_tw.strftime("%Y-%m-%d %H:%M"),
         "cost_model": {
             "lcc_baggage": LCC_BAGGAGE_COST,
@@ -4425,6 +4524,7 @@ def build_dashboard_payload(
         "duration_bucket": dur_label,
         "circuit_breaker": cb,
         "missions_status": missions_status or [],
+        "fsc_ranking": fsc_ranking if fsc_ranking is not None else build_fsc_ranking(all_evaluated),
         "weekly_summary": weekly_summary,
         "arbitrage": arbitrage_pairs,
         "open_jaw": open_jaw_pairs,
@@ -4495,20 +4595,12 @@ def run_scan_phase(defer_notify=False):
                         if prev_c is None or cand["_sort_cost"] < prev_c["_sort_cost"]:
                             results[rk][wk] = cand
                 metrics["engines_used"].append("SerpApi雙廣掃(RMQ+TPE)")
-            if AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET:
-                am_cap = 8 if cb["level"] >= 1 else 4
-                am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=am_cap, cb_level=cb["level"])
-                metrics["engines_used"].append(f"Amadeus傳航({len(am_hits)}命中)")
             if cb.get("sniper_cap", 0) > 0 and SERPAPI_API_KEY:
                 sniper_report = run_precision_sniper(results, stats, now_tw, cb["sniper_cap"], metrics, active_keys, missions=missions)
                 metrics["engines_used"].append(f"SerpApi精準核價({metrics['api_calls']}次)")
         elif cb.get("daily_budget", 0) > 0 and SERPAPI_API_KEY:
             results, windows, dur_label, active_keys = fetch_wide_explore(now_tw, cb, metrics)
             metrics["engines_used"].append(f"SerpApi廣掃({len(get_serpapi_key_pool())}組池)")
-            if AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET:
-                am_cap = 8 if cb["level"] >= 1 else 4
-                am_hits = run_amadeus_fsc_sniper(results, stats, now_tw, metrics, active_keys, max_calls=am_cap, cb_level=cb["level"])
-                metrics["engines_used"].append(f"Amadeus傳航({len(am_hits)}命中)")
             sniper_report = run_precision_sniper(results, stats, now_tw, cb["sniper_cap"], metrics, active_keys, missions=missions)
         else:
             # 極省電保底（daily_budget == 0 且無 Travelpayouts）：僅沿用 7 天內有效 stale_cache
@@ -4541,8 +4633,8 @@ def run_scan_phase(defer_notify=False):
                 continue
 
         cands.sort(key=lambda x: x["_sort_cost"])
-        primary = cands[0]
-        secondary = cands[1] if len(cands) > 1 else None
+        primary, fsc_info = evaluate_fsc_spread_and_verdict(route, cands[0], cands)
+        secondary = next((c for c in cands if c is not primary), None)
 
         # 補齊晚數、旅行情景與三層精品住宿成本（含 2027 週六/連假倍率）
         nights = max(primary.get("trip_days", 5) - 1, 1)
@@ -4580,7 +4672,9 @@ def run_scan_phase(defer_notify=False):
             prev_min_real = quant["clean_min_real"]
             is_record_low = real_cost < prev_min_real
 
-        ev = score_and_grade(route, primary, is_record_low, quant)
+        ev = score_and_grade(route, primary, is_record_low, quant, fsc_info=fsc_info)
+        is_record_low = bool(ev.get("is_record_low_guarded", False))
+
         if primary.get("source") == "sniper":
             st_rk = stats.setdefault(key, {})
             if ev["discount_pct"] < -25:
@@ -4601,10 +4695,11 @@ def run_scan_phase(defer_notify=False):
 
         tag = " [史低]" if is_record_low else ""
         src_tag = " [補狙]" if primary["source"] == "sniper" else ""
+        fsc_tag = f" [{fsc_info['fsc_verdict']}]" if fsc_info.get("fsc_verdict") else ""
         print(
             f"[{route['origin_name']}➔{route['name']}] {ev['grade']}({ev['score']}) "
             f"落地 ${real_cost:,}｜5人 ${primary['cost']['real_cost_5p']:,}｜宿 ${primary['hotel_price']:,}({primary['hotel_source_label']})｜"
-            f"2人機酒 ${primary['pkg_2p_total']:,} [{ev['time_quality_label']}]{src_tag}{tag}"
+            f"2人機酒 ${primary['pkg_2p_total']:,} [{ev['time_quality_label']}]{fsc_tag}{src_tag}{tag}"
         )
 
         item = {
@@ -4614,6 +4709,7 @@ def run_scan_phase(defer_notify=False):
             "secondary": secondary,
             "eval": ev,
             "quant": quant,
+            "fsc_info": fsc_info,
             "is_record_low": is_record_low,
             "prev_min_real": prev_min_real,
         }
@@ -4628,6 +4724,7 @@ def run_scan_phase(defer_notify=False):
             }
 
     missions_status = evaluate_missions_status(missions, all_evaluated)
+    fsc_ranking = build_fsc_ranking(all_evaluated)
     arbitrage_pairs = compute_arbitrage_summary(all_evaluated)
     open_jaw_pairs = compute_open_jaw_pairs(all_evaluated)
     weekly_summary = compute_weekly_market_summary(all_evaluated, ledger)
@@ -4643,11 +4740,12 @@ def run_scan_phase(defer_notify=False):
     core_hit = len([x for x in all_evaluated if x["key"] in CORE_COVERAGE_KEYS])
     core_total = len(CORE_COVERAGE_KEYS)
 
-    # v8.3 每日固定發送嚴格 1 則單一 Flex Carousel（Bubble 0 總覽＋Top 5 降冪，< 44 KB）
+    # v8.3.1 每日固定發送嚴格 1 則單一 Flex Carousel（Bubble 0 總覽＋Top 5 去倒掛＋傳航 Top 3，< 44 KB）
     line_messages = assemble_daily_line_carousel(
         all_evaluated, missions_status, coverage_hit, coverage_total,
         core_hit, core_total, cb, quota_after, line_quota_str,
         updated_at, fx_rates, dashboard_url, hero_cards_map, now_tw,
+        fsc_ranking=fsc_ranking,
     )
     sent_records.update(pending_sent_updates)
 
@@ -4680,7 +4778,7 @@ def run_scan_phase(defer_notify=False):
         "missed_routes": missed_routes,
     }
     dashboard_payload = build_dashboard_payload(
-        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw, clearance_bundle, missions_status=missions_status
+        all_evaluated, weekly_summary, arbitrage_pairs, open_jaw_pairs, fx_rates, windows, dur_label, cb, health_payload, now_tw, clearance_bundle, missions_status=missions_status, fsc_ranking=fsc_ranking
     )
 
     atomic_write_json(HEALTH_FILE, health_payload)
