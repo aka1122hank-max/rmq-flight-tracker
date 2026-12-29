@@ -838,16 +838,26 @@
       
       const bust = "?t=" + Date.now();
       try {
-        const [dRes, lRes, cRes, mRes] = await Promise.all([
+        const [dRes, lRes, cRes, mRes, fRes] = await Promise.all([
           fetch("./dashboard_data.json" + bust),
           fetch("./price_ledger.json" + bust),
           fetch("./travel_curation.json" + bust).catch(() => ({ ok: false })),
-          fetch("./missions.json" + bust).catch(() => ({ ok: false }))
+          fetch("./missions.json" + bust).catch(() => ({ ok: false })),
+          fetch("./forward_calendar.json" + bust).catch(() => ({ ok: false }))
         ]);
         CURATION = (cRes && cRes.ok) ? await cRes.json() : FALLBACK_CURATION;
         if (mRes && mRes.ok) {
           const mJson = await mRes.json();
           MISSIONS_DATA = Array.isArray(mJson?.missions) ? mJson.missions : [];
+          if (Array.isArray(mJson?.wall_default_cities) && mJson.wall_default_cities.length) {
+            WALL_DEFAULT_CITIES = mJson.wall_default_cities.map(c => String(c || "").trim().toUpperCase()).filter(Boolean);
+            try {
+              if (!localStorage.getItem(WALL_PINS_KEY)) WALL_PINS = WALL_DEFAULT_CITIES.slice();
+            } catch (_) {}
+          }
+        }
+        if (fRes && fRes.ok) {
+          FORWARD_CAL = await fRes.json();
         }
         if (!dRes.ok) throw new Error("missing");
         DASH = normalizeData(await dRes.json());
@@ -883,6 +893,7 @@
       renderV7DecisionStudio();
       renderQuickStayBar();
       renderMissionsStrip();
+      renderForwardWall();
       if (APP_MODE === "atlas") renderSakeAtlas();
     }
 
@@ -3009,3 +3020,917 @@
       }).join("");
       applyRadarDepthUI();
     }
+
+    // ==========================================
+    // v8.4 Interactive 6-Month Forward Price Wall
+    // ==========================================
+    const WALL_PINS_KEY = "rmq_wall_pins_v84";
+    let WALL_DEFAULT_CITIES = ["TYO", "NGO", "FUK", "BKK", "CNX", "DAD"];
+    let WALL_VIEW = "all"; // all | fsc | pkg
+    let WALL_ORIGIN = "ALL"; // ALL | RMQ | TPE
+    let WALL_PINS = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(WALL_PINS_KEY) || "null");
+        if (Array.isArray(saved) && saved.length) {
+          return saved.map(c => String(c || "").trim().toUpperCase()).filter(Boolean);
+        }
+      } catch (_) {}
+      return WALL_DEFAULT_CITIES.slice();
+    })();
+    let LAST_WALL_ROWS = [];
+
+    const WALL_CITY_GROUPS = [
+      { code: "TYO", label: "東京", region: "jp", dests: ["NRT", "HND"] },
+      { code: "NGO", label: "名古屋", region: "jp", dests: ["NGO"] },
+      { code: "FUK", label: "福岡", region: "jp", dests: ["FUK"] },
+      { code: "BKK", label: "曼谷", region: "sea", dests: ["BKK", "DMK"] },
+      { code: "CNX", label: "清邁", region: "sea", dests: ["CNX"] },
+      { code: "DAD", label: "峴港", region: "sea", dests: ["DAD"] },
+      { code: "OKA", label: "沖繩", region: "jp", dests: ["OKA"] },
+      { code: "CTS", label: "札幌", region: "jp", dests: ["CTS"] },
+      { code: "KIX", label: "大阪", region: "jp", dests: ["KIX"] },
+      { code: "TAK", label: "高松", region: "jp", dests: ["TAK"] },
+      { code: "KMJ", label: "熊本", region: "jp", dests: ["KMJ"] },
+      { code: "PQC", label: "富國島", region: "sea", dests: ["PQC"] },
+      { code: "HAN", label: "河內", region: "sea", dests: ["HAN"] },
+      { code: "ICN", label: "首爾", region: "kr", dests: ["ICN"] },
+      { code: "KKJ", label: "北九州", region: "jp", dests: ["KKJ"] },
+      { code: "OIT", label: "大分", region: "jp", dests: ["OIT"] },
+      { code: "KMQ", label: "小松", region: "jp", dests: ["KMQ"] },
+      { code: "SDJ", label: "仙台", region: "jp", dests: ["SDJ"] },
+      { code: "OKJ", label: "岡山", region: "jp", dests: ["OKJ"] },
+      { code: "HKD", label: "函館", region: "jp", dests: ["HKD"] },
+      { code: "ISG", label: "石垣島", region: "jp", dests: ["ISG"] }
+    ];
+
+    const FW_DEFAULT_HOLIDAYS = [
+      { id: "winter", label: "寒假", start: "2027-01-21", end: "2027-02-14" },
+      { id: "cny", label: "春節", start: "2027-02-05", end: "2027-02-11" },
+      { id: "228", label: "228", start: "2027-02-27", end: "2027-03-01" },
+      { id: "qingming", label: "清明", start: "2027-04-03", end: "2027-04-06" },
+      { id: "dragon", label: "端午", start: "2027-06-09", end: "2027-06-09" },
+      { id: "summer", label: "暑假", start: "2027-07-01", end: "2027-08-30" }
+    ];
+    const FW_DEFAULT_PEAKS_JP = [
+      { id: "sakura", label: "櫻花季", start: "2027-03-25", end: "2027-04-10" },
+      { id: "gw", label: "黃金週", start: "2027-04-29", end: "2027-05-05" },
+      { id: "obon", label: "盂蘭盆", start: "2027-08-12", end: "2027-08-16" }
+    ];
+
+    function fwCityGroupOf(dest, key) {
+      const d = String(dest || "").toUpperCase();
+      if (d === "NRT" || d === "HND") return "TYO";
+      if (d === "BKK" || d === "DMK") return "BKK";
+      if (d) return d;
+      return String(key || "").replace(/^TPE_/, "").toUpperCase();
+    }
+
+    function getWallCityCatalog() {
+      const list = WALL_CITY_GROUPS.map(g => ({ code: g.code, label: g.label, kind: "group", sub: g.code }));
+      const seenCodes = new Set(list.map(x => x.code));
+      const metaMap = DASH?.route_meta || {};
+      const keys = Object.keys(metaMap).length ? Object.keys(metaMap) : Object.keys(HOTEL_BASELINE_FALLBACK || {});
+      keys.forEach(rk => {
+        const up = String(rk || "").toUpperCase();
+        if (!up || seenCodes.has(up)) return;
+        const m = metaMap[rk];
+        const orig = m?.origin_name || (up.startsWith("TPE_") ? "桃園" : "台中");
+        const name = m?.name || up;
+        list.push({ code: up, label: `${name}`, kind: "route", sub: `${orig}・${up}` });
+        seenCodes.add(up);
+      });
+      return list;
+    }
+
+    function getAirlineBrandStyle(airlineName) {
+      const s = String(airlineName || "");
+      let color = "#3F5149";
+      if (/華航|中華|China Airlines/i.test(s)) color = "#B54B6E";
+      else if (/長榮|EVA/i.test(s)) color = "#1F6E43";
+      else if (/星宇|STARLUX/i.test(s)) color = "#2C3E50";
+      else if (/國泰|Cathay/i.test(s)) color = "#006564";
+      else if (/虎航|Tigerair/i.test(s)) color = "#C96A1E";
+      else if (/樂桃|Peach/i.test(s)) color = "#A1427A";
+      else if (/酷航|Scoot/i.test(s)) color = "#B8840E";
+      else if (/日本航空|JAL/i.test(s)) color = "#9B2D30";
+      else if (/全日空|ANA/i.test(s)) color = "#1D4E89";
+      else if (/泰航|Thai/i.test(s)) color = "#5B3B8C";
+      else if (/越捷|Vietjet/i.test(s)) color = "#B55239";
+      else if (/越南|Vietnam/i.test(s)) color = "#1D6B78";
+      const short = s.replace(/航空|台灣/g, "").replace("泰國亞洲", "泰亞航").slice(0, 4) || "直飛";
+      return { color, short };
+    }
+
+    function fwTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function fwParseMs(iso) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ""))) return NaN;
+      return Date.parse(iso + "T00:00:00Z");
+    }
+
+    function fwAddDaysIso(iso, days) {
+      const ms = fwParseMs(iso);
+      if (!Number.isFinite(ms)) return iso;
+      const dt = new Date(ms + days * 86400000);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function fwCalcTripDays(dep, ret) {
+      const a = fwParseMs(dep), b = fwParseMs(ret);
+      if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) return 0;
+      return Math.round((b - a) / 86400000) + 1;
+    }
+
+    function fwIsFscName(name) {
+      return /長榮|中華|華航|星宇|日本航空|全日空|國泰|泰航|越南航空|大韓|韓亞|星悅|EVA|China Airlines|STARLUX|JAL|ANA|Cathay|Thai|Korean|Asiana|Starflyer/i.test(String(name || ""));
+    }
+
+    function buildNormalizedForwardCal() {
+      const today = fwTodayIso();
+      const fc = (FORWARD_CAL && typeof FORWARD_CAL === "object") ? FORWARD_CAL : {};
+      const rangeStart = /^\d{4}-\d{2}-\d{2}$/.test(fc.range_start || "") ? fc.range_start : fwAddDaysIso(today, 1);
+      const rangeEnd = /^\d{4}-\d{2}-\d{2}$/.test(fc.range_end || "") ? fc.range_end : fwAddDaysIso(today, 180);
+      const holidays = Array.isArray(fc.holidays_tw) && fc.holidays_tw.length ? fc.holidays_tw : FW_DEFAULT_HOLIDAYS;
+      const peaksJp = Array.isArray(fc.peaks_jp) && fc.peaks_jp.length ? fc.peaks_jp : FW_DEFAULT_PEAKS_JP;
+
+      const routesOut = {};
+      const srcRoutes = fc.routes || {};
+      Object.keys(srcRoutes).forEach(rk => {
+        const rd = srcRoutes[rk];
+        if (!rd || !Array.isArray(rd.points)) return;
+        const cleanPts = rd.points.filter(pt => {
+          const td = Number(pt?.td) || fwCalcTripDays(pt?.d, pt?.r);
+          return pt && /^\d{4}-\d{2}-\d{2}$/.test(pt.d || "") && pt.d > today && td >= 5 && td <= 7;
+        }).sort((a, b) => a.d.localeCompare(b.d));
+        if (!cleanPts.length) return;
+        routesOut[rk] = {
+          key: rk,
+          origin: rd.origin || (rk.startsWith("TPE_") ? "TPE" : "RMQ"),
+          origin_name: rd.origin_name || (rk.startsWith("TPE_") ? "桃園" : "台中"),
+          dest: rd.dest || rk.replace(/^TPE_/, ""),
+          city_group: rd.city_group || fwCityGroupOf(rd.dest, rk),
+          name: rd.name || rk,
+          region: rd.region || "jp",
+          reasonable_cap: Number(rd.reasonable_cap) || 12000,
+          points: cleanPts
+        };
+      });
+
+      // Fallback supplement from DASH.routes & LEDGER.series (honest future 5-7d points only, never fabricated)
+      (DASH?.routes || []).forEach(r => {
+        if (!r?.key || !/^\d{4}-\d{2}-\d{2}$/.test(r.dep_date || "") || r.dep_date <= today) return;
+        const td = Number(r.trip_days) || fwCalcTripDays(r.dep_date, r.ret_date);
+        if (td < 5 || td > 7) return;
+        const target = routesOut[r.key] || (routesOut[r.key] = {
+          key: r.key,
+          origin: r.origin || "RMQ",
+          origin_name: r.origin_name || "台中",
+          dest: r.dest || r.key.replace(/^TPE_/, ""),
+          city_group: fwCityGroupOf(r.dest, r.key),
+          name: r.name || r.key,
+          region: r.region || "jp",
+          reasonable_cap: Number(r.real_market) || Number(r.fsc_benchmark) || 12000,
+          points: []
+        });
+        if (!target.points.some(p => p.d === r.dep_date)) {
+          target.points.push({
+            d: r.dep_date,
+            r: r.ret_date || fwAddDaysIso(r.dep_date, td - 1),
+            td,
+            lv: Number(r.leave_days) || 0,
+            p: Number(r.price) || 0,
+            rc: Number(r.real_cost) || Number(r.price) || 0,
+            rc5: Number(r.real_cost_5p) || Number(r.real_cost) || Number(r.price) || 0,
+            al: r.airline || "直飛航空",
+            fsc: !!r.is_fsc,
+            fp: r.is_fsc ? (Number(r.real_cost) || Number(r.price) || 0) : (r.best_fsc_quote?.real_cost || null),
+            fal: r.is_fsc ? (r.airline || "傳統航空") : (r.best_fsc_quote?.airline || null),
+            hp: Number(r.hotel_price) || HOTEL_BASELINE_FALLBACK[r.key] || 3800,
+            seen: today
+          });
+          target.points.sort((a, b) => a.d.localeCompare(b.d));
+        }
+      });
+
+      const ledgerSeries = LEDGER?.series || {};
+      Object.keys(ledgerSeries).forEach(rk => {
+        const meta = DASH?.route_meta?.[rk];
+        if (!meta) return;
+        (ledgerSeries[rk] || []).forEach(lp => {
+          if (!lp || lp.src === "stale_cache" || !/^\d{4}-\d{2}-\d{2}$/.test(lp.dep || "") || lp.dep <= today) return;
+          const td = Number(lp.td) || fwCalcTripDays(lp.dep, lp.ret);
+          if (td < 5 || td > 7) return;
+          const price = Number(lp.p) || 0;
+          if (price <= 0) return;
+          const target = routesOut[rk] || (routesOut[rk] = {
+            key: rk,
+            origin: rk.startsWith("TPE_") ? "TPE" : "RMQ",
+            origin_name: meta.origin_name || (rk.startsWith("TPE_") ? "桃園" : "台中"),
+            dest: rk.replace(/^TPE_/, ""),
+            city_group: fwCityGroupOf(rk.replace(/^TPE_/, ""), rk),
+            name: meta.name || rk,
+            region: meta.region || "jp",
+            reasonable_cap: Number(meta.real_market) || 12000,
+            points: []
+          });
+          if (!target.points.some(p => p.d === lp.dep)) {
+            const al = lp.al || "直飛航空";
+            const fsc = fwIsFscName(al);
+            target.points.push({
+              d: lp.dep,
+              r: lp.ret || fwAddDaysIso(lp.dep, td - 1),
+              td,
+              lv: 0,
+              p: price,
+              rc: Number(lp.r) || price,
+              rc5: Number(lp.r) || price,
+              al,
+              fsc,
+              fp: fsc ? (Number(lp.r) || price) : null,
+              fal: fsc ? al : null,
+              hp: Number(lp.h) || meta.hotel_baseline || 3800,
+              seen: lp.d || today
+            });
+            target.points.sort((a, b) => a.d.localeCompare(b.d));
+          }
+        });
+      });
+
+      return {
+        updated_at: fc.updated_at || DASH?.updated_at || "",
+        range_start: rangeStart,
+        range_end: rangeEnd,
+        holidays_tw: holidays,
+        peaks_jp: peaksJp,
+        routes: routesOut
+      };
+    }
+
+    function evalWallPoint(routeMeta, pt, viewMode = WALL_VIEW) {
+      if (!routeMeta || !pt) return null;
+      const cm = DASH?.cost_model || {};
+      const td = Math.max(Number(pt.td) || fwCalcTripDays(pt.d, pt.r) || 6, 1);
+      const nights = Math.max(td - 1, 1);
+      const fuelToll = Number(cm.tpe_car_fuel_toll) || 1000;
+      const parkPerDay = Number(cm.tpe_parking_per_day) || 150;
+      const isTpe = routeMeta.origin === "TPE";
+      const tpeCarDefault = isTpe ? (fuelToll + parkPerDay * td) : 0;
+      const tpeDefault2p = isTpe ? Math.round(tpeCarDefault / 2) : 0;
+      const tpeCarLive = isTpe ? (fuelToll + (TPE_FREE_PARK ? 0 : parkPerDay * td)) : 0;
+      const tpeUnitLive = isTpe ? Math.round(tpeCarLive / Math.max(PAX, 1)) : 0;
+      const lccBagUnit = PAX >= 5 ? Math.round((Number(cm.lcc_bag_5p_total) || 5800) / 5) : (Number(cm.lcc_baggage) || 2200);
+
+      const baseP = Number(pt.p) || 0;
+      const rcLiveAll = baseP + (pt.fsc ? 0 : lccBagUnit) + tpeUnitLive;
+      const fpLive = (pt.fp != null && Number(pt.fp) > 0)
+        ? Math.max(0, Number(pt.fp) - tpeDefault2p + tpeUnitLive)
+        : (pt.fsc ? rcLiveAll : null);
+
+      let landed = rcLiveAll;
+      let al = pt.al || "直飛";
+      let isFsc = !!pt.fsc;
+      if (viewMode === "fsc") {
+        if (fpLive == null) return null;
+        landed = fpLive;
+        al = pt.fal || pt.al || "傳統航空";
+        isFsc = true;
+      } else if (fpLive != null && fpLive < rcLiveAll) {
+        landed = fpLive;
+        al = pt.fal || pt.al || "傳統航空";
+        isFsc = true;
+      }
+
+      const tier = getHotelTierConfig(HOTEL_TIER, STAY_TYPE, PAX);
+      const baseHp = Number(pt.hp) || HOTEL_BASELINE_FALLBACK[routeMeta.key] || 3800;
+      const nightly = Math.max(Math.round((baseHp * tier.mult) / 50) * 50, tier.floor);
+      const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
+      const hotelTotal = nightly * nights * units;
+      const pkgTotal = landed * PAX + hotelTotal;
+      const fscRefBench = Number(DASH?.route_meta?.[routeMeta.key]?.fsc_benchmark) || 0;
+      const fscSpread = fpLive != null && !isFsc ? (fpLive - landed) : (fscRefBench > 0 ? fscRefBench - landed : 0);
+
+      return {
+        d: pt.d,
+        r: pt.r,
+        td,
+        nights,
+        lv: Number(pt.lv) || 0,
+        al,
+        isFsc,
+        landed,
+        nightly,
+        hotelTotal,
+        pkgTotal,
+        fscSpread,
+        val: viewMode === "pkg" ? pkgTotal : landed
+      };
+    }
+
+    function pickWallRowForPin(pinCode, normCal) {
+      const code = String(pinCode || "").toUpperCase();
+      const routesMap = normCal.routes || {};
+      const matched = Object.values(routesMap).filter(rd => {
+        if (WALL_ORIGIN !== "ALL" && rd.origin !== WALL_ORIGIN) return false;
+        return rd.key === code || rd.city_group === code || rd.dest === code;
+      });
+
+      const evaluatedCandidates = [];
+      matched.forEach(rd => {
+        const pts = rd.points.map(p => evalWallPoint(rd, p, WALL_VIEW)).filter(Boolean);
+        if (!pts.length) return;
+        const vals = pts.map(x => x.val).sort((a, b) => a - b);
+        const minV = vals[0];
+        const maxV = vals[vals.length - 1];
+        const mid = Math.floor(vals.length / 2);
+        const commonV = vals.length % 2 === 1 ? vals[mid] : Math.round((vals[mid - 1] + vals[mid]) / 2);
+        const ranked = pts.slice().sort((a, b) => a.val - b.val || a.d.localeCompare(b.d));
+        const baseCap = Number(rd.reasonable_cap) || maxV;
+        let capV = baseCap;
+        if (WALL_VIEW === "pkg") {
+          const p65 = vals[Math.max(0, Math.min(vals.length - 1, Math.floor(0.65 * (vals.length - 1))))];
+          capV = Math.min(p65, baseCap * PAX + 4200 * 5 * (STAY_TYPE === "homestay" ? 1 : ROOMS));
+        } else if (WALL_VIEW === "fsc") {
+          const p65 = vals[Math.max(0, Math.min(vals.length - 1, Math.floor(0.65 * (vals.length - 1))))];
+          capV = p65;
+        }
+        evaluatedCandidates.push({
+          code,
+          route: rd,
+          pts,
+          minV,
+          commonV,
+          maxV,
+          capV,
+          bestPt: ranked[0],
+          cheapest: ranked.slice(0, 3)
+        });
+      });
+
+      if (evaluatedCandidates.length) {
+        evaluatedCandidates.sort((a, b) => a.minV - b.minV);
+        return evaluatedCandidates[0];
+      }
+
+      // Honest empty placeholder so pinned default city remains visible
+      const g = WALL_CITY_GROUPS.find(x => x.code === code);
+      const meta = DASH?.route_meta?.[code];
+      const fallbackName = g?.label || meta?.name || code;
+      const fallbackOrig = meta?.origin_name || (WALL_ORIGIN === "ALL" ? "" : (WALL_ORIGIN === "RMQ" ? "台中" : "桃園"));
+      return {
+        code,
+        route: {
+          key: meta ? code : (g ? g.code : code),
+          origin: WALL_ORIGIN === "ALL" ? (code.startsWith("TPE_") ? "TPE" : "RMQ") : WALL_ORIGIN,
+          origin_name: fallbackOrig,
+          name: fallbackName,
+          region: g?.region || meta?.region || "jp",
+          reasonable_cap: meta?.real_market || 12000
+        },
+        pts: [],
+        minV: 0,
+        commonV: 0,
+        maxV: 0,
+        capV: meta?.real_market || 12000,
+        bestPt: null,
+        cheapest: [],
+        isEmpty: true
+      };
+    }
+
+    function buildWallAxisSvg(normCal) {
+      const sMs = fwParseMs(normCal.range_start), eMs = fwParseMs(normCal.range_end);
+      const span = Math.max(eMs - sMs, 86400000);
+      const W = 600;
+      const xOf = iso => ((fwParseMs(iso) - sMs) / span) * W;
+      const usedX = [];
+      const holLabels = [];
+      (normCal.holidays_tw || []).forEach(h => {
+        const hs = Math.max(fwParseMs(h.start), sMs);
+        const he = Math.min(fwParseMs(h.end), eMs);
+        if (he < sMs || hs > eMs) return;
+        const cx = ((hs + he) / 2 - sMs) / span * W;
+        if (usedX.some(px => Math.abs(cx - px) < 42)) return;
+        usedX.push(cx);
+        const lbl = h.id === "winter" ? "寒假/春節" : h.label;
+        holLabels.push(`<text x="${cx.toFixed(1)}" y="11" text-anchor="middle">${escapeHtml(lbl)}</text>`);
+      });
+
+      const months = [];
+      const cur = new Date(sMs);
+      cur.setUTCDate(1);
+      if (cur.getTime() < sMs) cur.setUTCMonth(cur.getUTCMonth() + 1);
+      while (cur.getTime() <= eMs) {
+        const iso = cur.toISOString().slice(0, 10);
+        const mx = xOf(iso);
+        if (mx >= 0 && mx <= W) {
+          months.push(`<text x="${mx.toFixed(1)}" y="21" text-anchor="middle" opacity="0.72">${cur.getUTCMonth() + 1}月</text>`);
+        }
+        cur.setUTCMonth(cur.getUTCMonth() + 1);
+      }
+      return `<div></div><svg class="fw-axis-svg" viewBox="0 0 ${W} 24" preserveAspectRatio="none">${holLabels.join("")}${months.join("")}</svg><div></div>`;
+    }
+
+    function buildWallRowSvg(row, normCal, opts = {}) {
+      const W = opts.width || 600;
+      const H = opts.height || 68;
+      const padT = 8, padB = 8;
+      const plotH = H - padT - padB;
+      const sMs = fwParseMs(normCal.range_start), eMs = fwParseMs(normCal.range_end);
+      const span = Math.max(eMs - sMs, 86400000);
+      const xOf = iso => ((fwParseMs(iso) - sMs) / span) * W;
+
+      const pts = row.pts || [];
+      const yBaseLo = pts.length ? Math.min(row.minV, row.capV) : row.capV * 0.7;
+      const yBaseHi = pts.length ? Math.max(row.maxV, row.capV) : row.capV * 1.25;
+      const yLo = Math.max(0, yBaseLo * 0.86);
+      const yHi = Math.max(yBaseHi, yLo + 2000) * 1.12;
+      const yOf = val => padT + (1 - (val - yLo) / Math.max(yHi - yLo, 1)) * plotH;
+
+      const bgParts = [];
+      (normCal.holidays_tw || []).forEach(h => {
+        const hs = Math.max(fwParseMs(h.start), sMs);
+        const he = Math.min(fwParseMs(h.end), eMs);
+        if (he < sMs || hs > eMs) return;
+        const x1 = ((hs - sMs) / span) * W;
+        const x2 = Math.max(x1 + 3, ((he - sMs) / span) * W);
+        bgParts.push(`<rect x="${x1.toFixed(1)}" y="0" width="${(x2 - x1).toFixed(1)}" height="${H}" fill="#EFE9DC" opacity="0.88" />`);
+      });
+
+      if (row.route.region === "jp") {
+        (normCal.peaks_jp || []).forEach(pk => {
+          const pm = fwParseMs(pk.start);
+          if (pm >= sMs && pm <= eMs) {
+            const px = ((pm - sMs) / span) * W;
+            bgParts.push(`<line x1="${px.toFixed(1)}" y1="0" x2="${px.toFixed(1)}" y2="${H}" stroke="#CFA9A9" stroke-width="1" stroke-dasharray="2,2" />`);
+          }
+        });
+      }
+
+      const capClamped = Math.max(yLo, Math.min(row.capV, yHi));
+      const yCap = yOf(capClamped);
+      bgParts.push(`<rect x="0" y="${yCap.toFixed(1)}" width="${W}" height="${Math.max(0, H - padB - yCap).toFixed(1)}" fill="#C4D7C8" opacity="0.52" />`);
+      bgParts.push(`<line x1="0" y1="${yCap.toFixed(1)}" x2="${W}" y2="${yCap.toFixed(1)}" stroke="#8FB096" stroke-width="1" stroke-dasharray="4,3" />`);
+
+      if (!pts.length) {
+        const msg = WALL_VIEW === "fsc" ? "本區間暫無純傳航報價" : "待下次掃描累積未來日期";
+        return `<svg class="${opts.cls || 'fw-row-svg'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${bgParts.join("")}<text x="${W / 2}" y="${H / 2 + 4}" text-anchor="middle" fill="#6B6860" font-size="11" font-weight="600">${escapeHtml(msg)}</text></svg>`;
+      }
+
+      const pathParts = [];
+      let seg = [];
+      let prevMs = null;
+      pts.forEach(p => {
+        const pm = fwParseMs(p.d);
+        if (prevMs !== null && (pm - prevMs) / 86400000 > 21) {
+          if (seg.length >= 2) pathParts.push(`<polyline fill="none" stroke="#1F4E3D" stroke-width="${opts.strokeW || 2}" points="${seg.join(" ")}" />`);
+          seg = [];
+        }
+        seg.push(`${xOf(p.d).toFixed(1)},${yOf(p.val).toFixed(1)}`);
+        prevMs = pm;
+      });
+      if (seg.length >= 2) pathParts.push(`<polyline fill="none" stroke="#1F4E3D" stroke-width="${opts.strokeW || 2}" points="${seg.join(" ")}" />`);
+      if (pts.length === 1) {
+        const y0 = yOf(pts[0].val);
+        pathParts.push(`<line x1="0" y1="${y0.toFixed(1)}" x2="${W}" y2="${y0.toFixed(1)}" stroke="#1F4E3D" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.55" />`);
+      }
+
+      const lowDate = row.bestPt?.d;
+      const dots = pts.map(p => {
+        const isLow = p.d === lowDate && p.val === row.minV;
+        const cx = xOf(p.d).toFixed(1);
+        const cy = yOf(p.val).toFixed(1);
+        const r = isLow ? (opts.lowR || 6) : (opts.dotR || 3.4);
+        return `<circle class="fw-dot ${isLow ? 'is-low' : ''}" cx="${cx}" cy="${cy}" r="${r}" fill="${isLow ? '#C99A3B' : '#1F4E3D'}" stroke="#FFFFFF" stroke-width="${isLow ? 2 : 1}" data-act="fw-dot" data-rk="${escapeHtml(row.route.key)}" data-code="${escapeHtml(row.code)}" data-d="${escapeHtml(p.d)}" data-r="${escapeHtml(p.r)}" data-td="${p.td}" data-lv="${p.lv}" data-al="${escapeHtml(p.al)}" data-val="${p.val}" data-landed="${p.landed}" data-pkg="${p.pkgTotal}" data-nightly="${p.nightly}" data-fsc="${p.isFsc ? '1' : '0'}" data-fsp="${Math.round(p.fscSpread || 0)}" />`;
+      }).join("");
+
+      return `<svg class="${opts.cls || 'fw-row-svg'}" viewBox="0 0 ${W} ${H}">${bgParts.join("")}${pathParts.join("")}${dots}</svg>`;
+    }
+
+    function renderForwardWall() {
+      const container = document.getElementById("fwRowsContainer");
+      if (!container) return;
+      const normCal = buildNormalizedForwardCal();
+
+      document.querySelectorAll("#fwViewGroup [data-fw-view]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.fwView === WALL_VIEW);
+      });
+      document.querySelectorAll("#fwOriginGroup [data-fw-origin]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.fwOrigin === WALL_ORIGIN);
+      });
+      const cntEl = document.getElementById("fwPinCount");
+      if (cntEl) cntEl.textContent = String(WALL_PINS.length);
+
+      const metaEl = document.getElementById("fwMetaLine");
+      if (metaEl) {
+        const viewTxt = WALL_VIEW === "fsc" ? "純傳航" : (WALL_VIEW === "pkg" ? `機＋酒（${PAX}人）` : "綜合最優落地");
+        const parkTxt = TPE_FREE_PARK ? "・已免停" : "";
+        metaEl.textContent = `${normCal.updated_at ? `更新 ${normCal.updated_at}｜` : ""}${viewTxt}${parkTxt}・嚴格 5–7 天直飛`;
+      }
+
+      const axisEl = document.getElementById("fwHeaderAxis");
+      if (axisEl) axisEl.innerHTML = buildWallAxisSvg(normCal);
+
+      const rows = WALL_PINS.map(code => pickWallRowForPin(code, normCal));
+      LAST_WALL_ROWS = rows;
+
+      const maxPts = rows.reduce((m, r) => Math.max(m, r.pts.length), 0);
+      const noticeEl = document.getElementById("fwFallbackNotice");
+      if (noticeEl) {
+        if (maxPts < 3) {
+          noticeEl.style.display = "block";
+          noticeEl.textContent = "目前僅含現有快照資料（待下次掃描累積完整 6 個月日期點位）。已顯示最新實測值，絕不造假補值。";
+        } else {
+          noticeEl.style.display = "none";
+        }
+      }
+
+      container.innerHTML = rows.map(row => {
+        const alName = row.bestPt?.al || "待更新";
+        const bs = getAirlineBrandStyle(alName);
+        const cityDisplay = String(row.route.name || row.code).replace(/成田|關西|仁川/g, "");
+        const origLabel = row.route.origin_name || "";
+        const priceHtml = row.pts.length
+          ? `<div class="fw-stat-low nums">最低 $${row.minV.toLocaleString()}</div><div class="fw-stat-common nums">常見 $${row.commonV.toLocaleString()}</div>`
+          : `<div class="fw-stat-common">待掃描累積</div>`;
+        const rightHtml = row.pts.length
+          ? `<div class="fw-scale-max">最高<strong class="nums">$${row.maxV.toLocaleString()}</strong></div><div class="fw-scale-cap">合理價<strong class="nums">$${row.capV.toLocaleString()}</strong></div>`
+          : `<div class="fw-scale-cap">參考<strong class="nums">$${row.capV.toLocaleString()}</strong></div>`;
+        return `<div class="fw-row" data-act="fw-row" data-code="${escapeHtml(row.code)}" data-rk="${escapeHtml(row.route.key)}">
+          <div class="fw-row-left">
+            <div class="fw-city-line"><span class="fw-city-name serif">${escapeHtml(cityDisplay)}</span><span class="fw-orig-tag">${escapeHtml(origLabel)}</span></div>
+            <span class="fw-airline-pill" style="background:${row.pts.length ? bs.color : '#8E928C'};">${escapeHtml(row.pts.length ? bs.short : '待更新')}</span>
+            ${priceHtml}
+          </div>
+          <div class="fw-svg-wrap">${buildWallRowSvg(row, normCal)}</div>
+          <div class="fw-row-right">${rightHtml}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function setForwardWallView(view) {
+      WALL_VIEW = (view === "fsc" || view === "pkg") ? view : "all";
+      closeForwardWallPopover();
+      renderForwardWall();
+    }
+
+    function setForwardWallOrigin(origin) {
+      WALL_ORIGIN = (origin === "RMQ" || origin === "TPE") ? origin : "ALL";
+      closeForwardWallPopover();
+      renderForwardWall();
+    }
+
+    function closeForwardWallPopover() {
+      const pop = document.getElementById("fwPointPopover");
+      if (pop) pop.style.display = "none";
+    }
+
+    function openForwardWallPointPopover(el) {
+      const pop = document.getElementById("fwPointPopover");
+      if (!pop || !el) return;
+      const d = el.dataset;
+      const row = LAST_WALL_ROWS.find(x => x.route.key === d.rk) || LAST_WALL_ROWS.find(x => x.code === d.code);
+      const cityName = row?.route?.name || d.code;
+      const origName = row?.route?.origin_name || (String(d.rk).startsWith("TPE_") ? "桃園" : "台中");
+      const origCode = row?.route?.origin || (String(d.rk).startsWith("TPE_") ? "TPE" : "RMQ");
+      const destCode = row?.route?.dest || String(d.rk).replace(/^TPE_/, "");
+      const isFsc = d.fsc === "1";
+      const fsp = Number(d.fsp) || 0;
+      const fscTxt = isFsc
+        ? `<span class="badge b-fsc-direct">✈️ 傳統航空</span>`
+        : (fsp > 2000 ? `<span class="badge b-fsc-lccwin">廉航省傳航 $${fsp.toLocaleString()}</span>` : (fsp > 0 ? `<span class="badge b-fsc-better">距傳航差 $${fsp.toLocaleString()}</span>` : `<span class="badge b-fsc-invert">留意傳航價差</span>`));
+
+      const flightUrl = safeHttpUrl(`https://www.google.com/travel/flights?q=Flights%20to%20${destCode}%20from%20${origCode}%20on%20${d.d}%20through%20${d.r}%20nonstop`);
+      const stayUrls = buildStayPlatformUrls({ name: cityName, dep_date: d.d, ret_date: d.r, nights: Math.max((Number(d.td) || 6) - 1, 1) }, PAX);
+      const bs = getAirlineBrandStyle(d.al);
+
+      pop.innerHTML = `
+        <div class="fw-pop-head">
+          <div>
+            <div style="font-weight:800;font-size:0.9rem;">${escapeHtml(origName)} ➔ ${escapeHtml(cityName)}</div>
+            <div style="font-size:0.72rem;opacity:0.78;">${escapeHtml(d.d)} ～ ${escapeHtml(d.r)}（${escapeHtml(d.td)}天・需請 ${escapeHtml(d.lv)} 天假）</div>
+          </div>
+          <button type="button" class="fw-pop-close" data-act="fw-pop-close" aria-label="關閉">✕</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+          <span class="fw-airline-pill" style="background:${bs.color};">${escapeHtml(d.al)}</span>
+          ${fscTxt}
+        </div>
+        <div class="fw-pop-price nums">${WALL_VIEW === "pkg" ? `${PAX}人機酒 $${Number(d.pkg).toLocaleString()}` : `單人落地 $${Number(d.landed).toLocaleString()}`}</div>
+        <div style="font-size:0.71rem;opacity:0.82;">${WALL_VIEW === "pkg" ? `單人機票落地 $${Number(d.landed).toLocaleString()}・估宿 $${Number(d.nightly).toLocaleString()}/晚` : `${PAX}人機＋酒試算 $${Number(d.pkg).toLocaleString()}（估宿 $${Number(d.nightly).toLocaleString()}/晚）`}</div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+          <a class="btn active" style="flex:1;text-align:center;text-decoration:none;font-size:0.72rem;" href="${flightUrl}" target="_blank" rel="noopener">查該日機票</a>
+          <button type="button" class="btn" style="flex:1;font-size:0.72rem;" data-act="fw-pop-jump" data-rk="${escapeHtml(d.rk)}">登機證詳情</button>
+        </div>
+        <div class="fw-pop-stays">
+          <a href="${safeHttpUrl(stayUrls.booking)}" target="_blank" rel="noopener">Booking.com</a>
+          <a href="${safeHttpUrl(stayUrls.airbnb)}" target="_blank" rel="noopener">Airbnb 整層</a>
+          <a href="${safeHttpUrl(stayUrls.agoda)}" target="_blank" rel="noopener">Agoda</a>
+          <a href="${safeHttpUrl(stayUrls.googleHotels)}" target="_blank" rel="noopener">Google Hotels</a>
+        </div>`;
+
+      pop.style.display = "block";
+      const rect = el.getBoundingClientRect();
+      const pw = pop.offsetWidth || 320;
+      const ph = pop.offsetHeight || 240;
+      let left = rect.left + rect.width / 2 - pw / 2;
+      let top = rect.bottom + 8;
+      if (left < 12) left = 12;
+      if (left + pw > window.innerWidth - 12) left = window.innerWidth - pw - 12;
+      if (top + ph > window.innerHeight - 12) top = Math.max(12, rect.top - ph - 8);
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(top)}px`;
+    }
+
+    function openForwardWallSpotlight(code, rk) {
+      const normCal = buildNormalizedForwardCal();
+      const row = LAST_WALL_ROWS.find(x => x.code === code) || pickWallRowForPin(code, normCal);
+      if (!row) return;
+      const hasDashRoute = (DASH?.routes || []).some(r => r.key === (rk || row.route.key));
+      const boxes = (row.cheapest || []).map(cd => {
+        const rangeTxt = `${cd.d.slice(5).replace("-", "/")}–${cd.r.slice(5).replace("-", "/")}`;
+        return `<div class="fw-spot-box"><strong>${escapeHtml(rangeTxt)} $${cd.val.toLocaleString()}</strong><span>${cd.td}天・請 ${cd.lv} 天假・${escapeHtml(cd.al)}</span></div>`;
+      }).join("");
+      const jumpRk = hasDashRoute ? (rk || row.route.key) : "";
+      openStudioModal(`${row.route.origin_name || ""} ➔ ${row.route.name}・6 個月走勢詳解`, `
+        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">
+          ${row.pts.length ? `最低 $${row.minV.toLocaleString()} ｜ 常見 $${row.commonV.toLocaleString()} ｜ 最高 $${row.maxV.toLocaleString()} ｜ 合理價上緣 $${row.capV.toLocaleString()}` : "目前尚無符合 5–7 天條件的未過期報價。"}
+        </div>
+        ${buildWallRowSvg(row, normCal, { width: 680, height: 195, cls: "fw-spot-svg", strokeW: 2.6, lowR: 7, dotR: 4.2 })}
+        ${boxes ? `<div class="fw-spot-dates">${boxes}</div>` : ""}
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap;">
+          ${jumpRk ? `<button type="button" class="st-btn-main" data-act="fw-spot-jump" data-rk="${escapeHtml(jumpRk)}">切至戰情室登機證詳情 ➔</button>` : ""}
+          <button type="button" class="st-btn-main sec" onclick="closeStudioModal()">關閉</button>
+        </div>
+      `);
+    }
+
+    function jumpForwardWallToRoute(rk) {
+      if (!rk) return;
+      if ((DASH?.routes || []).some(r => r.key === rk)) {
+        if (typeof setRadarDepth === "function") setRadarDepth("commander");
+        if (typeof selectRoute === "function") selectRoute(rk);
+        const targetEl = document.getElementById("commanderWorkspace");
+        if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (typeof showToast === "function") {
+        showToast("此航線今日暫無戰情室主報價，已保留走勢紀錄供參考");
+      }
+    }
+
+    function saveWallPins() {
+      try { localStorage.setItem(WALL_PINS_KEY, JSON.stringify(WALL_PINS)); } catch (_) {}
+    }
+
+    function toggleForwardWallPin(code) {
+      const up = String(code || "").toUpperCase();
+      if (!up) return;
+      if (WALL_PINS.includes(up)) {
+        if (WALL_PINS.length <= 1) {
+          if (typeof showToast === "function") showToast("至少保留 1 座城市");
+          return;
+        }
+        WALL_PINS = WALL_PINS.filter(x => x !== up);
+      } else {
+        WALL_PINS.push(up);
+      }
+      saveWallPins();
+      renderForwardWall();
+      openForwardWallPinsModal();
+    }
+
+    function moveForwardWallPin(code, dir) {
+      const up = String(code || "").toUpperCase();
+      const idx = WALL_PINS.indexOf(up);
+      const next = idx + dir;
+      if (idx < 0 || next < 0 || next >= WALL_PINS.length) return;
+      const arr = WALL_PINS.slice();
+      [arr[idx], arr[next]] = [arr[next], arr[idx]];
+      WALL_PINS = arr;
+      saveWallPins();
+      renderForwardWall();
+      openForwardWallPinsModal();
+    }
+
+    function resetForwardWallPins() {
+      WALL_PINS = WALL_DEFAULT_CITIES.slice();
+      saveWallPins();
+      renderForwardWall();
+      openForwardWallPinsModal();
+      if (typeof showToast === "function") showToast("已還原預設 6 城走勢牆");
+    }
+
+    function openForwardWallPinsModal() {
+      const catalog = getWallCityCatalog();
+      const nameOf = code => (catalog.find(c => c.code === code)?.label || code);
+      const pinnedHtml = WALL_PINS.map((c, idx) => `
+        <div class="fw-pin-item">
+          <div><strong>${idx + 1}. ${escapeHtml(nameOf(c))}</strong> <span style="color:var(--muted);font-size:0.7rem;">${escapeHtml(c)}</span></div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn" style="padding:2px 7px;font-size:0.7rem;" data-act="fw-pin-move" data-code="${escapeHtml(c)}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" class="btn" style="padding:2px 7px;font-size:0.7rem;" data-act="fw-pin-move" data-code="${escapeHtml(c)}" data-dir="1" ${idx === WALL_PINS.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" class="btn" style="padding:2px 7px;font-size:0.7rem;color:var(--terra);" data-act="fw-pin-toggle" data-code="${escapeHtml(c)}">移除</button>
+          </div>
+        </div>`).join("");
+      const catalogHtml = catalog.map(item => {
+        const pinned = WALL_PINS.includes(item.code);
+        return `<button type="button" class="fw-pin-add-btn ${pinned ? 'is-pinned' : ''}" data-act="fw-pin-toggle" data-code="${escapeHtml(item.code)}">${pinned ? "✓ " : "＋ "}${escapeHtml(item.label)}<br/><span style="opacity:0.7;font-size:0.65rem;">${escapeHtml(item.sub)}</span></button>`;
+      }).join("");
+      openStudioModal(`自訂顯示城市（目前 ${WALL_PINS.length}）`, `
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;">設定自動存於本機（<code>rmq_wall_pins_v84</code>），隨時可追加 35 條航線或熱門城市組。</div>
+        <div style="margin-bottom:10px;">${pinnedHtml}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;">
+          <strong style="font-size:0.8rem;">點擊加入／移除城市或單一航線</strong>
+          <button type="button" class="btn" style="font-size:0.7rem;" data-act="fw-pin-reset">還原預設 6 城</button>
+        </div>
+        <div class="fw-pin-catalog">${catalogHtml}</div>
+      `);
+    }
+
+    function exportForwardWallPng() {
+      const normCal = buildNormalizedForwardCal();
+      const rows = WALL_PINS.map(code => pickWallRowForPin(code, normCal));
+      if (!rows.length) {
+        if (typeof showToast === "function") showToast("目前沒有可匯出的城市");
+        return;
+      }
+      const W = 1080;
+      const rowH = 148, rowGap = 14, headH = 165, footH = 195;
+      const H = Math.max(1350, headH + rows.length * rowH + Math.max(rows.length - 1, 0) * rowGap + footH);
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const rr = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+
+      ctx.fillStyle = "#FAF7F0";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#9E7018";
+      ctx.font = "bold 18px 'Noto Sans TC', sans-serif";
+      ctx.fillText("TAICHUNG TRAVEL CONCIERGE v8.4", 48, 52);
+      ctx.fillStyle = "#1C2420";
+      ctx.font = "bold 40px 'Noto Sans TC', sans-serif";
+      ctx.fillText("未來 6 個月便宜日期一次看", 48, 102);
+      const viewTxt = WALL_VIEW === "fsc" ? "純傳航比價" : (WALL_VIEW === "pkg" ? `機＋酒總價（${PAX}人）` : "綜合最優落地");
+      ctx.fillStyle = "#6B6860";
+      ctx.font = "18px 'Noto Sans TC', sans-serif";
+      ctx.fillText(`${normCal.updated_at || fwTodayIso()} ｜ ${viewTxt} ｜ 嚴格 5–7 天直飛`, 48, 136);
+
+      // Legend
+      ctx.fillStyle = "#C4D7C8"; ctx.fillRect(720, 82, 24, 14);
+      ctx.fillStyle = "#1C2420"; ctx.font = "16px 'Noto Sans TC', sans-serif"; ctx.fillText("合理價帶", 752, 95);
+      ctx.fillStyle = "#EFE9DC"; ctx.fillRect(838, 82, 24, 14);
+      ctx.fillStyle = "#1C2420"; ctx.fillText("台灣假期", 870, 95);
+      ctx.fillStyle = "#C99A3B"; ctx.beginPath(); ctx.arc(964, 89, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#9E7018"; ctx.font = "bold 16px 'Noto Sans TC', sans-serif"; ctx.fillText("最低價", 978, 95);
+
+      const sMs = fwParseMs(normCal.range_start), eMs = fwParseMs(normCal.range_end);
+      const span = Math.max(eMs - sMs, 86400000);
+      const pxL = 258, pxW = 674;
+      const xOf = iso => pxL + ((fwParseMs(iso) - sMs) / span) * pxW;
+
+      rows.forEach((row, idx) => {
+        const y0 = headH + idx * (rowH + rowGap);
+        rr(44, y0, W - 88, rowH, 16);
+        ctx.fillStyle = "#FDFBF7";
+        ctx.fill();
+        ctx.strokeStyle = "#E6DFD2";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const cityTxt = String(row.route.name || row.code).replace(/成田|關西|仁川/g, "");
+        ctx.fillStyle = "#1C2420";
+        ctx.font = "bold 24px 'Noto Sans TC', sans-serif";
+        ctx.fillText(cityTxt, 66, y0 + 44);
+        ctx.fillStyle = "#6B6860";
+        ctx.font = "15px 'Noto Sans TC', sans-serif";
+        ctx.fillText(row.route.origin_name || "", 152, y0 + 42);
+
+        const bs = getAirlineBrandStyle(row.bestPt?.al || "待更新");
+        rr(66, y0 + 58, 96, 26, 13);
+        ctx.fillStyle = row.pts.length ? bs.color : "#8E928C";
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 14px 'Noto Sans TC', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(row.pts.length ? bs.short : "待更新", 114, y0 + 76);
+        ctx.textAlign = "left";
+
+        if (row.pts.length) {
+          ctx.fillStyle = "#9E7018"; ctx.font = "bold 18px 'Noto Sans TC', sans-serif";
+          ctx.fillText(`最低 $${row.minV.toLocaleString()}`, 66, y0 + 108);
+          ctx.fillStyle = "#6B6860"; ctx.font = "15px 'Noto Sans TC', sans-serif";
+          ctx.fillText(`常見 $${row.commonV.toLocaleString()}`, 66, y0 + 131);
+        } else {
+          ctx.fillStyle = "#6B6860"; ctx.font = "15px 'Noto Sans TC', sans-serif";
+          ctx.fillText("待下次掃描", 66, y0 + 114);
+        }
+
+        const pTop = y0 + 22, pH = rowH - 44;
+        const yBaseLo = row.pts.length ? Math.min(row.minV, row.capV) : row.capV * 0.7;
+        const yBaseHi = row.pts.length ? Math.max(row.maxV, row.capV) : row.capV * 1.25;
+        const yLo = Math.max(0, yBaseLo * 0.86);
+        const yHi = Math.max(yBaseHi, yLo + 2000) * 1.12;
+        const yOf = v => pTop + (1 - (v - yLo) / Math.max(yHi - yLo, 1)) * pH;
+
+        (normCal.holidays_tw || []).forEach(h => {
+          const hs = Math.max(fwParseMs(h.start), sMs), he = Math.min(fwParseMs(h.end), eMs);
+          if (he < sMs || hs > eMs) return;
+          const x1 = pxL + ((hs - sMs) / span) * pxW;
+          const x2 = Math.max(x1 + 4, pxL + ((he - sMs) / span) * pxW);
+          ctx.fillStyle = "#EFE9DC";
+          ctx.fillRect(x1, pTop, x2 - x1, pH);
+        });
+
+        const capClamped = Math.max(yLo, Math.min(row.capV, yHi));
+        const yCap = yOf(capClamped);
+        ctx.fillStyle = "rgba(196, 215, 200, 0.56)";
+        ctx.fillRect(pxL, yCap, pxW, Math.max(0, pTop + pH - yCap));
+        ctx.strokeStyle = "#8FB096"; ctx.lineWidth = 1.2; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(pxL, yCap); ctx.lineTo(pxL + pxW, yCap); ctx.stroke(); ctx.setLineDash([]);
+
+        if (row.pts.length >= 2) {
+          ctx.strokeStyle = "#1F4E3D"; ctx.lineWidth = 2.8;
+          let started = false, prevMs = null;
+          ctx.beginPath();
+          row.pts.forEach(p => {
+            const pm = fwParseMs(p.d);
+            const px = xOf(p.d), py = yOf(p.val);
+            if (!started || (prevMs !== null && (pm - prevMs) / 86400000 > 21)) { ctx.moveTo(px, py); started = true; }
+            else ctx.lineTo(px, py);
+            prevMs = pm;
+          });
+          ctx.stroke();
+        }
+        row.pts.forEach(p => {
+          const isLow = row.bestPt && p.d === row.bestPt.d && p.val === row.minV;
+          ctx.beginPath();
+          ctx.arc(xOf(p.d), yOf(p.val), isLow ? 8.5 : 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = isLow ? "#C99A3B" : "#1F4E3D";
+          ctx.fill();
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = isLow ? 2.4 : 1.2;
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = "#6B6860"; ctx.font = "13px 'Noto Sans TC', sans-serif";
+        if (row.pts.length) {
+          ctx.fillText("最高", 948, y0 + 38);
+          ctx.fillStyle = "#1C2420"; ctx.font = "bold 16px 'Noto Sans TC', sans-serif";
+          ctx.fillText(`$${row.maxV.toLocaleString()}`, 948, y0 + 58);
+        }
+        ctx.fillStyle = "#4B6E54"; ctx.font = "13px 'Noto Sans TC', sans-serif";
+        ctx.fillText("合理價", 948, y0 + 102);
+        ctx.fillStyle = "#2F593A"; ctx.font = "bold 16px 'Noto Sans TC', sans-serif";
+        ctx.fillText(`$${row.capV.toLocaleString()}`, 948, y0 + 122);
+      });
+
+      // Bottom champion cheapest dates callout
+      const populated = rows.filter(r => r.pts.length);
+      const champ = populated.sort((a, b) => a.minV - b.minV)[0];
+      const footY = H - footH + 40;
+      if (champ && champ.cheapest.length) {
+        ctx.fillStyle = "#1C2420";
+        ctx.font = "bold 20px 'Noto Sans TC', sans-serif";
+        ctx.fillText(`冠軍低價窗：${champ.route.origin_name || ""}→${champ.route.name} 最便宜日期`, 48, footY);
+        champ.cheapest.slice(0, 3).forEach((cd, bi) => {
+          const bx = 48 + bi * 336;
+          rr(bx, footY + 18, 312, 72, 12);
+          ctx.fillStyle = "#F3ECE0"; ctx.fill();
+          ctx.strokeStyle = "#D8C9AA"; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = "#1F4E3D"; ctx.font = "bold 19px 'Noto Sans TC', sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(`${cd.d.slice(5).replace("-", "/")}–${cd.r.slice(5).replace("-", "/")}  $${cd.val.toLocaleString()}`, bx + 156, footY + 50);
+          ctx.fillStyle = "#6B6860"; ctx.font = "14px 'Noto Sans TC', sans-serif";
+          ctx.fillText(`${cd.td}天・請 ${cd.lv} 天假・${cd.al}`, bx + 156, footY + 74);
+          ctx.textAlign = "left";
+        });
+      }
+      ctx.fillStyle = "#6B6860"; ctx.font = "15px 'Noto Sans TC', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("零額外 SerpApi 消耗 ｜ 嚴格 5–7 天直飛 ｜ 缺資料誠實留白斷點", W / 2, H - 30);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      window.__LAST_WALL_PNG_LEN = dataUrl.length;
+      window.__LAST_WALL_PNG_DIM = { w: W, h: H };
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = `rmq_forward_price_wall_v84_${fwTodayIso()}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (typeof showToast === "function") showToast("已匯出 1080px 雜誌級走勢海報 PNG！", "ok");
+    }
+

@@ -55,6 +55,7 @@
 
     let DASH = null;
     let LEDGER = null;
+    let FORWARD_CAL = null;
     let PAX = 2;
     let ROOMS = 1;
     let HOTEL_TIER = "light";
@@ -1030,11 +1031,11 @@
       const swReady = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
       const photoCnt = (typeof TRAVELOGUES !== "undefined" ? TRAVELOGUES : []).reduce((s, t) => s + (t.photos || []).length, 0);
       const vaultCnt = buildFullVaultBackupPayload().key_count;
-      openStudioModal("離線快取與同步自癒中心（v8.3.1）", `
+      openStudioModal("離線快取與同步自癒中心（v8.4）", `
         <div style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
           <div class="sync-card-grid">
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">目前連線</div><strong>${isOnline ? "🟢 線上連線中" : "✈ 離線模式"}</strong></div>
-            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.3.1 就緒" : "尚未啟動"}</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.4 就緒" : "尚未啟動"}</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">圖鑑模組</div><strong>${SAKE_ATLAS_ITEMS.length} 酒 / ${INTEREST_PINS.length} 釘</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">本機遊記相片</div><strong>${photoCnt} 張</strong></div>
           </div>
@@ -1374,7 +1375,8 @@
         ["jnLightboxBg", () => closePhotoLightbox()],
         ["pocketToolsBg", () => closePocketToolsModal()],
         ["stModalBg", () => closeStudioModal()],
-        ["pkModalBackdrop", () => closeCompareModal()]
+        ["pkModalBackdrop", () => closeCompareModal()],
+        ["fwPointPopover", () => { if (typeof closeForwardWallPopover === "function") closeForwardWallPopover(); }]
       ];
       let top = null, topZ = -1;
       layers.forEach(([id, fn]) => {
@@ -1390,6 +1392,10 @@
 
     // v7.3 event delegation: dynamic strings travel via data-* attributes, never inside inline JS
     document.addEventListener("click", ev => {
+      const pop = document.getElementById("fwPointPopover");
+      if (pop && pop.style.display !== "none" && !ev.target.closest("#fwPointPopover") && !ev.target.closest("[data-act='fw-dot']")) {
+        if (typeof closeForwardWallPopover === "function") closeForwardWallPopover();
+      }
       const el = ev.target.closest("[data-act]");
       if (!el) return;
       const d = el.dataset;
@@ -1439,5 +1445,26 @@
         case "park-reset": resetParkTimer(); break;
         case "concert-check": toggleConcertCheck(Number(d.idx)); break;
         case "concert-modal": openConcertMeetupModal(); break;
+        case "fw-dot":
+          ev.stopPropagation();
+          if (typeof openForwardWallPointPopover === "function") openForwardWallPointPopover(el);
+          break;
+        case "fw-row":
+          if (!ev.target.closest("[data-act='fw-dot']") && typeof openForwardWallSpotlight === "function") {
+            openForwardWallSpotlight(d.code, d.rk);
+          }
+          break;
+        case "fw-pop-close": if (typeof closeForwardWallPopover === "function") closeForwardWallPopover(); break;
+        case "fw-pop-jump":
+          if (typeof closeForwardWallPopover === "function") closeForwardWallPopover();
+          if (typeof jumpForwardWallToRoute === "function") jumpForwardWallToRoute(d.rk);
+          break;
+        case "fw-spot-jump":
+          closeStudioModal();
+          if (typeof jumpForwardWallToRoute === "function") jumpForwardWallToRoute(d.rk);
+          break;
+        case "fw-pin-toggle": if (typeof toggleForwardWallPin === "function") toggleForwardWallPin(d.code); break;
+        case "fw-pin-move": if (typeof moveForwardWallPin === "function") moveForwardWallPin(d.code, Number(d.dir)); break;
+        case "fw-pin-reset": if (typeof resetForwardWallPins === "function") resetForwardWallPins(); break;
       }
     });

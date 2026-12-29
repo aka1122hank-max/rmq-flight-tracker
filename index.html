@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>台中質感旅行戰情室 v8.3.1 ｜ Flagship Travel OS</title>
+<title>台中質感旅行戰情室 v8.4 ｜ Flagship Travel OS</title>
 <meta name="theme-color" content="#1C232B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./styles.css?v=831" />
+<link rel="stylesheet" href="./styles.css?v=840" />
 </head>
 <body>
 <!-- Passcode Lock Overlay -->
@@ -43,7 +43,7 @@
 <header class="masthead">
 <div class="brand">
 <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.3.1</span></h1>
+<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.4</span></h1>
 <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
 </div>
 <div class="header-right">
@@ -120,6 +120,43 @@
 </div>
 <div class="missions-grid" id="missionsGrid"></div>
 </section>
+
+<details open class="forward-wall-sec" id="forwardWallSection" aria-label="未來 6 個月便宜日期走勢牆">
+<summary class="fw-summary">
+<div class="fw-summary-left">
+<strong class="serif" style="font-size:1.02rem;">📅 未來 6 個月便宜日期一次看</strong>
+<span class="fw-meta" id="fwMetaLine">零額外 SerpApi 消耗・嚴格 5–7 天直飛</span>
+</div>
+<div class="fw-legend-inline">
+<span class="fw-leg-chip"><i class="fw-swatch-sage"></i>合理價帶</span>
+<span class="fw-leg-chip"><i class="fw-swatch-hol"></i>台灣假期</span>
+<span class="fw-leg-chip"><i class="fw-swatch-gold"></i>最低價</span>
+</div>
+</summary>
+<div class="fw-body">
+<div class="fw-toolbar">
+<div class="fw-seg" id="fwViewGroup" role="tablist" aria-label="走勢視角切換">
+<button type="button" class="fw-seg-btn active" data-fw-view="all" onclick="setForwardWallView('all')">🏷️ 綜合最優落地</button>
+<button type="button" class="fw-seg-btn" data-fw-view="fsc" onclick="setForwardWallView('fsc')">✈️ 純傳航比價</button>
+<button type="button" class="fw-seg-btn" data-fw-view="pkg" onclick="setForwardWallView('pkg')">🏨 機＋酒總價</button>
+</div>
+<div class="fw-seg" id="fwOriginGroup" role="tablist" aria-label="出發機場篩選">
+<button type="button" class="fw-seg-btn active" data-fw-origin="ALL" onclick="setForwardWallOrigin('ALL')">混排最優</button>
+<button type="button" class="fw-seg-btn" data-fw-origin="RMQ" onclick="setForwardWallOrigin('RMQ')">台中 RMQ</button>
+<button type="button" class="fw-seg-btn" data-fw-origin="TPE" onclick="setForwardWallOrigin('TPE')">桃園 TPE</button>
+</div>
+<div class="fw-tools-right">
+<button type="button" class="btn" id="fwCustomizeBtn" onclick="openForwardWallPinsModal()">⚙️ 自訂顯示城市（<span id="fwPinCount">6</span>）</button>
+<button type="button" class="btn active" id="fwExportPngBtn" onclick="exportForwardWallPng()">📸 匯出目前海報 PNG</button>
+</div>
+</div>
+<div class="fw-fallback-notice" id="fwFallbackNotice" style="display:none;"></div>
+<div class="fw-axis-wrap" id="fwHeaderAxis"></div>
+<div class="fw-rows" id="fwRowsContainer"></div>
+<div class="fw-foot-note">點擊任一圓點查看確切日期、請假天數與帶參查房連結；點擊左側城市列可展開單城放大詳解。缺資料處誠實留白斷點，不內插補值。</div>
+</div>
+</details>
+<div class="fw-popover" id="fwPointPopover" role="dialog" aria-label="日期報價詳情" style="display:none;"></div>
 
 <div id="commanderWorkspace">
 
@@ -1119,7 +1156,7 @@
 </div>
 </div>
 
-<footer>TAICHUNG TRAVEL CONCIERGE v8.3.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+<footer>TAICHUNG TRAVEL CONCIERGE v8.4 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
 </div>
 
 
@@ -1462,11 +1499,11 @@
 </div>
 </div>
 <div id="printZineSheet"></div>
-<script src="./js/core.js?v=831"></script>
-<script src="./js/radar.js?v=831"></script>
-<script src="./js/studio.js?v=831"></script>
-<script src="./js/trends.js?v=831"></script>
-<script src="./js/atlas_journal.js?v=831"></script>
-<script src="./js/boot.js?v=831"></script>
+<script src="./js/core.js?v=840"></script>
+<script src="./js/radar.js?v=840"></script>
+<script src="./js/studio.js?v=840"></script>
+<script src="./js/trends.js?v=840"></script>
+<script src="./js/atlas_journal.js?v=840"></script>
+<script src="./js/boot.js?v=840"></script>
 </body>
 </html>

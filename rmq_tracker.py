@@ -44,6 +44,26 @@ PENDING_PAYLOAD_FILE = ".pending_line_payload.json"
 CURATION_FILE = "travel_curation.json"
 CLEARANCE_DEALS_FILE = "clearance_deals.json"
 MISSIONS_FILE = "missions.json"
+FORWARD_CALENDAR_FILE = "forward_calendar.json"
+FORWARD_SCAN_MONTHS = 6
+FORWARD_STALE_SEEN_DAYS = 7
+MAX_FORWARD_CALENDAR_BYTES = 146000
+DEFAULT_WALL_CITIES = ["TYO", "NGO", "FUK", "BKK", "CNX", "DAD"]
+
+FORWARD_HOLIDAYS_TW_2027 = [
+    {"id": "winter", "label": "寒假", "start": "2027-01-21", "end": "2027-02-14"},
+    {"id": "cny", "label": "春節", "start": "2027-02-05", "end": "2027-02-11"},
+    {"id": "228", "label": "228", "start": "2027-02-27", "end": "2027-03-01"},
+    {"id": "qingming", "label": "清明", "start": "2027-04-03", "end": "2027-04-06"},
+    {"id": "dragon", "label": "端午", "start": "2027-06-09", "end": "2027-06-09"},
+    {"id": "summer", "label": "暑假", "start": "2027-07-01", "end": "2027-08-30"},
+]
+
+FORWARD_PEAKS_JP_2027 = [
+    {"id": "sakura", "label": "櫻花季", "start": "2027-03-25", "end": "2027-04-10"},
+    {"id": "gw", "label": "黃金週", "start": "2027-04-29", "end": "2027-05-05"},
+    {"id": "obon", "label": "盂蘭盆", "start": "2027-08-12", "end": "2027-08-16"},
+]
 
 COOLDOWN_HOURS = 48
 PRICE_DROP_OVERRIDE = 500          # 冷卻期內真實成本再降 >= $500 破例重推
@@ -425,6 +445,371 @@ def load_missions(path=MISSIONS_FILE):
         return items if isinstance(items, list) else []
     except Exception:
         return []
+
+
+def route_city_group(route):
+    """Map route destination IATA to logical city group (TYO merges NRT/HND, BKK merges BKK/DMK)."""
+    dest = str((route or {}).get("dest") or "").upper()
+    if dest in ("NRT", "HND"):
+        return "TYO"
+    if dest in ("BKK", "DMK"):
+        return "BKK"
+    return dest
+
+
+def load_wall_default_cities(path=MISSIONS_FILE):
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            cities = data.get("wall_default_cities") if isinstance(data, dict) else None
+            if isinstance(cities, list) and cities:
+                cleaned = [str(c).strip().upper() for c in cities if str(c).strip()]
+                if cleaned:
+                    return cleaned
+        except Exception:
+            pass
+    return list(DEFAULT_WALL_CITIES)
+
+
+def _is_valid_iso_date(s):
+    return isinstance(s, str) and bool(re.match(r"^\d{4}-\d{2}-\d{2}$", s))
+
+
+def calc_forward_window_hotel(route_key, route, dep_date, ret_date, live_hotel=None):
+    """Compute nightly hotel estimate for a specific future stay window (reuses 2027 sat/holiday multiplier)."""
+    if live_hotel is not None:
+        try:
+            lh = int(live_hotel)
+            if lh > 0:
+                return lh
+        except Exception:
+            pass
+    base = BOUTIQUE_HOTEL_BASELINE.get(route_key, 3800)
+    peak_info = analyze_stay_peak_nights(dep_date, ret_date, (route or {}).get("region", "jp"))
+    mult = peak_info.get("avg_mult", 1.0)
+    if detect_dest_peak(dep_date, ret_date, (route or {}).get("region", "jp")):
+        mult = max(mult, 1.35)
+    elif detect_holiday(dep_date, ret_date) and mult < 1.25:
+        mult = max(mult, 1.25)
+    return int(round((base * mult) / 50.0) * 50)
+
+
+def load_forward_calendar(path=FORWARD_CALENDAR_FILE):
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def ingest_cand_into_forward_raw(forward_raw, rk, route, cand, today_str, live_hotel=None):
+    """Ingest one non-stale 5-7d future flight quote into dual-track forward_raw[rk][dep_date]."""
+    if forward_raw is None or not route or not isinstance(cand, dict):
+        return False
+    if cand.get("source") == "stale_cache":
+        return False
+    dep_date = str(cand.get("dep_date") or "")
+    ret_date = str(cand.get("ret_date") or "")
+    if not (_is_valid_iso_date(dep_date) and _is_valid_iso_date(ret_date)):
+        return False
+    if dep_date <= today_str:
+        return False
+    td = int(cand.get("trip_days") or calc_trip_days(dep_date, ret_date) or 0)
+    if td < MIN_PREFERRED_DAYS or td > MAX_PREFERRED_DAYS:
+        return False
+    try:
+        price = int(cand.get("price") or 0)
+    except Exception:
+        return False
+    if price <= 0:
+        return False
+
+    airline = str(cand.get("airline") or "直飛航空")
+    cost = cand.get("cost") if isinstance(cand.get("cost"), dict) else calc_real_cost(route, price, airline, td)
+    rc = int(cost.get("real_cost") or price)
+    rc5 = int(cost.get("real_cost_5p") or rc)
+    is_fsc = bool(cost.get("is_fsc"))
+    lv = cand.get("leave_days")
+    if lv is None:
+        lv = calc_leave_days(dep_date, ret_date)
+    seen = str(cand.get("seen") or today_str)
+    if not _is_valid_iso_date(seen):
+        seen = today_str
+    hp = calc_forward_window_hotel(rk, route, dep_date, ret_date, live_hotel or cand.get("hotel_price"))
+    rec = {
+        "d": dep_date,
+        "r": ret_date,
+        "td": td,
+        "lv": int(lv) if lv is not None else 0,
+        "p": price,
+        "rc": rc,
+        "rc5": rc5,
+        "al": airline[:16],
+        "fsc": is_fsc,
+        "hp": hp,
+        "seen": seen,
+    }
+    bucket = forward_raw.setdefault(rk, {}).setdefault(dep_date, {})
+    prev_all = bucket.get("best_all")
+    if prev_all is None or rc < prev_all["rc"] or (rc == prev_all["rc"] and seen >= prev_all.get("seen", "")):
+        bucket["best_all"] = rec
+    if is_fsc:
+        prev_fsc = bucket.get("best_fsc")
+        if prev_fsc is None or rc < prev_fsc["rc"] or (rc == prev_fsc["rc"] and seen >= prev_fsc.get("seen", "")):
+            bucket["best_fsc"] = rec
+    return True
+
+
+def seed_forward_raw_from_existing(forward_raw, existing_fc, all_evaluated, ledger, now_tw):
+    """Preserve prior unexpired fresh forward points and seed from ledger / evaluated snapshots (no fake data)."""
+    today_str = now_tw.strftime("%Y-%m-%d")
+    cutoff_seen = (now_tw.date() - timedelta(days=FORWARD_STALE_SEEN_DAYS)).strftime("%Y-%m-%d")
+
+    # 1) Prior forward_calendar.json points (still future & seen within 7d)
+    for rk, rdata in ((existing_fc or {}).get("routes") or {}).items():
+        route = ROUTES.get(rk)
+        if not route or not isinstance(rdata, dict):
+            continue
+        for pt in rdata.get("points") or []:
+            if not isinstance(pt, dict):
+                continue
+            seen = str(pt.get("seen") or "")
+            dep = str(pt.get("d") or "")
+            ret = str(pt.get("r") or "")
+            if not (_is_valid_iso_date(dep) and _is_valid_iso_date(ret) and dep > today_str):
+                continue
+            if seen and seen < cutoff_seen:
+                continue
+            al = str(pt.get("al") or "直飛航空")
+            p_val = int(pt.get("p") or 0)
+            td = int(pt.get("td") or calc_trip_days(dep, ret) or 0)
+            if p_val > 0 and MIN_PREFERRED_DAYS <= td <= MAX_PREFERRED_DAYS:
+                cand = {
+                    "dep_date": dep, "ret_date": ret, "trip_days": td,
+                    "leave_days": pt.get("lv"), "price": p_val, "airline": al,
+                    "hotel_price": pt.get("hp"), "seen": seen or today_str,
+                    "cost": {
+                        "real_cost": int(pt.get("rc") or p_val),
+                        "real_cost_5p": int(pt.get("rc5") or pt.get("rc") or p_val),
+                        "is_fsc": bool(pt.get("fsc")),
+                    },
+                }
+                ingest_cand_into_forward_raw(forward_raw, rk, route, cand, today_str, live_hotel=pt.get("hp"))
+            fp_val = pt.get("fp")
+            if fp_val is not None and int(fp_val) > 0 and MIN_PREFERRED_DAYS <= td <= MAX_PREFERRED_DAYS:
+                fal = str(pt.get("fal") or al)
+                f_cost = calc_real_cost(route, int(fp_val), fal, td)
+                bucket = forward_raw.setdefault(rk, {}).setdefault(dep, {})
+                prev_fsc = bucket.get("best_fsc")
+                if prev_fsc is None or int(fp_val) < prev_fsc["rc"]:
+                    bucket["best_fsc"] = {
+                        "d": dep, "r": ret, "td": td,
+                        "lv": int(pt.get("lv") if pt.get("lv") is not None else (calc_leave_days(dep, ret) or 0)),
+                        "p": int(fp_val) - (f_cost["tpe_cost"] if route["origin"] == "TPE" else 0),
+                        "rc": int(fp_val),
+                        "rc5": int(fp_val) - f_cost["tpe_cost"] + f_cost["tpe_cost_5p"] if route["origin"] == "TPE" else int(fp_val),
+                        "al": fal[:16],
+                        "fsc": True,
+                        "hp": int(pt.get("hp") or calc_forward_window_hotel(rk, route, dep, ret)),
+                        "seen": seen or today_str,
+                    }
+
+    # 2) Valid future points from price_ledger.json series (within 7d, non-stale)
+    for rk, pts in ((ledger or {}).get("series") or {}).items():
+        route = ROUTES.get(rk)
+        if not route or not isinstance(pts, list):
+            continue
+        for lp in pts:
+            if not isinstance(lp, dict) or lp.get("src") == "stale_cache":
+                continue
+            seen = str(lp.get("d") or "")
+            if seen and seen < cutoff_seen:
+                continue
+            dep = str(lp.get("dep") or "")
+            ret = str(lp.get("ret") or "")
+            if not (_is_valid_iso_date(dep) and _is_valid_iso_date(ret) and dep > today_str):
+                continue
+            price = int(lp.get("p") or 0)
+            td = int(lp.get("td") or calc_trip_days(dep, ret) or 0)
+            if price <= 0 or td < MIN_PREFERRED_DAYS or td > MAX_PREFERRED_DAYS:
+                continue
+            al = str(lp.get("al") or "直飛航空")
+            hp_live = int(lp["h"]) if (lp.get("hs") == "live" and lp.get("h")) else None
+            ingest_cand_into_forward_raw(
+                forward_raw, rk, route,
+                {"dep_date": dep, "ret_date": ret, "trip_days": td, "price": price, "airline": al, "seen": seen or today_str, "source": lp.get("src", "ledger")},
+                today_str, live_hotel=hp_live,
+            )
+
+    # 3) Current evaluated routes (enriches live hotel prices)
+    for item in all_evaluated or []:
+        rk = item.get("key")
+        route = item.get("route") or ROUTES.get(rk)
+        p = item.get("primary") or {}
+        if not route or not p or p.get("source") == "stale_cache":
+            continue
+        live_hp = p.get("hotel_price") if p.get("hotel_source") == "live" else None
+        ingest_cand_into_forward_raw(forward_raw, rk, route, p, today_str, live_hotel=live_hp)
+
+
+def compute_forward_route_stats(points, mode="all"):
+    rows = []
+    for pt in points or []:
+        if mode == "fsc":
+            if pt.get("fp") is not None:
+                rows.append((pt["d"], pt["r"], pt["td"], pt["lv"], int(pt["fp"]), pt.get("fal") or pt.get("al", "")))
+            elif pt.get("fsc"):
+                rows.append((pt["d"], pt["r"], pt["td"], pt["lv"], int(pt["rc"]), pt.get("al", "")))
+        else:
+            rows.append((pt["d"], pt["r"], pt["td"], pt["lv"], int(pt["rc"]), pt.get("al", "")))
+    if not rows:
+        return None
+    prices = [x[4] for x in rows]
+    ranked = sorted(rows, key=lambda x: (x[4], x[0]))
+    cheapest_dates = [
+        {"d": x[0], "r": x[1], "td": x[2], "lv": x[3], "rc": x[4], "al": x[5]}
+        for x in ranked[:3]
+    ]
+    return {
+        "min": int(min(prices)),
+        "common": int(round(statistics.median(prices))),
+        "max": int(max(prices)),
+        "best_airline": ranked[0][5],
+        "count": len(rows),
+        "cheapest_dates": cheapest_dates,
+    }
+
+
+def _calc_reasonable_cap(points, route):
+    bench = calc_route_benchmarks(route)["real_market"]
+    vals = sorted(int(pt["rc"]) for pt in (points or []) if pt.get("rc"))
+    if not vals:
+        return int(bench)
+    idx = int(0.65 * (len(vals) - 1))
+    p65 = vals[max(0, min(idx, len(vals) - 1))]
+    return int(min(p65, bench))
+
+
+def _trim_forward_routes_to_fit(payload, max_bytes):
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if len(raw) <= max_bytes:
+        return payload
+    routes_map = payload.get("routes") or {}
+    while len(raw) > max_bytes:
+        longest_rk = max(routes_map.keys(), key=lambda k: len(routes_map[k].get("points") or []), default=None)
+        if not longest_rk:
+            break
+        pts = routes_map[longest_rk].get("points") or []
+        if len(pts) <= 6:
+            break
+        keep_d = set()
+        by_rc = sorted(pts, key=lambda p: (p["rc"], p["d"]))
+        for p in by_rc[:3]:
+            keep_d.add(p["d"])
+        keep_d.add(by_rc[-1]["d"])
+        fsc_pts = [p for p in pts if p.get("fp") is not None]
+        if fsc_pts:
+            keep_d.add(min(fsc_pts, key=lambda p: p["fp"])["d"])
+        # Drop every other removable point to shrink quickly while preserving spacing & extrema
+        new_pts = []
+        drop_toggle = False
+        for p in pts:
+            if p["d"] in keep_d:
+                new_pts.append(p)
+            else:
+                if drop_toggle:
+                    new_pts.append(p)
+                drop_toggle = not drop_toggle
+        if len(new_pts) == len(pts):
+            break
+        routes_map[longest_rk]["points"] = new_pts
+        routes_map[longest_rk]["stats_all"] = compute_forward_route_stats(new_pts, "all")
+        routes_map[longest_rk]["stats_fsc"] = compute_forward_route_stats(new_pts, "fsc")
+        raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return payload
+
+
+def build_and_save_forward_calendar(
+    forward_raw, now_tw, out_path=FORWARD_CALENDAR_FILE, default_cities=None, max_bytes=MAX_FORWARD_CALENDAR_BYTES
+):
+    """Build compact dual-track 6-month forward_calendar.json (strictly 5-7d, future-only, honest gaps)."""
+    range_start = (now_tw.date() + timedelta(days=1)).strftime("%Y-%m-%d")
+    range_end = (now_tw.date() + timedelta(days=180)).strftime("%Y-%m-%d")
+    cutoff_seen = (now_tw.date() - timedelta(days=FORWARD_STALE_SEEN_DAYS)).strftime("%Y-%m-%d")
+    cities_out = list(default_cities or load_wall_default_cities())
+
+    routes_out = {}
+    for rk, route in ROUTES.items():
+        by_date = (forward_raw or {}).get(rk) or {}
+        points = []
+        for dep_d in sorted(by_date.keys()):
+            if dep_d < range_start or dep_d > range_end:
+                continue
+            slot = by_date[dep_d] or {}
+            b_all = slot.get("best_all") or slot.get("best_fsc")
+            b_fsc = slot.get("best_fsc")
+            if not b_all:
+                continue
+            seen = str(b_all.get("seen") or "")
+            if seen and seen < cutoff_seen:
+                continue
+            td = int(b_all.get("td") or 0)
+            if td < MIN_PREFERRED_DAYS or td > MAX_PREFERRED_DAYS:
+                continue
+            fp = int(b_fsc["rc"]) if (b_fsc and (not b_fsc.get("seen") or b_fsc.get("seen") >= cutoff_seen)) else None
+            fal = str(b_fsc["al"]) if fp is not None else None
+            pt = {
+                "d": b_all["d"],
+                "r": b_all["r"],
+                "td": td,
+                "lv": int(b_all.get("lv") or 0),
+                "p": int(b_all["p"]),
+                "rc": int(b_all["rc"]),
+                "rc5": int(b_all["rc5"]),
+                "al": str(b_all["al"]),
+                "fsc": bool(b_all.get("fsc")),
+                "fp": fp,
+                "fal": fal,
+                "hp": int(b_all.get("hp") or BOUTIQUE_HOTEL_BASELINE.get(rk, 3800)),
+                "seen": seen or now_tw.strftime("%Y-%m-%d"),
+            }
+            points.append(pt)
+
+        if not points:
+            continue
+        routes_out[rk] = {
+            "origin": route["origin"],
+            "origin_name": route["origin_name"],
+            "dest": route["dest"],
+            "city_group": route_city_group(route),
+            "name": route["name"],
+            "region": route["region"],
+            "reasonable_cap": _calc_reasonable_cap(points, route),
+            "stats_all": compute_forward_route_stats(points, "all"),
+            "stats_fsc": compute_forward_route_stats(points, "fsc"),
+            "points": points,
+        }
+
+    payload = {
+        "schema_version": "8.4",
+        "updated_at": now_tw.strftime("%Y-%m-%d %H:%M"),
+        "range_start": range_start,
+        "range_end": range_end,
+        "holidays_tw": FORWARD_HOLIDAYS_TW_2027,
+        "peaks_jp": FORWARD_PEAKS_JP_2027,
+        "default_cities": cities_out,
+        "routes": routes_out,
+    }
+    payload = _trim_forward_routes_to_fit(payload, max_bytes)
+    tmp_path = f"{out_path}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp_path, out_path)
+    return payload
 
 
 def evaluate_missions_status(missions, all_evaluated):
@@ -2054,20 +2439,21 @@ IATA_AIRLINE_ZH = {
 }
 
 
-def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
+def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None, forward_raw=None):
     """
-    旗艦 v8.3.1 併發＋核心線保護＋雙軌留存（LCC vs FSC）Travelpayouts (Aviasales v3) 直飛廣掃：
-    - 移除無效 grouped_prices 第二層（避免 250s 逾時拖垮流程）
-    - 8 線併發查詢 + 非核心線連續未命中跳過（CORE_COVERAGE_KEYS 永不整段跳過）
+    旗艦 v8.4 併發＋核心線保護＋雙軌留存（LCC vs FSC）＋6個月未來票價日曆廣掃：
+    - 免費 Travelpayouts 擴充掃描 6 個月 (limit=100)，零額外 SerpApi 消耗
     - 嚴格鎖定 5–7 天行程區間（MIN_PREFERRED_DAYS <= trip_days <= MAX_PREFERRED_DAYS）
-    - 同包零額外消耗同時保留最佳廉航（best_lcc）與最佳傳統航空（best_fsc）
+    - 戰術 results 維持鎖定 tactical_windows；全部未來有效日期併入 forward_raw
     """
-    windows = get_rolling_windows(now_tw, max(window_count, 2))
+    tactical_windows = get_rolling_windows(now_tw, max(window_count, 2))
+    tactical_keys = {w["key"] for w in tactical_windows}
+    scan_count = max(window_count, FORWARD_SCAN_MONTHS) if forward_raw is not None else max(window_count, 2)
+    scan_windows = get_rolling_windows(now_tw, scan_count)
     dur_label = "標準5-7天"
     results = {rk: {} for rk in ROUTES}
     active_keys = set(ROUTES.keys())
     headers = {"X-Access-Token": TRAVELPAYOUTS_TOKEN}
-    year_base = now_tw.year
     today_str = now_tw.strftime("%Y-%m-%d")
     stats_map = stats if isinstance(stats, dict) else {}
 
@@ -2146,10 +2532,8 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
             continue
         origin = route["origin"]
         dest_list = [route["dest"]] + list(route.get("alt_dests") or [])
-        for w_cfg in windows:
-            m = w_cfg["month"]
-            y = year_base + 1 if m < now_tw.month else year_base
-            ym = f"{y}-{m:02d}"
+        for w_cfg in scan_windows:
+            ym = f"{w_cfg['year']}-{w_cfg['month']:02d}"
             for dest in dest_list:
                 tasks.append((rk, route, w_cfg, origin, dest, ym))
 
@@ -2157,6 +2541,7 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
         rk, route, w_cfg, origin, dest, ym = task
         best_lcc = None
         best_fsc = None
+        all_cands = []
         try:
             resp = requests.get(
                 "https://api.travelpayouts.com/aviasales/v3/prices_for_dates",
@@ -2168,7 +2553,7 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
                     "sorting": "price",
                     "direct": "true",
                     "currency": "twd",
-                    "limit": "30",
+                    "limit": "100",
                     "one_way": "false",
                     "token": TRAVELPAYOUTS_TOKEN,
                 },
@@ -2180,6 +2565,8 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
                     cand = _build_cand(route, w_cfg, it)
                     if not cand:
                         continue
+                    if forward_raw is not None:
+                        all_cands.append(cand)
                     if cand["cost"]["is_fsc"]:
                         if best_fsc is None or cand["_sort_cost"] < best_fsc["_sort_cost"]:
                             best_fsc = cand
@@ -2188,20 +2575,25 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
                             best_lcc = cand
         except Exception:
             pass
-        return rk, w_cfg["key"], best_lcc, best_fsc
+        return rk, w_cfg["key"], best_lcc, best_fsc, all_cands
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         futs = [pool.submit(_worker, t) for t in tasks]
         for fut in as_completed(futs):
-            rk, w_key, lcc_cand, fsc_cand = fut.result()
-            if lcc_cand:
-                prev = results[rk].get(f"{w_key}_lcc")
-                if prev is None or lcc_cand["_sort_cost"] < prev["_sort_cost"]:
-                    results[rk][f"{w_key}_lcc"] = lcc_cand
-            if fsc_cand:
-                prev_f = results[rk].get(f"{w_key}_fsc")
-                if prev_f is None or fsc_cand["_sort_cost"] < prev_f["_sort_cost"]:
-                    results[rk][f"{w_key}_fsc"] = fsc_cand
+            rk, w_key, lcc_cand, fsc_cand, all_cands = fut.result()
+            if forward_raw is not None and all_cands:
+                route = ROUTES[rk]
+                for c in all_cands:
+                    ingest_cand_into_forward_raw(forward_raw, rk, route, c, today_str)
+            if w_key in tactical_keys:
+                if lcc_cand:
+                    prev = results[rk].get(f"{w_key}_lcc")
+                    if prev is None or lcc_cand["_sort_cost"] < prev["_sort_cost"]:
+                        results[rk][f"{w_key}_lcc"] = lcc_cand
+                if fsc_cand:
+                    prev_f = results[rk].get(f"{w_key}_fsc")
+                    if prev_f is None or fsc_cand["_sort_cost"] < prev_f["_sort_cost"]:
+                        results[rk][f"{w_key}_fsc"] = fsc_cand
 
     for rk in ROUTES:
         if _should_skip_tp(rk):
@@ -2215,7 +2607,7 @@ def fetch_travelpayouts_wide(now_tw, window_count, metrics, stats=None):
 
     metrics["tp_hits"] = sum(1 for v in results.values() if v)
     metrics["tp_skipped"] = skipped_cnt
-    return results, windows, dur_label, active_keys
+    return results, tactical_windows, dur_label, active_keys
 
 # ==========================================
 # 7. 第一層：動態滾動雙月廣掃引擎 (Explore + 飯店實測擷取)
@@ -2224,9 +2616,11 @@ def get_rolling_windows(now_tw, window_count):
     start_offset = 1 if now_tw.day >= MONTH_ROLLOVER_DAY else 0
     windows = []
     for i in range(window_count):
-        m = ((now_tw.month - 1 + start_offset + i) % 12) + 1
+        total_m = (now_tw.month - 1) + start_offset + i
+        y = now_tw.year + (total_m // 12)
+        m = (total_m % 12) + 1
         label = f"{m}月清艙" if (start_offset == 0 and i == 0) else f"{m}月規劃"
-        windows.append({"key": f"w{i}", "month": m, "label": label})
+        windows.append({"key": f"w{i}", "year": y, "month": m, "label": label})
     return windows
 
 
@@ -2719,174 +3113,451 @@ def score_and_grade(route, primary, is_record_low, quant, fsc_info=None):
 # ==========================================
 # 10. Matplotlib 精緻旅行誌風格戰情圖表（和紙暖白 × 航空深藍 × 陶土橘）
 # ==========================================
-def generate_weekly_chart(all_evaluated, ledger, now_tw):
-    """產出 1200x630 精品旅行誌風格戰情圖（嚴格隔離股市黑金風）：左＝Top 8 雙人機+酒全包堆疊、右＝區域均價走勢"""
-    if not all_evaluated:
+def _airline_brand_color(name):
+    s = str(name or "")
+    if any(k in s for k in ("華航", "中華", "China Airlines")):
+        return "#B54B6E"
+    if any(k in s for k in ("長榮", "EVA")):
+        return "#1F6E43"
+    if any(k in s for k in ("星宇", "STARLUX")):
+        return "#2C3E50"
+    if any(k in s for k in ("國泰", "Cathay")):
+        return "#006564"
+    if any(k in s for k in ("虎航", "Tigerair")):
+        return "#C96A1E"
+    if any(k in s for k in ("樂桃", "Peach")):
+        return "#A1427A"
+    if any(k in s for k in ("酷航", "Scoot")):
+        return "#B8840E"
+    if any(k in s for k in ("日本航空", "JAL")):
+        return "#9B2D30"
+    if any(k in s for k in ("全日空", "ANA")):
+        return "#1D4E89"
+    if any(k in s for k in ("泰航", "Thai")):
+        return "#5B3B8C"
+    if any(k in s for k in ("越捷", "Vietjet")):
+        return "#B55239"
+    if any(k in s for k in ("越南", "Vietnam")):
+        return "#1D6B78"
+    return "#3F5149"
+
+
+def generate_weekly_chart(all_evaluated, ledger, now_tw, forward_cal=None):
+    """產出 1080x1350 雜誌級和紙 6 個月未來票價走勢牆海報（零表情符號缺字、誠實斷點）。"""
+    if not all_evaluated and not (forward_cal and forward_cal.get("routes")):
         return False
     try:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
+        import matplotlib.dates as mdates
         from matplotlib import font_manager
+        from matplotlib.patches import FancyBboxPatch, Rectangle
     except Exception as e:
         print(f"matplotlib 無法載入，略過圖表繪製：{e}")
         return False
 
-    preferred_fonts = [
+    # 明確載入 Noto Sans CJK TC（支援 Ubuntu apt fonts-noto-cjk .ttc）
+    chosen_font = None
+    font_candidates = [
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    ]
+    preferred_names = [
         "Noto Sans CJK TC", "Noto Sans TC", "Noto Sans CJK JP",
-        "Microsoft JhengHei", "PingFang TC", "WenQuanYi Zen Hei", "SimHei",
+        "Microsoft JhengHei", "PingFang TC", "WenQuanYi Zen Hei",
     ]
     available = {f.name for f in font_manager.fontManager.ttflist}
-    chosen_font = next((f for f in preferred_fonts if f in available), None)
+    chosen_font = next((f for f in preferred_names if f in available), None)
+    if not chosen_font:
+        for fp_ttc in font_candidates:
+            if os.path.exists(fp_ttc):
+                try:
+                    font_manager.fontManager.addfont(fp_ttc)
+                    available = {f.name for f in font_manager.fontManager.ttflist}
+                    chosen_font = next((f for f in preferred_names if f in available), None)
+                    if not chosen_font:
+                        chosen_font = font_manager.FontProperties(fname=fp_ttc).get_name()
+                    break
+                except Exception:
+                    pass
     use_zh = chosen_font is not None
     if chosen_font:
         plt.rcParams["font.sans-serif"] = [chosen_font, "DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
 
-    # 和紙晨光旅行色票
-    BG_IVORY = "#F7F4EF"
-    PANEL_WHITE = "#FFFFFF"
-    INK_NAVY = "#1C232B"
-    MUTED_STONE = "#6E6A63"
-    GRID_SAND = "#E6DFD3"
-    TEAL_FLIGHT = "#245953"
-    TERRA_HOTEL = "#C87D55"
-    GOLD_S = "#B85C38"
+    # 和紙雜誌海報色票
+    BG_WASHI = "#FAF7F0"
+    CARD_BG = "#FDFBF7"
+    INK = "#1C2420"
+    MUTED = "#6B6860"
+    LINE_PINE = "#1F4E3D"
+    BAND_SAGE = "#C4D7C8"
+    BAND_HOL = "#EFE9DC"
+    PEAK_LINE = "#CFA9A9"
+    MIN_GOLD = "#C99A3B"
+    GOLD_TEXT = "#9E7018"
+    GRID_SOFT = "#E7E1D5"
 
-    top8 = sorted(all_evaluated, key=lambda x: x["eval"]["score"], reverse=True)[:6]
-    top8.reverse()
+    fc = forward_cal if isinstance(forward_cal, dict) else {}
+    fc_routes = fc.get("routes") or {}
+    default_cities = fc.get("default_cities") or load_wall_default_cities()
+    holidays = fc.get("holidays_tw") or FORWARD_HOLIDAYS_TW_2027
+    peaks_jp = fc.get("peaks_jp") or FORWARD_PEAKS_JP_2027
 
-    fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(12, 6.3), dpi=120,
-        gridspec_kw={"width_ratios": [1.38, 1.0]},
-        facecolor=BG_IVORY,
-    )
-    for ax in (ax1, ax2):
-        ax.set_facecolor(PANEL_WHITE)
-        for side, spine in ax.spines.items():
-            if side in ("top", "right"):
-                spine.set_visible(False)
-            else:
-                spine.set_color("#D8CFC2")
-        ax.tick_params(colors=MUTED_STONE, labelsize=10.8)
+    try:
+        x_start = datetime.strptime(fc.get("range_start") or (now_tw.date() + timedelta(days=1)).strftime("%Y-%m-%d"), "%Y-%m-%d")
+        x_end = datetime.strptime(fc.get("range_end") or (now_tw.date() + timedelta(days=180)).strftime("%Y-%m-%d"), "%Y-%m-%d")
+    except Exception:
+        x_start = datetime.combine(now_tw.date() + timedelta(days=1), datetime.min.time())
+        x_end = x_start + timedelta(days=179)
 
-    # 左圖：Top 8 雙人機+酒全包成本堆疊條（2人機票真實落地 + 1房精品住宿）
-    labels, flight_2p, hotel_totals, total_pkgs = [], [], [], []
-    for x in top8:
-        r = x["route"]
-        p = x["primary"]
-        lbl = f"{r['origin_name']}→{r['name']}" if use_zh else f"{r['origin']}->{r['dest']}"
-        if r.get("priority"):
-            lbl = ("★ " if use_zh else "* ") + lbl
-        labels.append(lbl)
-        f2 = p["cost"]["real_cost"] * 2
-        ht = p["hotel_price"] * p["nights"]
-        flight_2p.append(f2)
-        hotel_totals.append(ht)
-        total_pkgs.append(f2 + ht)
-
-    y_pos = list(range(len(labels)))
-    ax1.barh(
-        y_pos, flight_2p, height=0.58, color=TEAL_FLIGHT, alpha=0.92,
-        label=("2人機票落地" if use_zh else "2P Landed Flight"),
-    )
-    ax1.barh(
-        y_pos, hotel_totals, left=flight_2p, height=0.58, color=TERRA_HOTEL, alpha=0.88,
-        label=("精品住宿 (1房)" if use_zh else "Boutique Hotel (1 Rm)"),
-    )
-
-    max_x = max(total_pkgs) * 1.38 if total_pkgs else 50000
-    ax1.set_xlim(0, max_x)
-    ax1.set_yticks(y_pos)
-    ax1.set_yticklabels(labels, fontweight="bold", color=INK_NAVY, fontsize=11.6)
-    ax1.grid(axis="x", color=GRID_SAND, linestyle="--", alpha=0.85)
-    ax1.set_axisbelow(True)
-    ax1.set_title(
-        "Top 6 雙人機＋酒全包預算 (TWD)" if use_zh else "Top 6 2-Pax Flight + Hotel Budget",
-        color=INK_NAVY, fontsize=13.0, fontweight="bold", pad=26,
-    )
-    ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.005), ncol=2, frameon=False, labelcolor=INK_NAVY, fontsize=10.2)
-
-    for idx, (tot, x_item) in enumerate(zip(total_pkgs, top8)):
-        g = x_item["eval"]["grade"]
-        n = x_item["primary"]["nights"]
-        txt_col = GOLD_S if g == "S" else INK_NAVY
-        ax1.text(
-            tot + max_x * 0.015,
-            idx,
-            f"${tot:,} ({g}・{n}晚)" if use_zh else f"${tot:,} ({g})",
-            va="center", ha="left", color=txt_col, fontsize=10.6, fontweight="bold",
-        )
-
-    # 右圖：近 21 日區域真實落地均價走勢（或首日全包 CP 價值分佈）
-    date_reg = {}
-    for rk, pts in ledger.get("series", {}).items():
-        r = ROUTES.get(rk)
-        if not r:
-            continue
-        for p in pts[-30:]:
-            date_reg.setdefault(p["d"], {"jp": [], "sea": []})
-            if r["region"] in ("jp", "sea"):
-                date_reg[p["d"]][r["region"]].append(p["r"])
-
-    sorted_dates = sorted(date_reg.keys())[-21:]
-    if len(sorted_dates) >= 3:
-        jp_vals = [statistics.mean(date_reg[d]["jp"]) if date_reg[d]["jp"] else None for d in sorted_dates]
-        sea_vals = [statistics.mean(date_reg[d]["sea"]) if date_reg[d]["sea"] else None for d in sorted_dates]
-        x_idx = list(range(len(sorted_dates)))
-        short_d = [d[5:] for d in sorted_dates]
-
-        jp_xy = [(i, v) for i, v in zip(x_idx, jp_vals) if v is not None]
-        sea_xy = [(i, v) for i, v in zip(x_idx, sea_vals) if v is not None]
-        if jp_xy:
-            ax2.plot([p[0] for p in jp_xy], [p[1] for p in jp_xy], color=TEAL_FLIGHT, marker="o",
-                     linewidth=2.3, markersize=4.5, label=("日本線均價" if use_zh else "Japan Avg"))
-        if sea_xy:
-            ax2.plot([p[0] for p in sea_xy], [p[1] for p in sea_xy], color=TERRA_HOTEL, marker="s",
-                     linewidth=2.3, markersize=4.5, label=("越泰線均價" if use_zh else "SEA Avg"))
-
-        step = max(1, len(sorted_dates) // 5)
-        ax2.set_xticks(x_idx[::step])
-        ax2.set_xticklabels(short_d[::step], rotation=20, color=MUTED_STONE)
-        ax2.grid(True, color=GRID_SAND, linestyle="--", alpha=0.85)
-        ax2.set_title(
-            "區域單人落地均價走勢" if use_zh else "Regional Landed Cost Trend",
-            color=INK_NAVY, fontsize=11.8, fontweight="bold", pad=12,
-        )
-        ax2.legend(loc="best", facecolor=PANEL_WHITE, edgecolor="#D8CFC2", labelcolor=INK_NAVY, fontsize=8.4)
-    else:
-        xs = [x["primary"]["pkg_2p_total"] for x in all_evaluated]
-        ys = [x["eval"]["discount_pct"] for x in all_evaluated]
-        g_col = {"S": "#B85C38", "A": "#245953", "B": "#C29B61", "C": "#9CA3AF"}
-        cs = [g_col.get(x["eval"]["grade"], "#9CA3AF") for x in all_evaluated]
-        ax2.scatter(xs, ys, c=cs, s=74, alpha=0.92, edgecolors=PANEL_WHITE, linewidths=1.0)
-        ax2.axhline(0, color="#C9BFB0", linestyle="--", linewidth=1)
-        for x_item in sorted(all_evaluated, key=lambda z: z["eval"]["score"], reverse=True)[:5]:
-            r = x_item["route"]
-            tag = r["name"] if use_zh else r["dest"]
-            ax2.annotate(
-                tag,
-                (x_item["primary"]["pkg_2p_total"], x_item["eval"]["discount_pct"]),
-                xytext=(6, 4), textcoords="offset points", color=INK_NAVY, fontsize=10.6, fontweight="bold",
+    def _pick_city_row(city_code):
+        code = str(city_code or "").upper()
+        cands_fc = [
+            (rk, rd) for rk, rd in fc_routes.items()
+            if rd.get("city_group") == code or rk == code or rd.get("dest") == code
+        ]
+        if cands_fc:
+            rk, rd = min(
+                cands_fc,
+                key=lambda kv: (kv[1].get("stats_all") or {}).get("min", 999999),
             )
-        ax2.grid(True, color=GRID_SAND, linestyle="--", alpha=0.85)
-        ax2.set_xlabel("雙人機+酒全包 (TWD)" if use_zh else "2P Package (TWD)", color=MUTED_STONE, fontsize=9)
-        ax2.set_ylabel("機票低於行情 %" if use_zh else "Flight Discount %", color=MUTED_STONE, fontsize=9)
-        ax2.set_title(
-            "全線機＋酒價值分布 (左上最超值)" if use_zh else "Flight+Hotel Value Map",
-            color=INK_NAVY, fontsize=13.0, fontweight="bold", pad=26,
+            return {"key": rk, "data": rd}
+        # Fallback to live evaluated snapshot (1 point)
+        cands_ev = [
+            x for x in (all_evaluated or [])
+            if route_city_group(x["route"]) == code or x["key"] == code or x["route"].get("dest") == code
+        ]
+        if cands_ev:
+            best_ev = min(cands_ev, key=lambda x: x["primary"]["cost"]["real_cost"])
+            r, p = best_ev["route"], best_ev["primary"]
+            dep_s = str(p.get("dep_date") or "")
+            pts = []
+            if _is_valid_iso_date(dep_s):
+                pts.append({
+                    "d": dep_s, "r": str(p.get("ret_date") or dep_s),
+                    "td": int(p.get("trip_days") or 6),
+                    "lv": int(p.get("leave_days") or 0),
+                    "rc": int(p["cost"]["real_cost"]),
+                    "al": str(p.get("airline") or "直飛"),
+                })
+            rc_val = int(p["cost"]["real_cost"])
+            return {
+                "key": best_ev["key"],
+                "data": {
+                    "name": r["name"], "origin_name": r["origin_name"],
+                    "dest": r["dest"], "region": r["region"],
+                    "reasonable_cap": calc_route_benchmarks(r)["real_market"],
+                    "stats_all": {
+                        "min": rc_val, "common": rc_val, "max": rc_val,
+                        "best_airline": str(p.get("airline") or "直飛"),
+                        "cheapest_dates": pts,
+                    },
+                    "points": pts,
+                    "is_snapshot": True,
+                },
+            }
+        # Honest empty placeholder for default cities awaiting next scan
+        meta_match = next(
+            ((rk, r) for rk, r in ROUTES.items() if route_city_group(r) == code or rk == code or r.get("dest") == code),
+            None,
         )
+        if meta_match:
+            rk, r = meta_match
+            return {
+                "key": rk,
+                "data": {
+                    "name": r["name"], "origin_name": r["origin_name"],
+                    "dest": r["dest"], "region": r["region"],
+                    "reasonable_cap": calc_route_benchmarks(r)["real_market"],
+                    "stats_all": None,
+                    "points": [],
+                    "is_empty": True,
+                },
+            }
+        return None
 
-    sup = (
-        f"TAICHUNG TRAVEL CONCIERGE v6.1 ｜ 精緻旅行機酒戰情・{now_tw.strftime('%Y-%m-%d %H:%M')}"
-        if use_zh
-        else f"TAICHUNG TRAVEL CONCIERGE v6.1 | {now_tw.strftime('%Y-%m-%d %H:%M')}"
+    rows = []
+    for cc in default_cities[:6]:
+        picked = _pick_city_row(cc)
+        if picked:
+            rows.append(picked)
+    if not rows:
+        for rk in list(fc_routes.keys())[:6]:
+            rows.append({"key": rk, "data": fc_routes[rk]})
+    if not rows:
+        return False
+
+    # 嚴格 1080 x 1350 (7.2 * 150 = 1080, 9.0 * 150 = 1350)
+    fig = plt.figure(figsize=(7.2, 9.0), dpi=150, facecolor=BG_WASHI)
+    fig.patch.set_facecolor(BG_WASHI)
+
+    # Header block
+    fig.text(
+        0.045, 0.958,
+        "TAICHUNG TRAVEL CONCIERGE v8.4",
+        fontsize=8.2, fontweight="bold", color=GOLD_TEXT, va="top", ha="left",
     )
-    fig.suptitle(sup, color=INK_NAVY, fontsize=13.0, fontweight="bold", y=0.965)
-    plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.925])
-    fig.savefig(CHART_FILE, facecolor=BG_IVORY, dpi=120)
+    fig.text(
+        0.045, 0.935,
+        "未來 6 個月便宜日期一次看" if use_zh else "6-Month Forward Fare Wall",
+        fontsize=19.5, fontweight="bold", color=INK, va="top", ha="left",
+    )
+    fig.text(
+        0.045, 0.896,
+        f"更新 {now_tw.strftime('%Y-%m-%d %H:%M')} ｜ 嚴格 5–7 天直飛・綜合最優落地價"
+        if use_zh else f"Updated {now_tw.strftime('%Y-%m-%d %H:%M')} | 5-7d Direct Landed",
+        fontsize=8.3, color=MUTED, va="top", ha="left",
+    )
+
+    # Compact Legend swatches top-right
+    leg_ax = fig.add_axes([0.62, 0.892, 0.34, 0.045], facecolor=BG_WASHI)
+    leg_ax.axis("off")
+    leg_ax.set_xlim(0, 1)
+    leg_ax.set_ylim(0, 1)
+    leg_ax.add_patch(Rectangle((0.0, 0.35), 0.075, 0.34, facecolor=BAND_SAGE, alpha=0.85, edgecolor="none"))
+    leg_ax.text(0.09, 0.52, "合理價帶" if use_zh else "Fair", fontsize=7.6, color=INK, va="center")
+    leg_ax.add_patch(Rectangle((0.35, 0.35), 0.075, 0.34, facecolor=BAND_HOL, edgecolor="#DFD7C6", linewidth=0.6))
+    leg_ax.text(0.44, 0.52, "台灣假期" if use_zh else "Holiday", fontsize=7.6, color=INK, va="center")
+    leg_ax.scatter([0.74], [0.52], s=36, color=MIN_GOLD, edgecolor="#FFFFFF", linewidth=1.2, zorder=5)
+    leg_ax.text(0.79, 0.52, "最低價" if use_zh else "Low", fontsize=7.6, color=GOLD_TEXT, fontweight="bold", va="center")
+
+    # Subtle divider under header
+    div_ax = fig.add_axes([0.045, 0.878, 0.91, 0.004], facecolor=BG_WASHI)
+    div_ax.axis("off")
+    div_ax.axhline(0.5, color="#DDD5C5", linewidth=1.0)
+
+    # Holiday labels bar aligned to plot x-range [0.255, 0.865]
+    plot_left, plot_w = 0.255, 0.610
+    axis_ax = fig.add_axes([plot_left, 0.844, plot_w, 0.032], facecolor=BG_WASHI)
+    axis_ax.set_xlim(x_start, x_end)
+    axis_ax.set_ylim(0, 1)
+    axis_ax.axis("off")
+    label_slots_used = []
+    for h in holidays:
+        try:
+            hs = datetime.strptime(h["start"], "%Y-%m-%d")
+            he = datetime.strptime(h["end"], "%Y-%m-%d")
+            if he < x_start or hs > x_end:
+                continue
+            cs, ce = max(hs, x_start), min(he, x_end)
+            mid_d = cs + (ce - cs) / 2
+            mid_num = mdates.date2num(mid_d)
+            if any(abs(mid_num - prev) < 12 for prev in label_slots_used):
+                continue
+            label_slots_used.append(mid_num)
+            lbl_txt = "寒假/春節" if (h.get("id") == "winter" and use_zh) else (h["label"] if use_zh else h["id"])
+            axis_ax.text(mid_d, 0.45, lbl_txt, fontsize=6.9, color="#7A6E5A", fontweight="bold", ha="center", va="center")
+        except Exception:
+            pass
+
+    # City rows layout
+    n_rows = len(rows)
+    area_top = 0.840
+    area_bottom = 0.145
+    gap = 0.011
+    row_h = (area_top - area_bottom - gap * (n_rows - 1)) / max(n_rows, 1)
+
+    for idx, item in enumerate(rows):
+        rd = item["data"]
+        pts = [p for p in (rd.get("points") or []) if _is_valid_iso_date(p.get("d", "")) and p.get("rc")]
+        st = rd.get("stats_all") or (compute_forward_route_stats(pts, "all") if pts else None) or {}
+        rc_vals = [int(p["rc"]) for p in pts]
+        has_pts = bool(rc_vals)
+        min_v = int(st.get("min") or (min(rc_vals) if rc_vals else 0))
+        com_v = int(st.get("common") or (int(round(statistics.median(rc_vals))) if rc_vals else min_v))
+        max_v = int(st.get("max") or (max(rc_vals) if rc_vals else min_v))
+        cap_v = int(rd.get("reasonable_cap") or max_v or 10000)
+        best_al = str(st.get("best_airline") or "待更新")
+        short_al = best_al.replace("航空", "").replace("台灣", "").replace("泰國亞洲", "泰亞航")[:4] or "直飛"
+
+        y0 = area_top - (idx + 1) * row_h - idx * gap
+
+        # Soft row background card
+        card_ax = fig.add_axes([0.04, y0, 0.92, row_h], facecolor="none", zorder=0)
+        card_ax.axis("off")
+        card_ax.add_patch(FancyBboxPatch(
+            (0.0, 0.0), 1.0, 1.0,
+            boxstyle="round,pad=0.0,rounding_size=0.02",
+            mutation_aspect=0.18,
+            facecolor=CARD_BG, edgecolor="#E6DFD2", linewidth=0.8,
+        ))
+
+        # Left metadata block
+        city_name = (rd.get("name") or "").replace("成田", "").replace("關西", "").replace("仁川", "")
+        if not use_zh:
+            city_name = rd.get("dest", item["key"])
+        orig_tag = rd.get("origin_name") or ""
+        fig.text(0.056, y0 + row_h * 0.72, city_name, fontsize=11.6, fontweight="bold", color=INK, va="center", ha="left")
+        fig.text(0.056 + (0.088 if len(city_name) >= 3 else 0.068), y0 + row_h * 0.72, orig_tag if use_zh else rd.get("origin", ""), fontsize=6.9, color=MUTED, va="center", ha="left")
+
+        pill_ax = fig.add_axes([0.056, y0 + row_h * 0.42, 0.098, row_h * 0.19], facecolor="none")
+        pill_ax.axis("off")
+        pill_ax.add_patch(FancyBboxPatch(
+            (0.0, 0.0), 1.0, 1.0,
+            boxstyle="round,pad=0.0,rounding_size=0.22",
+            mutation_aspect=0.35,
+            facecolor=_airline_brand_color(best_al) if has_pts else "#9CA39C", edgecolor="none",
+        ))
+        pill_ax.text(0.5, 0.5, short_al if use_zh else short_al[:3], fontsize=6.6, fontweight="bold", color="#FFFFFF", ha="center", va="center")
+
+        if has_pts:
+            fig.text(
+                0.056, y0 + row_h * 0.25,
+                f"最低 ${min_v:,}" if use_zh else f"Low ${min_v:,}",
+                fontsize=8.0, fontweight="bold", color=GOLD_TEXT, va="center", ha="left",
+            )
+            fig.text(
+                0.056, y0 + row_h * 0.09,
+                f"常見 ${com_v:,}" if use_zh else f"Med ${com_v:,}",
+                fontsize=7.0, color=MUTED, va="center", ha="left",
+            )
+        else:
+            fig.text(0.056, y0 + row_h * 0.22, "待下次掃描" if use_zh else "Pending", fontsize=7.6, color=MUTED, va="center", ha="left")
+
+        # Plot axes
+        ax = fig.add_axes([plot_left, y0 + row_h * 0.16, plot_w, row_h * 0.72], facecolor=CARD_BG)
+        y_base_lo = min(min_v, cap_v) if has_pts else cap_v * 0.7
+        y_base_hi = max(max_v, cap_v) if has_pts else cap_v * 1.25
+        y_lo = max(0, y_base_lo * 0.86)
+        y_hi = max(y_base_hi, y_lo + 2000) * 1.12
+        ax.set_xlim(x_start, x_end)
+        ax.set_ylim(y_lo, y_hi)
+
+        # Holiday vertical bands
+        for h in holidays:
+            try:
+                hs = datetime.strptime(h["start"], "%Y-%m-%d")
+                he = datetime.strptime(h["end"], "%Y-%m-%d")
+                if he < x_start or hs > x_end:
+                    continue
+                ax.axvspan(max(hs, x_start), max(min(he, x_end), max(hs, x_start) + timedelta(days=1)), color=BAND_HOL, alpha=0.95, zorder=1)
+            except Exception:
+                pass
+
+        # JP peak markers (for JP routes)
+        if rd.get("region") == "jp":
+            for pk in peaks_jp:
+                try:
+                    ps = datetime.strptime(pk["start"], "%Y-%m-%d")
+                    if x_start <= ps <= x_end:
+                        ax.axvline(ps, color=PEAK_LINE, linestyle=":", linewidth=0.9, zorder=1.5)
+                except Exception:
+                    pass
+
+        # Sage-green reasonable price band [y_lo, cap_v]
+        band_top = max(y_lo, min(cap_v, y_hi))
+        ax.axhspan(y_lo, band_top, color=BAND_SAGE, alpha=0.52, zorder=1.2)
+        ax.axhline(band_top, color="#8FB096", linestyle="--", linewidth=0.75, zorder=1.4)
+
+        # Honest-gap line plot
+        parsed_pts = []
+        for p in pts:
+            try:
+                parsed_pts.append((datetime.strptime(p["d"], "%Y-%m-%d"), int(p["rc"])))
+            except Exception:
+                pass
+        parsed_pts.sort(key=lambda t: t[0])
+
+        if len(parsed_pts) >= 2:
+            seg_x, seg_y = [], []
+            for d_obj, val in parsed_pts:
+                if seg_x and (d_obj - seg_x[-1]).days > 21:
+                    ax.plot(seg_x, seg_y, color=LINE_PINE, linewidth=1.8, zorder=3)
+                    seg_x, seg_y = [], []
+                seg_x.append(d_obj)
+                seg_y.append(val)
+            if len(seg_x) >= 2:
+                ax.plot(seg_x, seg_y, color=LINE_PINE, linewidth=1.8, zorder=3)
+            ax.scatter([t[0] for t in parsed_pts], [t[1] for t in parsed_pts], s=14, color=LINE_PINE, edgecolor="#FFFFFF", linewidth=0.6, zorder=4)
+            # Highlight minimum dot in amber-gold
+            min_pt = min(parsed_pts, key=lambda t: t[1])
+            ax.scatter([min_pt[0]], [min_pt[1]], s=52, color=MIN_GOLD, edgecolor="#FFFFFF", linewidth=1.5, zorder=5)
+        elif len(parsed_pts) == 1:
+            d_obj, val = parsed_pts[0]
+            ax.axhline(val, color=LINE_PINE, linestyle="--", linewidth=0.95, alpha=0.55, zorder=2.5)
+            ax.scatter([d_obj], [val], s=58, color=MIN_GOLD, edgecolor="#FFFFFF", linewidth=1.6, zorder=5)
+            ax.text(
+                d_obj + timedelta(days=5), val,
+                f"快照 ${val:,}" if use_zh else f"${val:,}",
+                fontsize=7.1, color=INK, fontweight="bold", va="center", zorder=6,
+                bbox=dict(boxstyle="round,pad=0.22", facecolor=CARD_BG, edgecolor="#DFD7C8", linewidth=0.6, alpha=0.96),
+            )
+        else:
+            ax.text(
+                0.5, 0.56,
+                "尚無未過期報價・待下次掃描累積" if use_zh else "Pending next scan",
+                transform=ax.transAxes, fontsize=7.6, color=MUTED, ha="center", va="center", zorder=6,
+                bbox=dict(boxstyle="round,pad=0.3", facecolor=CARD_BG, edgecolor="#E2DACB", linewidth=0.6, alpha=0.95),
+            )
+
+        for side in ("top", "right", "left", "bottom"):
+            ax.spines[side].set_visible(False)
+        ax.set_yticks([])
+        if idx == n_rows - 1:
+            ax.xaxis.set_major_locator(mdates.MonthLocator())
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%m月" if use_zh else "%b"))
+            ax.tick_params(axis="x", labelsize=7.2, colors=MUTED, length=0, pad=2)
+        else:
+            ax.set_xticks([])
+        ax.grid(axis="x", color=GRID_SOFT, linestyle="-", linewidth=0.5, zorder=0.5)
+
+        # Right-side price scale labels (Max top, Reasonable cap cleanly separated below)
+        if has_pts:
+            fig.text(0.876, y0 + row_h * 0.80, "最高" if use_zh else "Max", fontsize=6.1, color=MUTED, va="center", ha="left")
+            fig.text(0.876, y0 + row_h * 0.66, f"${max_v:,}", fontsize=7.1, fontweight="bold", color=INK, va="center", ha="left")
+        cap_frac = (band_top - y_lo) / max(y_hi - y_lo, 1)
+        cap_rel = min(0.36, max(0.20, 0.16 + 0.52 * cap_frac))
+        fig.text(0.876, y0 + row_h * (cap_rel + 0.08), "合理價" if use_zh else "Fair", fontsize=6.1, color="#4B6E54", va="center", ha="left")
+        fig.text(0.876, y0 + row_h * (cap_rel - 0.07), f"${cap_v:,}", fontsize=7.0, fontweight="bold", color="#2F593A", va="center", ha="left")
+
+    # Bottom champion cheapest-dates callout block
+    populated_rows = [it for it in rows if (it["data"].get("stats_all") or {}).get("min")]
+    champ = min(
+        populated_rows or rows,
+        key=lambda item: (item["data"].get("stats_all") or {}).get("min", 999999),
+    )
+    champ_rd = champ["data"]
+    champ_st = champ_rd.get("stats_all") or {}
+    champ_dates = (champ_st.get("cheapest_dates") or [])[:3]
+    champ_name = champ_rd.get("name") or champ["key"]
+
+    fig.text(
+        0.045, 0.118,
+        f"冠軍低價窗：{champ_rd.get('origin_name', '')}→{champ_name} 最便宜日期"
+        if use_zh else f"Best Dates: {champ_rd.get('origin_name', '')}->{champ_name}",
+        fontsize=9.4, fontweight="bold", color=INK, va="center", ha="left",
+    )
+
+    if champ_dates:
+        box_w = 0.285
+        box_gap = 0.025
+        for bi, cd in enumerate(champ_dates):
+            bx = 0.045 + bi * (box_w + box_gap)
+            bax = fig.add_axes([bx, 0.056, box_w, 0.047], facecolor="none")
+            bax.axis("off")
+            bax.add_patch(FancyBboxPatch(
+                (0.0, 0.0), 1.0, 1.0,
+                boxstyle="round,pad=0.0,rounding_size=0.04",
+                mutation_aspect=0.22,
+                facecolor="#F3ECE0", edgecolor="#D8C9AA", linewidth=0.9,
+            ))
+            d_short = f"{cd['d'][5:].replace('-', '/')}–{cd['r'][5:].replace('-', '/')}"
+            lv_txt = f"請{cd.get('lv', 0)}天假" if use_zh else f"{cd.get('lv', 0)}d leave"
+            bax.text(0.5, 0.66, f"{d_short}  ${int(cd['rc']):,}", fontsize=7.9, fontweight="bold", color=LINE_PINE, ha="center", va="center")
+            bax.text(0.5, 0.28, f"{cd.get('td', 6)}天・{lv_txt}", fontsize=6.7, color=MUTED, ha="center", va="center")
+
+    fig.text(
+        0.5, 0.026,
+        "零額外 SerpApi 消耗 ｜ 嚴格 5–7 天直飛 ｜ 缺資料誠實留白斷點（無內插造假）"
+        if use_zh else "0 extra SerpApi | Strict 5-7d direct | Honest data gaps",
+        fontsize=7.3, color=MUTED, ha="center", va="center",
+    )
+
+    fig.savefig(CHART_FILE, facecolor=BG_WASHI, dpi=150)
     plt.close(fig)
-    print(f"已產出精緻旅行戰情圖表：{CHART_FILE}（字型：{chosen_font or 'Fallback IATA'}）")
+    print(f"已產出雜誌級 1080x1350 走勢海報：{CHART_FILE}（字型：{chosen_font or 'Fallback'}）")
     return True
 
 
@@ -3555,7 +4226,7 @@ def build_card0_overview(
             "type": "image",
             "url": chart_url,
             "size": "full",
-            "aspectRatio": "1200:630",
+            "aspectRatio": "4:5",
             "aspectMode": "cover",
         }
         if dashboard_url and dashboard_url.startswith("http"):
@@ -4575,9 +5246,12 @@ def run_scan_phase(defer_notify=False):
 
     metrics = {"api_calls": 0, "retries": 0, "engines_used": []}
     sniper_report = {"attempted": [], "hits": []}
+    forward_raw = {}
+    existing_fc = load_forward_calendar()
+    seed_forward_raw_from_existing(forward_raw, existing_fc, [], ledger, now_tw)
     try:
         if TRAVELPAYOUTS_TOKEN:
-            results, windows, dur_label, active_keys = fetch_travelpayouts_wide(now_tw, cb["windows"], metrics, stats)
+            results, windows, dur_label, active_keys = fetch_travelpayouts_wide(now_tw, cb["windows"], metrics, stats, forward_raw=forward_raw)
             metrics["engines_used"].append(f"Travelpayouts免費廣掃({metrics.get('tp_hits', 0)}城)")
             print(f"🌐 已啟用 Travelpayouts 8線併發廣掃：命中 {metrics.get('tp_hits', 0)} 城（黑名單略過 {metrics.get('tp_skipped', 0)} 城，消耗 0 次 SerpApi！）")
             if cb.get("daily_budget", 0) >= 2 and SERPAPI_API_KEY:
@@ -4723,12 +5397,29 @@ def run_scan_phase(defer_notify=False):
                 "sent_at": datetime.now(timezone.utc).isoformat(),
             }
 
+    # v8.4 將當次 Explore / Sniper / primary（含實測房價）滾動併入 forward_calendar.json
+    for rk_f, wmap_f in results.items():
+        r_f = ROUTES.get(rk_f)
+        if not r_f:
+            continue
+        for c_f in (wmap_f or {}).values():
+            ingest_cand_into_forward_raw(forward_raw, rk_f, r_f, c_f, today_str)
+    for ev_item in all_evaluated:
+        p_ev = ev_item.get("primary") or {}
+        if p_ev.get("source") != "stale_cache":
+            live_hp = p_ev.get("hotel_price") if p_ev.get("hotel_source") == "live" else None
+            ingest_cand_into_forward_raw(forward_raw, ev_item["key"], ev_item["route"], p_ev, today_str, live_hotel=live_hp)
+    forward_cal = build_and_save_forward_calendar(
+        forward_raw, now_tw, out_path=FORWARD_CALENDAR_FILE, default_cities=load_wall_default_cities()
+    )
+    print(f"📅 已更新 6 個月未來票價日曆：{FORWARD_CALENDAR_FILE}（{len(forward_cal.get('routes', {}))} 航線）")
+
     missions_status = evaluate_missions_status(missions, all_evaluated)
     fsc_ranking = build_fsc_ranking(all_evaluated)
     arbitrage_pairs = compute_arbitrage_summary(all_evaluated)
     open_jaw_pairs = compute_open_jaw_pairs(all_evaluated)
     weekly_summary = compute_weekly_market_summary(all_evaluated, ledger)
-    chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw)
+    chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw, forward_cal=forward_cal)
     active_chart_url = chart_url if chart_ok else ""
     hero_cards_map = generate_theme_hero_cards(all_evaluated, curation_cities, now_tw)
 
@@ -4919,7 +5610,12 @@ def run_replay_phase(defer_notify=False):
     arbitrage_pairs = compute_arbitrage_summary(all_evaluated)
     open_jaw_pairs = compute_open_jaw_pairs(all_evaluated)
     weekly_summary = compute_weekly_market_summary(all_evaluated, ledger)
-    chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw)
+    replay_fwd_raw = {}
+    seed_forward_raw_from_existing(replay_fwd_raw, load_forward_calendar(), all_evaluated, ledger, now_tw)
+    forward_cal = build_and_save_forward_calendar(
+        replay_fwd_raw, now_tw, out_path=FORWARD_CALENDAR_FILE, default_cities=load_wall_default_cities()
+    )
+    chart_ok = generate_weekly_chart(all_evaluated, ledger, now_tw, forward_cal=forward_cal)
     active_chart_url = chart_url if chart_ok else ""
     hero_cards_map = generate_theme_hero_cards(all_evaluated, curation_cities, now_tw)
 
