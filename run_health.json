@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28 09:15:01",
+  "timestamp": "2026-12-29 09:15:24",
   "mode": "daily",
   "circuit_breaker": {
     "level": 0,
@@ -12,9 +12,9 @@
     "safety_reserve": 8,
     "projected_end": 18,
     "next_renewal": "2027-01-06",
-    "days_left": 9
+    "days_left": 8
   },
-  "duration_sec": 25.8,
+  "duration_sec": 76.7,
   "api_calls": 6,
   "retries": 0,
   "engines_used": [
@@ -23,32 +23,31 @@
     "SerpApi精準核價(6次)"
   ],
   "serpapi_pool_size": 1,
-  "serpapi_left": 66,
-  "line_quota": "81/200",
+  "serpapi_left": 60,
+  "line_quota": "83/200",
   "windows": [
     "1月規劃",
     "2月規劃"
   ],
   "duration_bucket": "標準5-7天",
-  "coverage_hit": 12,
+  "coverage_hit": 14,
   "coverage_total": 35,
-  "coverage_pct": 34.3,
+  "coverage_pct": 40.0,
   "core_hit": 5,
   "core_total": 11,
   "sniper": {
     "attempted": [
-      "台中➔名古屋(2027-01-15)",
-      "台中➔高松(2027-01-15)",
-      "台中➔清邁(2027-01-15)",
-      "台中➔峴港(2027-01-15)"
+      "台中➔東京成田(2027-05-16)",
+      "台中➔名古屋(2027-02-28)",
+      "台中➔峴港(2027-02-27)",
+      "台中➔高松(2027-02-28)"
     ],
     "hits": [
-      "台中➔名古屋",
       "台中➔高松"
     ]
   },
   "tiered_health": {
-    "tp_live_count": 6,
+    "tp_live_count": 8,
     "core_fresh_count": 3,
     "core_total": 9,
     "abnormal": false
@@ -63,8 +62,6 @@
     "桃園➔北九州",
     "桃園➔大分",
     "桃園➔小松",
-    "桃園➔札幌",
-    "桃園➔函館",
     "桃園➔旭川",
     "桃園➔仙台",
     "桃園➔花卷",
