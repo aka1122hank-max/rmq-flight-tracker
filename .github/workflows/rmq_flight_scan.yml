@@ -93,6 +93,9 @@ jobs:
           if [ -f clearance_deals.json ]; then
             git add -f clearance_deals.json
           fi
+          if [ -f forward_calendar.json ]; then
+            git add -f forward_calendar.json
+          fi
           if [ -f weekly_chart.png ]; then
             git add -f weekly_chart.png
           fi

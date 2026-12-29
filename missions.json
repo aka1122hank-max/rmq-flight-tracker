@@ -1,6 +1,7 @@
 {
-  "schema_version": "8.3",
-  "updated_at": "2026-12-27",
+  "schema_version": "8.4",
+  "updated_at": "2026-12-28",
+  "wall_default_cities": ["TYO", "NGO", "FUK", "BKK", "CNX", "DAD"],
   "missions": [
     {
       "id": "m_cnx_cny",
