@@ -1,53 +1,54 @@
 {
-  "timestamp": "2026-12-29 13:35:53",
-  "mode": "replay/overview",
+  "timestamp": "2026-12-30 09:14:59",
+  "mode": "daily",
   "circuit_breaker": {
     "level": 0,
     "label": "動態配速",
-    "daily_budget": 6,
+    "daily_budget": 7,
     "sniper_cap": 4,
     "windows": 2,
     "run_rmq_global": true,
     "run_tpe_global": true,
     "safety_reserve": 8,
-    "projected_end": 12,
+    "projected_end": 18,
     "next_renewal": "2027-01-06",
-    "days_left": 8
+    "days_left": 7
   },
-  "duration_sec": 2.8,
-  "api_calls": 0,
+  "duration_sec": 26.7,
+  "api_calls": 6,
   "retries": 0,
   "engines_used": [
-    "Travelpayouts免費廣掃(8城)",
+    "Travelpayouts免費廣掃(7城)",
     "SerpApi雙廣掃(RMQ+TPE)",
     "SerpApi精準核價(6次)"
   ],
   "serpapi_pool_size": 1,
-  "serpapi_left": 60,
-  "line_quota": "85/200",
+  "serpapi_left": 56,
+  "line_quota": "87/200",
   "windows": [
     "1月規劃",
     "2月規劃"
   ],
   "duration_bucket": "標準5-7天",
-  "coverage_hit": 14,
+  "coverage_hit": 15,
   "coverage_total": 35,
-  "coverage_pct": 40.0,
+  "coverage_pct": 42.9,
   "core_hit": 5,
   "core_total": 11,
   "sniper": {
     "attempted": [
-      "台中➔東京成田(2027-05-16)",
       "台中➔名古屋(2027-02-28)",
-      "台中➔峴港(2027-02-27)",
+      "台中➔峴港(2027-02-17)",
+      "台中➔沖繩(2027-02-28)",
       "台中➔高松(2027-02-28)"
     ],
     "hits": [
+      "台中➔沖繩",
       "台中➔高松"
     ]
   },
   "tiered_health": {
-    "tp_live_count": 8,
+    "tp_live_count": 6,
     "core_fresh_count": 3,
     "core_total": 9,
     "abnormal": false
@@ -72,7 +73,6 @@
     "桃園➔米子",
     "桃園➔高知",
     "桃園➔佐賀",
-    "桃園➔宮崎",
-    "桃園➔石垣島"
+    "桃園➔宮崎"
   ]
 }
