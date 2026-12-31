@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30 09:14:59",
+  "timestamp": "2026-12-31 09:15:07",
   "mode": "daily",
   "circuit_breaker": {
     "level": 0,
@@ -12,9 +12,9 @@
     "safety_reserve": 8,
     "projected_end": 18,
     "next_renewal": "2027-01-06",
-    "days_left": 7
+    "days_left": 6
   },
-  "duration_sec": 26.7,
+  "duration_sec": 33.5,
   "api_calls": 6,
   "retries": 0,
   "engines_used": [
@@ -23,8 +23,8 @@
     "SerpApi精準核價(6次)"
   ],
   "serpapi_pool_size": 1,
-  "serpapi_left": 56,
-  "line_quota": "87/200",
+  "serpapi_left": 49,
+  "line_quota": "89/200",
   "windows": [
     "1月規劃",
     "2月規劃"
@@ -37,14 +37,13 @@
   "core_total": 11,
   "sniper": {
     "attempted": [
-      "台中➔名古屋(2027-02-28)",
-      "台中➔峴港(2027-02-17)",
-      "台中➔沖繩(2027-02-28)",
-      "台中➔高松(2027-02-28)"
+      "台中➔東京成田(2027-05-16)",
+      "台中➔名古屋(2027-03-02)",
+      "台中➔峴港(2027-03-03)",
+      "台中➔高松(2027-03-02)"
     ],
     "hits": [
-      "台中➔沖繩",
-      "台中➔高松"
+      "台中➔名古屋"
     ]
   },
   "tiered_health": {
