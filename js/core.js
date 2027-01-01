@@ -285,6 +285,8 @@
           switchAppMode("radar");
           setRadarDepth("commander");
           selectRoute(qRoute);
+        } else if (qCity === "KYUSHU_2027") {
+          openCityInStudio("KYUSHU_2027");
         } else if (qCity && CURATION?.cities?.[qCity]) {
           SELECTED_KEY = qCity;
           ACTIVE_CURATION_KEY = qCity;
@@ -836,7 +838,7 @@
     function applyIncomingSync(mode) {
       const p = PENDING_SYNC_DATA;
       if (!p) return;
-      if (!CURATION?.cities?.[p.city]) {
+      if (p.city !== "KYUSHU_2027" && !CURATION?.cities?.[p.city]) {
         showToast(`同步包的城市（${p.city}）沒有對應城市手冊，已取消以免錯放。`, "warn");
         PENDING_SYNC_DATA = null; closeStudioModal();
         return;
@@ -1268,7 +1270,7 @@
 
     // --- M2-B: Tax-Free 1-Sec Direct Expense Log ---
     function getActiveTargetCityKey() {
-      if (APP_MODE === "studio" && STUDIO_CITY && CURATION?.cities?.[STUDIO_CITY]) return STUDIO_CITY;
+      if (APP_MODE === "studio" && STUDIO_CITY && (STUDIO_CITY === "KYUSHU_2027" || CURATION?.cities?.[STUDIO_CITY])) return STUDIO_CITY;
       if (SELECTED_KEY && CURATION?.cities?.[SELECTED_KEY]) return SELECTED_KEY;
       return "NRT";
     }

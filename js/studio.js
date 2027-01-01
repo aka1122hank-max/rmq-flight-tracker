@@ -132,9 +132,120 @@
       ]
     };
 
+    const KYUSHU_PRESET_2027_0105 = {
+      tripTitle: "2027 九州雙人放空泡湯 5 天 4 夜",
+      tripSub: "1/5–1/9｜佐賀進大分出・嬉野湯豆腐 × 別府放空泡湯 × 大分工藝採買（代表人 TSAI PEIJUNG）",
+      theme: "storybook",
+      curr: "JPY",
+      depDate: "2027-01-05",
+      regions: [
+        { id: "ureshino", label: "嬉野・湯宿與湯豆腐" },
+        { id: "beppu", label: "別府・放空泡湯" },
+        { id: "oita", label: "大分・DX2 採買" }
+      ],
+      days: [
+        {
+          label: "Day 1", md: "01/05", wd: "二", region: "ureshino",
+          title: "桃園飛佐賀・嬉野溫泉湯豆腐與慢泊",
+          weather: "1 月乾冷 4°C – 11°C",
+          stay: "嬉野温泉 宿屋うちろじ（TA8357248BAE1・自助 Check-in）",
+          items: [
+            { type: "transport", mode: "自駕", duration: "05:50 前抵一航", route: "清晨自駕停吉鶴卡 × 嘟嘟房配合停車場" },
+            { type: "spot", time: "07:50", name: "IT246 桃園 → 佐賀", stay: "11:05 抵", note: "旅行社清倉票 TWD 6,999/人（2 人 TWD 13,998，含 20kg 託運 / 手提 10kg）" },
+            { type: "transport", mode: "共乘/接駁", duration: "待回覆", route: "佐賀機場 → 嬉野溫泉（已去信宿屋うちろじ代訂）" },
+            { type: "spot", time: "12:30", name: "午餐：溫泉湯豆腐 よこ長", stay: "週二開", note: "無牛・無內臟・無番茄安心享用" },
+            { type: "spot", time: "15:00", name: "宿屋うちろじ Check-in → Astala Vista 超市", stay: "刷卡 / PayPay", note: "22:00 後入住需房卡＋對講機" },
+            { type: "spot", time: "18:00", name: "晚餐：やきとり戦国", stay: "17:30–23:00", note: "週三休、僅現金" }
+          ]
+        },
+        {
+          label: "Day 2", md: "01/06", wd: "三", region: "beppu",
+          title: "從容方案：九州號直達博多 → Sonic 進別府",
+          weather: "1 月乾冷 3°C – 10°C",
+          stay: "REX HOTEL Beppu（Booking 6677.342.698 / PIN ••••）",
+          items: [
+            { type: "transport", mode: "巴士", duration: "11:09 → 13:11", route: "嬉野溫泉巴士中心 → 博多巴士總站（九州號已訂 KKDAY-20270101-XM8D / ¥4,000 / 電子票 hop2.fun/••••••••）" },
+            { type: "spot", time: "13:20", name: "博多站寄行李＋午餐輕逛 AMU PLAZA 博多", stay: "13:20–15:00", note: "放慢節奏不趕車" },
+            { type: "transport", mode: "電車", duration: "約 2 小時", route: "15:00–15:30 前後 JR 特急 Sonic（待訂）博多 → 別府站" },
+            { type: "transport", mode: "計程車", duration: "約 5 分（¥800–1,000）", route: "別府站 → REX HOTEL Beppu（若草町 13-21）" },
+            { type: "spot", time: "17:30", name: "關鍵任務：出示日文卡請櫃檯致電 Tokiwa 4F 留貨 DX2 71L 並確認ぶんご營業", stay: "必辦", note: "097-538-1111｜型號 01523（詳細日文卡請開 kyushu-2027.html）" },
+            { type: "spot", time: "18:30", name: "晚餐（避開週三休之 やきとり勝）", stay: "建議訂位", note: "首推 Ichiriki（僅現金）；備選 福屋食堂、焼肉いちはし、Jinde；超市 Marumiya" }
+          ]
+        },
+        {
+          label: "Day 3", md: "01/07", wd: "四", region: "oita",
+          title: "SELECT BEPPU → 大分 Tokiwa 取 DX2 退稅採買",
+          weather: "1 月乾冷 3°C – 11°C",
+          stay: "AMANEK BEPPU YULA-RE（ORD0033960584 / 1128153341808331）",
+          items: [
+            { type: "transport", mode: "計程車", duration: "約 5 分", route: "10:00 前 REX 退房 → AMANEK 寄放行李" },
+            { type: "spot", time: "11:00", name: "SELECT BEPPU（platform04）＋ Udon Hidaka 午餐", stay: "11:00–15:00", note: "豊泉堂達摩土鈴；Hidaka 週五休、僅現金" },
+            { type: "transport", mode: "電車", duration: "約 14 分", route: "別府 → 大分（帶實體護照辦退稅）" },
+            { type: "spot", time: "14:00", name: "Tokiwa 本店 4F 取 PROTECA DX2 71L 並退稅 → 民芸の店 ぶんご", stay: "16:30 前", note: "ACE BAGS & LUGGAGE（01523）" },
+            { type: "spot", time: "16:00", name: "LARS COFFEE AND BAKERY → AMU PLAZA 大分（4F→1F）→ 松本清站南店", stay: "07:00–23:00", note: "4F 紀伊國屋 → 3F Columbia/Hands/無印/3COINS → 2F Montbell/TNF+/DOORS → 1F BEAMS/SHIPS" },
+            { type: "spot", time: "19:15", name: "入住 AMANEK 領 Amazon JP 包裹 → 晚餐 やきとり勝", stay: "PayPay・建議訂位", note: "避開週四休之 Ichiriki；備選 焼き鳥 灯り家、福屋食堂" }
+          ]
+        },
+        {
+          label: "Day 4", md: "01/08", wd: "五", region: "beppu",
+          title: "宇佐神宮半日輕旅行・午後別府放空泡湯",
+          weather: "1 月乾冷 2°C – 10°C",
+          stay: "AMANEK BEPPU YULA-RE（第 2 晚）",
+          items: [
+            { type: "spot", time: "08:45–09:20", name: "友永麵包店買早餐", stay: "08:30–18:00", note: "週日公休；百年老字號人氣麵包" },
+            { type: "transport", mode: "電車", duration: "09:40–10:50（約 1h08m）", route: "別府站 → 宇佐神宮（JR 特急 Sonic → 宇佐站轉公車至宇佐八幡 → 步行 10 分）" },
+            { type: "spot", time: "10:50–12:40", name: "宇佐神宮參拜＆仲見世通散步", stay: "半日輕旅行", note: "下車先拍回程公車時刻表；餐飲避牛／內臟／番茄" },
+            { type: "transport", mode: "電車", duration: "12:45–14:00", route: "返程回別府站（公車接駁宇佐站轉 JR）" },
+            { type: "spot", time: "14:15–16:00", name: "SPICA 竹細工＆老宅慢咖啡（冨士屋一也百／茶房信濃屋）", stay: "平日 11:00–17:00", note: "SPICA 週三公休；竹細工搭配老宅咖啡慢歇" },
+            { type: "spot", time: "16:00–17:45", name: "AMANEK 頂樓溫水無邊際溫泉泳池＋桑拿", stay: "午後放空泡湯", note: "1 月乾冷傍晚泡溫水無邊際湯池俯瞰別府灣" },
+            { type: "spot", time: "18:00–20:00", name: "補吃口袋名單（Ichiriki／やきとり勝／福屋食堂）", stay: "Udon Hidaka 週五休", note: "山田電器 20:00 關、EDION 19:00 關；東洋軒 B1 彈性補《MonoMax》2 月號" },
+            { type: "spot", time: "20:30 後", name: "攤平 DX2 71L 終極打包", stay: "託運檢核", note: "液體凝膠髮膜入浴劑全進 DX2 託運；避開高壓氣瓶噴霧；蒸氣眼罩留 2 片隨身" }
+          ]
+        },
+        {
+          label: "Day 5", md: "01/09", wd: "六", region: "beppu",
+          title: "大分機場巴士 Airliner → IT751 返台",
+          weather: "1 月乾冷 3°C – 11°C",
+          stay: "溫暖的家（台灣）",
+          items: [
+            { type: "transport", mode: "巴士", duration: "12:32 → 13:28", route: "主方案：別府駅前 ④ 號（系統 B）→ 大分機場（12:15 候車，¥1,600/人或 2 枚券 ¥3,000）" },
+            { type: "transport", mode: "巴士", duration: "13:40 → 14:30", route: "備案：別府北浜 2（系統 K，僅週三/六）→ 大分機場（13:25 前候車）" },
+            { type: "spot", time: "16:30", name: "IT751 大分 → 桃園", stay: "18:10 抵", note: "20kg 託運＋10kg 手提" }
+          ]
+        }
+      ],
+      todos: [
+        { id: "kt1", title: "吉鶴卡 × 嘟嘟房預約與天數/接駁時間", desc: "1/5 清晨 05:50 前抵達桃園一航", date: "2027-01-02", done: false },
+        { id: "kt2", title: "宿屋うちろじ入住密碼信 & 1/5 共乘回覆", desc: "預約 TA8357248BAE1", date: "2027-01-03", done: false },
+        { id: "kt3", title: "Booking 通知 REX 預計抵達時間（16:30–17:30）", desc: "Booking 6677.342.698", date: "2027-01-03", done: false },
+        { id: "kt4", title: "購買 1/6 博多→別府 JR 特急 Sonic", desc: "15:00–15:30 前後班次", date: "2027-01-03", done: false },
+        { id: "kt5", title: "Visit Japan Web & 5 天 eSIM", desc: "起飛前完成截圖備份", date: "2027-01-04", done: false },
+        { id: "kt6", title: "Amazon JP Prime 指定 1/7 或 1/8 送達 AMANEK", desc: "〒874-0935 大分県別府市駅前本町6-35 AMANEK別府ゆらり フロント気付 / 1/7宿泊 TSAI PEIJUNG 様", date: "2027-01-03", done: false },
+        { id: "kt7", title: "訂位 Ichiriki / やきとり勝、備足日圓現金與 DX2 託運打包", desc: "避開高壓氣瓶噴霧，蒸氣眼罩留 2 片隨身", date: "2027-01-04", done: false }
+      ],
+      expenses: [
+        { id: "ke1", date: "2027-01-05", title: "機票 2 人（IT246/IT751 含 20kg 託運）", cat: "交通", amount: 13998, curr: "TWD", payer: "公費" },
+        { id: "ke2", date: "2027-01-06", title: "REX HOTEL Beppu（¥21,080）", cat: "住宿", amount: 4301, curr: "TWD", payer: "公費" },
+        { id: "ke3", date: "2027-01-06", title: "1/6 九州號高速巴士（2 人已訂）", cat: "交通", amount: 4000, curr: "JPY", payer: "公費" },
+        { id: "ke4", date: "2027-01-09", title: "1/9 Airliner 大分機場巴士（2 人券 ¥3,000）", cat: "交通", amount: 3000, curr: "JPY", payer: "公費" }
+      ],
+      wishlist: [
+        { id: "kw1", title: "SELECT BEPPU（platform04）", cat: "購物", area: "達摩・工藝", note: "豊泉堂達摩土鈴" },
+        { id: "kw2", title: "民芸の店 ぶんご", cat: "購物", area: "達摩・工藝", note: "1/6 先請櫃檯確認營業" },
+        { id: "kw3", title: "SPICA（別府竹細工）", cat: "購物", area: "達摩・工藝", note: "平日 11:00–17:00（週三休）" },
+        { id: "kw4", title: "Attenir 卸妝油 / ONE BY KOSÉ / d program / Anua PDRN", cat: "購物", area: "藥妝必買", note: "松本清 Across Plaza 大分站南店一次補齊" },
+        { id: "kw5", title: "Curél 沐浴屏障霜 / DECORTÉ / CEZANNE / excel / KOSÉ EX+ / ROSY ROSA / Wonjungyo / おいせさん", cat: "購物", area: "藥妝必買", note: "液體噴霧放 DX2 託運" },
+        { id: "kw6", title: "友永麵包店 / LARS COFFEE / 冨士屋一也百 / 茶房信濃屋", cat: "美食", area: "特色咖啡", note: "別府與大分慢步調烘焙咖啡" },
+        { id: "kw7", title: "Tokiwa 本店 4F ACE（DX2 71L）＆ AMU PLAZA 大分 4F–1F", cat: "購物", area: "大分採買", note: "含 Best Denki / 山田電器 / EDION Beppu" }
+      ]
+    };
+
     function studioStoreKey(cityKey) { return `rmq_trip_studio_v43_${cityKey}`; }
 
     function buildDefaultCityStudioState(cityKey) {
+      if (cityKey === "KYUSHU_2027") {
+        return JSON.parse(JSON.stringify(KYUSHU_PRESET_2027_0105));
+      }
       const city = CURATION?.cities?.[cityKey];
       const meta = city?.studio || { theme: "onsen_zen", curr: "JPY", default_dep: "2027-05-21", flight_note: "" };
       if (cityKey === "NRT") {
@@ -223,7 +334,7 @@
 
 
     function openCityInStudio(cityKey) {
-      const targetKey = CURATION?.cities?.[cityKey] ? cityKey : "NRT";
+      const targetKey = (cityKey === "KYUSHU_2027" || CURATION?.cities?.[cityKey]) ? cityKey : "NRT";
       loadStudioCity(targetKey);
       switchAppMode("studio");
       switchStudioTab("home");
@@ -253,6 +364,43 @@
     }
 
     function getStudioHeroSvg(theme, regId) {
+      if (regId === "ureshino") {
+        return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="306" fill="#FAF5EB"/>
+          <path d="M0 206 Q110 128 230 190 T480 162 L480 306 L0 306 Z" fill="#D5E7CE" stroke="#3E3A39" stroke-width="2.4"/>
+          <rect x="0" y="230" width="480" height="76" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.6"/>
+          <polygon points="92,160 204,104 316,160" fill="#F2A497" stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="118" y="160" width="172" height="70" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.6"/>
+          <rect x="148" y="178" width="44" height="52" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.2"/>
+          <rect x="214" y="178" width="48" height="32" rx="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.2"/>
+          <ellipse cx="384" cy="222" rx="54" ry="18" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.6"/>
+          <rect x="352" y="210" width="26" height="16" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+          <rect x="384" y="208" width="28" height="18" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+        </svg>`;
+      }
+      if (regId === "beppu") {
+        return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="306" fill="#F6F2E8"/>
+          <path d="M0 204 Q120 138 240 182 T480 162 L480 306 L0 306 Z" fill="#D9E8DE" stroke="#3E3A39" stroke-width="2.4"/>
+          <path d="M0 226 Q130 210 260 226 T480 220 L480 306 L0 306 Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.4"/>
+          <rect x="76" y="164" width="136" height="62" rx="10" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.6"/>
+          <rect x="76" y="146" width="136" height="22" rx="8" fill="#F2A497" stroke="#3E3A39" stroke-width="2.4"/>
+          <ellipse cx="352" cy="220" rx="68" ry="22" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.6"/>
+          <ellipse cx="352" cy="220" rx="54" ry="15" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/>
+          <rect x="266" y="122" width="24" height="44" rx="12" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.2"/>
+        </svg>`;
+      }
+      if (regId === "oita") {
+        return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="306" fill="#F8F3E8"/>
+          <rect x="0" y="230" width="480" height="76" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.6"/>
+          <rect x="52" y="128" width="144" height="102" rx="12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.6"/>
+          <rect x="74" y="98" width="100" height="32" rx="8" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.4"/>
+          <rect x="268" y="138" width="90" height="92" rx="14" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.8"/>
+          <path d="M294 138 V114 H332 V138" fill="none" stroke="#3E3A39" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="382" y="166" width="54" height="64" rx="10" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/>
+        </svg>`;
+      }
       if (regId === "narita") {
         return `<svg class="st-hero-svg" viewBox="0 0 480 306" xmlns="http://www.w3.org/2000/svg">
           <rect width="480" height="306" fill="#FBF7EE"/>
@@ -427,7 +575,9 @@
     function setStudioWeather(w) { STUDIO_WEATHER = w; renderStudioHero(); }
 
     async function syncStudioCityLiveWeather(cityKey) {
-      const meta = CURATION?.cities?.[cityKey]?.studio;
+      const meta = cityKey === "KYUSHU_2027"
+        ? { lat: 33.2795, lon: 131.4975, city_zh: "別府" }
+        : CURATION?.cities?.[cityKey]?.studio;
       if (!meta) return;
       const todayKey = new Date().toISOString().slice(0, 10);
       const cKey = `rmq_st_live_${cityKey}_${todayKey}`;
@@ -436,7 +586,9 @@
         try { live = JSON.parse(localStorage.getItem(cKey) || "null"); } catch (_) {}
       }
       if (!live) {
-        live = { tMin: 18, tMax: 25, rain: 20, cond: "sunny" };
+        live = cityKey === "KYUSHU_2027"
+          ? { tMin: 3, tMax: 11, rain: 15, cond: "sunny" }
+          : { tMin: 18, tMax: 25, rain: 20, cond: "sunny" };
         try {
           const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${meta.lat}&longitude=${meta.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode&timezone=auto&forecast_days=1`);
           if (r.ok) {
@@ -456,7 +608,7 @@
       }
       STUDIO_WEATHER = live.cond || "sunny";
       const wWord = STUDIO_WEATHER === "rainy" ? "陣雨" : (STUDIO_WEATHER === "cloudy" ? "多雲" : "晴朗");
-      const city = CURATION?.cities?.[cityKey];
+      const city = cityKey === "KYUSHU_2027" ? { city_zh: "九州別府" } : CURATION?.cities?.[cityKey];
       document.getElementById("stHeroWeatherPill").textContent = `${wWord} ${live.tMin}–${live.tMax}°C・雨${live.rain}%`;
       document.getElementById("stLiveCityWeatherLbl").textContent = `${city?.city_zh || ""}當日天氣`;
       document.getElementById("stLiveWeatherVal").textContent = `${live.tMin}°C – ${live.tMax}°C ｜ 降雨機率 ${live.rain}%`;
@@ -476,7 +628,9 @@
       const st = STUDIO_STATE;
       if (!st) return;
       const city = CURATION?.cities?.[STUDIO_CITY];
-      const meta = city?.studio || {};
+      const meta = STUDIO_CITY === "KYUSHU_2027"
+        ? { flight_note: "IT246 桃園 07:50→佐賀 11:05 / IT751 大分 16:30→桃園 18:10" }
+        : (city?.studio || {});
       document.getElementById("stTripKicker").textContent = `${st.depDate || "2027-05-16"} 出發 ｜ ${escapeHtml(meta.flight_note || "台中出發專屬行程")}`;
       document.getElementById("stTripTitle").textContent = st.tripTitle;
       document.getElementById("stTripSub").textContent = st.tripSub;
@@ -497,7 +651,8 @@
 
     function renderStudioAll() {
       const cities = CURATION?.cities || {};
-      document.getElementById("stCityStrip").innerHTML = Object.keys(cities).map(k => {
+      const kyushuPill = `<button class="st-city-pill ${STUDIO_CITY === 'KYUSHU_2027' ? 'active' : ''}" onclick="loadStudioCity('KYUSHU_2027')">九州泡湯 1/5–1/9</button>`;
+      document.getElementById("stCityStrip").innerHTML = kyushuPill + Object.keys(cities).map(k => {
         const c = cities[k];
         return `<button class="st-city-pill ${k === STUDIO_CITY ? 'active' : ''}" onclick="loadStudioCity('${k}')">${c.city_zh} ${c.iata}</button>`;
       }).join("");
@@ -973,9 +1128,21 @@
 
 
     function renderStudioPillarBody() {
-      const city = CURATION?.cities?.[STUDIO_CITY];
       const box = document.getElementById("stPillarBody");
-      if (!city || !box) return;
+      if (!box) return;
+      if (STUDIO_CITY === "KYUSHU_2027") {
+        box.innerHTML = `<div class="st-pillar-item" style="background:var(--st-warn-soft);">
+          <strong style="font-size:0.88rem;">2027 九州雙人放空泡湯 5 天 4 夜（1/5–1/9）專冊已就緒</strong>
+          <div style="font-size:0.76rem;color:var(--st-ink-soft);margin:5px 0 8px;">完整含 1 月乾冷冬季疊層、航班與 3 間住宿總覽（PIN 與電子票連結本機遮罩儲存）、忌口／REX 留貨日文放大卡、緊急聯絡保單與 5 大願望分類。</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <a class="st-btn-main" style="display:inline-block;text-decoration:none;width:auto;padding:8px 14px;" href="./kyushu-2027.html">開啟獨立繪本風 5 分頁專冊 ↗</a>
+            <button type="button" class="st-m-btn add" id="stPillarKyushuOfflineDlBtn" style="padding:8px 14px;font-size:0.8rem;" onclick="downloadKyushuOfflineHandbook()">離線下載手冊（單檔 HTML）⬇</button>
+          </div>
+        </div>`;
+        return;
+      }
+      const city = CURATION?.cities?.[STUDIO_CITY];
+      if (!city) return;
       const ck = STUDIO_CITY;
 
       if (STUDIO_PILLAR === "restaurants") {
@@ -1066,6 +1233,13 @@
     
       const box = document.querySelector("#stModalContent > div");
       if (box) {
+        if (STUDIO_CITY === "KYUSHU_2027") {
+          const dlBtn = document.createElement("button");
+          dlBtn.className = "st-btn-main sec";
+          dlBtn.textContent = "九州 1/5–1/9 離線單檔 HTML 下載（含本機 PIN 與筆記）";
+          dlBtn.onclick = () => { closeStudioModal(); downloadKyushuOfflineHandbook(); };
+          box.insertBefore(dlBtn, box.firstChild);
+        }
         const btn = document.createElement("button");
         btn.className = "st-btn-main";
         btn.style.background = "linear-gradient(135deg, #245953, #3B7D75)";
@@ -1073,6 +1247,110 @@
         btn.textContent = "0. 產生 LINE 一鍵同步連結（夫妻雙機免傳檔互同步）";
         btn.onclick = () => { closeStudioModal(); createStudioSyncLink(); };
         box.insertBefore(btn, box.firstChild);
+      }
+    }
+
+    async function downloadKyushuOfflineHandbook() {
+      if (localStorage.getItem(LOCK_STORAGE_KEY) !== PASSCODE_SHA256) {
+        showToast("請先解鎖戰情室再匯出離線手冊", "warn");
+        return;
+      }
+      try {
+        let res;
+        try { res = await fetch("./kyushu-2027.html", { cache: "no-cache" }); }
+        catch (_) { res = await fetch("./kyushu-2027.html"); }
+        if (!res || !res.ok) throw new Error("fetch failed");
+        const rawHtml = await res.text();
+
+        let state = null;
+        try {
+          const rawSt = localStorage.getItem("rmq_kyushu2027_handbook_v1");
+          if (rawSt) {
+            const parsedSt = JSON.parse(rawSt);
+            if (parsedSt && Array.isArray(parsedSt.days)) state = parsedSt;
+          }
+        } catch (_) {}
+
+        let priv = {};
+        try {
+          const rawPriv = localStorage.getItem("rmq_kyushu2027_private_v1");
+          if (rawPriv) {
+            const parsedPriv = JSON.parse(rawPriv);
+            if (parsedPriv && typeof parsedPriv === "object") priv = parsedPriv;
+          }
+        } catch (_) {}
+
+        const extraExpenses = [];
+        try {
+          const rawStudioKy = localStorage.getItem(studioStoreKey("KYUSHU_2027"));
+          if (rawStudioKy) {
+            const parsedKy = JSON.parse(rawStudioKy);
+            const seedIds = new Set(["ke1", "ke2", "ke3", "ke4"]);
+            (parsedKy?.expenses || []).forEach(e => {
+              if (e && e.id && !seedIds.has(e.id)) {
+                extraExpenses.push({
+                  id: String(e.id),
+                  date: String(e.date || "2027-01-05"),
+                  cat: String(e.cat || "其他"),
+                  title: String(e.title || "戰情室記帳"),
+                  amount: Number(e.amount) || 0,
+                  curr: e.curr === "TWD" ? "TWD" : "JPY",
+                  pending: false
+                });
+              }
+            });
+          }
+        } catch (_) {}
+
+        const fxRate = (Number(DASH?.fx_rates?.JPY) > 0.05 && Number(DASH?.fx_rates?.JPY) < 1)
+          ? Number(DASH.fx_rates.JPY)
+          : 0.212;
+        const snapshot = {
+          schema: "kyushu-2027-offline-v1",
+          exportedAt: new Date().toISOString(),
+          preUnlocked: true,
+          fxRate,
+          state,
+          private: priv,
+          extraExpenses
+        };
+
+        const safeJson = JSON.stringify(snapshot)
+          .replace(/</g, "\\u003c")
+          .replace(/>/g, "\\u003e")
+          .replace(/&/g, "\\u0026")
+          .replace(/\u2028/g, "\\u2028")
+          .replace(/\u2029/g, "\\u2029");
+        const sentinelRe = /\/\*__KYUSHU_OFFLINE_SNAPSHOT_START__\*\/[\s\S]*?\/\*__KYUSHU_OFFLINE_SNAPSHOT_END__\*\//;
+        if (!sentinelRe.test(rawHtml)) throw new Error("snapshot sentinel missing");
+
+        const iconSvgUri = "data:image/svg+xml," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4"/><circle cx="32" cy="36" r="14" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/><path d="M24 22c0-4 4-4 4-8M32 20c0-4 4-4 4-8M40 22c0-4 4-4 4-8" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/></svg>'
+        );
+        let finalHtml = rawHtml.replace(
+          sentinelRe,
+          () => `/*__KYUSHU_OFFLINE_SNAPSHOT_START__*/\n  const OFFLINE_SNAPSHOT = ${safeJson};\n  /*__KYUSHU_OFFLINE_SNAPSHOT_END__*/`
+        );
+        finalHtml = finalHtml.replace(/<link\b[^>]*rel=["']manifest["'][^>]*>\s*/gi, "");
+        let iconReplaced = false;
+        finalHtml = finalHtml.replace(/<link\b[^>]*href=["']\.\/icon-192\.png["'][^>]*>\s*/gi, () => {
+          if (iconReplaced) return "";
+          iconReplaced = true;
+          return `<link rel="icon" type="image/svg+xml" href="${iconSvgUri}" />\n`;
+        });
+
+        const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "kyushu-2027-offline.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast("已下載九州離線單檔手冊（kyushu-2027-offline.html）", "ok");
+      } catch (_) {
+        showToast("匯出失敗，請確認 kyushu-2027.html 可正常讀取", "warn");
       }
     }
 
