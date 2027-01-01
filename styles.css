@@ -3508,5 +3508,172 @@ font-size: 0.76rem;
   .forward-wall-sec, .fw-popover { display: none !important; }
 }
 
+/* ==========================================
+   v8.4.3 Clearance vs Scan Compare Bar & Route Card 2-Tier Badge Layout
+   ========================================== */
+.route-core-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.route-core-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.route-sub-tags {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.route-sub-tags .badge {
+  font-size: 0.65rem;
+  padding: 1px 7px;
+  font-weight: 600;
+}
+.b-more-tags {
+  cursor: pointer;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-soft);
+  font-family: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.b-more-tags:hover,
+.b-more-tags.is-open {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+[data-theme="cabin"] .b-more-tags {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: #3D4B59;
+  color: #CFCBC4;
+}
+[data-theme="cabin"] .b-more-tags:hover,
+[data-theme="cabin"] .b-more-tags.is-open {
+  background: rgba(77, 166, 154, 0.22);
+  border-color: #6BB39B;
+  color: #B8E5DE;
+}
+
+.b-clr-src {
+  background: #F4E6DC;
+  color: #9A4826;
+  border: 1px solid rgba(154, 72, 38, 0.35);
+}
+[data-theme="cabin"] .b-clr-src {
+  background: rgba(201, 107, 74, 0.24);
+  color: #F4C4AE;
+  border-color: rgba(244, 196, 174, 0.35);
+}
+
+.clr-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.clr-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+.clr-card-al {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.clr-card-right {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.clr-seat-inline {
+  color: var(--sand);
+  font-weight: 800;
+}
+.clr-seat-inline.is-hot {
+  color: var(--terra);
+}
+.clr-card-price-row {
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+.clr-card-subline {
+  font-size: 0.71rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.clr-compare-bar {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+}
+.clr-cmp-lead {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.clr-cmp-meta {
+  font-size: 0.71rem;
+  opacity: 0.9;
+}
+.clr-compare-bar.is-save {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-color: rgba(36, 89, 83, 0.32);
+}
+.clr-compare-bar.is-more {
+  background: var(--terra-soft);
+  color: var(--terra);
+  border-color: rgba(184, 92, 56, 0.32);
+}
+.clr-compare-bar.is-even,
+.clr-compare-bar.is-avg {
+  background: var(--gold-soft);
+  color: #7A5210;
+  border-color: var(--gold-border);
+}
+[data-theme="cabin"] .clr-compare-bar.is-save {
+  background: rgba(77, 166, 154, 0.18);
+  color: #B8E5DE;
+  border-color: rgba(107, 179, 155, 0.35);
+}
+[data-theme="cabin"] .clr-compare-bar.is-more {
+  background: rgba(201, 107, 74, 0.2);
+  color: #F4C4AE;
+  border-color: rgba(244, 196, 174, 0.32);
+}
+[data-theme="cabin"] .clr-compare-bar.is-even,
+[data-theme="cabin"] .clr-compare-bar.is-avg {
+  background: rgba(212, 169, 90, 0.18);
+  color: #F2DCA8;
+  border-color: rgba(242, 220, 168, 0.32);
+}
+
 
 

@@ -1160,6 +1160,14 @@
       return getFilteredRoutesWithPkg().list;
     }
 
+    const EXPANDED_CARD_TAGS = new Set();
+
+    function toggleRouteSubTags(key) {
+      if (EXPANDED_CARD_TAGS.has(key)) EXPANDED_CARD_TAGS.delete(key);
+      else EXPANDED_CARD_TAGS.add(key);
+      renderList();
+    }
+
     function renderList() {
       const { list, pkgMap } = getFilteredRoutesWithPkg();
       document.getElementById("rowCount").textContent = list.length;
@@ -1193,28 +1201,50 @@
         const customHit = cNote.target && Number(cNote.target) > 0 && pkg.realCostUnit <= Number(cNote.target);
         const showRecordLow = Boolean(r.is_record_low) && r.grade !== "C" && !["lcc_inverted", "fsc_better"].includes(fscCap.meta.verdict);
 
-        return `<article class="route-item ${r.grade === 'S' ? 'is-s-tier' : ''} ${isSel ? 'selected' : ''}" onclick="selectRoute('${r.key}')">
+        // Layer 1 priority alert (at most 1 in core status row; overflow goes to subTags)
+        const priorityAlerts = [];
+        if (r.school_conflict) priorityAlerts.push(`<span class="badge b-s">⚠ ${escapeHtml(r.school_conflict)}</span>`);
+        if (customHit) priorityAlerts.push('<span class="badge b-custom-hit">★ 達自訂目標</span>');
+        if (showRecordLow) priorityAlerts.push('<span class="badge b-s">史低</span>');
+        const primaryAlertHtml = priorityAlerts[0] || "";
+        const extraAlerts = priorityAlerts.slice(1);
+
+        // Layer 2 contextual secondary tags (max 3 visible by default + "+N" inline expand)
+        const subTags = [
+          `<span class="badge ${fscCap.cls}" data-fsc-verdict="${fscCap.meta.verdict}">${escapeHtml(fscCap.text)}</span>`,
+          `<span class="badge ${fresh.cls}" title="${escapeHtml(fresh.title)}">${escapeHtml(fresh.text)}</span>`,
+          `<span class="badge ${twCls}">${escapeHtml(r.travel_window.short)}</span>`
+        ];
+        if (isEarlyTpe) subTags.push('<span class="badge b-early">🌙 凌晨發車</span>');
+        if (r.has_peak_night) subTags.push(`<span class="badge b-hotel-hi">連假/週六×${r.peak_nights_count || 1}晚</span>`);
+        subTags.push(`<span class="badge ${cliCls}">${escapeHtml(cli.short)}</span>`);
+        if (CURATION?.cities?.[r.key]) subTags.push('<span class="badge b-curated">✦ 策展</span>');
+        extraAlerts.forEach(a => subTags.push(a));
+
+        const isTagsExpanded = EXPANDED_CARD_TAGS.has(r.key);
+        const maxVisibleSub = 3;
+        const shownSubTags = isTagsExpanded ? subTags : subTags.slice(0, maxVisibleSub);
+        const hiddenSubCount = Math.max(0, subTags.length - shownSubTags.length);
+        const moreBtnHtml = (!isTagsExpanded && hiddenSubCount > 0)
+          ? `<button type="button" class="badge b-more-tags" onclick="event.stopPropagation();toggleRouteSubTags('${r.key}')" aria-expanded="false" title="展開其餘 ${hiddenSubCount} 項情景標籤">+${hiddenSubCount}</button>`
+          : (isTagsExpanded && subTags.length > maxVisibleSub
+            ? `<button type="button" class="badge b-more-tags is-open" onclick="event.stopPropagation();toggleRouteSubTags('${r.key}')" aria-expanded="true">收合</button>`
+            : "");
+
+        return `<article class="route-item ${r.grade === 'S' ? 'is-s-tier' : ''} ${isSel ? 'selected' : ''}" data-route-key="${r.key}" onclick="selectRoute('${r.key}')">
           <div class="route-head-cell">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <div class="route-core-row">
+              <div class="route-core-badges">
                 <span class="route-iata">${r.origin} ✈ ${escapeHtml(r.dest)}</span>
                 <span class="badge ${gCls}">${r.grade === 'S' ? '✦ S 臻選' : r.grade + '級'}</span>
                 <span class="badge ${sig.cls}">${sig.text}</span>
-                <span class="badge ${fscCap.cls}" data-fsc-verdict="${fscCap.meta.verdict}">${escapeHtml(fscCap.text)}</span>
-                <span class="badge ${fresh.cls}" title="${escapeHtml(fresh.title)}">${escapeHtml(fresh.text)}</span>
-                ${isEarlyTpe ? '<span class="badge b-early">🌙 凌晨發車</span>' : ''}
-                ${r.has_peak_night ? `<span class="badge b-hotel-hi">連假/週六×${r.peak_nights_count || 1}晚</span>` : ''}
-                <span class="badge ${cliCls}">${cli.short}</span>
-                <span class="badge ${twCls}">${r.travel_window.short}</span>
-                ${r.school_conflict ? `<span class="badge b-s">⚠ ${r.school_conflict}</span>` : ''}
-                ${customHit ? '<span class="badge b-custom-hit">★ 達自訂目標</span>' : ''}
-                ${CURATION?.cities?.[r.key] ? '<span class="badge b-curated">✦ 策展</span>' : ''}
-                ${showRecordLow ? '<span class="badge b-s">史低</span>' : ''}
+                ${primaryAlertHtml}
               </div>
               <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="event.stopPropagation();togglePin('${r.key}')">${isPinned ? '★ 已釘選' : '☆ 比較'}</button>
             </div>
             <div class="route-city serif">${r.origin_name} ➔ ${escapeHtml(r.name)}${cNote.note ? ` <span style="font-size:0.72rem;font-family:sans-serif;font-weight:500;color:var(--teal);">✎ ${escapeHtml(cNote.note.slice(0, 14))}</span>` : ''}</div>
             <div class="route-meta nums">${r.dep_date.slice(5)}~${r.ret_date.slice(5)}・${r.trip_days}天（請${r.leave_days ?? "-"}天）｜${escapeHtml(r.airline)}${r.time_quality_label ? `・${escapeHtml(r.time_quality_label)}` : ""}</div>
+            <div class="route-sub-tags">${shownSubTags.join("")}${moreBtnHtml}</div>
           </div>
 
           <div>
@@ -2340,9 +2370,230 @@
 
     function _findMatchingDiyRouteForDeal(d) {
       const routes = DASH?.routes || [];
-      const exact = routes.find(r => r.origin === d.origin && (r.dest === d.dest || r.name === d.dest_name));
-      if (exact) return exact;
-      return routes.find(r => r.dest === d.dest || r.name === d.dest_name) || null;
+      const aliases = _destAliasSet(d.dest);
+      return routes.find(r => r.origin === d.origin && (aliases.has(r.dest) || r.name === d.dest_name)) || null;
+    }
+
+    function _parseYmdDayNum(ymd) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(ymd || ""))) return null;
+      return Math.floor(Date.parse(ymd + "T00:00:00Z") / 86400000);
+    }
+
+    function _destAliasSet(code) {
+      const c = String(code || "").toUpperCase();
+      if (["TYO", "NRT", "HND"].includes(c)) return new Set(["TYO", "NRT", "HND"]);
+      return new Set([c]);
+    }
+
+    function _getClearanceLccBagUnit(pax = PAX) {
+      const cm = DASH?.cost_model || {};
+      if (pax >= 5) return Math.round((Number(cm.lcc_bag_5p_total) || 5800) / 5);
+      return Number(cm.lcc_baggage ?? 2200) || 2200;
+    }
+
+    function compareClearanceAgainstScan(deal) {
+      const lccBag = _getClearanceLccBagUnit(PAX);
+      const clrBag = deal.has_bag ? 0 : lccBag;
+      const clrPerPax = (Number(deal.price) || 0) + clrBag;
+      const clrBagLabel = deal.has_bag
+        ? (deal.is_package ? "含託運／宿" : "含託運")
+        : (PAX >= 5 ? `5人共享+$${clrBag.toLocaleString()}` : `+行李$${clrBag.toLocaleString()}`);
+
+      const aliases = _destAliasSet(deal.dest);
+      const candidates = [];
+      const seenCand = new Set();
+      const pushCand = (c) => {
+        if (!c || !(c.perPax > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(c.depDate || "")) return;
+        const sig = `${c.depDate}_${c.retDate}_${c.airline}_${c.perPax}_${c.isFsc ? 1 : 0}`;
+        if (seenCand.has(sig)) return;
+        seenCand.add(sig);
+        candidates.push(c);
+      };
+
+      const cm = DASH?.cost_model || {};
+      const tpeFuel = Number(cm.tpe_car_fuel_toll) || 1000;
+      const tpePark = Number(cm.tpe_parking_per_day) || 150;
+
+      // Pool 1: forward_calendar.json (6-month multi-date scanned points)
+      const fcRoutes = FORWARD_CAL?.routes || {};
+      Object.values(fcRoutes).forEach(rt => {
+        if (!rt || rt.origin !== deal.origin || !aliases.has(String(rt.dest || "").toUpperCase())) return;
+        (rt.points || []).forEach(pt => {
+          const td = Math.max(Number(pt.td) || 5, 1);
+          const retDate = /^\d{4}-\d{2}-\d{2}$/.test(pt.r || "") ? pt.r : addDaysStr(pt.d, td - 1);
+          if (Number(pt.p) > 0) {
+            const isFsc = !!pt.fsc;
+            const bag = isFsc ? 0 : lccBag;
+            pushCand({
+              depDate: pt.d,
+              retDate,
+              tripDays: td,
+              airline: pt.al || (isFsc ? "傳統航空" : "廉價航空"),
+              isFsc,
+              perPax: Math.round(Number(pt.p) + bag),
+              bagLabel: isFsc ? "含託運" : (PAX >= 5 ? `廉航共享+$${bag.toLocaleString()}` : `廉航+行李$${bag.toLocaleString()}`)
+            });
+          }
+          if (!pt.fsc && Number(pt.fp) > 0 && pt.fal) {
+            const backendTpe2p = rt.origin === "TPE" ? Math.round((tpeFuel + tpePark * td) / 2) : 0;
+            const fscPerPax = Math.round(Number(pt.fp) - backendTpe2p);
+            if (fscPerPax > 0) {
+              pushCand({
+                depDate: pt.d,
+                retDate,
+                tripDays: td,
+                airline: pt.fal,
+                isFsc: true,
+                perPax: fscPerPax,
+                bagLabel: "含託運"
+              });
+            }
+          }
+        });
+      });
+
+      // Pool 2: dashboard_data.json main scan snapshot (including best_fsc_quote)
+      (DASH?.routes || []).forEach(r => {
+        if (!r || r.origin !== deal.origin || !aliases.has(String(r.dest || "").toUpperCase())) return;
+        const td = Math.max(Number(r.trip_days) || 5, 1);
+        if (Number(r.price) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.dep_date || "")) {
+          const isFsc = !!r.is_fsc;
+          const bag = isFsc ? 0 : getRouteBagUnit(r, PAX);
+          pushCand({
+            depDate: r.dep_date,
+            retDate: r.ret_date || addDaysStr(r.dep_date, td - 1),
+            tripDays: td,
+            airline: r.airline || (isFsc ? "傳統航空" : "廉價航空"),
+            isFsc,
+            perPax: Math.round(Number(r.price) + bag),
+            bagLabel: isFsc ? "含託運" : (PAX >= 5 ? `廉航共享+$${bag.toLocaleString()}` : `廉航+行李$${bag.toLocaleString()}`)
+          });
+        }
+        const fq = r.best_fsc_quote;
+        if (fq && Number(fq.price) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(fq.dep_date || "")) {
+          const ftd = Math.max(Number(fq.trip_days) || td, 1);
+          pushCand({
+            depDate: fq.dep_date,
+            retDate: fq.ret_date || addDaysStr(fq.dep_date, ftd - 1),
+            tripDays: ftd,
+            airline: fq.airline || "傳統航空",
+            isFsc: true,
+            perPax: Math.round(Number(fq.price)),
+            bagLabel: "含託運"
+          });
+        }
+      });
+
+      const dealDepN = _parseYmdDayNum(deal.dep_date);
+      const dealRetN = _parseYmdDayNum(deal.ret_date) ?? (dealDepN != null ? dealDepN + (Number(deal.trip_days) || 5) - 1 : null);
+      const dealMonth = String(deal.dep_date || "").slice(0, 7);
+      const dealDays = Math.max(Number(deal.trip_days) || 5, 1);
+
+      const pickLowest = (arr) => arr.slice().sort((a, b) => a.perPax - b.perPax)[0] || null;
+
+      let chosen = null;
+      let matchTier = "avg";
+      let matchLabel = "無對應原掃描紀錄";
+
+      if (candidates.length && dealDepN != null) {
+        // Tier 1: overlapping dates or departure within ±3 days AND trip length within ±2 days
+        const tier1 = candidates.filter(c => {
+          const cDepN = _parseYmdDayNum(c.depDate);
+          const cRetN = _parseYmdDayNum(c.retDate) ?? (cDepN != null ? cDepN + c.tripDays - 1 : null);
+          if (cDepN == null || cRetN == null) return false;
+          const overlap = cDepN <= dealRetN && dealDepN <= cRetN;
+          const nearDep = Math.abs(cDepN - dealDepN) <= 3;
+          const nearLen = Math.abs(c.tripDays - dealDays) <= 2;
+          return (overlap || nearDep) && nearLen;
+        });
+        if (tier1.length) {
+          chosen = pickLowest(tier1);
+          matchTier = "overlap";
+          matchLabel = "同區間";
+        }
+      }
+
+      if (!chosen && candidates.length && /^\d{4}-\d{2}$/.test(dealMonth)) {
+        // Tier 2: same origin + dest within the same departure month
+        const tier2 = candidates.filter(c => c.depDate.slice(0, 7) === dealMonth);
+        if (tier2.length) {
+          chosen = pickLowest(tier2);
+          matchTier = "month";
+          matchLabel = "同月最低";
+        }
+      }
+
+      if (!chosen && candidates.length) {
+        // Tier 3: same origin + dest across all scanned months
+        chosen = pickLowest(candidates);
+        matchTier = "route";
+        matchLabel = "同航線跨月參考";
+      }
+
+      if (chosen) {
+        return {
+          refType: "scan",
+          matchTier,
+          matchLabel,
+          clrPerPax,
+          clrBag,
+          clrBagLabel,
+          refPrice: chosen.perPax,
+          diff: Math.round(clrPerPax - chosen.perPax),
+          refAirline: chosen.airline,
+          refDates: `${chosen.depDate.slice(5)}~${chosen.retDate.slice(5)}(${chosen.tripDays}天)`,
+          refBagLabel: chosen.bagLabel
+        };
+      }
+
+      // Fallback: average benchmark when no same origin+dest scan record exists
+      const routeKey = deal.origin === "RMQ" ? deal.dest : `${deal.origin}_${deal.dest}`;
+      const sameOriginRoute = (DASH?.routes || []).find(r => r.key === routeKey);
+      const anyDestRoute = (DASH?.routes || []).find(r => aliases.has(String(r.dest || "").toUpperCase()));
+      const avgVal = Math.round(
+        Number(sameOriginRoute?.real_market) ||
+        Number(sameOriginRoute?.fsc_benchmark) ||
+        FSC_BENCH_FALLBACK[routeKey] ||
+        FSC_BENCH_FALLBACK["TPE_" + deal.dest] ||
+        FSC_BENCH_FALLBACK[deal.dest] ||
+        Number(anyDestRoute?.real_market) ||
+        (deal.region === "jp" ? 12500 : (deal.region === "kr" ? 11000 : 10500))
+      );
+      return {
+        refType: "avg",
+        matchTier: "avg",
+        matchLabel: "無對應原掃描紀錄",
+        clrPerPax,
+        clrBag,
+        clrBagLabel,
+        refPrice: avgVal,
+        diff: Math.round(clrPerPax - avgVal),
+        refAirline: "",
+        refDates: "",
+        refBagLabel: ""
+      };
+    }
+
+    function buildClearanceCompareBarHtml(deal, cmp) {
+      const diff = Math.round(cmp.diff);
+      const absDiff = Math.abs(diff).toLocaleString();
+      const deltaTxt = diff < 0 ? `省 NT$ ${absDiff}` : (diff > 0 ? `貴 NT$ ${absDiff}` : "持平");
+      const flags = [];
+      if (deal.is_open_jaw) flags.push("不同點參考");
+      if (deal.is_package) flags.push("機酒已含宿");
+      const flagSuffix = flags.length ? `・${flags.join("・")}` : "";
+
+      if (cmp.refType === "scan") {
+        const tone = diff < 0 ? "is-save" : (diff > 0 ? "is-more" : "is-even");
+        return `<div class="clr-compare-bar ${tone} nums" data-cmp-tier="${cmp.matchTier}">
+          <span class="clr-cmp-lead">vs 原掃描最低價（${deltaTxt}）</span>
+          <span class="clr-cmp-meta">${escapeHtml(cmp.matchLabel)}｜${escapeHtml(cmp.refAirline)} ${fmt(cmp.refPrice)}・${escapeHtml(cmp.refDates)}・${escapeHtml(cmp.refBagLabel)}${flagSuffix}</span>
+        </div>`;
+      }
+      return `<div class="clr-compare-bar is-avg nums" data-cmp-tier="avg">
+        <span class="clr-cmp-lead">vs 均價（${deltaTxt}）</span>
+        <span class="clr-cmp-meta">均價 ${fmt(cmp.refPrice)}・無對應原掃描紀錄${flagSuffix}</span>
+      </div>`;
     }
 
     function previewParsedClearance() {
@@ -2359,29 +2610,37 @@
       box.innerHTML = parsed.map(d => {
         const tier = getHotelTierConfig(HOTEL_TIER, STAY_TYPE, PAX);
         const nightly = Math.max(Math.round((d.hotel_price * tier.mult) / 50) * 50, tier.floor);
+        const dynCost = computeClearanceRealCost(d.origin, d.price, d.has_bag, d.trip_days);
+        const cmp = compareClearanceAgainstScan(d);
+        const compareBarHtml = buildClearanceCompareBarHtml(d, cmp);
+
         // 貼文方案總價（機酒已含宿，不再重複加住宿費；純機票則加上自組宿價）
         const postPkgTotal = d.is_package
-          ? d.real_cost * PAX
-          : d.real_cost * PAX + nightly * d.nights * units;
+          ? dynCost.realCost * PAX
+          : dynCost.realCost * PAX + nightly * d.nights * units;
 
-        // 戰情室自組基準 PK
-        const matched = _findMatchingDiyRouteForDeal(d);
-        let diyTotal = 0;
-        let diyLabel = "同航點基準推估";
-        if (matched) {
-          const mp = calcRoutePackage(matched);
-          diyTotal = mp.pkgTotal;
-          diyLabel = `戰情室 ${matched.origin_name}➔${matched.name}(${matched.airline})`;
-        } else {
-          const estFlight = d.region === "jp" ? 10500 : 8800;
-          const tpeAll = d.origin === "TPE" ? ((Number(DASH?.cost_model?.tpe_car_fuel_toll) || 1000) + (TPE_FREE_PARK ? 0 : (Number(DASH?.cost_model?.tpe_parking_per_day) || 150) * d.trip_days)) : 0;
-          diyTotal = estFlight * PAX + tpeAll + nightly * d.nights * units;
+        // 機酒套裝保留整包自組裁判
+        let pkgRefereeHtml = "";
+        if (d.is_package) {
+          const matched = _findMatchingDiyRouteForDeal(d);
+          let diyTotal = 0;
+          let diyLabel = "同航點均價自組推估";
+          if (matched) {
+            const mp = calcRoutePackage(matched);
+            diyTotal = mp.pkgTotal;
+            diyLabel = `戰情室 ${matched.origin_name}➔${matched.name}(${matched.airline})`;
+          } else {
+            const tpeAll = d.origin === "TPE"
+              ? ((Number(DASH?.cost_model?.tpe_car_fuel_toll) || 1000) + (TPE_FREE_PARK ? 0 : (Number(DASH?.cost_model?.tpe_parking_per_day) || 150) * d.trip_days))
+              : 0;
+            diyTotal = cmp.refPrice * PAX + tpeAll + nightly * d.nights * units;
+          }
+          const pkgDiff = postPkgTotal - diyTotal;
+          const isWin = pkgDiff <= -300;
+          pkgRefereeHtml = isWin
+            ? `<div class="referee-verdict is-win">✅ 機酒已含宿・整包比自組省約 NT$ ${Math.abs(Math.round(pkgDiff)).toLocaleString()}（建議直接問位）<span style="font-weight:500;opacity:0.85;">｜對標：${escapeHtml(diyLabel)} 自組 ${fmt(diyTotal)}</span></div>`
+            : `<div class="referee-verdict is-skip">⚠️ 機酒已含宿・整包較自組貴 NT$ ${Math.max(0, Math.round(pkgDiff)).toLocaleString()}（建議略過）<span style="font-weight:500;opacity:0.85;">｜對標：${escapeHtml(diyLabel)} 自組 ${fmt(diyTotal)}</span></div>`;
         }
-        const diff = postPkgTotal - diyTotal; // < 0 代表貼文較省
-        const isWin = diff <= -300;
-        const verdictHtml = isWin
-          ? `<div class="referee-verdict is-win">✅ 比自組省約 NT$ ${Math.abs(Math.round(diff)).toLocaleString()}（建議直接問位）<span style="font-weight:500;opacity:0.85;">｜對標：${escapeHtml(diyLabel)} 自組 ${fmt(diyTotal)}</span></div>`
-          : `<div class="referee-verdict is-skip">⚠️ 較自組貴 NT$ ${Math.max(0, Math.round(diff)).toLocaleString()}／含隱形成本（建議略過）<span style="font-weight:500;opacity:0.85;">｜對標：${escapeHtml(diyLabel)} 自組 ${fmt(diyTotal)}</span></div>`;
 
         const splitWarn = (PAX >= 5 && d.is_package)
           ? `<div class="referee-warn">⚠️ 5 人家庭提醒：此貼文多為兩人一室計價，5 人需留意拆房（2＋3 人房或單人房差）與加床費風險！</div>`
@@ -2392,21 +2651,33 @@
         if (d.cash_only) risks.push("現金價");
         if (d.today_only) risks.push("只賣今天");
         if (!d.has_bag) risks.push("廉航未含託運");
-        return `<div class="parsed-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <strong>${d.origin_name}(${d.origin}) ➔ ${d.is_open_jaw ? `${escapeHtml(d.dest_name)}進/${escapeHtml(d.ret_dest_name)}出` : escapeHtml(d.dest_name)} ${d.is_package ? '<span class="badge b-a">機酒套裝</span> ' : ''}${d.is_open_jaw ? '<span class="badge b-grad">A進B出</span> ' : ''}｜ ${escapeHtml(d.airline)} ${d.flight_nos ? `(${escapeHtml(d.flight_nos)})` : ""}</strong>
-            <div>
-              ${d.seats != null ? `<span class="badge ${d.seats <= 3 ? 'b-s' : 'b-b'}">剩 ${d.seats} 席</span>` : '<span class="badge b-b">3秒裁判</span>'}
-              <span class="badge b-a">${d.dep_date.slice(5)}~${d.ret_date.slice(5)} (${d.trip_days}天)</span>
+
+        const seatTxt = d.seats != null
+          ? `<span class="clr-seat-inline ${d.seats <= 3 ? 'is-hot' : ''}">剩 ${d.seats} 席</span>`
+          : "";
+        const routeTypeTxt = [d.is_package ? "機酒套裝" : "", d.is_open_jaw ? "A進B出" : ""].filter(Boolean).join("・");
+        const transferSub = dynCost.transferCost
+          ? `｜另計${d.origin_name}自駕分攤 +$${dynCost.transferCost.toLocaleString()}/人（含接駁 ${fmt(dynCost.realCost)}/人）`
+          : "｜台中直飛免北上";
+
+        return `<div class="parsed-card" data-clearance-source="clearance">
+          <div class="clr-card-head">
+            <div class="clr-card-title">
+              <span class="badge b-clr-src">清倉秒算</span>
+              <strong>${escapeHtml(d.origin_name)}(${escapeHtml(d.origin)}) ➔ ${d.is_open_jaw ? `${escapeHtml(d.dest_name)}進/${escapeHtml(d.ret_dest_name)}出` : escapeHtml(d.dest_name)}</strong>
+              <span class="clr-card-al">${escapeHtml(d.airline)}${d.flight_nos ? ` (${escapeHtml(d.flight_nos)})` : ""}${routeTypeTxt ? `・${routeTypeTxt}` : ""}</span>
             </div>
+            <div class="clr-card-right nums">${d.dep_date.slice(5)}~${d.ret_date.slice(5)}・${d.trip_days}天${seatTxt ? `・${seatTxt}` : ""}</div>
           </div>
-          <div style="margin-top:5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-            <span class="nums">表面 <strong>${fmt(d.price)}</strong> ➔ 含分攤真實價 <strong style="color:var(--terra);">${fmt(d.real_cost)}/人</strong>（${d.transfer_cost ? `含${d.origin_name}分攤+$${d.transfer_cost.toLocaleString()}` : "台中直飛"}${d.bag_cost ? `＋行李+$${d.bag_cost.toLocaleString()}` : "・含託運/宿"}）</span>
-            <span class="nums" style="color:var(--teal);font-weight:700;">${PAX}人${d.is_package ? "機酒套裝總計" : `${stayWord}機酒估`} ${fmt(postPkgTotal)}</span>
+          <div class="clr-card-price-row nums">
+            <span>單人含行李落地 <strong style="color:var(--terra);font-size:0.9rem;">${fmt(cmp.clrPerPax)}/人</strong> <span style="color:var(--muted);">（票面 ${fmt(d.price)}・${escapeHtml(cmp.clrBagLabel)}）</span></span>
+            <span style="color:var(--teal);font-weight:700;">${PAX}人${d.is_package ? "機酒套裝總計" : `${stayWord}機酒估`} ${fmt(postPkgTotal)}</span>
           </div>
-          ${verdictHtml}
+          <div class="clr-card-subline nums">${escapeHtml(transferSub.slice(1))}</div>
+          ${compareBarHtml}
+          ${pkgRefereeHtml}
           ${splitWarn}
-          ${d.time_slot ? `<div style="font-size:0.72rem;color:var(--ink-soft);margin-top:3px;">時刻：${escapeHtml(d.time_slot)}</div>` : ""}
+          ${d.time_slot ? `<div style="font-size:0.72rem;color:var(--ink-soft);margin-top:4px;">時刻：${escapeHtml(d.time_slot)}</div>` : ""}
           ${risks.length ? `<div style="font-size:0.72rem;color:var(--terra);margin-top:3px;font-weight:700;">防雷提醒：${risks.join("・")}</div>` : ""}
         </div>`;
       }).join("") + `
@@ -2436,28 +2707,38 @@
       if (!d) return;
       const stayWord = STAY_TYPE === "homestay" ? "1戶全家民宿" : `${ROOMS}房精品飯店`;
       const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
-      const nightly = Math.round((d.hotel_price * HOTEL_MULT) / 50) * 50;
-      const pkg = d.real_cost * PAX + nightly * d.nights * units;
+      const tier = getHotelTierConfig(HOTEL_TIER, STAY_TYPE, PAX);
+      const nightly = Math.max(Math.round((d.hotel_price * tier.mult) / 50) * 50, tier.floor);
+      const dynCost = computeClearanceRealCost(d.origin, d.price, d.has_bag, d.trip_days);
+      const cmp = compareClearanceAgainstScan(d);
+      const compareBarHtml = buildClearanceCompareBarHtml(d, cmp);
+      const pkg = d.is_package
+        ? dynCost.realCost * PAX
+        : dynCost.realCost * PAX + nightly * d.nights * units;
       const isUserOwned = USER_CLEARANCE_DEALS.some(x => x.id === dealId);
       const risks = [];
       if (d.non_refund) risks.push("訂單確認後無法退款／改期／換人");
       if (d.cash_only) risks.push("現金價（注意刷卡手續費）");
       if (d.today_only) risks.push("限時快閃（只賣今天）");
-      if (!d.has_bag) risks.push("廉航票價未明列託運行李，已自動加計 $2,200/人");
+      if (!d.has_bag) risks.push(`廉航票價未明列託運行李，已自動加計 $${cmp.clrBag.toLocaleString()}/人`);
 
-      openStudioModal(`清倉團票剖析｜${d.origin_name}➔${d.is_open_jaw ? `${d.dest_name}進/${d.ret_dest_name}出` : d.dest_name}`, `
+      openStudioModal(`清倉秒算剖析｜${d.origin_name}➔${d.is_open_jaw ? `${d.dest_name}進/${d.ret_dest_name}出` : d.dest_name}`, `
         <div style="display:flex;flex-direction:column;gap:8px;font-size:0.8rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>${escapeHtml(d.airline)} ${escapeHtml(d.flight_nos || "")}</strong>
-            ${d.seats != null ? `<span class="badge ${d.seats <= 3 ? 'b-s' : 'b-b'}">剩餘 ${d.seats} 席</span>` : '<span class="badge b-b">清倉團票</span>'}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="badge b-clr-src">清倉秒算</span>
+              <strong>${escapeHtml(d.airline)} ${escapeHtml(d.flight_nos || "")}</strong>
+            </div>
+            <span class="nums" style="font-size:0.74rem;color:var(--ink-soft);font-weight:700;">${d.seats != null ? `剩餘 ${d.seats} 席` : (d.is_package ? "機酒套裝" : "清倉團票")}</span>
           </div>
           <div class="nums">日期：<strong>${d.dep_date} ~ ${d.ret_date}</strong>（${d.trip_days}天${d.nights}夜）</div>
           ${d.time_slot ? `<div class="nums">時刻：${escapeHtml(d.time_slot)}</div>` : ""}
           <div style="background:var(--surface-warm);border:1px solid var(--border);border-radius:10px;padding:9px 11px;">
-            <div class="nums">表面報價：<strong>${fmt(d.price)}/人</strong>（${d.has_bag ? "含託運行李" : "+$2,200 行李還原"}）</div>
-            <div class="nums" style="color:var(--terra);font-weight:700;margin-top:2px;">台中真實落地：${fmt(d.real_cost)}/人（${d.transfer_cost ? `含${d.origin_name}北上/接駁 +$${d.transfer_cost.toLocaleString()}` : "台中直飛"}）</div>
-            <div class="nums" style="color:var(--teal);font-weight:700;margin-top:2px;">${PAX}人 ${stayWord}機酒全包估：${fmt(pkg)}（人均 ${fmt(Math.round(pkg / PAX))}）</div>
+            <div class="nums">單人含行李落地：<strong style="color:var(--terra);">${fmt(cmp.clrPerPax)}/人</strong>（票面 ${fmt(d.price)}・${escapeHtml(cmp.clrBagLabel)}）</div>
+            <div class="nums" style="color:var(--ink-soft);margin-top:2px;">${dynCost.transferCost ? `含${escapeHtml(d.origin_name)}自駕分攤 +$${dynCost.transferCost.toLocaleString()}/人 ➔ ${fmt(dynCost.realCost)}/人` : "台中直飛免北上"}</div>
+            <div class="nums" style="color:var(--teal);font-weight:700;margin-top:2px;">${PAX}人 ${d.is_package ? "機酒套裝總計" : `${stayWord}機酒全包估`}：${fmt(pkg)}（人均 ${fmt(Math.round(pkg / PAX))}）</div>
           </div>
+          ${compareBarHtml}
           ${risks.length ? `<div style="background:var(--terra-soft);color:var(--terra);border-radius:9px;padding:7px 10px;font-size:0.74rem;font-weight:700;">防雷檢核：${risks.join("；")}</div>` : ""}
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
             <button class="st-btn-main" onclick="copyClearanceShare('${d.id}','family')">複製家人分享卡</button>
