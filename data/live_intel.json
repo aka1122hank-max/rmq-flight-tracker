@@ -1,0 +1,1254 @@
+{
+  "schema_version": "8.5.0",
+  "updated_at": "2027-01-02T00:20:24+08:00",
+  "sources_status": {
+    "boca": {
+      "ok": true,
+      "updated_at": "2027-01-02T00:20:24+08:00",
+      "count": 8
+    },
+    "open_meteo": {
+      "ok": true,
+      "updated_at": "2027-01-02T00:20:24+08:00",
+      "count": 22
+    },
+    "fx_er_api": {
+      "ok": true,
+      "updated_at": "2027-01-02T00:20:24+08:00",
+      "count": 7
+    }
+  },
+  "boca_alerts": {
+    "JP": {
+      "country": "JP",
+      "name_zh": "日本",
+      "level": "gray",
+      "level_num": 1,
+      "label": "灰色提醒",
+      "effective_date": "2027-01-02",
+      "summary": "日本全境目前為外交部「灰色提醒」。",
+      "sub_alerts": [],
+      "source": "BOCA",
+      "source_url": "https://www.boca.gov.tw/sp-trwa-content-2137-338f3-1.html"
+    },
+    "KR": {
+      "country": "KR",
+      "name_zh": "韓國",
+      "level": "gray",
+      "level_num": 1,
+      "label": "灰色提醒",
+      "effective_date": "2027-01-02",
+      "summary": "韓國全境目前為外交部「灰色提醒」。",
+      "sub_alerts": [],
+      "source": "BOCA",
+      "source_url": "https://www.boca.gov.tw/sp-trwa-content-2972-e7941-1.html"
+    },
+    "TH": {
+      "country": "TH",
+      "name_zh": "泰國",
+      "level": "yellow",
+      "level_num": 2,
+      "label": "黃色注意",
+      "effective_date": "2026-11-23",
+      "summary": "一、 鑒於泰南邊境地區持續發生多起動亂及安全事件，泰國南部5府（北大年府Pattani、也拉府Yala、陶公府Narathiwat、宋卡府Songkhla、沙敦府Satun）現已全面提升安全維護措施，整備警力及醫療救援等預為緊急應變。另近期泰緬邊境情勢因緬甸境內武裝衝突外溢而升溫，泰國政府已亦就泰緬…",
+      "sub_alerts": [
+        "泰國烏汶府（Ubon Ratchathani）、四色菊府（Si Sake（橙色避免前往）"
+      ],
+      "source": "BOCA",
+      "source_url": "https://www.boca.gov.tw/sp-trwa-content-3155-32e37-1.html"
+    },
+    "VN": {
+      "country": "VN",
+      "name_zh": "越南",
+      "level": "gray",
+      "level_num": 1,
+      "label": "灰色提醒",
+      "effective_date": "2027-01-02",
+      "summary": "越南全境目前為外交部「灰色提醒」。",
+      "sub_alerts": [],
+      "source": "BOCA",
+      "source_url": "https://www.boca.gov.tw/sp-trwa-content-3127-c0824-1.html"
+    },
+    "SG": {
+      "country": "SG",
+      "name_zh": "新加坡",
+      "level": "gray",
+      "level_num": 1,
+      "label": "灰色提醒",
+      "effective_date": "2027-01-02",
+      "summary": "新加坡全境目前為外交部「灰色提醒」。",
+      "sub_alerts": [],
+      "source": "BOCA",
+      "source_url": "https://www.boca.gov.tw/sp-trwa-content-2116-3aabf-1.html"
+    },
+    "MY": {
+      "country": "MY",
+      "name_zh": "馬來西亞",
+      "level": "gray",
+      "level_num": 1,
+      "label": "灰色提醒",
+      "effective_date": "2027-01-02",
+      "summary": "馬來西亞全境目前為外交部「灰色提醒」。",
+      "sub_alerts": [],
+      "source": "BOCA",
+      "source_url": "https://www.boca.gov.tw/sp-trwa-content-3003-57b5a-1.html"
+    },
+    "HK": {
+      "country": "HK",
+      "name_zh": "香港",
+      "level": "orange",
+      "level_num": 3,
+      "label": "橙色（陸委會參考）",
+      "effective_date": "2024-06-27",
+      "summary": "陸委會旅遊警示為橙色（非 BOCA 清單），赴港前建議評估行程並至陸委會網站登錄。",
+      "sub_alerts": [],
+      "source": "MAC",
+      "source_url": "https://www.mac.gov.tw/"
+    },
+    "MO": {
+      "country": "MO",
+      "name_zh": "澳門",
+      "level": "orange",
+      "level_num": 3,
+      "label": "橙色（陸委會參考）",
+      "effective_date": "2024-06-27",
+      "summary": "陸委會旅遊警示為橙色（非 BOCA 清單），赴澳前建議評估行程並至陸委會網站登錄。",
+      "sub_alerts": [],
+      "source": "MAC",
+      "source_url": "https://www.mac.gov.tw/"
+    }
+  },
+  "weather_7d": {
+    "NRT": {
+      "name_zh": "東京",
+      "country": "JP",
+      "min_7d": -3,
+      "max_7d": 9,
+      "max_rain_prob": 6,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 0,
+          "t_max": 9,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 0,
+          "t_max": 8,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": -1,
+          "t_max": 8,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": -2,
+          "t_max": 8,
+          "rain_prob": 2
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": -2,
+          "t_max": 6,
+          "rain_prob": 1
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": -3,
+          "t_max": 7,
+          "rain_prob": 5
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": -1,
+          "t_max": 7,
+          "rain_prob": 6
+        }
+      ]
+    },
+    "KIX": {
+      "name_zh": "大阪關西",
+      "country": "JP",
+      "min_7d": -2,
+      "max_7d": 9,
+      "max_rain_prob": 18,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 2,
+          "t_max": 6,
+          "rain_prob": 10
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 3,
+          "t_max": 6,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 2,
+          "t_max": 9,
+          "rain_prob": 2
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 2,
+          "t_max": 8,
+          "rain_prob": 4
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": -1,
+          "t_max": 8,
+          "rain_prob": 7
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": -1,
+          "t_max": 7,
+          "rain_prob": 18
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": -2,
+          "t_max": 7,
+          "rain_prob": 10
+        }
+      ]
+    },
+    "NGO": {
+      "name_zh": "名古屋",
+      "country": "JP",
+      "min_7d": -2,
+      "max_7d": 8,
+      "max_rain_prob": 61,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 1,
+          "t_max": 7,
+          "rain_prob": 61
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 2,
+          "t_max": 7,
+          "rain_prob": 25
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 1,
+          "t_max": 8,
+          "rain_prob": 4
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": -2,
+          "t_max": 6,
+          "rain_prob": 18
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": -1,
+          "t_max": 6,
+          "rain_prob": 2
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": -2,
+          "t_max": 6,
+          "rain_prob": 22
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": -1,
+          "t_max": 6,
+          "rain_prob": 4
+        }
+      ]
+    },
+    "FUK": {
+      "name_zh": "福岡九州",
+      "country": "JP",
+      "min_7d": 0,
+      "max_7d": 10,
+      "max_rain_prob": 94,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 4,
+          "t_max": 8,
+          "rain_prob": 94
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 4,
+          "t_max": 8,
+          "rain_prob": 70
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 5,
+          "t_max": 10,
+          "rain_prob": 69
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 5,
+          "t_max": 8,
+          "rain_prob": 67
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 2,
+          "t_max": 7,
+          "rain_prob": 50
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 2,
+          "t_max": 5,
+          "rain_prob": 67
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": 0,
+          "t_max": 5,
+          "rain_prob": 7
+        }
+      ]
+    },
+    "OIT": {
+      "name_zh": "大分別府",
+      "country": "JP",
+      "min_7d": 0,
+      "max_7d": 11,
+      "max_rain_prob": 25,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 2,
+          "t_max": 7,
+          "rain_prob": 25
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 3,
+          "t_max": 6,
+          "rain_prob": 8
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 4,
+          "t_max": 11,
+          "rain_prob": 4
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 3,
+          "t_max": 9,
+          "rain_prob": 4
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 3,
+          "t_max": 8,
+          "rain_prob": 7
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 1,
+          "t_max": 5,
+          "rain_prob": 22
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": 0,
+          "t_max": 8,
+          "rain_prob": 2
+        }
+      ]
+    },
+    "OKA": {
+      "name_zh": "沖繩",
+      "country": "JP",
+      "min_7d": 13,
+      "max_7d": 18,
+      "max_rain_prob": 65,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 13,
+          "t_max": 15,
+          "rain_prob": 6
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 13,
+          "t_max": 16,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 13,
+          "t_max": 18,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 14,
+          "t_max": 18,
+          "rain_prob": 13
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 15,
+          "t_max": 17,
+          "rain_prob": 65
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 13,
+          "t_max": 15,
+          "rain_prob": 51
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": 13,
+          "t_max": 16,
+          "rain_prob": 4
+        }
+      ]
+    },
+    "CTS": {
+      "name_zh": "札幌北海道",
+      "country": "JP",
+      "min_7d": -20,
+      "max_7d": -3,
+      "max_rain_prob": 84,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": -8,
+          "t_max": -4,
+          "rain_prob": 84
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": -6,
+          "t_max": -3,
+          "rain_prob": 50
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": -16,
+          "t_max": -4,
+          "rain_prob": 18
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": -18,
+          "t_max": -7,
+          "rain_prob": 10
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": -14,
+          "t_max": -5,
+          "rain_prob": 12
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": -17,
+          "t_max": -7,
+          "rain_prob": 22
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": -20,
+          "t_max": -8,
+          "rain_prob": 25
+        }
+      ]
+    },
+    "TAK": {
+      "name_zh": "高松四國",
+      "country": "JP",
+      "min_7d": 0,
+      "max_7d": 9,
+      "max_rain_prob": 76,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 3,
+          "t_max": 7,
+          "rain_prob": 14
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 4,
+          "t_max": 6,
+          "rain_prob": 8
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 3,
+          "t_max": 9,
+          "rain_prob": 76
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 4,
+          "t_max": 8,
+          "rain_prob": 59
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 2,
+          "t_max": 8,
+          "rain_prob": 16
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 0,
+          "t_max": 6,
+          "rain_prob": 46
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": 0,
+          "t_max": 7,
+          "rain_prob": 16
+        }
+      ]
+    },
+    "KMJ": {
+      "name_zh": "熊本",
+      "country": "JP",
+      "min_7d": -2,
+      "max_7d": 10,
+      "max_rain_prob": 45,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 3,
+          "t_max": 8,
+          "rain_prob": 10
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 4,
+          "t_max": 7,
+          "rain_prob": 14
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 3,
+          "t_max": 10,
+          "rain_prob": 44
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 2,
+          "t_max": 9,
+          "rain_prob": 43
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 2,
+          "t_max": 8,
+          "rain_prob": 32
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 0,
+          "t_max": 6,
+          "rain_prob": 45
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": -2,
+          "t_max": 6,
+          "rain_prob": 1
+        }
+      ]
+    },
+    "SDJ": {
+      "name_zh": "仙台東北",
+      "country": "JP",
+      "min_7d": -7,
+      "max_7d": 4,
+      "max_rain_prob": 100,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": -2,
+          "t_max": 1,
+          "rain_prob": 100
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": -2,
+          "t_max": 2,
+          "rain_prob": 96
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": -3,
+          "t_max": 4,
+          "rain_prob": 66
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": -3,
+          "t_max": 2,
+          "rain_prob": 67
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": -5,
+          "t_max": 3,
+          "rain_prob": 51
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": -7,
+          "t_max": 2,
+          "rain_prob": 43
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": -7,
+          "t_max": 2,
+          "rain_prob": 18
+        }
+      ]
+    },
+    "ICN": {
+      "name_zh": "首爾",
+      "country": "KR",
+      "min_7d": -14,
+      "max_7d": 2,
+      "max_rain_prob": 38,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": -9,
+          "t_max": -4,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": -10,
+          "t_max": -2,
+          "rain_prob": 20
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": -6,
+          "t_max": 0,
+          "rain_prob": 10
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": -10,
+          "t_max": -2,
+          "rain_prob": 6
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": -8,
+          "t_max": 2,
+          "rain_prob": 38
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": -14,
+          "t_max": -6,
+          "rain_prob": 12
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": -12,
+          "t_max": -1,
+          "rain_prob": 2
+        }
+      ]
+    },
+    "PUS": {
+      "name_zh": "釜山",
+      "country": "KR",
+      "min_7d": -8,
+      "max_7d": 7,
+      "max_rain_prob": 11,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": -5,
+          "t_max": 3,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": -5,
+          "t_max": 2,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": -4,
+          "t_max": 7,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": -5,
+          "t_max": 4,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": -5,
+          "t_max": 4,
+          "rain_prob": 11
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": -8,
+          "t_max": 0,
+          "rain_prob": 10
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": -8,
+          "t_max": 3,
+          "rain_prob": 0
+        }
+      ]
+    },
+    "BKK": {
+      "name_zh": "曼谷",
+      "country": "TH",
+      "min_7d": 23,
+      "max_7d": 37,
+      "max_rain_prob": 0,
+      "days": [
+        {
+          "date": "2027-01-01",
+          "t_min": 25,
+          "t_max": 37,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-02",
+          "t_min": 25,
+          "t_max": 34,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 24,
+          "t_max": 33,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 23,
+          "t_max": 34,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 23,
+          "t_max": 35,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 24,
+          "t_max": 34,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 23,
+          "t_max": 32,
+          "rain_prob": 0
+        }
+      ]
+    },
+    "CNX": {
+      "name_zh": "清邁",
+      "country": "TH",
+      "min_7d": 18,
+      "max_7d": 29,
+      "max_rain_prob": 45,
+      "days": [
+        {
+          "date": "2027-01-01",
+          "t_min": 18,
+          "t_max": 29,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-02",
+          "t_min": 20,
+          "t_max": 28,
+          "rain_prob": 45
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 20,
+          "t_max": 28,
+          "rain_prob": 6
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 19,
+          "t_max": 28,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 19,
+          "t_max": 28,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 18,
+          "t_max": 27,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 18,
+          "t_max": 27,
+          "rain_prob": 0
+        }
+      ]
+    },
+    "DAD": {
+      "name_zh": "峴港",
+      "country": "VN",
+      "min_7d": 21,
+      "max_7d": 26,
+      "max_rain_prob": 100,
+      "days": [
+        {
+          "date": "2027-01-01",
+          "t_min": 22,
+          "t_max": 26,
+          "rain_prob": 100
+        },
+        {
+          "date": "2027-01-02",
+          "t_min": 22,
+          "t_max": 25,
+          "rain_prob": 100
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 22,
+          "t_max": 24,
+          "rain_prob": 100
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 21,
+          "t_max": 25,
+          "rain_prob": 96
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 21,
+          "t_max": 26,
+          "rain_prob": 97
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 21,
+          "t_max": 24,
+          "rain_prob": 92
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 21,
+          "t_max": 22,
+          "rain_prob": 94
+        }
+      ]
+    },
+    "HAN": {
+      "name_zh": "河內",
+      "country": "VN",
+      "min_7d": 12,
+      "max_7d": 20,
+      "max_rain_prob": 61,
+      "days": [
+        {
+          "date": "2027-01-01",
+          "t_min": 16,
+          "t_max": 19,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-02",
+          "t_min": 15,
+          "t_max": 17,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 13,
+          "t_max": 18,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 12,
+          "t_max": 20,
+          "rain_prob": 60
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 14,
+          "t_max": 17,
+          "rain_prob": 61
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 13,
+          "t_max": 16,
+          "rain_prob": 24
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 13,
+          "t_max": 16,
+          "rain_prob": 0
+        }
+      ]
+    },
+    "PQC": {
+      "name_zh": "富國島",
+      "country": "VN",
+      "min_7d": 24,
+      "max_7d": 33,
+      "max_rain_prob": 76,
+      "days": [
+        {
+          "date": "2027-01-01",
+          "t_min": 24,
+          "t_max": 31,
+          "rain_prob": 76
+        },
+        {
+          "date": "2027-01-02",
+          "t_min": 24,
+          "t_max": 32,
+          "rain_prob": 15
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 26,
+          "t_max": 32,
+          "rain_prob": 45
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 25,
+          "t_max": 32,
+          "rain_prob": 27
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 24,
+          "t_max": 33,
+          "rain_prob": 4
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 25,
+          "t_max": 33,
+          "rain_prob": 7
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 26,
+          "t_max": 32,
+          "rain_prob": 11
+        }
+      ]
+    },
+    "CXR": {
+      "name_zh": "芽莊",
+      "country": "VN",
+      "min_7d": 23,
+      "max_7d": 28,
+      "max_rain_prob": 100,
+      "days": [
+        {
+          "date": "2027-01-01",
+          "t_min": 23,
+          "t_max": 28,
+          "rain_prob": 86
+        },
+        {
+          "date": "2027-01-02",
+          "t_min": 24,
+          "t_max": 28,
+          "rain_prob": 100
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 23,
+          "t_max": 27,
+          "rain_prob": 98
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 23,
+          "t_max": 27,
+          "rain_prob": 78
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 23,
+          "t_max": 28,
+          "rain_prob": 27
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 24,
+          "t_max": 28,
+          "rain_prob": 46
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 24,
+          "t_max": 26,
+          "rain_prob": 98
+        }
+      ]
+    },
+    "HKG": {
+      "name_zh": "香港",
+      "country": "HK",
+      "min_7d": 6,
+      "max_7d": 21,
+      "max_rain_prob": 6,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 12,
+          "t_max": 18,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 10,
+          "t_max": 18,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 13,
+          "t_max": 19,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 13,
+          "t_max": 21,
+          "rain_prob": 2
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 10,
+          "t_max": 20,
+          "rain_prob": 6
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 8,
+          "t_max": 16,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": 6,
+          "t_max": 14,
+          "rain_prob": 0
+        }
+      ]
+    },
+    "MFM": {
+      "name_zh": "澳門",
+      "country": "MO",
+      "min_7d": 7,
+      "max_7d": 20,
+      "max_rain_prob": 4,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 13,
+          "t_max": 16,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 12,
+          "t_max": 17,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 12,
+          "t_max": 19,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 13,
+          "t_max": 20,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 11,
+          "t_max": 18,
+          "rain_prob": 4
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 9,
+          "t_max": 16,
+          "rain_prob": 0
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": 7,
+          "t_max": 14,
+          "rain_prob": 0
+        }
+      ]
+    },
+    "SIN": {
+      "name_zh": "新加坡",
+      "country": "SG",
+      "min_7d": 23,
+      "max_7d": 31,
+      "max_rain_prob": 100,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 24,
+          "t_max": 31,
+          "rain_prob": 69
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 24,
+          "t_max": 31,
+          "rain_prob": 73
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 23,
+          "t_max": 31,
+          "rain_prob": 85
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 23,
+          "t_max": 31,
+          "rain_prob": 95
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 23,
+          "t_max": 29,
+          "rain_prob": 96
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 23,
+          "t_max": 30,
+          "rain_prob": 100
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": 23,
+          "t_max": 31,
+          "rain_prob": 100
+        }
+      ]
+    },
+    "KUL": {
+      "name_zh": "吉隆坡",
+      "country": "MY",
+      "min_7d": 24,
+      "max_7d": 34,
+      "max_rain_prob": 100,
+      "days": [
+        {
+          "date": "2027-01-02",
+          "t_min": 24,
+          "t_max": 34,
+          "rain_prob": 53
+        },
+        {
+          "date": "2027-01-03",
+          "t_min": 25,
+          "t_max": 33,
+          "rain_prob": 89
+        },
+        {
+          "date": "2027-01-04",
+          "t_min": 24,
+          "t_max": 32,
+          "rain_prob": 79
+        },
+        {
+          "date": "2027-01-05",
+          "t_min": 24,
+          "t_max": 32,
+          "rain_prob": 86
+        },
+        {
+          "date": "2027-01-06",
+          "t_min": 24,
+          "t_max": 31,
+          "rain_prob": 94
+        },
+        {
+          "date": "2027-01-07",
+          "t_min": 24,
+          "t_max": 32,
+          "rain_prob": 100
+        },
+        {
+          "date": "2027-01-08",
+          "t_min": 25,
+          "t_max": 32,
+          "rain_prob": 94
+        }
+      ]
+    }
+  },
+  "fx_to_twd": {
+    "JPY": 0.2036,
+    "THB": 0.9722,
+    "KRW": 0.02495,
+    "VND": 0.00127,
+    "HKD": 4.2215,
+    "SGD": 25.4175,
+    "MYR": 7.9235
+  }
+}
