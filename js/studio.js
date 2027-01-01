@@ -188,14 +188,18 @@
         },
         {
           label: "Day 4", md: "01/08", wd: "五", region: "beppu",
-          title: "完全放空泡湯日・竹細工與慢咖啡",
+          title: "宇佐神宮半日輕旅行・午後別府放空泡湯",
           weather: "1 月乾冷 2°C – 10°C",
           stay: "AMANEK BEPPU YULA-RE（第 2 晚）",
           items: [
-            { type: "spot", time: "07:30", name: "頂樓溫水無邊際溫泉泳池＋桑拿", stay: "放空晨湯", note: "1 月乾冷泡溫水泳池俯瞰別府灣" },
-            { type: "spot", time: "09:00", name: "友永麵包店 → SPICA 竹細工 → 冨士屋一也百／茶房信濃屋", stay: "週日/週三注意", note: "SPICA 平日 11:00–17:00（週三休）" },
-            { type: "spot", time: "15:30", name: "山田電器 / EDION Beppu（19:00 關）＋東洋軒 B1", stay: "彈性補雜誌", note: "彈性補《MonoMax》2 月號" },
-            { type: "spot", time: "18:30", name: "晚餐補吃 Ichiriki / やきとり勝 / 福屋食堂 → 攤平 DX2 打包", stay: "託運檢核", note: "液體凝膠髮膜入浴劑全進 DX2；蒸氣眼罩留 2 片隨身" }
+            { type: "spot", time: "08:45–09:20", name: "友永麵包店買早餐", stay: "08:30–18:00", note: "週日公休；百年老字號人氣麵包" },
+            { type: "transport", mode: "電車", duration: "09:40–10:50（約 1h08m）", route: "別府站 → 宇佐神宮（JR 特急 Sonic → 宇佐站轉公車至宇佐八幡 → 步行 10 分）" },
+            { type: "spot", time: "10:50–12:40", name: "宇佐神宮參拜＆仲見世通散步", stay: "半日輕旅行", note: "下車先拍回程公車時刻表；餐飲避牛／內臟／番茄" },
+            { type: "transport", mode: "電車", duration: "12:45–14:00", route: "返程回別府站（公車接駁宇佐站轉 JR）" },
+            { type: "spot", time: "14:15–16:00", name: "SPICA 竹細工＆老宅慢咖啡（冨士屋一也百／茶房信濃屋）", stay: "平日 11:00–17:00", note: "SPICA 週三公休；竹細工搭配老宅咖啡慢歇" },
+            { type: "spot", time: "16:00–17:45", name: "AMANEK 頂樓溫水無邊際溫泉泳池＋桑拿", stay: "午後放空泡湯", note: "1 月乾冷傍晚泡溫水無邊際湯池俯瞰別府灣" },
+            { type: "spot", time: "18:00–20:00", name: "補吃口袋名單（Ichiriki／やきとり勝／福屋食堂）", stay: "Udon Hidaka 週五休", note: "山田電器 20:00 關、EDION 19:00 關；東洋軒 B1 彈性補《MonoMax》2 月號" },
+            { type: "spot", time: "20:30 後", name: "攤平 DX2 71L 終極打包", stay: "託運檢核", note: "液體凝膠髮膜入浴劑全進 DX2 託運；避開高壓氣瓶噴霧；蒸氣眼罩留 2 片隨身" }
           ]
         },
         {

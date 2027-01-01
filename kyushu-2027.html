@@ -1383,17 +1383,18 @@
         },
         {
           label: "Day 4", md: "01/08", wd: "五", scene: "beppu",
-          title: "完全放空泡湯日・竹細工與慢咖啡",
+          title: "宇佐神宮半日輕旅行・午後別府竹細工與放空泡湯",
           weather: "1 月乾冷 2°C – 10°C",
           stay: "AMANEK BEPPU YULA-RE（第 2 晚）",
           items: [
-            { type: "spot", time: "07:30", name: "AMANEK 頂樓溫水無邊際溫泉泳池＋桑拿", stay: "放空晨湯", highlight: true, note: "1 月乾冷早晨泡溫水無邊際湯池俯瞰別府灣與湯煙" },
-            { type: "spot", time: "09:00", name: "早餐：友永麵包店", stay: "08:30–18:00", note: "週日公休；百年老字號人氣麵包" },
-            { type: "spot", time: "11:00", name: "SPICA 別府竹細工", stay: "平日 11:00–17:00", note: "週三公休；欣賞與挑選日常竹編器物" },
-            { type: "spot", time: "13:30", name: "冨士屋一也百 / 茶房信濃屋慢咖啡", stay: "午後留白", note: "老屋選品與復古喫茶二選一或順路散步" },
-            { type: "spot", time: "15:30", name: "山田電器 / EDION Beppu＋東洋軒 B1", stay: "19:00 打烊", note: "家電與日雜補買，彈性尋找《MonoMax》2 月號" },
-            { type: "spot", time: "18:30", name: "晚餐補吃：Ichiriki / やきとり勝 / 福屋食堂", stay: "依前兩日彈性調整", note: "記得確認現金需求（Ichiriki、福屋食堂僅現金）" },
-            { type: "spot", time: "21:00", name: "攤平 DX2 打包收箱", stay: "託運檢核", note: "液體、凝膠、髮膜、入浴劑全進 DX2 託運；避開高壓氣瓶噴霧；蒸氣眼罩留 2 片隨身" }
+            { type: "spot", time: "08:45–09:20", name: "友永麵包店買早餐", stay: "08:30–18:00", note: "週日公休；百年老字號人氣麵包，帶著車上享用" },
+            { type: "transport", mode: "JR 特急＋公車", route: "09:40–10:50 別府站 → 宇佐神宮", duration: "單程約 1 小時 8 分", note: "JR 特急 Sonic → 宇佐站轉公車至宇佐八幡 → 步行約 10 分" },
+            { type: "spot", time: "10:50–12:40", name: "宇佐神宮參拜＆仲見世通散步", stay: "半日輕旅行", highlight: true, note: "下車先拍回程公車時刻表；餐飲避開牛肉、內臟與番茄（雞／豬／海鮮／蔬食皆可）" },
+            { type: "transport", mode: "JR 特急＋公車", route: "12:45–14:00 返程回別府站", duration: "約 1 小時 15 分", note: "依下車拍下的公車時刻表接駁回宇佐站轉 JR 返別府" },
+            { type: "spot", time: "14:15–16:00", name: "SPICA 竹細工＆老宅慢咖啡（冨士屋一也百／茶房信濃屋）", stay: "平日 11:00–17:00", note: "SPICA 週三公休；欣賞別府竹細工後選一間老宅咖啡慢歇" },
+            { type: "spot", time: "16:00–17:45", name: "AMANEK 頂樓溫水無邊際溫泉泳池＋桑拿", stay: "午後放空泡湯", highlight: true, note: "1 月乾冷傍晚泡溫水無邊際湯池俯瞰別府灣與湯煙" },
+            { type: "spot", time: "18:00–20:00", name: "補吃口袋名單：Ichiriki / やきとり勝 / 福屋食堂", stay: "Udon Hidaka 週五休", note: "Ichiriki、福屋食堂僅收現金；順逛家電留意營業時間（山田電器 20:00 關、EDION 19:00 關、東洋軒 B1 彈性補《MonoMax》2 月號）" },
+            { type: "spot", time: "20:30 後", name: "攤平 DX2 71L 終極打包", stay: "託運檢核", note: "液體、凝膠、髮膜、入浴劑全進 DX2 託運；避開高壓氣瓶噴霧；蒸氣眼罩留 2 片隨身" }
           ]
         },
         {
@@ -1988,7 +1989,8 @@
     const hasIdx = typeof editIdx === "number";
     const ex = hasIdx ? STATE.days[STATE.activeDay].items[editIdx] : null;
     if (type === "transport") {
-      const modes = ["高速巴士", "JR 特急", "JR 普通/特急", "機場巴士(主)", "機場巴士(備)", "計程車", "共乘/接駁", "自駕", "步行"];
+      const modes = ["高速巴士", "JR 特急", "JR 普通/特急", "JR 特急＋公車", "機場巴士(主)", "機場巴士(備)", "計程車", "共乘/接駁", "自駕", "步行"];
+      if (ex?.mode && !modes.includes(ex.mode)) modes.unshift(ex.mode);
       openModal(hasIdx ? "編輯交通段" : "新增交通段", `
         <div class="field"><label for="mTMode">交通工具</label>
           <select class="select" id="mTMode">${modes.map(m => `<option ${ex?.mode === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}</select>
