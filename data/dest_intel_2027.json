@@ -1,0 +1,655 @@
+{
+  "schema_version": "8.5.0",
+  "updated_at": "2027-01-01",
+  "countries": {
+    "JP": {
+      "code": "JP",
+      "name_zh": "日本",
+      "currency": "JPY",
+      "visa_tw": {
+        "type": "免簽",
+        "stay_days": 90,
+        "processing_workdays": 0,
+        "fee_note": "免費",
+        "digital_card": "Visit Japan Web（VJW，建議起飛前 6 小時完成）",
+        "go_now_48h": true,
+        "note": "台灣護照效期須涵蓋停留期間，免簽停留 90 天。"
+      },
+      "holidays_2027": [
+        { "start": "2027-01-01", "end": "2027-01-03", "name": "日本正月新年", "severity": "peak", "tip": "多數小店休市、神社初詣極擁擠" },
+        { "start": "2027-01-09", "end": "2027-01-11", "name": "日本成人之日三連休", "severity": "crowded", "tip": "週末房價偏高、溫泉區熱門" },
+        { "start": "2027-02-11", "end": "2027-02-11", "name": "建國紀念之日", "severity": "crowded", "tip": "國定假日單日人潮較多" },
+        { "start": "2027-02-20", "end": "2027-02-23", "name": "天皇誕生日連休", "severity": "crowded", "tip": "冬季滑雪與溫泉旺檔" },
+        { "start": "2027-03-20", "end": "2027-03-22", "name": "春分之日三連休", "severity": "crowded", "tip": "早櫻與春假啟動" },
+        { "start": "2027-03-25", "end": "2027-04-10", "name": "日本櫻花季＆春假", "severity": "peak", "tip": "東京／關西／九州賞櫻高峰，機酒價差顯著" },
+        { "start": "2027-04-29", "end": "2027-05-05", "name": "日本黃金週（GW）", "severity": "peak", "tip": "全年最高峰連假，新幹線與住宿緊俏" },
+        { "start": "2027-07-14", "end": "2027-07-25", "name": "祇園祭＆海之日夏祭", "severity": "festival", "tip": "7/17–19 海之日三連休，京都祇園祭人潮爆滿" },
+        { "start": "2027-08-11", "end": "2027-08-16", "name": "山之日＆盂蘭盆節", "severity": "peak", "tip": "全日本返鄉與暑假最高峰，機酒全面上漲" },
+        { "start": "2027-09-18", "end": "2027-09-23", "name": "敬老之日＆秋分銀週", "severity": "peak", "tip": "秋季大型連假檔期" },
+        { "start": "2027-10-09", "end": "2027-10-11", "name": "運動之日三連休", "severity": "crowded", "tip": "北海道楓葉啟動、國內旅遊旺" },
+        { "start": "2027-11-03", "end": "2027-11-03", "name": "文化之日", "severity": "crowded", "tip": "秋遊與東北楓葉熱門" },
+        { "start": "2027-11-10", "end": "2027-12-05", "name": "關西／東京紅葉季高峰", "severity": "festival", "tip": "11/23 勤勞感謝日前後京都與名園極擁擠" },
+        { "start": "2027-12-28", "end": "2027-12-31", "name": "歲末年終返鄉潮", "severity": "peak", "tip": "機票高檔、部分餐飲提前公休" }
+      ]
+    },
+    "KR": {
+      "code": "KR",
+      "name_zh": "韓國",
+      "currency": "KRW",
+      "visa_tw": {
+        "type": "免簽",
+        "stay_days": 90,
+        "processing_workdays": 0,
+        "fee_note": "免費（K-ETA 台灣護照豁免期間免申請費）",
+        "digital_card": "韓國電子入境申報書（e-Arrival Card，行前 3 天內填寫）",
+        "go_now_48h": true,
+        "note": "台灣護照享 90 天免簽；護照效期須 6 個月以上。"
+      },
+      "holidays_2027": [
+        { "start": "2027-01-01", "end": "2027-01-03", "name": "韓國元旦連假", "severity": "crowded", "tip": "新年週末短途出遊多" },
+        { "start": "2027-02-06", "end": "2027-02-09", "name": "韓國春節（설날）", "severity": "peak", "tip": "傳統市場與部分小店公休，返鄉交通滿載" },
+        { "start": "2027-02-27", "end": "2027-03-01", "name": "三一節三連休", "severity": "crowded", "tip": "國定連假景區人潮增加" },
+        { "start": "2027-03-28", "end": "2027-04-12", "name": "韓國櫻花季（釜山／首爾）", "severity": "festival", "tip": "鎮海與汝矣島賞櫻熱門" },
+        { "start": "2027-05-05", "end": "2027-05-05", "name": "兒童節", "severity": "crowded", "tip": "親子景點人潮較多" },
+        { "start": "2027-05-13", "end": "2027-05-13", "name": "佛誕日", "severity": "festival", "tip": "寺廟燃燈會活動" },
+        { "start": "2027-08-14", "end": "2027-08-16", "name": "光復節連休", "severity": "crowded", "tip": "酷暑暑假旺檔" },
+        { "start": "2027-09-14", "end": "2027-09-16", "name": "韓國中秋連假（추석）", "severity": "peak", "tip": "全國返鄉高峰，多數傳統餐廳公休" },
+        { "start": "2027-10-02", "end": "2027-10-11", "name": "開天節＆韓文日秋假", "severity": "peak", "tip": "10/3 開天節與 10/9 韓文日串聯秋遊旺季" }
+      ]
+    },
+    "TH": {
+      "code": "TH",
+      "name_zh": "泰國",
+      "currency": "THB",
+      "visa_tw": {
+        "type": "免簽",
+        "stay_days": 60,
+        "processing_workdays": 0,
+        "fee_note": "免費",
+        "digital_card": "TDAC 泰國數位入境卡（抵達前 72 小時內線上填寫）",
+        "go_now_48h": true,
+        "note": "台灣護照免簽停留最長 60 天；須備妥回程機票與財力證明。"
+      },
+      "holidays_2027": [
+        { "start": "2027-01-01", "end": "2027-01-03", "name": "泰國元旦跨年", "severity": "peak", "tip": "涼季最旺檔期，清邁／曼谷房價高" },
+        { "start": "2027-02-21", "end": "2027-02-22", "name": "萬佛節（Makha Bucha）", "severity": "festival", "tip": "佛教節日禁止售酒" },
+        { "start": "2027-04-13", "end": "2027-04-15", "name": "宋干節／泰國潑水節", "severity": "peak", "tip": "全國盛大慶典，曼谷與清邁房價翻倍" },
+        { "start": "2027-05-01", "end": "2027-05-04", "name": "勞動節＆泰王登基日", "severity": "crowded", "tip": "泰國國內連假" },
+        { "start": "2027-07-18", "end": "2027-07-20", "name": "三寶佛節＆守夏節", "severity": "festival", "tip": "佛教連假期間禁售酒精" },
+        { "start": "2027-11-13", "end": "2027-11-15", "name": "水燈節＆清邁天燈節", "severity": "peak", "tip": "清邁全年最搶手祭典，機酒須數月前預訂" },
+        { "start": "2027-12-05", "end": "2027-12-06", "name": "泰國國慶日（父親節）", "severity": "crowded", "tip": "涼季旺季開端" }
+      ]
+    },
+    "VN": {
+      "code": "VN",
+      "name_zh": "越南",
+      "currency": "VND",
+      "visa_tw": {
+        "type": "e-Visa",
+        "stay_days": 90,
+        "processing_workdays": 5,
+        "fee_note": "單次 US$25／多次 US$50（官方線上刷卡）",
+        "digital_card": "越南官方 e-Visa（evisa.gov.vn，印出紙本核准函）",
+        "go_now_48h": false,
+        "note": "越南本島（峴港／河內／芽莊）須事前申辦電子簽，建議至少提前 7–10 個工作天（遇越南連假更慢）。",
+        "exceptions": {
+          "PQC": {
+            "type": "免簽（特區例外）",
+            "stay_days": 30,
+            "processing_workdays": 0,
+            "fee_note": "免費（限直飛或國際轉機入境富國島，不可前往越南本島）",
+            "digital_card": "無須 e-Visa（護照效期 6 個月以上＋離境機票）",
+            "go_now_48h": true,
+            "note": "富國島享 30 天免簽特例，可說走就走。"
+          }
+        }
+      },
+      "holidays_2027": [
+        { "start": "2027-02-05", "end": "2027-02-12", "name": "越南農曆新年（Tết）", "severity": "peak", "tip": "政府機關停辦簽證、多數在地店家休市且加收服務費" },
+        { "start": "2027-04-16", "end": "2027-04-18", "name": "越南雄王節", "severity": "crowded", "tip": "國定假日海濱度假人潮增" },
+        { "start": "2027-04-30", "end": "2027-05-03", "name": "越南統一節＆勞動節連假", "severity": "peak", "tip": "峴港／富國島／芽莊海灘極擁擠，房價大漲" },
+        { "start": "2027-09-02", "end": "2027-09-05", "name": "越南國慶連假", "severity": "peak", "tip": "全國連假，國內外航線熱門" }
+      ]
+    },
+    "HK": {
+      "code": "HK",
+      "name_zh": "香港",
+      "currency": "HKD",
+      "visa_tw": {
+        "type": "電子授權",
+        "stay_days": 30,
+        "processing_workdays": 0,
+        "fee_note": "免費（網路即時核發並列印紙本，或持有效台胞證免辦）",
+        "digital_card": "香港台灣居民預辦入境登記（即時核發，須印出紙本）",
+        "go_now_48h": true,
+        "note": "線上即時核發可說走就走，但若線上登記不通過則須改辦實體簽證。"
+      },
+      "holidays_2027": [
+        { "start": "2027-02-06", "end": "2027-02-09", "name": "香港農曆新年", "severity": "peak", "tip": "維港煙花與花車巡遊，飯店價高" },
+        { "start": "2027-03-26", "end": "2027-03-29", "name": "香港復活節四連休", "severity": "crowded", "tip": "港人出遊與觀光高峰" },
+        { "start": "2027-05-01", "end": "2027-05-05", "name": "五一黃金週", "severity": "peak", "tip": "陸客高峰，口岸與商圈極擁擠" },
+        { "start": "2027-10-01", "end": "2027-10-07", "name": "十一國慶黃金週", "severity": "peak", "tip": "住宿價格高峰、排隊時間長" }
+      ]
+    },
+    "MO": {
+      "code": "MO",
+      "name_zh": "澳門",
+      "currency": "HKD",
+      "visa_tw": {
+        "type": "免簽",
+        "stay_days": 30,
+        "processing_workdays": 0,
+        "fee_note": "免費",
+        "digital_card": "台灣護照免簽 30 天（入境免填紙本卡）",
+        "go_now_48h": true,
+        "note": "持有效台灣護照免簽 30 天，可說走就走。"
+      },
+      "holidays_2027": [
+        { "start": "2027-02-06", "end": "2027-02-09", "name": "澳門農曆新年", "severity": "peak", "tip": "賭場度假村房價極高" },
+        { "start": "2027-05-01", "end": "2027-05-05", "name": "五一黃金週", "severity": "peak", "tip": "大三巴與關閘極擁擠" },
+        { "start": "2027-10-01", "end": "2027-10-07", "name": "十一國慶黃金週", "severity": "peak", "tip": "飯店倍漲、餐廳須提前訂位" }
+      ]
+    },
+    "SG": {
+      "code": "SG",
+      "name_zh": "新加坡",
+      "currency": "SGD",
+      "visa_tw": {
+        "type": "免簽",
+        "stay_days": 30,
+        "processing_workdays": 0,
+        "fee_note": "免費",
+        "digital_card": "SGAC 新加坡電子入境卡（抵達前 3 天內線上填寫，免費）",
+        "go_now_48h": true,
+        "note": "台灣護照免簽 30 天且可使用樟宜機場自動通關。"
+      },
+      "holidays_2027": [
+        { "start": "2027-02-06", "end": "2027-02-08", "name": "新加坡農曆新年", "severity": "crowded", "tip": "牛車水燈飾熱鬧、部分小販休市" },
+        { "start": "2027-03-10", "end": "2027-03-10", "name": "開齋節", "severity": "festival", "tip": "甘榜格南節慶市集" },
+        { "start": "2027-08-09", "end": "2027-08-09", "name": "新加坡國慶日", "severity": "peak", "tip": "濱海灣煙火管制、飯店高檔" },
+        { "start": "2027-09-17", "end": "2027-09-19", "name": "F1 新加坡夜間大獎賽（預估）", "severity": "peak", "tip": "市區封路且房價飆升" }
+      ]
+    },
+    "MY": {
+      "code": "MY",
+      "name_zh": "馬來西亞",
+      "currency": "MYR",
+      "visa_tw": {
+        "type": "免簽",
+        "stay_days": 30,
+        "processing_workdays": 0,
+        "fee_note": "免費",
+        "digital_card": "MDAC 馬來西亞數位入境卡（抵達前 3 天內填寫，免費）",
+        "go_now_48h": true,
+        "note": "台灣護照免簽 30 天且支援吉隆坡機場自動通關（須先填 MDAC）。"
+      },
+      "holidays_2027": [
+        { "start": "2027-02-06", "end": "2027-02-08", "name": "馬來西亞農曆新年", "severity": "crowded", "tip": "華人商圈熱鬧、高速公路車多" },
+        { "start": "2027-03-10", "end": "2027-03-12", "name": "開齋節（Hari Raya）", "severity": "peak", "tip": "全國最大返鄉連假，長途交通滿載" },
+        { "start": "2027-08-31", "end": "2027-08-31", "name": "馬來西亞國慶日", "severity": "crowded", "tip": "吉隆坡獨立廣場慶典" },
+        { "start": "2027-10-29", "end": "2027-10-29", "name": "屠妖節（Deepavali）", "severity": "festival", "tip": "印度區彩燈節慶" }
+      ]
+    }
+  },
+  "city_aliases": {
+    "TYO": "NRT",
+    "HND": "NRT",
+    "KMQ": "NGO",
+    "KKJ": "FUK",
+    "HSG": "FUK",
+    "OKJ": "TAK",
+    "ISG": "OKA",
+    "HKD": "CTS",
+    "AKJ": "CTS",
+    "KMI": "KMJ",
+    "YGJ": "TAK",
+    "KCZ": "TAK",
+    "HNA": "SDJ",
+    "AXT": "SDJ",
+    "FKS": "SDJ",
+    "KIJ": "NRT",
+    "IBR": "NRT"
+  },
+  "cities": {
+    "NRT": {
+      "name_zh": "東京",
+      "country": "JP",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "climate_monthly": [
+        { "m": 1, "t_min": 2, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "晴朗乾冷，能見富士山機率最高" },
+        { "m": 2, "t_min": 2, "t_max": 11, "tag": "乾季", "level": "cool", "tip": "早晚偏冷、偶有降雪" },
+        { "m": 3, "t_min": 5, "t_max": 14, "tag": "舒適", "level": "good", "tip": "月底櫻花綻放，溫差較大" },
+        { "m": 4, "t_min": 10, "t_max": 19, "tag": "舒適", "level": "good", "tip": "春季最舒適，上旬賞櫻高峰" },
+        { "m": 5, "t_min": 15, "t_max": 23, "tag": "舒適", "level": "good", "tip": "避開 GW 後氣候乾爽宜人" },
+        { "m": 6, "t_min": 19, "t_max": 26, "tag": "雨季", "level": "rain", "tip": "梅雨季多雨偏濕，適合室內選物" },
+        { "m": 7, "t_min": 23, "t_max": 30, "tag": "酷暑", "level": "warm", "tip": "盛夏濕熱，午後易有雷陣雨" },
+        { "m": 8, "t_min": 24, "t_max": 32, "tag": "酷暑", "level": "warm", "tip": "全年最熱＋颱風可能接近" },
+        { "m": 9, "t_min": 21, "t_max": 28, "tag": "颱風季", "level": "storm", "tip": "秋颱機率高，建議留行程彈性" },
+        { "m": 10, "t_min": 15, "t_max": 22, "tag": "舒適", "level": "good", "tip": "秋高氣爽，逛街與近郊皆佳" },
+        { "m": 11, "t_min": 9, "t_max": 17, "tag": "舒適", "level": "good", "tip": "銀杏與紅葉季，乾爽好拍" },
+        { "m": 12, "t_min": 4, "t_max": 12, "tag": "乾季", "level": "cool", "tip": "耶誕燈飾季、晴天率高" }
+      ]
+    },
+    "KIX": {
+      "name_zh": "大阪關西",
+      "country": "JP",
+      "lat": 34.6937,
+      "lon": 135.5023,
+      "climate_monthly": [
+        { "m": 1, "t_min": 3, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "冬季晴冷少雨" },
+        { "m": 2, "t_min": 3, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "梅花季、室內美食與泡湯佳" },
+        { "m": 3, "t_min": 6, "t_max": 14, "tag": "舒適", "level": "good", "tip": "春意漸濃，下旬準備賞櫻" },
+        { "m": 4, "t_min": 11, "t_max": 20, "tag": "舒適", "level": "good", "tip": "京阪賞櫻黃金期" },
+        { "m": 5, "t_min": 16, "t_max": 24, "tag": "舒適", "level": "good", "tip": "新綠舒適，適合親子環球影城" },
+        { "m": 6, "t_min": 20, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "關西梅雨季，建議帶輕便雨具" },
+        { "m": 7, "t_min": 24, "t_max": 32, "tag": "酷暑", "level": "warm", "tip": "悶熱酷暑，祇園祭與天神祭熱鬧" },
+        { "m": 8, "t_min": 25, "t_max": 34, "tag": "酷暑", "level": "warm", "tip": "京都盆地高溫難耐，多安排室內" },
+        { "m": 9, "t_min": 21, "t_max": 29, "tag": "颱風季", "level": "storm", "tip": "留意秋颱與關西機場航班動態" },
+        { "m": 10, "t_min": 15, "t_max": 23, "tag": "舒適", "level": "good", "tip": "涼爽宜人，最佳散步季節" },
+        { "m": 11, "t_min": 10, "t_max": 17, "tag": "舒適", "level": "good", "tip": "京都紅葉巔峰，氣溫舒適" },
+        { "m": 12, "t_min": 5, "t_max": 12, "tag": "乾季", "level": "cool", "tip": "乾冷好逛，冬季點燈浪漫" }
+      ]
+    },
+    "NGO": {
+      "name_zh": "名古屋",
+      "country": "JP",
+      "lat": 35.1815,
+      "lon": 136.9066,
+      "climate_monthly": [
+        { "m": 1, "t_min": 1, "t_max": 9, "tag": "乾季", "level": "cool", "tip": "市區乾冷，往白川鄉／高山為雪季" },
+        { "m": 2, "t_min": 1, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "合掌村點燈與下呂泡湯佳" },
+        { "m": 3, "t_min": 5, "t_max": 14, "tag": "舒適", "level": "good", "tip": "下旬櫻花開，早晚偏涼" },
+        { "m": 4, "t_min": 10, "t_max": 20, "tag": "舒適", "level": "good", "tip": "氣候絕佳、立山黑部開山" },
+        { "m": 5, "t_min": 15, "t_max": 24, "tag": "舒適", "level": "good", "tip": "晴朗舒適，上高地健行極佳" },
+        { "m": 6, "t_min": 19, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "東海梅雨季，多陣雨" },
+        { "m": 7, "t_min": 23, "t_max": 31, "tag": "酷暑", "level": "warm", "tip": "盆地悶熱，可上高山避暑" },
+        { "m": 8, "t_min": 24, "t_max": 33, "tag": "酷暑", "level": "warm", "tip": "高溫酷暑＋颱風偶襲" },
+        { "m": 9, "t_min": 20, "t_max": 28, "tag": "颱風季", "level": "storm", "tip": "秋雨與颱風好發期" },
+        { "m": 10, "t_min": 14, "t_max": 23, "tag": "舒適", "level": "good", "tip": "秋爽好開，高山祭典熱門" },
+        { "m": 11, "t_min": 8, "t_max": 17, "tag": "舒適", "level": "good", "tip": "香嵐溪楓葉季，乾爽宜人" },
+        { "m": 12, "t_min": 3, "t_max": 11, "tag": "乾季", "level": "cool", "tip": "名花之里點燈與冬季美食" }
+      ]
+    },
+    "FUK": {
+      "name_zh": "福岡九州",
+      "country": "JP",
+      "lat": 33.5902,
+      "lon": 130.4017,
+      "climate_monthly": [
+        { "m": 1, "t_min": 4, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "冬冷適合嬉野／別府泡湯" },
+        { "m": 2, "t_min": 4, "t_max": 11, "tag": "乾季", "level": "cool", "tip": "太宰府梅花開，偶有寒流" },
+        { "m": 3, "t_min": 7, "t_max": 15, "tag": "舒適", "level": "good", "tip": "九州櫻花最早開，溫和好走" },
+        { "m": 4, "t_min": 12, "t_max": 20, "tag": "舒適", "level": "good", "tip": "春暖花開，自駕最舒服" },
+        { "m": 5, "t_min": 16, "t_max": 24, "tag": "舒適", "level": "good", "tip": "博多咚打鼓祭、氣候舒爽" },
+        { "m": 6, "t_min": 20, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "九州梅雨雨量較大" },
+        { "m": 7, "t_min": 24, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "上半月梅雨尾聲、下旬酷暑" },
+        { "m": 8, "t_min": 25, "t_max": 33, "tag": "酷暑", "level": "warm", "tip": "酷暑且留意西南颱風路徑" },
+        { "m": 9, "t_min": 21, "t_max": 29, "tag": "颱風季", "level": "storm", "tip": "九州颱風最頻繁月份" },
+        { "m": 10, "t_min": 16, "t_max": 24, "tag": "舒適", "level": "good", "tip": "秋晴舒爽，極適合自駕" },
+        { "m": 11, "t_min": 10, "t_max": 18, "tag": "舒適", "level": "good", "tip": "紅葉與溫泉雙重享受" },
+        { "m": 12, "t_min": 6, "t_max": 12, "tag": "乾季", "level": "cool", "tip": "博多聖誕市集、泡湯旺季" }
+      ]
+    },
+    "OIT": {
+      "name_zh": "大分別府",
+      "country": "JP",
+      "lat": 33.2795,
+      "lon": 131.4975,
+      "climate_monthly": [
+        { "m": 1, "t_min": 3, "t_max": 11, "tag": "乾季", "level": "cool", "tip": "1 月乾冷晴朗，別府泡湯最佳季節" },
+        { "m": 2, "t_min": 3, "t_max": 11, "tag": "乾季", "level": "cool", "tip": "湯煙繚繞、由布院清晨易起霧" },
+        { "m": 3, "t_min": 6, "t_max": 15, "tag": "舒適", "level": "good", "tip": "春暖賞櫻與溫泉兼得" },
+        { "m": 4, "t_min": 11, "t_max": 20, "tag": "舒適", "level": "good", "tip": "別府八湯溫泉祭、氣候溫和" },
+        { "m": 5, "t_min": 15, "t_max": 24, "tag": "舒適", "level": "good", "tip": "九重高原新綠乾爽" },
+        { "m": 6, "t_min": 19, "t_max": 26, "tag": "雨季", "level": "rain", "tip": "梅雨多雨，適合慢宿溫泉旅館" },
+        { "m": 7, "t_min": 23, "t_max": 31, "tag": "酷暑", "level": "warm", "tip": "海風略緩暑氣，山區偶陣雨" },
+        { "m": 8, "t_min": 24, "t_max": 32, "tag": "酷暑", "level": "warm", "tip": "盛夏炎熱且留意颱風" },
+        { "m": 9, "t_min": 21, "t_max": 28, "tag": "颱風季", "level": "storm", "tip": "颱風好發期，海景線注意風雨" },
+        { "m": 10, "t_min": 15, "t_max": 23, "tag": "舒適", "level": "good", "tip": "晴朗秋爽、耶馬溪秋景啟幕" },
+        { "m": 11, "t_min": 10, "t_max": 18, "tag": "舒適", "level": "good", "tip": "由布院紅葉季、溫泉絕配" },
+        { "m": 12, "t_min": 5, "t_max": 12, "tag": "乾季", "level": "cool", "tip": "乾冷舒爽、別府聖誕煙火" }
+      ]
+    },
+    "OKA": {
+      "name_zh": "沖繩",
+      "country": "JP",
+      "lat": 26.2124,
+      "lon": 127.6809,
+      "climate_monthly": [
+        { "m": 1, "t_min": 15, "t_max": 20, "tag": "舒適", "level": "good", "tip": "避寒賞鯨與寒緋櫻，無法下海但極舒服" },
+        { "m": 2, "t_min": 15, "t_max": 20, "tag": "舒適", "level": "good", "tip": "日職春訓與櫻花季" },
+        { "m": 3, "t_min": 17, "t_max": 22, "tag": "舒適", "level": "good", "tip": "下旬陸續開海，溫和宜人" },
+        { "m": 4, "t_min": 19, "t_max": 24, "tag": "舒適", "level": "good", "tip": "海島最佳春末檔，陽光充足" },
+        { "m": 5, "t_min": 22, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "沖繩梅雨最早報到（5 月中～6 月中）" },
+        { "m": 6, "t_min": 25, "t_max": 30, "tag": "雨季", "level": "rain", "tip": "下旬出梅轉晴，藍海超美" },
+        { "m": 7, "t_min": 27, "t_max": 32, "tag": "酷暑", "level": "warm", "tip": "日照極強，留意防曬與颱風" },
+        { "m": 8, "t_min": 27, "t_max": 32, "tag": "颱風季", "level": "storm", "tip": "沖繩颱風最高峰月份" },
+        { "m": 9, "t_min": 26, "t_max": 31, "tag": "颱風季", "level": "storm", "tip": "仍有秋颱風險，海況多變" },
+        { "m": 10, "t_min": 23, "t_max": 28, "tag": "舒適", "level": "good", "tip": "颱風漸少、可玩水又不過熱" },
+        { "m": 11, "t_min": 20, "t_max": 25, "tag": "舒適", "level": "good", "tip": "微涼自駕與咖啡廳慢旅絕佳" },
+        { "m": 12, "t_min": 16, "t_max": 21, "tag": "舒適", "level": "good", "tip": "台灣 1.5h 避冬首選" }
+      ]
+    },
+    "CTS": {
+      "name_zh": "札幌北海道",
+      "country": "JP",
+      "lat": 43.0618,
+      "lon": 141.3545,
+      "climate_monthly": [
+        { "m": 1, "t_min": -7, "t_max": -1, "tag": "雪季", "level": "snow", "tip": "粉雪巔峰，滑雪與雪景溫泉必衝" },
+        { "m": 2, "t_min": -6, "t_max": 0, "tag": "雪季", "level": "snow", "tip": "札幌雪祭、流冰季最熱門" },
+        { "m": 3, "t_min": -3, "t_max": 4, "tag": "雪季", "level": "snow", "tip": "春雪融雪期，路面易濕滑" },
+        { "m": 4, "t_min": 3, "t_max": 12, "tag": "舒適", "level": "cool", "tip": "融雪轉春、下旬櫻花預備" },
+        { "m": 5, "t_min": 8, "t_max": 18, "tag": "舒適", "level": "good", "tip": "櫻花與芝櫻季，清爽無梅雨" },
+        { "m": 6, "t_min": 13, "t_max": 22, "tag": "舒適", "level": "good", "tip": "全日本唯一無梅雨避雨天堂" },
+        { "m": 7, "t_min": 17, "t_max": 26, "tag": "舒適", "level": "good", "tip": "富良野薰衣草巔峰、最佳避暑" },
+        { "m": 8, "t_min": 19, "t_max": 27, "tag": "舒適", "level": "good", "tip": "夏日花海與涼爽避暑首選" },
+        { "m": 9, "t_min": 14, "t_max": 22, "tag": "舒適", "level": "good", "tip": "大雪山最早紅葉、秋蟹開吃" },
+        { "m": 10, "t_min": 8, "t_max": 16, "tag": "舒適", "level": "good", "tip": "定山溪／札幌市區紅葉季" },
+        { "m": 11, "t_min": 1, "t_max": 8, "tag": "雪季", "level": "cool", "tip": "初雪降臨、白色樹燈登場" },
+        { "m": 12, "t_min": -4, "t_max": 2, "tag": "雪季", "level": "snow", "tip": "銀白耶誕雪季開跑" }
+      ]
+    },
+    "TAK": {
+      "name_zh": "高松四國",
+      "country": "JP",
+      "lat": 34.3428,
+      "lon": 134.0466,
+      "climate_monthly": [
+        { "m": 1, "t_min": 2, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "瀨戶內海晴朗少雨，烏龍麵暖胃" },
+        { "m": 2, "t_min": 2, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "栗林公園賞梅、少雨好開" },
+        { "m": 3, "t_min": 5, "t_max": 14, "tag": "舒適", "level": "good", "tip": "月底紫雲出山賞櫻啟幕" },
+        { "m": 4, "t_min": 10, "t_max": 20, "tag": "舒適", "level": "good", "tip": "跳島直島／小豆島黃金季" },
+        { "m": 5, "t_min": 15, "t_max": 24, "tag": "舒適", "level": "good", "tip": "海風柔和、瀨戶內最美時節" },
+        { "m": 6, "t_min": 20, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "梅雨季雨量較本州略少" },
+        { "m": 7, "t_min": 24, "t_max": 31, "tag": "酷暑", "level": "warm", "tip": "夏日跳島日照強、記得補水" },
+        { "m": 8, "t_min": 25, "t_max": 33, "tag": "酷暑", "level": "warm", "tip": "高松祭煙火＋阿波舞祭" },
+        { "m": 9, "t_min": 21, "t_max": 28, "tag": "颱風季", "level": "storm", "tip": "留意渡輪是否因風浪停航" },
+        { "m": 10, "t_min": 15, "t_max": 23, "tag": "舒適", "level": "good", "tip": "秋晴少雨，最佳瀨戶內跳島季" },
+        { "m": 11, "t_min": 9, "t_max": 17, "tag": "舒適", "level": "good", "tip": "寒霞溪與栗林公園紅葉絕景" },
+        { "m": 12, "t_min": 4, "t_max": 12, "tag": "乾季", "level": "cool", "tip": "晴天率高、道後泡湯佳" }
+      ]
+    },
+    "KMJ": {
+      "name_zh": "熊本",
+      "country": "JP",
+      "lat": 32.8031,
+      "lon": 130.7079,
+      "climate_monthly": [
+        { "m": 1, "t_min": 1, "t_max": 11, "tag": "乾季", "level": "cool", "tip": "阿蘇高原寒冷可能降雪，黑川溫泉極佳" },
+        { "m": 2, "t_min": 2, "t_max": 12, "tag": "乾季", "level": "cool", "tip": "早晚溫差大，山鹿燈籠浪漫" },
+        { "m": 3, "t_min": 6, "t_max": 16, "tag": "舒適", "level": "good", "tip": "熊本城櫻花綻放" },
+        { "m": 4, "t_min": 11, "t_max": 21, "tag": "舒適", "level": "good", "tip": "阿蘇草千里新綠、自駕黃金季" },
+        { "m": 5, "t_min": 16, "t_max": 25, "tag": "舒適", "level": "good", "tip": "乾爽明朗、阿蘇大草原超美" },
+        { "m": 6, "t_min": 20, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "中九州梅雨雨勢較明顯" },
+        { "m": 7, "t_min": 24, "t_max": 32, "tag": "雨季", "level": "rain", "tip": "豪雨好發期，山區自駕留意路況" },
+        { "m": 8, "t_min": 25, "t_max": 33, "tag": "酷暑", "level": "warm", "tip": "市區炎熱，可上阿蘇避暑" },
+        { "m": 9, "t_min": 21, "t_max": 29, "tag": "颱風季", "level": "storm", "tip": "九州秋颱好發期" },
+        { "m": 10, "t_min": 14, "t_max": 24, "tag": "舒適", "level": "good", "tip": "秋芒與高原自駕最佳月" },
+        { "m": 11, "t_min": 8, "t_max": 18, "tag": "舒適", "level": "good", "tip": "菊池溪谷紅葉、溫差宜人" },
+        { "m": 12, "t_min": 3, "t_max": 13, "tag": "乾季", "level": "cool", "tip": "乾冷好泡湯" }
+      ]
+    },
+    "SDJ": {
+      "name_zh": "仙台東北",
+      "country": "JP",
+      "lat": 38.2682,
+      "lon": 140.8694,
+      "climate_monthly": [
+        { "m": 1, "t_min": -1, "t_max": 5, "tag": "雪季", "level": "snow", "tip": "藏王樹冰與銀山溫泉雪景高峰" },
+        { "m": 2, "t_min": -1, "t_max": 6, "tag": "雪季", "level": "snow", "tip": "樹冰點燈與秘湯最美月份" },
+        { "m": 3, "t_min": 2, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "初春偏涼、山區仍積雪" },
+        { "m": 4, "t_min": 7, "t_max": 15, "tag": "舒適", "level": "good", "tip": "白石川堤一目千本櫻盛開" },
+        { "m": 5, "t_min": 12, "t_max": 20, "tag": "舒適", "level": "good", "tip": "新綠松島與東北自駕最舒爽" },
+        { "m": 6, "t_min": 16, "t_max": 23, "tag": "雨季", "level": "rain", "tip": "東北入梅較晚，涼爽偶雨" },
+        { "m": 7, "t_min": 20, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "下旬出梅轉夏" },
+        { "m": 8, "t_min": 21, "t_max": 29, "tag": "酷暑", "level": "warm", "tip": "仙台七夕祭＆東北夏祭最高潮" },
+        { "m": 9, "t_min": 17, "t_max": 25, "tag": "颱風季", "level": "storm", "tip": "秋意漸起，留意太平洋颱風" },
+        { "m": 10, "t_min": 11, "t_max": 19, "tag": "舒適", "level": "good", "tip": "鳴子峽與奧入瀨紅葉巔峰" },
+        { "m": 11, "t_min": 5, "t_max": 14, "tag": "舒適", "level": "cool", "tip": "秋末泡湯與牛舌美食佳" },
+        { "m": 12, "t_min": 1, "t_max": 8, "tag": "雪季", "level": "cool", "tip": "定禪寺通光之樂章、山區初雪" }
+      ]
+    },
+    "ICN": {
+      "name_zh": "首爾",
+      "country": "KR",
+      "lat": 37.5665,
+      "lon": 126.978,
+      "climate_monthly": [
+        { "m": 1, "t_min": -6, "t_max": 2, "tag": "雪季", "level": "snow", "tip": "乾冷零下，室內暖氣足須洋蔥穿搭" },
+        { "m": 2, "t_min": -3, "t_max": 5, "tag": "乾季", "level": "cool", "tip": "寒意猶存、逛街咖啡廳佳" },
+        { "m": 3, "t_min": 2, "t_max": 11, "tag": "舒適", "level": "cool", "tip": "早春偏涼，偶有沙塵" },
+        { "m": 4, "t_min": 8, "t_max": 18, "tag": "舒適", "level": "good", "tip": "首爾賞櫻黃金期，氣候宜人" },
+        { "m": 5, "t_min": 13, "t_max": 23, "tag": "舒適", "level": "good", "tip": "漢江野餐與追星採買絕佳月" },
+        { "m": 6, "t_min": 18, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "下旬進入梅雨季，漸趨濕熱" },
+        { "m": 7, "t_min": 22, "t_max": 29, "tag": "雨季", "level": "rain", "tip": "韓國梅雨雨量集中月" },
+        { "m": 8, "t_min": 22, "t_max": 30, "tag": "酷暑", "level": "warm", "tip": "悶熱酷暑＋偶有颱風" },
+        { "m": 9, "t_min": 17, "t_max": 26, "tag": "舒適", "level": "good", "tip": "秋爽轉晴（避開中秋連假）" },
+        { "m": 10, "t_min": 10, "t_max": 20, "tag": "舒適", "level": "good", "tip": "全年最舒適、南山與古宮楓紅" },
+        { "m": 11, "t_min": 3, "t_max": 12, "tag": "乾季", "level": "cool", "tip": "銀杏紛飛轉冷" },
+        { "m": 12, "t_min": -3, "t_max": 4, "tag": "雪季", "level": "snow", "tip": "耶誕燈飾與初雪氛圍濃" }
+      ]
+    },
+    "PUS": {
+      "name_zh": "釜山",
+      "country": "KR",
+      "lat": 35.1796,
+      "lon": 129.0756,
+      "climate_monthly": [
+        { "m": 1, "t_min": 0, "t_max": 8, "tag": "乾季", "level": "cool", "tip": "比首爾暖和少雪、海風偏強" },
+        { "m": 2, "t_min": 1, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "晴朗海景與海鮮市場佳" },
+        { "m": 3, "t_min": 5, "t_max": 14, "tag": "舒適", "level": "good", "tip": "月底搶先賞櫻" },
+        { "m": 4, "t_min": 10, "t_max": 18, "tag": "舒適", "level": "good", "tip": "鎮海與海雲台櫻花盛開" },
+        { "m": 5, "t_min": 14, "t_max": 22, "tag": "舒適", "level": "good", "tip": "海港微風極度舒適" },
+        { "m": 6, "t_min": 18, "t_max": 24, "tag": "雨季", "level": "rain", "tip": "梅雨與海霧較多" },
+        { "m": 7, "t_min": 22, "t_max": 28, "tag": "雨季", "level": "rain", "tip": "雨勢集中但海灘旺季開始" },
+        { "m": 8, "t_min": 23, "t_max": 30, "tag": "酷暑", "level": "warm", "tip": "海雲台避暑戲水高峰" },
+        { "m": 9, "t_min": 19, "t_max": 26, "tag": "颱風季", "level": "storm", "tip": "留意西南海面秋颱" },
+        { "m": 10, "t_min": 14, "t_max": 22, "tag": "舒適", "level": "good", "tip": "釜山影展與國際煙火節" },
+        { "m": 11, "t_min": 8, "t_max": 16, "tag": "舒適", "level": "good", "tip": "晴爽好逛、海景咖啡絕美" },
+        { "m": 12, "t_min": 2, "t_max": 10, "tag": "乾季", "level": "cool", "tip": "海雲台光之祭典" }
+      ]
+    },
+    "BKK": {
+      "name_zh": "曼谷",
+      "country": "TH",
+      "lat": 13.7563,
+      "lon": 100.5018,
+      "climate_monthly": [
+        { "m": 1, "t_min": 22, "t_max": 32, "tag": "乾季", "level": "good", "tip": "全年最舒適涼季，少雨好逛" },
+        { "m": 2, "t_min": 24, "t_max": 33, "tag": "乾季", "level": "good", "tip": "晴朗少雨、夜市與按摩首選" },
+        { "m": 3, "t_min": 25, "t_max": 34, "tag": "酷暑", "level": "warm", "tip": "進入熱季，白日體感偏高" },
+        { "m": 4, "t_min": 26, "t_max": 35, "tag": "酷暑", "level": "warm", "tip": "全年最熱＋潑水節高峰" },
+        { "m": 5, "t_min": 26, "t_max": 34, "tag": "雨季", "level": "rain", "tip": "雨季展開，午後短時強陣雨" },
+        { "m": 6, "t_min": 26, "t_max": 33, "tag": "雨季", "level": "rain", "tip": "午後陣雨但空檔多，機酒便宜" },
+        { "m": 7, "t_min": 25, "t_max": 33, "tag": "雨季", "level": "rain", "tip": "濕熱偶陣雨，適合百貨與 Spa" },
+        { "m": 8, "t_min": 25, "t_max": 33, "tag": "雨季", "level": "rain", "tip": "午後雷陣雨頻率增加" },
+        { "m": 9, "t_min": 25, "t_max": 32, "tag": "雨季", "level": "rain", "tip": "曼谷全年雨量最大月，易積水塞車" },
+        { "m": 10, "t_min": 24, "t_max": 32, "tag": "雨季", "level": "rain", "tip": "下旬雨勢漸歇轉入乾季" },
+        { "m": 11, "t_min": 24, "t_max": 32, "tag": "乾季", "level": "good", "tip": "乾季涼風回歸＋水燈節" },
+        { "m": 12, "t_min": 22, "t_max": 31, "tag": "乾季", "level": "good", "tip": "最宜人避寒旺季" }
+      ]
+    },
+    "CNX": {
+      "name_zh": "清邁",
+      "country": "TH",
+      "lat": 18.7883,
+      "lon": 98.9853,
+      "climate_monthly": [
+        { "m": 1, "t_min": 15, "t_max": 29, "tag": "乾季", "level": "good", "tip": "早晚微涼晴朗，清邁黃金季" },
+        { "m": 2, "t_min": 16, "t_max": 32, "tag": "乾季", "level": "warm", "tip": "花卉節美但下旬起留意山區燒山空品" },
+        { "m": 3, "t_min": 19, "t_max": 35, "tag": "酷暑", "level": "storm", "tip": "燒山季空品較差且高溫，建議避開" },
+        { "m": 4, "t_min": 22, "t_max": 36, "tag": "酷暑", "level": "warm", "tip": "高溫＋潑水節，下旬雨後空品改善" },
+        { "m": 5, "t_min": 23, "t_max": 34, "tag": "雨季", "level": "rain", "tip": "雨季洗去霧霾、山林翠綠" },
+        { "m": 6, "t_min": 23, "t_max": 32, "tag": "雨季", "level": "rain", "tip": "午後陣雨清涼，文青咖啡廳悠閒" },
+        { "m": 7, "t_min": 23, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "綠意盎然淡季高 CP 值" },
+        { "m": 8, "t_min": 23, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "雨量較高，山區行程留彈性" },
+        { "m": 9, "t_min": 23, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "雨季尾聲偶有豪雨" },
+        { "m": 10, "t_min": 21, "t_max": 31, "tag": "舒適", "level": "good", "tip": "轉晴變涼，機酒尚未全面漲價" },
+        { "m": 11, "t_min": 18, "t_max": 30, "tag": "乾季", "level": "good", "tip": "涼季＋天燈節，氣候滿分" },
+        { "m": 12, "t_min": 15, "t_max": 28, "tag": "乾季", "level": "good", "tip": "全年最舒爽乾季，早晚薄外套" }
+      ]
+    },
+    "DAD": {
+      "name_zh": "峴港",
+      "country": "VN",
+      "lat": 16.0544,
+      "lon": 108.2022,
+      "climate_monthly": [
+        { "m": 1, "t_min": 19, "t_max": 25, "tag": "舒適", "level": "good", "tip": "涼爽偶陣雨，逛會安與巴拿山佳" },
+        { "m": 2, "t_min": 20, "t_max": 26, "tag": "乾季", "level": "good", "tip": "乾季啟幕，氣候溫和少雨" },
+        { "m": 3, "t_min": 21, "t_max": 28, "tag": "乾季", "level": "good", "tip": "陽光充足不炙熱，海景度假極佳" },
+        { "m": 4, "t_min": 23, "t_max": 30, "tag": "乾季", "level": "good", "tip": "美溪沙灘黃金月（避開月底統一節）" },
+        { "m": 5, "t_min": 25, "t_max": 33, "tag": "乾季", "level": "good", "tip": "晴朗藍海、傍晚沙灘最美" },
+        { "m": 6, "t_min": 26, "t_max": 34, "tag": "酷暑", "level": "warm", "tip": "國際煙火節季，白日炎熱" },
+        { "m": 7, "t_min": 26, "t_max": 34, "tag": "酷暑", "level": "warm", "tip": "乾熱陽光強，適合泳池度假村" },
+        { "m": 8, "t_min": 25, "t_max": 34, "tag": "酷暑", "level": "warm", "tip": "下旬起偶有午後雷雨" },
+        { "m": 9, "t_min": 24, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "中越雨季展開，漸有風雨" },
+        { "m": 10, "t_min": 23, "t_max": 29, "tag": "颱風季", "level": "storm", "tip": "中越雨量與颱風最高峰，會安偶淹水" },
+        { "m": 11, "t_min": 21, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "仍有連續降雨機率" },
+        { "m": 12, "t_min": 19, "t_max": 25, "tag": "雨季", "level": "rain", "tip": "雨勢轉弱但雲多微涼" }
+      ]
+    },
+    "HAN": {
+      "name_zh": "河內",
+      "country": "VN",
+      "lat": 21.0285,
+      "lon": 105.8542,
+      "climate_monthly": [
+        { "m": 1, "t_min": 14, "t_max": 20, "tag": "乾季", "level": "cool", "tip": "北越微涼，下龍灣偶起霧" },
+        { "m": 2, "t_min": 15, "t_max": 21, "tag": "乾季", "level": "cool", "tip": "偶有毛毛春雨，溫和好逛" },
+        { "m": 3, "t_min": 18, "t_max": 23, "tag": "舒適", "level": "good", "tip": "回暖舒適，古城散步佳" },
+        { "m": 4, "t_min": 21, "t_max": 28, "tag": "舒適", "level": "good", "tip": "乾爽晴朗、下龍灣景觀清澈" },
+        { "m": 5, "t_min": 24, "t_max": 32, "tag": "酷暑", "level": "warm", "tip": "轉熱且陣雨漸增" },
+        { "m": 6, "t_min": 26, "t_max": 34, "tag": "雨季", "level": "rain", "tip": "悶熱多雷雨" },
+        { "m": 7, "t_min": 26, "t_max": 34, "tag": "雨季", "level": "rain", "tip": "高溫＋午後強降雨" },
+        { "m": 8, "t_min": 25, "t_max": 33, "tag": "颱風季", "level": "storm", "tip": "北越雨量高峰＋南海颱風" },
+        { "m": 9, "t_min": 24, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "下旬轉入北越涼秋" },
+        { "m": 10, "t_min": 22, "t_max": 29, "tag": "舒適", "level": "good", "tip": "河內全年最美秋季" },
+        { "m": 11, "t_min": 18, "t_max": 26, "tag": "乾季", "level": "good", "tip": "晴朗乾爽，陸龍灣／下龍灣滿分" },
+        { "m": 12, "t_min": 15, "t_max": 22, "tag": "乾季", "level": "good", "tip": "微涼少雨，咖啡文化最迷人" }
+      ]
+    },
+    "PQC": {
+      "name_zh": "富國島",
+      "country": "VN",
+      "lat": 10.2899,
+      "lon": 103.984,
+      "climate_monthly": [
+        { "m": 1, "t_min": 23, "t_max": 30, "tag": "乾季", "level": "good", "tip": "30 天免簽＋全年最美乾季海島" },
+        { "m": 2, "t_min": 24, "t_max": 31, "tag": "乾季", "level": "good", "tip": "風平浪靜、浮潛與日落滿分" },
+        { "m": 3, "t_min": 25, "t_max": 32, "tag": "乾季", "level": "good", "tip": "乾季晴空，避寒親子首選" },
+        { "m": 4, "t_min": 25, "t_max": 32, "tag": "乾季", "level": "good", "tip": "乾季尾聲偏熱但少雨" },
+        { "m": 5, "t_min": 25, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "西南季風轉入雨季" },
+        { "m": 6, "t_min": 25, "t_max": 30, "tag": "雨季", "level": "rain", "tip": "陣雨交替，度假村價格親民" },
+        { "m": 7, "t_min": 25, "t_max": 30, "tag": "雨季", "level": "rain", "tip": "海浪略大，安排陸上樂園與泳池" },
+        { "m": 8, "t_min": 25, "t_max": 30, "tag": "雨季", "level": "rain", "tip": "雨量較高但氣溫不悶" },
+        { "m": 9, "t_min": 24, "t_max": 29, "tag": "雨季", "level": "storm", "tip": "全年雨量最多月，出海船班易受影響" },
+        { "m": 10, "t_min": 24, "t_max": 30, "tag": "雨季", "level": "rain", "tip": "下旬逐漸轉乾" },
+        { "m": 11, "t_min": 24, "t_max": 30, "tag": "乾季", "level": "good", "tip": "乾季回歸，海水清澈" },
+        { "m": 12, "t_min": 23, "t_max": 30, "tag": "乾季", "level": "good", "tip": "跨年海島旺季，晴朗無雨" }
+      ]
+    },
+    "CXR": {
+      "name_zh": "芽莊",
+      "country": "VN",
+      "lat": 12.2388,
+      "lon": 109.1967,
+      "climate_monthly": [
+        { "m": 1, "t_min": 21, "t_max": 27, "tag": "乾季", "level": "good", "tip": "乾季展開，氣溫舒適不曬" },
+        { "m": 2, "t_min": 21, "t_max": 28, "tag": "乾季", "level": "good", "tip": "晴朗少雨，海灣能見度佳" },
+        { "m": 3, "t_min": 22, "t_max": 29, "tag": "乾季", "level": "good", "tip": "最佳海島泥漿浴與浮潛月" },
+        { "m": 4, "t_min": 24, "t_max": 31, "tag": "乾季", "level": "good", "tip": "穩定好天氣、陽光充沛" },
+        { "m": 5, "t_min": 25, "t_max": 32, "tag": "乾季", "level": "good", "tip": "乾爽海島旺檔" },
+        { "m": 6, "t_min": 25, "t_max": 33, "tag": "酷暑", "level": "warm", "tip": "炎熱少雨，適合海灘度假" },
+        { "m": 7, "t_min": 25, "t_max": 33, "tag": "酷暑", "level": "warm", "tip": "海風舒爽但日照強" },
+        { "m": 8, "t_min": 25, "t_max": 33, "tag": "酷暑", "level": "warm", "tip": "白日熱、傍晚偶有陣雨" },
+        { "m": 9, "t_min": 24, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "中南越雨季開始" },
+        { "m": 10, "t_min": 23, "t_max": 29, "tag": "雨季", "level": "rain", "tip": "降雨明顯增加" },
+        { "m": 11, "t_min": 22, "t_max": 28, "tag": "颱風季", "level": "storm", "tip": "芽莊全年雨量最高峰" },
+        { "m": 12, "t_min": 21, "t_max": 27, "tag": "雨季", "level": "rain", "tip": "雨勢漸收、海況趨穩" }
+      ]
+    },
+    "HKG": {
+      "name_zh": "香港",
+      "country": "HK",
+      "lat": 22.3193,
+      "lon": 114.1694,
+      "climate_monthly": [
+        { "m": 1, "t_min": 14, "t_max": 19, "tag": "乾季", "level": "good", "tip": "乾爽微涼，美食與太平山景觀佳" },
+        { "m": 2, "t_min": 15, "t_max": 19, "tag": "乾季", "level": "good", "tip": "偶有回南天潮濕" },
+        { "m": 3, "t_min": 17, "t_max": 22, "tag": "舒適", "level": "good", "tip": "溫和潮濕，藝術月展覽多" },
+        { "m": 4, "t_min": 20, "t_max": 25, "tag": "舒適", "level": "good", "tip": "春暖偶陣雨" },
+        { "m": 5, "t_min": 24, "t_max": 29, "tag": "雨季", "level": "rain", "tip": "悶熱與驟雨增多" },
+        { "m": 6, "t_min": 26, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "高溫多暴雨" },
+        { "m": 7, "t_min": 27, "t_max": 32, "tag": "酷暑", "level": "warm", "tip": "酷熱且開始有颱風" },
+        { "m": 8, "t_min": 27, "t_max": 32, "tag": "颱風季", "level": "storm", "tip": "八號風球好發月" },
+        { "m": 9, "t_min": 26, "t_max": 31, "tag": "颱風季", "level": "storm", "tip": "秋颱頻繁期" },
+        { "m": 10, "t_min": 23, "t_max": 28, "tag": "舒適", "level": "good", "tip": "秋高氣爽、行山與逛街滿分" },
+        { "m": 11, "t_min": 19, "t_max": 24, "tag": "舒適", "level": "good", "tip": "全年最宜人月份" },
+        { "m": 12, "t_min": 15, "t_max": 20, "tag": "乾季", "level": "good", "tip": "晴朗微涼、聖誕氣氛濃" }
+      ]
+    },
+    "MFM": {
+      "name_zh": "澳門",
+      "country": "MO",
+      "lat": 22.1987,
+      "lon": 113.5439,
+      "climate_monthly": [
+        { "m": 1, "t_min": 13, "t_max": 18, "tag": "乾季", "level": "good", "tip": "乾爽涼快，歷史城區散步絕佳" },
+        { "m": 2, "t_min": 14, "t_max": 19, "tag": "乾季", "level": "good", "tip": "新春氣息濃厚" },
+        { "m": 3, "t_min": 17, "t_max": 21, "tag": "舒適", "level": "good", "tip": "溫和潮濕" },
+        { "m": 4, "t_min": 20, "t_max": 25, "tag": "舒適", "level": "good", "tip": "春暖微雨" },
+        { "m": 5, "t_min": 24, "t_max": 29, "tag": "雨季", "level": "rain", "tip": "陣雨增加，多室內度假村活動" },
+        { "m": 6, "t_min": 26, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "高溫多雨" },
+        { "m": 7, "t_min": 26, "t_max": 32, "tag": "酷暑", "level": "warm", "tip": "酷暑日照強" },
+        { "m": 8, "t_min": 26, "t_max": 32, "tag": "颱風季", "level": "storm", "tip": "珠江口颱風好發期" },
+        { "m": 9, "t_min": 25, "t_max": 31, "tag": "颱風季", "level": "storm", "tip": "國際煙花匯演＋留意秋颱" },
+        { "m": 10, "t_min": 23, "t_max": 28, "tag": "舒適", "level": "good", "tip": "涼爽晴朗，最佳週末快閃" },
+        { "m": 11, "t_min": 18, "t_max": 24, "tag": "舒適", "level": "good", "tip": "格蘭披治大賽車＋絕佳氣候" },
+        { "m": 12, "t_min": 14, "t_max": 20, "tag": "乾季", "level": "good", "tip": "幻彩耀濠江燈飾季" }
+      ]
+    },
+    "SIN": {
+      "name_zh": "新加坡",
+      "country": "SG",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "climate_monthly": [
+        { "m": 1, "t_min": 24, "t_max": 30, "tag": "雨季", "level": "rain", "tip": "東北季風陣雨，氣溫相對涼爽" },
+        { "m": 2, "t_min": 24, "t_max": 31, "tag": "乾季", "level": "good", "tip": "全年相對少雨期，晴朗好拍" },
+        { "m": 3, "t_min": 25, "t_max": 32, "tag": "乾季", "level": "good", "tip": "陽光充沛，偶有短暫雷雨" },
+        { "m": 4, "t_min": 25, "t_max": 32, "tag": "酷暑", "level": "warm", "tip": "高溫潮濕，多用冷氣連通道" },
+        { "m": 5, "t_min": 25, "t_max": 32, "tag": "酷暑", "level": "warm", "tip": "全年偏熱月，午後陣雨快去" },
+        { "m": 6, "t_min": 25, "t_max": 32, "tag": "舒適", "level": "good", "tip": "年中大促、降雨較少" },
+        { "m": 7, "t_min": 25, "t_max": 31, "tag": "舒適", "level": "good", "tip": "降雨偏低，聖淘沙玩水佳" },
+        { "m": 8, "t_min": 25, "t_max": 31, "tag": "舒適", "level": "good", "tip": "國慶月晴天多" },
+        { "m": 9, "t_min": 25, "t_max": 31, "tag": "舒適", "level": "good", "tip": "F1 夜賽季、午後短陣雨" },
+        { "m": 10, "t_min": 25, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "季風轉換期陣雨增加" },
+        { "m": 11, "t_min": 24, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "雷陣雨頻繁，必備晴雨傘" },
+        { "m": 12, "t_min": 24, "t_max": 30, "tag": "雨季", "level": "rain", "tip": "烏節路耶誕燈飾、全年雨量高峰" }
+      ]
+    },
+    "KUL": {
+      "name_zh": "吉隆坡",
+      "country": "MY",
+      "lat": 3.139,
+      "lon": 101.6869,
+      "climate_monthly": [
+        { "m": 1, "t_min": 23, "t_max": 32, "tag": "乾季", "level": "good", "tip": "西岸相對少雨，市區逛吃佳" },
+        { "m": 2, "t_min": 23, "t_max": 33, "tag": "乾季", "level": "good", "tip": "晴朗溫暖、少有長雨" },
+        { "m": 3, "t_min": 24, "t_max": 33, "tag": "酷暑", "level": "warm", "tip": "午後偶雷陣雨" },
+        { "m": 4, "t_min": 24, "t_max": 33, "tag": "雨季", "level": "rain", "tip": "季風轉換午後強陣雨" },
+        { "m": 5, "t_min": 24, "t_max": 33, "tag": "舒適", "level": "good", "tip": "雨量趨緩，晴天居多" },
+        { "m": 6, "t_min": 24, "t_max": 33, "tag": "乾季", "level": "good", "tip": "相對乾爽、適合親子雙威樂園" },
+        { "m": 7, "t_min": 23, "t_max": 32, "tag": "乾季", "level": "good", "tip": "雨量最少月份之一" },
+        { "m": 8, "t_min": 23, "t_max": 32, "tag": "乾季", "level": "good", "tip": "少雨好走、高 CP 值五星飯店" },
+        { "m": 9, "t_min": 23, "t_max": 32, "tag": "雨季", "level": "rain", "tip": "陣雨漸增" },
+        { "m": 10, "t_min": 23, "t_max": 32, "tag": "雨季", "level": "rain", "tip": "午後雷陣雨高峰" },
+        { "m": 11, "t_min": 23, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "全年雨量最多月" },
+        { "m": 12, "t_min": 23, "t_max": 31, "tag": "雨季", "level": "rain", "tip": "午後短雨，室內商場友善" }
+      ]
+    }
+  }
+}

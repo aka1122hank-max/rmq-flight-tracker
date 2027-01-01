@@ -56,6 +56,9 @@
     let DASH = null;
     let LEDGER = null;
     let FORWARD_CAL = null;
+    let DEST_INTEL = null;
+    let LIVE_INTEL = null;
+    let CLEARANCE_LIVE_DEALS = [];
     let PAX = 2;
     let ROOMS = 1;
     let HOTEL_TIER = "light";
@@ -215,14 +218,15 @@
     let APP_MODE = "radar";
 
     const APP_MODES = {
-      radar:   { btn: "modeRadarBtn",   shell: "radarShell" },
-      atlas:   { btn: "modeAtlasBtn",   shell: "atlasShell" },
-      studio:  { btn: "modeStudioBtn",  shell: "studioShell" },
-      journal: { btn: "modeJournalBtn", shell: "journalShell" },
-      trends:  { btn: "modeTrendsBtn",  shell: "trendsShell" }
+      overview: { btn: "modeOverviewBtn", shell: "overviewShell" },
+      radar:    { btn: "modeRadarBtn",    shell: "radarShell" },
+      atlas:    { btn: "modeAtlasBtn",    shell: "atlasShell" },
+      studio:   { btn: "modeStudioBtn",   shell: "studioShell" },
+      journal:  { btn: "modeJournalBtn",  shell: "journalShell" },
+      trends:   { btn: "modeTrendsBtn",   shell: "trendsShell" }
     };
 
-    // Single source of truth for the 5 main stages: every shell/button is toggled here, nowhere else.
+    // Single source of truth for the main stages: every shell/button is toggled here, nowhere else.
     function switchAppMode(mode) {
       if (!APP_MODES[mode]) mode = "radar";
       if (mode === "atlas" && !ATLAS_USER_PICKED_REG) {
@@ -240,7 +244,9 @@
       const dock = document.getElementById("compareDock");
       if (dock) dock.style.display = "none";
 
-      if (mode === "radar") {
+      if (mode === "overview") {
+        if (typeof renderOverviewDashboard === "function") renderOverviewDashboard();
+      } else if (mode === "radar") {
         renderCompareDock();
       } else if (mode === "studio") {
         if (!STUDIO_STATE) loadStudioCity(CURATION?.cities?.[SELECTED_KEY] ? SELECTED_KEY : "NRT");
@@ -295,7 +301,7 @@
         } else if (qMode === "studio") {
           switchAppMode("studio");
         }
-        if (["atlas", "journal", "trends"].includes(qMode)) switchAppMode(qMode);
+        if (["overview", "atlas", "journal", "trends"].includes(qMode)) switchAppMode(qMode);
       } catch (_) {}
       handlePwaUrlShortcuts();
     }

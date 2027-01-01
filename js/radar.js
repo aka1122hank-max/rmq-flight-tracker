@@ -838,12 +838,15 @@
       
       const bust = "?t=" + Date.now();
       try {
-        const [dRes, lRes, cRes, mRes, fRes] = await Promise.all([
+        const [dRes, lRes, cRes, mRes, fRes, diRes, liRes, clRes] = await Promise.all([
           fetch("./dashboard_data.json" + bust),
           fetch("./price_ledger.json" + bust),
           fetch("./travel_curation.json" + bust).catch(() => ({ ok: false })),
           fetch("./missions.json" + bust).catch(() => ({ ok: false })),
-          fetch("./forward_calendar.json" + bust).catch(() => ({ ok: false }))
+          fetch("./forward_calendar.json" + bust).catch(() => ({ ok: false })),
+          fetch("./data/dest_intel_2027.json" + bust).catch(() => ({ ok: false })),
+          fetch("./data/live_intel.json" + bust).catch(() => ({ ok: false })),
+          fetch("./data/clearance_live.json" + bust).catch(() => ({ ok: false }))
         ]);
         CURATION = (cRes && cRes.ok) ? await cRes.json() : FALLBACK_CURATION;
         if (mRes && mRes.ok) {
@@ -858,6 +861,16 @@
         }
         if (fRes && fRes.ok) {
           FORWARD_CAL = await fRes.json();
+        }
+        if (diRes && diRes.ok) {
+          DEST_INTEL = await diRes.json();
+        }
+        if (liRes && liRes.ok) {
+          LIVE_INTEL = await liRes.json();
+        }
+        if (clRes && clRes.ok) {
+          const clJson = await clRes.json();
+          CLEARANCE_LIVE_DEALS = Array.isArray(clJson?.deals) ? clJson.deals : [];
         }
         if (!dRes.ok) throw new Error("missing");
         DASH = normalizeData(await dRes.json());
@@ -895,6 +908,7 @@
       renderMissionsStrip();
       renderForwardWall();
       if (APP_MODE === "atlas") renderSakeAtlas();
+      if (APP_MODE === "overview" && typeof renderOverviewDashboard === "function") renderOverviewDashboard();
     }
 
     function renderHeaderAndKpis() {
@@ -1117,6 +1131,135 @@
       };
     }
 
+    // ==========================================
+    // v8.5.0 Go-Readiness Gate (Visa + BOCA Risk + Holidays + Monthly Climate)
+    // ==========================================
+    const DEST_TO_COUNTRY_FALLBACK = {
+      NRT: "JP", HND: "JP", TYO: "JP", KIX: "JP", NGO: "JP", FUK: "JP", OKA: "JP",
+      CTS: "JP", TAK: "JP", KMJ: "JP", OIT: "JP", HSG: "JP", KKJ: "JP", KMQ: "JP",
+      SDJ: "JP", OKJ: "JP", ISG: "JP", HKD: "JP", AKJ: "JP", KMI: "JP", YGJ: "JP",
+      KCZ: "JP", HNA: "JP", AXT: "JP", FKS: "JP", KIJ: "JP", IBR: "JP",
+      ICN: "KR", PUS: "KR", GMP: "KR",
+      BKK: "TH", DMK: "TH", CNX: "TH", HKT: "TH",
+      DAD: "VN", HAN: "VN", PQC: "VN", CXR: "VN", SGN: "VN",
+      HKG: "HK", MFM: "MO", SIN: "SG", KUL: "MY"
+    };
+
+    function _stripOriginPrefix(code) {
+      const c = String(code || "").trim().toUpperCase();
+      return c.replace(/^(?:RMQ|TPE|KHH|TSA|TNN)_/, "");
+    }
+
+    function resolveIntelCityCode(destCode) {
+      const raw = _stripOriginPrefix(destCode);
+      if (DEST_INTEL?.cities?.[raw]) return raw;
+      const aliased = DEST_INTEL?.city_aliases?.[raw];
+      if (aliased && DEST_INTEL?.cities?.[aliased]) return aliased;
+      return raw;
+    }
+
+    function getCountryCodeForDest(destCode) {
+      const raw = _stripOriginPrefix(destCode);
+      const resolved = resolveIntelCityCode(raw);
+      return DEST_INTEL?.cities?.[resolved]?.country || DEST_TO_COUNTRY_FALLBACK[raw] || DEST_TO_COUNTRY_FALLBACK[resolved] || "JP";
+    }
+
+    function getVisaInfoForDest(destCode) {
+      const raw = _stripOriginPrefix(destCode);
+      const cc = getCountryCodeForDest(raw);
+      const cObj = DEST_INTEL?.countries?.[cc];
+      const base = cObj?.visa_tw || {
+        type: cc === "VN" ? "e-Visa" : "免簽",
+        stay_days: cc === "JP" || cc === "KR" ? 90 : (cc === "TH" ? 60 : 30),
+        processing_workdays: cc === "VN" && raw !== "PQC" ? 5 : 0,
+        fee_note: cc === "VN" && raw !== "PQC" ? "US$25" : "免費",
+        digital_card: cc === "JP" ? "VJW" : (cc === "TH" ? "TDAC" : ""),
+        go_now_48h: !(cc === "VN" && raw !== "PQC"),
+        note: ""
+      };
+      if (base.exceptions && base.exceptions[raw]) {
+        return { ...base, ...base.exceptions[raw], isException: true, countryCode: cc, countryName: cObj?.name_zh || cc };
+      }
+      return { ...base, isException: false, countryCode: cc, countryName: cObj?.name_zh || cc };
+    }
+
+    function evaluateVisaReadiness(destCode, depDateStr) {
+      const visaInfo = getVisaInfoForDest(destCode);
+      const workdays = Number(visaInfo.processing_workdays) || 0;
+      let daysUntil = null;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(depDateStr || ""))) {
+        const now = new Date();
+        const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const depMs = new Date(depDateStr + "T00:00:00").getTime();
+        daysUntil = Math.round((depMs - todayMs) / 86400000);
+      }
+      const needCalDays = workdays > 0 ? Math.ceil(workdays * 1.45) + 2 : 0;
+      if (workdays <= 0) {
+        return {
+          status: "go_now",
+          label: "可說走就走",
+          tone: "ok",
+          daysUntil,
+          workdays: 0,
+          visaInfo,
+          detail: `${visaInfo.type} ${visaInfo.stay_days}天`
+        };
+      }
+      if (daysUntil !== null && daysUntil <= needCalDays) {
+        return {
+          status: "visa_urgent",
+          label: "簽證急件風險",
+          tone: "danger",
+          daysUntil,
+          workdays,
+          visaInfo,
+          detail: `距出發 ${Math.max(daysUntil, 0)} 天，${visaInfo.type} 需約 ${workdays} 工作天`
+        };
+      }
+      return {
+        status: "visa_advance",
+        label: "需提前辦簽",
+        tone: "warn",
+        daysUntil,
+        workdays,
+        visaInfo,
+        detail: `${visaInfo.type} 約需 ${workdays} 工作天`
+      };
+    }
+
+    function getBocaAlertForDest(destCode) {
+      const cc = getCountryCodeForDest(destCode);
+      const entry = LIVE_INTEL?.boca_alerts?.[cc];
+      const level = String(entry?.level || "gray").toLowerCase();
+      const demoteScore = level === "red" ? -35 : (level === "orange" ? -18 : 0);
+      return {
+        country: cc,
+        name_zh: entry?.name_zh || DEST_INTEL?.countries?.[cc]?.name_zh || cc,
+        level,
+        level_num: Number(entry?.level_num) || (level === "red" ? 4 : level === "orange" ? 3 : level === "yellow" ? 2 : 1),
+        label: entry?.label || (level === "gray" ? "灰色提醒" : level === "yellow" ? "黃色注意" : level === "orange" ? "橙色避免前往" : "紅色不宜前往"),
+        effective_date: entry?.effective_date || "",
+        summary: entry?.summary || "",
+        sub_alerts: Array.isArray(entry?.sub_alerts) ? entry.sub_alerts : [],
+        source: entry?.source || "BOCA",
+        source_url: entry?.source_url || "https://www.boca.gov.tw/sp-trwa-list-1.html",
+        visible: level !== "gray",
+        demoteScore
+      };
+    }
+
+    function getHolidaysInRange(countryCode, startYmd, endYmd) {
+      const list = DEST_INTEL?.countries?.[countryCode]?.holidays_2027 || [];
+      if (!startYmd || !endYmd) return [];
+      return list.filter(h => h.start <= endYmd && h.end >= startYmd);
+    }
+
+    function getMonthlyClimateForDest(destCode, monthNum) {
+      const resolved = resolveIntelCityCode(destCode);
+      const arr = DEST_INTEL?.cities?.[resolved]?.climate_monthly || [];
+      return arr.find(x => Number(x.m) === Number(monthNum)) || null;
+    }
+
     function getFilteredRoutesWithPkg() {
       const fOrigin = document.getElementById("fOrigin").value;
       const fRegion = document.getElementById("fRegion").value;
@@ -1151,7 +1294,9 @@
         if (fSort === "real_cost") return a.real_cost - b.real_cost;
         if (fSort === "hotel_price") return pkgMap.get(a.key).nightly - pkgMap.get(b.key).nightly;
         if (fSort === "leave_days") return (a.leave_days ?? 99) - (b.leave_days ?? 99);
-        return b.score - a.score;
+        const effB = (Number(b.score) || 0) + getBocaAlertForDest(b.dest).demoteScore;
+        const effA = (Number(a.score) || 0) + getBocaAlertForDest(a.dest).demoteScore;
+        return effB - effA;
       });
       return { list, pkgMap };
     }
@@ -1193,6 +1338,8 @@
         const sig = getActionSignalBadge(r.action_signal || (r.grade === "S" ? "buy" : (r.grade === "A" ? "watch" : "hold")));
         const fscCap = getFscSpreadCapsule(r);
         const isEarlyTpe = Boolean((r.is_early_flight || /0[5-7]:\d{2}|08:[0-2]\d/.test(String(r.time_slot || ""))) && r.origin === "TPE");
+        const boca = getBocaAlertForDest(r.dest);
+        const visaGate = evaluateVisaReadiness(r.dest, r.dep_date);
 
         const cli = r.climate || { code: "golden", short: "黃金季" };
         const cliCls = "b-cli-" + (cli.code || "golden");
@@ -1203,6 +1350,12 @@
 
         // Layer 1 priority alert (at most 1 in core status row; overflow goes to subTags)
         const priorityAlerts = [];
+        if (boca.level === "red" || boca.level === "orange") {
+          priorityAlerts.push(`<span class="badge b-boca-${boca.level}" title="${escapeHtml(boca.summary)}">⚠ ${escapeHtml(boca.label)}</span>`);
+        }
+        if (visaGate.status === "visa_urgent") {
+          priorityAlerts.push(`<span class="badge b-s" title="${escapeHtml(visaGate.detail)}">⚠ 簽證急件風險</span>`);
+        }
         if (r.school_conflict) priorityAlerts.push(`<span class="badge b-s">⚠ ${escapeHtml(r.school_conflict)}</span>`);
         if (customHit) priorityAlerts.push('<span class="badge b-custom-hit">★ 達自訂目標</span>');
         if (showRecordLow) priorityAlerts.push('<span class="badge b-s">史低</span>');
@@ -1215,6 +1368,8 @@
           `<span class="badge ${fresh.cls}" title="${escapeHtml(fresh.title)}">${escapeHtml(fresh.text)}</span>`,
           `<span class="badge ${twCls}">${escapeHtml(r.travel_window.short)}</span>`
         ];
+        if (boca.level === "yellow") subTags.push(`<span class="badge b-boca-yellow" title="${escapeHtml(boca.summary)}">⚠ 黃燈注意</span>`);
+        if (visaGate.status === "visa_advance") subTags.push(`<span class="badge b-visa-warn" title="${escapeHtml(visaGate.detail)}">需提前辦簽</span>`);
         if (isEarlyTpe) subTags.push('<span class="badge b-early">🌙 凌晨發車</span>');
         if (r.has_peak_night) subTags.push(`<span class="badge b-hotel-hi">連假/週六×${r.peak_nights_count || 1}晚</span>`);
         subTags.push(`<span class="badge ${cliCls}">${escapeHtml(cli.short)}</span>`);
@@ -2151,18 +2306,21 @@
     }
 
     let PENDING_PARSED_DEALS = [];
+    let CLEARANCE_HIDE_GROUP_TOUR = true;
 
     const CITY_DICT_V6 = [
-      ["東京成田", "NRT", "jp", 4600], ["東京羽田", "HND", "jp", 4800], ["東京", "NRT", "jp", 4600], ["成田", "NRT", "jp", 4600],
+      ["東京成田", "NRT", "jp", 4600], ["東京羽田", "HND", "jp", 4800], ["東京", "NRT", "jp", 4600], ["成田", "NRT", "jp", 4600], ["羽田", "HND", "jp", 4800],
       ["大阪關西", "KIX", "jp", 4200], ["大阪", "KIX", "jp", 4200], ["關西", "KIX", "jp", 4200],
       ["名古屋", "NGO", "jp", 3700], ["高松", "TAK", "jp", 3500], ["熊本", "KMJ", "jp", 3600],
       ["福岡", "FUK", "jp", 4100], ["北九州", "KKJ", "jp", 3300], ["大分", "OIT", "jp", 3900],
       ["小松", "KMQ", "jp", 3800], ["沖繩", "OKA", "jp", 4100], ["那霸", "OKA", "jp", 4100],
-      ["石垣島", "ISG", "jp", 4500], ["石垣", "ISG", "jp", 4500], ["札幌", "CTS", "jp", 4300],
+      ["石垣島", "ISG", "jp", 4500], ["石垣", "ISG", "jp", 4500], ["札幌", "CTS", "jp", 4300], ["北海道", "CTS", "jp", 4300],
       ["函館", "HKD", "jp", 3800], ["仙台", "SDJ", "jp", 3600], ["秋田", "AXT", "jp", 3300],
-      ["岡山", "OKJ", "jp", 3400], ["佐賀", "HSG", "jp", 3300], ["峴港", "DAD", "sea", 3600],
-      ["河內", "HAN", "sea", 3200], ["富國島", "PQC", "sea", 4200], ["曼谷", "BKK", "sea", 3600],
-      ["清邁", "CNX", "sea", 3300], ["首爾", "ICN", "kr", 3900]
+      ["岡山", "OKJ", "jp", 3400], ["佐賀", "HSG", "jp", 3300],
+      ["峴港", "DAD", "sea", 3600], ["河內", "HAN", "sea", 3200], ["富國島", "PQC", "sea", 4200], ["芽莊", "CXR", "sea", 3400],
+      ["曼谷", "BKK", "sea", 3600], ["清邁", "CNX", "sea", 3300],
+      ["首爾", "ICN", "kr", 3900], ["釜山", "PUS", "kr", 3500],
+      ["香港", "HKG", "sea", 4500], ["澳門", "MFM", "sea", 4200], ["新加坡", "SIN", "sea", 5200], ["吉隆坡", "KUL", "sea", 3200]
     ];
 
     const AIRLINE_DICT_V6 = [
@@ -2171,17 +2329,24 @@
       ["長榮航空", "長榮", true], ["長榮", "長榮", true], ["BR", "長榮", true],
       ["中華航空", "華航", true], ["華航", "華航", true], ["CI", "華航", true],
       ["星悅航空", "星悅", true], ["星悅", "星悅", true],
-      ["樂桃航空", "樂桃", false], ["樂桃", "樂桃", false],
-      ["酷航", "酷航", false], ["越捷航空", "越捷", false], ["越捷", "越捷", false],
+      ["樂桃航空", "樂桃", false], ["樂桃", "樂桃", false], ["MM", "樂桃", false],
+      ["捷星日本", "捷星", false], ["捷星", "捷星", false], ["GK", "捷星", false],
+      ["酷航", "酷航", false], ["TR", "酷航", false],
+      ["泰越捷", "泰越捷", false], ["越捷航空", "越捷", false], ["越捷", "越捷", false], ["VJ", "越捷", false],
+      ["泰亞航", "泰亞航", false], ["亞航", "亞航", false], ["FD", "泰亞航", false], ["AK", "亞航", false],
+      ["德威航空", "德威", false], ["德威", "德威", false], ["濟州航空", "濟州", false], ["真航空", "真航空", false], ["釜山航空", "釜山", false],
+      ["韓亞航空", "韓亞", true], ["大韓航空", "大韓", true],
       ["日航", "日航", true], ["全日空", "ANA", true], ["國泰", "國泰", true]
     ];
 
     function getAllClearanceDeals() {
       const fromDash = Array.isArray(DASH?.clearance_deals) ? DASH.clearance_deals : [];
-      const merged = [...USER_CLEARANCE_DEALS, ...fromDash];
+      const fromLive = Array.isArray(CLEARANCE_LIVE_DEALS) ? CLEARANCE_LIVE_DEALS : [];
+      const merged = [...USER_CLEARANCE_DEALS, ...fromLive, ...fromDash];
       const seen = new Set();
       return merged.filter(d => {
-        const sig = `${d.dep_date}_${d.airline}_${d.dest_name}_${d.price}`;
+        if (!d) return false;
+        const sig = `${d.dep_date}_${d.origin || ""}_${d.dest || d.dest_name}_${d.airline}_${d.price}_${d.deal_type || ""}`;
         if (seen.has(sig)) return false;
         seen.add(sig);
         return true;
@@ -2200,6 +2365,12 @@
       if (isOpen) document.getElementById("clearancePasteInput").focus();
     }
 
+    function toggleClearanceHideGroupTour(checked) {
+      CLEARANCE_HIDE_GROUP_TOUR = typeof checked === "boolean" ? checked : !CLEARANCE_HIDE_GROUP_TOUR;
+      if (PENDING_PARSED_DEALS.length) renderParsedClearancePreview(PENDING_PARSED_DEALS);
+      if (APP_MODE === "overview" && typeof renderOverviewDashboard === "function") renderOverviewDashboard();
+    }
+
     function fillSampleClearancePost(kind) {
       const ta = document.getElementById("clearancePasteInput");
       if (kind === "package") {
@@ -2208,6 +2379,8 @@
         ta.value = `✈️搭星宇 東京5天機票 11800\n🚨限量6席 只賣到今天\n💵：11,800/席 📅：12/28\n老K清倉機票\n▶️去程 JX1800 桃園 10:00 ➔ 成田14:10\n▶️回程 JX801 成田 13:45 ➔ 桃園 16:50\n✅含稅 ✅含機上餐 均為現金價\n🎒含托運行李23公斤/件+手提行李7公斤\n🌟訂單一經確認無法退款、改期、換人`;
       } else if (kind === "openjaw") {
         ta.value = `12/09 虎航 | 大分進／佐賀出 5日 | IT750 / IT247 | 6999→4 | 含託運20kg+手提10kg\n11/26 虎航 | 小松進／名古屋出 5日 | IT252 / IT209 | 9888→2 | 含託運20kg`;
+      } else if (kind === "compound") {
+        ta.value = `✈️ 星宇航空 東京5天純機票（桃園出發・含託運23kg）\n15,999/席：2/08、2/09\n17,999/席：2/07\n去程 02:30 ➔ 06:40 紅眼班機｜現金價｜不可退改\n---\n【超值團體旅遊】團號 KR270118 首爾5日 韓亞航空 桃園出發\n01/18 NT$ 14,900/人｜不進人蔘、保密切結書、特色合菜景點全覽\n---\n01/05 越捷航空 | 台中峴港5日 | 6,999→3 | 現金價 不可退改`;
       } else {
         ta.value = `12/26 虎航 | 石垣島5日 | 4999→2\n12/26 華航 | 高雄高松6日 | 7999→8\n12/28 星宇航空 | 東京5日 | 11800→6\n12/31 樂桃 | 名古屋5日 | 9800→3\n12/31 長榮 | 小松5日 | 12800→8`;
       }
@@ -2243,22 +2416,89 @@
       return { bagCost, transferCost, realCost: price + bagCost + transferCost };
     }
 
+    function classifyClearanceDealType(chunk) {
+      const s = String(chunk || "");
+      if (/團體旅遊|跟團|團號|不進人蔘|不進購物|無購物站|保密切結書|合菜|導遊|領隊|拉車|走訪.{0,8}景點|保證出團|小費.{0,6}元\/天|團體行程/.test(s)) {
+        return "group_tour";
+      }
+      if (/機酒|機加酒|自由行|含早|含宿|含\s*\d+\s*晚|飯店|兩人一室|2人一室|酒店/.test(s)) {
+        return "flight_hotel";
+      }
+      return "flight_only";
+    }
+
+    function detectRedEyeFlight(chunk, timeSlots) {
+      const s = String(chunk || "");
+      if (/紅眼|凌晨機|午夜飛|\+1\b|隔日抵|跨日回/.test(s)) return true;
+      for (const slot of (timeSlots || [])) {
+        const m = String(slot).match(/^(\d{1,2}):(\d{2})➔(\d{1,2}):(\d{2})$/);
+        if (m) {
+          const outH = Number(m[1]), arrH = Number(m[3]);
+          if (outH < 5) return true;
+          if (outH >= 22 && arrH < 6) return true;
+        }
+      }
+      return false;
+    }
+
+    function _extractCompoundPriceDatePairs(chunk) {
+      const pairs = [];
+      const lines = String(chunk || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      for (const line of lines) {
+        const cleanedLine = line.replace(/[A-Z]{2}\d{3,4}/gi, " ").replace(/\d{1,2}:\d{2}/g, " ").replace(/202\d/g, " ");
+        // Pattern A: "15,999/席：2/08、2/09" or "$15,999：2/08, 2/09"
+        const mA = cleanedLine.match(/(?:NT\$|\$)?\s*(\d{1,2},?\d{3,4})\s*(?:元|\/[席人位])?\s*[：:]\s*(.+)$/);
+        if (mA) {
+          const p = Number(mA[1].replace(/,/g, ""));
+          const dates = [...mA[2].matchAll(/(\d{1,2})\/(\d{1,2})/g)].map(dm => inferYearForMonthDay(Number(dm[1]), Number(dm[2])));
+          if (p >= 2500 && p <= 65000 && dates.length) {
+            dates.forEach(d => pairs.push({ depDate: d, price: p }));
+            continue;
+          }
+        }
+        // Pattern B: "2/08、2/09 ... 15,999" (multi-dates on one line with a single price)
+        const datesB = [...cleanedLine.matchAll(/(\d{1,2})\/(\d{1,2})/g)].map(dm => inferYearForMonthDay(Number(dm[1]), Number(dm[2])));
+        if (datesB.length >= 2) {
+          const pm = [...cleanedLine.matchAll(/(?:NT\$|\$|：|:|\s|^)(\d{1,2},?\d{3,4})(?=\s|元|\/|→|-|$)/g)]
+            .map(x => Number(x[1].replace(/,/g, "")))
+            .filter(v => v >= 2500 && v <= 65000);
+          if (pm.length) {
+            const p = Math.min(...pm);
+            datesB.forEach(d => pairs.push({ depDate: d, price: p }));
+          }
+        }
+      }
+      // Deduplicate exact (depDate, price)
+      const seen = new Set();
+      return pairs.filter(x => {
+        const k = `${x.depDate}_${x.price}`;
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    }
+
     function parseClearanceText(rawText) {
       const text = (rawText || "").trim();
       if (!text) return [];
-      const lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      const batchLines = lines.filter(l => /\d{1,2}\/\d{1,2}/.test(l) && /\|/.test(l) && /\d{4,5}/.test(l));
-      const chunks = batchLines.length >= 2 ? batchLines : [text];
+      // Support multiple posts separated by horizontal rule "---"
+      const postBlocks = /\n\s*---+\s*\n/.test(text)
+        ? text.split(/\n\s*---+\s*\n/).map(s => s.trim()).filter(Boolean)
+        : [text];
+
+      const chunks = [];
+      for (const blk of postBlocks) {
+        const lines = blk.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        const batchLines = lines.filter(l => /\d{1,2}\/\d{1,2}/.test(l) && /\|/.test(l) && /\d{4,5}/.test(l));
+        if (batchLines.length >= 2) chunks.push(...batchLines);
+        else chunks.push(blk);
+      }
+
       const out = [];
 
       for (const chunk of chunks) {
-        const dm = chunk.match(/(\d{1,2})\/(\d{1,2})/);
-        if (!dm) continue;
-        const depDate = inferYearForMonthDay(Number(dm[1]), Number(dm[2]));
-
         const dayM = chunk.match(/(\d+)\s*[天日]/);
         const tripDays = dayM ? Math.max(2, Math.min(14, Number(dayM[1]))) : 5;
-        const retDate = addDaysStr(depDate, tripDays - 1);
 
         let airline = "直飛航空", airlineShort = "航空", isFsc = false;
         for (const [kw, shortName, fscFlag] of AIRLINE_DICT_V6) {
@@ -2296,17 +2536,6 @@
           }
         }
 
-        // Price: look for 4-5 digit number >= 2500 (ignoring dates/times/flight numbers)
-        const cleanedForPrice = chunk
-          .replace(/[A-Z]{2}\d{3,4}/gi, " ")
-          .replace(/\d{1,2}:\d{2}/g, " ")
-          .replace(/202\d/g, " ");
-        const priceMatches = [...cleanedForPrice.matchAll(/(?:NT\$|\$|：|:|\||\s|^)(\d{1,2},?\d{3,4})(?=\s|元|\/|→|-|$)/g)]
-          .map(m => Number(m[1].replace(/,/g, "")))
-          .filter(v => v >= 2500 && v <= 65000);
-        if (!priceMatches.length) continue;
-        const price = Math.min(...priceMatches);
-
         // Seats left: 限量6席 / 剩2席 / →6 / -6
         let seats = null;
         const sm1 = chunk.match(/(?:限量|剩餘|僅剩|剩)\s*(\d{1,2})\s*[席位張]/);
@@ -2319,51 +2548,82 @@
         const timeSlots = [...chunk.matchAll(/(\d{1,2}:\d{2})\s*(?:➔|→|->|~|-)\s*[^\d\n]{0,4}(\d{1,2}:\d{2})/g)]
           .map(m => `${m[1]}➔${m[2]}`);
 
-        const isPackage = /機酒|機加酒|自由行|含早|含宿|含\s*\d+\s*晚|飯店|兩人一室/.test(chunk);
+        const dealType = classifyClearanceDealType(chunk);
+        const isPackage = dealType !== "flight_only";
         const doubleRoomPkg = isPackage && /兩人一室|2人一室|雙人房/.test(chunk);
         const hasBagMention = /(?:托運|託運|行李)\s*\d+\s*(?:公斤|kg)/i.test(chunk) || /含行李|含託運|含托運/.test(chunk);
         const hasBag = isFsc || isPackage || hasBagMention;
-        const nonRefund = /無法退款|不可退|無法退改|改期、換人|不可改期/.test(chunk);
+        const nonRefund = /無法退款|不可退|無法退改|改期、換人|不可改期|不可退改/.test(chunk);
         const cashOnly = /現金價|限現金/.test(chunk);
         const todayOnly = /只賣到今天|限今日|今日止/.test(chunk);
+        const isRedEye = detectRedEyeFlight(chunk, timeSlots);
 
-        const cost = computeClearanceRealCost(originCode, price, hasBag, tripDays);
-        const leadDays = Math.round((new Date(depDate + "T00:00:00") - new Date().setHours(0, 0, 0, 0)) / 86400000);
+        // Check compound multi-price x multi-date pairs first
+        let priceDatePairs = !/\|/.test(chunk) ? _extractCompoundPriceDatePairs(chunk) : [];
+        if (!priceDatePairs.length) {
+          const dm = chunk.match(/(\d{1,2})\/(\d{1,2})/);
+          if (!dm) continue;
+          const depDate = inferYearForMonthDay(Number(dm[1]), Number(dm[2]));
+          const cleanedForPrice = chunk
+            .replace(/[A-Z]{2}\d{3,4}/gi, " ")
+            .replace(/\d{1,2}:\d{2}/g, " ")
+            .replace(/202\d/g, " ");
+          const priceMatches = [...cleanedForPrice.matchAll(/(?:NT\$|\$|：|:|\||\s|^)(\d{1,2},?\d{3,4})(?=\s|元|\/|→|-|$)/g)]
+            .map(m => Number(m[1].replace(/,/g, "")))
+            .filter(v => v >= 2500 && v <= 65000);
+          if (!priceMatches.length) continue;
+          priceDatePairs = [{ depDate, price: Math.min(...priceMatches) }];
+        }
 
-        out.push({
-          id: "clr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          source: "clearance",
-          is_package: isPackage,
-          double_room_pkg: doubleRoomPkg,
-          origin: originCode,
-          origin_name: originName,
-          dest: destCode,
-          dest_name: destName,
-          ret_dest: retDestCode,
-          ret_dest_name: retDestName,
-          is_open_jaw: isOpenJaw,
-          region,
-          airline,
-          airline_short: airlineShort,
-          flight_nos: flNums.join(" / "),
-          time_slot: timeSlots.join(" ｜ "),
-          dep_date: depDate,
-          ret_date: retDate,
-          trip_days: tripDays,
-          nights: Math.max(tripDays - 1, 1),
-          lead_days: leadDays,
-          price,
-          bag_cost: cost.bagCost,
-          transfer_cost: cost.transferCost,
-          real_cost: cost.realCost,
-          has_bag: hasBag,
-          seats,
-          hotel_price: hotelBase,
-          non_refund: nonRefund,
-          cash_only: cashOnly,
-          today_only: todayOnly,
-          raw_excerpt: chunk.slice(0, 140)
-        });
+        const bocaAlert = getBocaAlertForDest(destCode);
+
+        for (const pair of priceDatePairs) {
+          const depDate = pair.depDate;
+          const price = pair.price;
+          const retDate = addDaysStr(depDate, tripDays - 1);
+          const cost = computeClearanceRealCost(originCode, price, hasBag, tripDays);
+          const leadDays = Math.round((new Date(depDate + "T00:00:00") - new Date().setHours(0, 0, 0, 0)) / 86400000);
+          const visaCheck = evaluateVisaReadiness(destCode, depDate);
+
+          out.push({
+            id: "clr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            source: "clearance",
+            deal_type: dealType,
+            is_package: isPackage,
+            double_room_pkg: doubleRoomPkg,
+            is_redeye: isRedEye,
+            origin: originCode,
+            origin_name: originName,
+            dest: destCode,
+            dest_name: destName,
+            ret_dest: retDestCode,
+            ret_dest_name: retDestName,
+            is_open_jaw: isOpenJaw,
+            region,
+            airline,
+            airline_short: airlineShort,
+            flight_nos: flNums.join(" / "),
+            time_slot: timeSlots.join(" ｜ "),
+            dep_date: depDate,
+            ret_date: retDate,
+            trip_days: tripDays,
+            nights: Math.max(tripDays - 1, 1),
+            lead_days: leadDays,
+            price,
+            bag_cost: cost.bagCost,
+            transfer_cost: cost.transferCost,
+            real_cost: cost.realCost,
+            has_bag: hasBag,
+            seats,
+            hotel_price: hotelBase,
+            non_refund: nonRefund,
+            cash_only: cashOnly,
+            today_only: todayOnly,
+            visa_status: visaCheck.status,
+            boca_level: bocaAlert.level,
+            raw_excerpt: chunk.slice(0, 140)
+          });
+        }
       }
       return out;
     }
@@ -2496,7 +2756,6 @@
       let matchLabel = "無對應原掃描紀錄";
 
       if (candidates.length && dealDepN != null) {
-        // Tier 1: overlapping dates or departure within ±3 days AND trip length within ±2 days
         const tier1 = candidates.filter(c => {
           const cDepN = _parseYmdDayNum(c.depDate);
           const cRetN = _parseYmdDayNum(c.retDate) ?? (cDepN != null ? cDepN + c.tripDays - 1 : null);
@@ -2514,7 +2773,6 @@
       }
 
       if (!chosen && candidates.length && /^\d{4}-\d{2}$/.test(dealMonth)) {
-        // Tier 2: same origin + dest within the same departure month
         const tier2 = candidates.filter(c => c.depDate.slice(0, 7) === dealMonth);
         if (tier2.length) {
           chosen = pickLowest(tier2);
@@ -2524,7 +2782,6 @@
       }
 
       if (!chosen && candidates.length) {
-        // Tier 3: same origin + dest across all scanned months
         chosen = pickLowest(candidates);
         matchTier = "route";
         matchLabel = "同航線跨月參考";
@@ -2546,7 +2803,6 @@
         };
       }
 
-      // Fallback: average benchmark when no same origin+dest scan record exists
       const routeKey = deal.origin === "RMQ" ? deal.dest : `${deal.origin}_${deal.dest}`;
       const sameOriginRoute = (DASH?.routes || []).find(r => r.key === routeKey);
       const anyDestRoute = (DASH?.routes || []).find(r => aliases.has(String(r.dest || "").toUpperCase()));
@@ -2578,9 +2834,11 @@
       const diff = Math.round(cmp.diff);
       const absDiff = Math.abs(diff).toLocaleString();
       const deltaTxt = diff < 0 ? `省 NT$ ${absDiff}` : (diff > 0 ? `貴 NT$ ${absDiff}` : "持平");
+      const dealType = deal.deal_type || (deal.is_package ? "flight_hotel" : "flight_only");
       const flags = [];
       if (deal.is_open_jaw) flags.push("不同點參考");
-      if (deal.is_package) flags.push("機酒已含宿");
+      if (dealType === "group_tour") flags.push("團體旅遊");
+      else if (deal.is_package) flags.push("機酒已含宿");
       const flagSuffix = flags.length ? `・${flags.join("・")}` : "";
 
       if (cmp.refType === "scan") {
@@ -2600,28 +2858,48 @@
       const raw = document.getElementById("clearancePasteInput").value;
       const parsed = parseClearanceText(raw);
       PENDING_PARSED_DEALS = parsed;
+      renderParsedClearancePreview(parsed);
+    }
+
+    function renderParsedClearancePreview(parsed) {
       const box = document.getElementById("parsedPreviewBox");
+      if (!box) return;
       if (!parsed.length) {
         box.innerHTML = `<div class="parsed-card" style="color:var(--terra);">未偵測到有效「日期(MM/DD)＋金額」組合，請確認貼文包含出發日與票價。</div>`;
         return;
       }
+      const groupCount = parsed.filter(d => (d.deal_type || "flight_only") === "group_tour").length;
+      const visible = CLEARANCE_HIDE_GROUP_TOUR
+        ? parsed.filter(d => (d.deal_type || "flight_only") !== "group_tour")
+        : parsed;
+
+      const filterBar = groupCount > 0 ? `<div class="clr-filter-strip">
+        <label class="tpe-park-toggle" style="margin:0;">
+          <input type="checkbox" id="chkHideGroupTour" ${CLEARANCE_HIDE_GROUP_TOUR ? "checked" : ""} onchange="toggleClearanceHideGroupTour(this.checked)" />
+          <span>隱藏團體旅遊（已偵測 ${groupCount} 筆跟團）</span>
+        </label>
+        <span style="font-size:0.71rem;color:var(--muted);">共解析 ${parsed.length} 筆・目前顯示 ${visible.length} 筆</span>
+      </div>` : "";
+
       const stayWord = STAY_TYPE === "homestay" ? "1戶民宿" : `${ROOMS}房`;
       const units = STAY_TYPE === "homestay" ? 1 : ROOMS;
-      box.innerHTML = parsed.map(d => {
+      const cardsHtml = visible.length ? visible.map(d => {
         const tier = getHotelTierConfig(HOTEL_TIER, STAY_TYPE, PAX);
         const nightly = Math.max(Math.round((d.hotel_price * tier.mult) / 50) * 50, tier.floor);
         const dynCost = computeClearanceRealCost(d.origin, d.price, d.has_bag, d.trip_days);
         const cmp = compareClearanceAgainstScan(d);
         const compareBarHtml = buildClearanceCompareBarHtml(d, cmp);
+        const dealType = d.deal_type || (d.is_package ? "flight_hotel" : "flight_only");
+        const dealTypeLabel = dealType === "group_tour" ? "團體旅遊" : (dealType === "flight_hotel" ? "機酒自由行" : "純機票");
+        const visaGate = evaluateVisaReadiness(d.dest, d.dep_date);
+        const boca = getBocaAlertForDest(d.dest);
 
-        // 貼文方案總價（機酒已含宿，不再重複加住宿費；純機票則加上自組宿價）
         const postPkgTotal = d.is_package
           ? dynCost.realCost * PAX
           : dynCost.realCost * PAX + nightly * d.nights * units;
 
-        // 機酒套裝保留整包自組裁判
         let pkgRefereeHtml = "";
-        if (d.is_package) {
+        if (dealType === "flight_hotel") {
           const matched = _findMatchingDiyRouteForDeal(d);
           let diyTotal = 0;
           let diyLabel = "同航點均價自組推估";
@@ -2647,7 +2925,8 @@
           : "";
 
         const risks = [];
-        if (d.non_refund) risks.push("不可退改換人");
+        if (d.is_redeye) risks.push("紅眼班機");
+        if (d.non_refund) risks.push("不可退改");
         if (d.cash_only) risks.push("現金價");
         if (d.today_only) risks.push("只賣今天");
         if (!d.has_bag) risks.push("廉航未含託運");
@@ -2655,42 +2934,59 @@
         const seatTxt = d.seats != null
           ? `<span class="clr-seat-inline ${d.seats <= 3 ? 'is-hot' : ''}">剩 ${d.seats} 席</span>`
           : "";
-        const routeTypeTxt = [d.is_package ? "機酒套裝" : "", d.is_open_jaw ? "A進B出" : ""].filter(Boolean).join("・");
+        const routeTypeTxt = [dealTypeLabel, d.is_open_jaw ? "A進B出" : ""].filter(Boolean).join("・");
         const transferSub = dynCost.transferCost
-          ? `｜另計${d.origin_name}自駕分攤 +$${dynCost.transferCost.toLocaleString()}/人（含接駁 ${fmt(dynCost.realCost)}/人）`
-          : "｜台中直飛免北上";
+          ? `另計${d.origin_name}自駕分攤 +$${dynCost.transferCost.toLocaleString()}/人（含接駁 ${fmt(dynCost.realCost)}/人）`
+          : "台中直飛免北上";
 
-        return `<div class="parsed-card" data-clearance-source="clearance">
+        const visaCls = visaGate.status === "visa_urgent" ? "b-s" : (visaGate.status === "visa_advance" ? "b-visa-warn" : "b-a");
+        const bocaHtml = boca.visible
+          ? `<span class="badge b-boca-${boca.level}" title="${escapeHtml(boca.summary)}">⚠ ${escapeHtml(boca.label)}</span>`
+          : "";
+
+        return `<div class="parsed-card ${dealType === 'group_tour' ? 'is-group-tour' : ''}" data-clearance-source="clearance" data-deal-type="${dealType}" data-visa-status="${visaGate.status}">
           <div class="clr-card-head">
             <div class="clr-card-title">
               <span class="badge b-clr-src">清倉秒算</span>
               <strong>${escapeHtml(d.origin_name)}(${escapeHtml(d.origin)}) ➔ ${d.is_open_jaw ? `${escapeHtml(d.dest_name)}進/${escapeHtml(d.ret_dest_name)}出` : escapeHtml(d.dest_name)}</strong>
-              <span class="clr-card-al">${escapeHtml(d.airline)}${d.flight_nos ? ` (${escapeHtml(d.flight_nos)})` : ""}${routeTypeTxt ? `・${routeTypeTxt}` : ""}</span>
+              <span class="clr-card-al">${escapeHtml(d.airline)}${d.flight_nos ? ` (${escapeHtml(d.flight_nos)})` : ""}・${escapeHtml(routeTypeTxt)}</span>
             </div>
             <div class="clr-card-right nums">${d.dep_date.slice(5)}~${d.ret_date.slice(5)}・${d.trip_days}天${seatTxt ? `・${seatTxt}` : ""}</div>
           </div>
           <div class="clr-card-price-row nums">
             <span>單人含行李落地 <strong style="color:var(--terra);font-size:0.9rem;">${fmt(cmp.clrPerPax)}/人</strong> <span style="color:var(--muted);">（票面 ${fmt(d.price)}・${escapeHtml(cmp.clrBagLabel)}）</span></span>
-            <span style="color:var(--teal);font-weight:700;">${PAX}人${d.is_package ? "機酒套裝總計" : `${stayWord}機酒估`} ${fmt(postPkgTotal)}</span>
+            <span style="color:var(--teal);font-weight:700;">${PAX}人${d.is_package ? (dealType === "group_tour" ? "團費總計" : "機酒套裝總計") : `${stayWord}機酒估`} ${fmt(postPkgTotal)}</span>
           </div>
-          <div class="clr-card-subline nums">${escapeHtml(transferSub.slice(1))}</div>
+          <div class="clr-card-subline nums" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span>${escapeHtml(transferSub)}</span>
+            <span class="badge ${visaCls}" title="${escapeHtml(visaGate.detail)}">${escapeHtml(visaGate.label)}</span>
+            ${bocaHtml}
+          </div>
           ${compareBarHtml}
           ${pkgRefereeHtml}
           ${splitWarn}
           ${d.time_slot ? `<div style="font-size:0.72rem;color:var(--ink-soft);margin-top:4px;">時刻：${escapeHtml(d.time_slot)}</div>` : ""}
-          ${risks.length ? `<div style="font-size:0.72rem;color:var(--terra);margin-top:3px;font-weight:700;">防雷提醒：${risks.join("・")}</div>` : ""}
+          ${risks.length ? `<div style="font-size:0.72rem;color:var(--terra);margin-top:3px;font-weight:700;">條件／防雷：${risks.join("・")}</div>` : ""}
         </div>`;
-      }).join("") + `
+      }).join("") : `<div class="parsed-card" style="color:var(--muted);">所有解析項目皆為團體旅遊，已依設定隱藏；取消勾選上方「隱藏團體旅遊」即可檢視。</div>`;
+
+      box.innerHTML = filterBar + cardsHtml + `
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
-          <button class="btn active" onclick="commitParsedClearance()">寫入清艙月曆（共 ${parsed.length} 筆）</button>
+          <button class="btn active" onclick="commitParsedClearance()">寫入清艙月曆（共 ${visible.length} 筆）</button>
         </div>`;
     }
 
     function commitParsedClearance() {
-      if (!PENDING_PARSED_DEALS.length) return;
-      USER_CLEARANCE_DEALS = [...PENDING_PARSED_DEALS, ...USER_CLEARANCE_DEALS].slice(0, 60);
+      const toSave = CLEARANCE_HIDE_GROUP_TOUR
+        ? PENDING_PARSED_DEALS.filter(d => (d.deal_type || "flight_only") !== "group_tour")
+        : PENDING_PARSED_DEALS;
+      if (!toSave.length) {
+        if (typeof showToast === "function") showToast("目前沒有可寫入的非跟團清倉項目", "warn");
+        return;
+      }
+      USER_CLEARANCE_DEALS = [...toSave, ...USER_CLEARANCE_DEALS].slice(0, 60);
       saveUserClearanceDeals();
-      const first = PENDING_PARSED_DEALS[0];
+      const first = toSave[0];
       CAL_YEAR = Number(first.dep_date.slice(0, 4));
       CAL_MONTH = Number(first.dep_date.slice(5, 7));
       PENDING_PARSED_DEALS = [];
@@ -2700,6 +2996,7 @@
       document.getElementById("parserToggleBtn").classList.remove("active");
       if (!CAL_VIEW_ON) toggleCalView();
       else renderClearanceCalendar();
+      if (APP_MODE === "overview" && typeof renderOverviewDashboard === "function") renderOverviewDashboard();
     }
 
     function inspectClearanceDeal(dealId) {

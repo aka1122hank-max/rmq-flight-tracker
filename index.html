@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>台中質感旅行戰情室 v8.4 ｜ Flagship Travel OS</title>
+<title>台中質感旅行戰情室 v8.5 ｜ Flagship Travel Intelligence OS</title>
 <meta name="theme-color" content="#1C232B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./styles.css?v=843" />
+<link rel="stylesheet" href="./styles.css?v=850" />
 </head>
 <body>
 <!-- Passcode Lock Overlay -->
@@ -43,11 +43,12 @@
 <header class="masthead">
 <div class="brand">
 <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.4</span></h1>
+<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.5</span></h1>
 <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
 </div>
 <div class="header-right">
 <div class="mode-switch" role="tablist">
+<button class="mode-tab" id="modeOverviewBtn" onclick="switchAppMode('overview')">✦ 總控總覽</button>
 <button class="mode-tab active" id="modeRadarBtn" onclick="switchAppMode('radar')">今日決策</button>
 <button class="mode-tab" id="modeAtlasBtn" onclick="switchAppMode('atlas')">✦ 全國地圖誌</button>
 <button class="mode-tab" id="modeStudioBtn" onclick="switchAppMode('studio')">5分頁手冊</button>
@@ -62,6 +63,7 @@
 <button class="btn" onclick="lockNow()">鎖定</button>
 </div>
 </header>
+<section id="overviewShell" style="display:none;" aria-label="Travel Intelligence OS 旗艦總控總覽"></section>
 <div id="radarShell">
 <!-- v7.2 今日 3 秒決策首屏（預設簡約決策模式，一鍵展開指揮官完整戰情） -->
 <section class="v7-decision-studio" id="v7DecisionStudio">
@@ -313,6 +315,7 @@
 <button class="btn" onclick="fillSampleClearancePost('single')">載入星宇單篇範例</button>
 <button class="btn" onclick="fillSampleClearancePost('batch')">載入傑弟批次範例</button>
 <button class="btn" onclick="fillSampleClearancePost('openjaw')">載入虎航不同點範例</button>
+<button class="btn" onclick="fillSampleClearancePost('compound')">載入多日期＋跟團範例</button>
 <button class="btn" onclick="toggleClearanceParser()">收合</button>
 </div>
 </div>
@@ -1501,11 +1504,12 @@
 </div>
 </div>
 <div id="printZineSheet"></div>
-<script src="./js/core.js?v=843"></script>
-<script src="./js/radar.js?v=843"></script>
-<script src="./js/studio.js?v=843"></script>
-<script src="./js/trends.js?v=843"></script>
-<script src="./js/atlas_journal.js?v=843"></script>
-<script src="./js/boot.js?v=843"></script>
+<script src="./js/core.js?v=850"></script>
+<script src="./js/radar.js?v=850"></script>
+<script src="./js/dashboard.js?v=850"></script>
+<script src="./js/studio.js?v=850"></script>
+<script src="./js/trends.js?v=850"></script>
+<script src="./js/atlas_journal.js?v=850"></script>
+<script src="./js/boot.js?v=850"></script>
 </body>
 </html>
