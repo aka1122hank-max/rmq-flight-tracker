@@ -1,26 +1,16 @@
 {
   "schema_version": 4,
-  "last_run": "2026-12-31 09:15",
+  "last_run": "2027-01-01 09:15",
   "sent": {
-    "OKA_2027-01-02_2027-01-07": {
-      "price": 8019,
-      "real_cost": 8019,
-      "sent_at": "2026-12-30T01:15:23.138577+00:00"
-    },
     "TPE_BKK_2027-02-28_2027-03-04": {
       "price": 6669,
       "real_cost": 9744,
-      "sent_at": "2026-12-31T01:15:37.038187+00:00"
-    },
-    "TPE_CTS_2027-01-07_2027-01-11": {
-      "price": 9651,
-      "real_cost": 12726,
-      "sent_at": "2026-12-29T01:16:38.531922+00:00"
+      "sent_at": "2027-01-01T01:15:31.649045+00:00"
     },
     "OKA_2027-01-06_2027-01-11": {
       "price": 8010,
       "real_cost": 8010,
-      "sent_at": "2026-12-31T01:15:37.036214+00:00"
+      "sent_at": "2027-01-01T01:15:31.647611+00:00"
     },
     "TPE_NRT_2027-02-21_2027-02-25": {
       "price": 7934,
@@ -34,15 +24,15 @@
       "dep_date": "2027-01-11",
       "ret_date": "2027-01-19",
       "recorded_at": "2026-12-06",
-      "tp_last_probe": "2026-12-31",
+      "tp_last_probe": "2027-01-01",
       "tp_miss_streak": 0,
       "last_sniped": "2026-12-30"
     },
     "NGO": {
       "min_price": 7609,
       "recorded_at": "2026-12-06",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11,
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12,
       "last_sniped": "2026-12-31",
       "high_price_streak": 2
     },
@@ -52,25 +42,25 @@
       "ret_date": "2027-01-14",
       "recorded_at": "2026-12-17",
       "last_sniped": "2026-12-20",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12
     },
     "NRT": {
       "min_price": 9009,
       "dep_date": "2027-05-16",
       "ret_date": "2027-05-23",
       "recorded_at": "2026-12-22",
-      "last_sniped": "2026-12-31",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11,
+      "last_sniped": "2027-01-01",
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12,
       "high_price_streak": 2,
       "min_real_cost": 11209
     },
     "CTS": {
       "min_price": 19935,
       "recorded_at": "2026-12-11",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12
     },
     "ICN": {
       "min_price": 5550,
@@ -126,7 +116,7 @@
     "TPE_OKJ": {
       "min_price": 7562,
       "recorded_at": "2026-12-15",
-      "tp_last_probe": "2026-12-31",
+      "tp_last_probe": "2027-01-01",
       "tp_miss_streak": 0
     },
     "TPE_KCZ": {
@@ -141,8 +131,8 @@
     "TPE_KKJ": {
       "min_price": 8154,
       "recorded_at": "2026-12-10",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12
     },
     "TPE_HSG": {
       "min_price": 5962,
@@ -155,8 +145,8 @@
       "dep_date": "2027-01-02",
       "ret_date": "2027-01-09",
       "recorded_at": "2026-12-15",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12
     },
     "TPE_KMI": {
       "min_price": 6109,
@@ -179,9 +169,9 @@
       "dep_date": "2027-01-07",
       "ret_date": "2027-01-14",
       "recorded_at": "2026-12-14",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11,
-      "last_sniped": "2026-12-31",
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12,
+      "last_sniped": "2027-01-01",
       "high_price_streak": 0
     },
     "TPE_CTS": {
@@ -189,8 +179,8 @@
       "dep_date": "2027-01-07",
       "ret_date": "2027-01-11",
       "recorded_at": "2026-12-29",
-      "tp_last_probe": "2026-12-29",
-      "tp_miss_streak": 4,
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 5,
       "min_real_cost": 12726
     },
     "TPE_FUK": {
@@ -198,7 +188,7 @@
       "dep_date": "2027-01-05",
       "ret_date": "2027-01-10",
       "recorded_at": "2026-12-22",
-      "tp_last_probe": "2026-12-31",
+      "tp_last_probe": "2027-01-01",
       "tp_miss_streak": 0,
       "min_real_cost": 11798
     },
@@ -207,7 +197,7 @@
       "dep_date": "2027-02-21",
       "ret_date": "2027-02-25",
       "recorded_at": "2026-12-31",
-      "tp_last_probe": "2026-12-31",
+      "tp_last_probe": "2027-01-01",
       "tp_miss_streak": 0,
       "min_real_cost": 11009
     },
@@ -217,24 +207,24 @@
       "ret_date": "2027-02-24",
       "recorded_at": "2026-12-20",
       "min_real_cost": 9847,
-      "tp_last_probe": "2026-12-31",
+      "tp_last_probe": "2027-01-01",
       "tp_miss_streak": 0
     },
     "TPE_HND": {
       "min_price": 7913,
       "recorded_at": "2026-12-17",
-      "tp_last_probe": "2026-12-31",
+      "tp_last_probe": "2027-01-01",
       "tp_miss_streak": 0
     },
     "DAD": {
-      "last_sniped": "2026-12-31",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11
+      "last_sniped": "2027-01-01",
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12
     },
     "PQC": {
       "last_sniped": "2026-12-20",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12
     },
     "TPE_BKK": {
       "last_sniped": "2026-12-20",
@@ -243,23 +233,24 @@
       "dep_date": "2027-02-28",
       "ret_date": "2027-03-04",
       "recorded_at": "2026-12-29",
-      "tp_last_probe": "2026-12-31",
+      "tp_last_probe": "2027-01-01",
       "tp_miss_streak": 0
     },
     "TPE_CNX": {
-      "last_sniped": "2026-12-20",
-      "min_price": 9692,
-      "min_real_cost": 12917,
-      "dep_date": "2027-01-01",
-      "ret_date": "2027-01-07",
-      "recorded_at": "2026-12-30",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 2
+      "last_sniped": "2027-01-01",
+      "min_price": 9148,
+      "min_real_cost": 12223,
+      "dep_date": "2027-02-16",
+      "ret_date": "2027-02-20",
+      "recorded_at": "2027-01-01",
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 3,
+      "high_price_streak": 0
     },
     "TPE_KMQ": {
       "last_sniped": "2026-12-20",
-      "tp_last_probe": "2026-12-31",
-      "tp_miss_streak": 11
+      "tp_last_probe": "2027-01-01",
+      "tp_miss_streak": 12
     },
     "CNX": {
       "tp_last_probe": "2026-12-31",
@@ -454,6 +445,22 @@
         "td": 6,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20OKA%20from%20RMQ%20on%202027-01-06%20through%202027-01-11%20nonstop",
         "fa": "2026-12-31 09:15"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 8010,
+        "r": 8010,
+        "src": "travelpayouts",
+        "ld": 5,
+        "h": 4400,
+        "hs": "model",
+        "dep": "2027-01-06",
+        "ret": "2027-01-11",
+        "al": "星宇航空",
+        "ts": "17:00去",
+        "td": 6,
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20OKA%20from%20RMQ%20on%202027-01-06%20through%202027-01-11%20nonstop",
+        "fa": "2027-01-01 09:15"
       }
     ],
     "NGO": [
@@ -685,8 +692,6 @@
         "ld": 4,
         "h": 6200,
         "hs": "model",
-        "dep": "2027-01-01",
-        "ret": "2027-01-07",
         "al": "星宇航空",
         "ts": "約08:40去/14:00回",
         "td": 7,
@@ -743,8 +748,6 @@
         "ld": 4,
         "h": 4550,
         "hs": "history",
-        "dep": "2027-01-01",
-        "ret": "2027-01-07",
         "al": "星宇航空",
         "ts": "約09:00去/15:00回",
         "td": 7,
@@ -759,8 +762,6 @@
         "ld": 2,
         "h": 4550,
         "hs": "history",
-        "dep": "2027-01-01",
-        "ret": "2027-01-07",
         "al": "星宇航空",
         "ts": "約09:00去/15:00回",
         "td": 7,
@@ -906,8 +907,6 @@
         "ld": 9,
         "h": 5850,
         "hs": "model",
-        "dep": "2027-01-01",
-        "ret": "2027-01-10",
         "al": "酷航",
         "ts": "12:15去",
         "td": 10,
@@ -942,6 +941,21 @@
         "td": 7,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20CTS%20from%20TPE%20on%202027-01-08%20through%202027-01-14%20nonstop",
         "fa": "2026-12-30 09:14"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 11617,
+        "r": 14692,
+        "src": "explore",
+        "ld": 6,
+        "h": 4700,
+        "hs": "model",
+        "dep": "2027-01-07",
+        "ret": "2027-01-11",
+        "al": "酷航和泰越捷航空",
+        "td": 5,
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20CTS%20from%20TPE%20on%202027-01-07%20through%202027-01-11%20nonstop",
+        "fa": "2027-01-01 09:15"
       }
     ],
     "TPE_HKD": [
@@ -983,6 +997,21 @@
         "td": 5,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKD%20from%20TPE%20on%202027-01-07%20through%202027-01-11%20nonstop",
         "fa": "2026-12-29 09:15"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 13908,
+        "r": 16983,
+        "src": "explore",
+        "ld": 6,
+        "h": 4050,
+        "hs": "history",
+        "dep": "2027-01-07",
+        "ret": "2027-01-11",
+        "al": "台灣虎航",
+        "td": 5,
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKD%20from%20TPE%20on%202027-01-07%20through%202027-01-11%20nonstop",
+        "fa": "2027-01-01 09:15"
       }
     ],
     "TPE_SDJ": [
@@ -1256,6 +1285,22 @@
         "td": 5,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20TYO%20from%20TPE%20on%202027-02-21%20through%202027-02-25%20nonstop",
         "fa": "2026-12-31 09:15"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 7934,
+        "r": 11009,
+        "src": "travelpayouts",
+        "ld": 51,
+        "h": 5100,
+        "hs": "model",
+        "dep": "2027-02-21",
+        "ret": "2027-02-25",
+        "al": "酷航",
+        "ts": "06:50去",
+        "td": 5,
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20TYO%20from%20TPE%20on%202027-02-21%20through%202027-02-25%20nonstop",
+        "fa": "2027-01-01 09:15"
       }
     ],
     "TPE_KIX": [
@@ -1422,6 +1467,22 @@
         "td": 5,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20KIX%20from%20TPE%20on%202027-01-07%20through%202027-01-11%20nonstop",
         "fa": "2026-12-31 09:15"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 7951,
+        "r": 11101,
+        "src": "travelpayouts",
+        "ld": 50,
+        "h": 4850,
+        "hs": "model",
+        "dep": "2027-02-20",
+        "ret": "2027-02-25",
+        "al": "泰越捷航空",
+        "ts": "07:30去",
+        "td": 6,
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20OSA%20from%20TPE%20on%202027-02-20%20through%202027-02-25%20nonstop",
+        "fa": "2027-01-01 09:15"
       }
     ],
     "TPE_OKJ": [
@@ -1512,6 +1573,22 @@
         "td": 7,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20OKJ%20from%20TPE%20on%202027-01-31%20through%202027-02-06%20nonstop",
         "fa": "2026-12-31 09:15"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 12144,
+        "r": 15369,
+        "src": "travelpayouts",
+        "ld": 30,
+        "h": 3600,
+        "hs": "history",
+        "dep": "2027-01-31",
+        "ret": "2027-02-06",
+        "al": "台灣虎航",
+        "ts": "11:10去",
+        "td": 7,
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20OKJ%20from%20TPE%20on%202027-01-31%20through%202027-02-06%20nonstop",
+        "fa": "2027-01-01 09:15"
       }
     ],
     "TPE_KCZ": [
@@ -1707,6 +1784,22 @@
         "td": 6,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20FUK%20from%20TPE%20on%202027-01-05%20through%202027-01-10%20nonstop",
         "fa": "2026-12-31 09:15"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 8943,
+        "r": 12093,
+        "src": "travelpayouts",
+        "ld": 4,
+        "h": 4400,
+        "hs": "model",
+        "dep": "2027-01-05",
+        "ret": "2027-01-10",
+        "al": "亞洲航空",
+        "ts": "11:45去",
+        "td": 6,
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20FUK%20from%20TPE%20on%202027-01-05%20through%202027-01-10%20nonstop",
+        "fa": "2027-01-01 09:15"
       }
     ],
     "TPE_HSG": [
@@ -1972,6 +2065,22 @@
         "td": 5,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20BKK%20from%20TPE%20on%202027-02-28%20through%202027-03-04%20nonstop",
         "fa": "2026-12-31 09:15"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 6669,
+        "r": 9744,
+        "src": "travelpayouts",
+        "ld": 58,
+        "h": 4500,
+        "hs": "model",
+        "dep": "2027-02-28",
+        "ret": "2027-03-04",
+        "al": "泰獅航",
+        "ts": "21:20去",
+        "td": 5,
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20BKK%20from%20TPE%20on%202027-02-28%20through%202027-03-04%20nonstop",
+        "fa": "2027-01-01 09:15"
       }
     ],
     "TPE_CNX": [
@@ -2089,8 +2198,6 @@
         "ld": 4,
         "h": 4100,
         "hs": "model",
-        "dep": "2027-01-01",
-        "ret": "2027-01-07",
         "al": "泰國亞洲航空",
         "td": 7,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNX%20from%20TPE%20on%202027-01-01%20through%202027-01-07%20nonstop",
@@ -2120,12 +2227,26 @@
         "ld": 2,
         "h": 4100,
         "hs": "model",
-        "dep": "2027-01-01",
-        "ret": "2027-01-07",
         "al": "泰國亞洲航空",
         "td": 7,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNX%20from%20TPE%20on%202027-01-01%20through%202027-01-07%20nonstop",
         "fa": "2026-12-30 09:14"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 9148,
+        "r": 12223,
+        "src": "sniper",
+        "ld": 46,
+        "h": 3300,
+        "hs": "model",
+        "dep": "2027-02-16",
+        "ret": "2027-02-20",
+        "al": "泰國亞洲航空",
+        "ts": "18:55➔22:00",
+        "td": 5,
+        "url": "https://www.google.com/travel/flights?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAhogEgoyMDI3LTAyLTE2KABqBwgBEgNUUEVyBwgBEgNDTlgaIBIKMjAyNy0wMi0yMCgAagcIARIDQ05YcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+        "fa": "2027-01-01 09:15"
       }
     ],
     "TPE_HND": [
@@ -2298,6 +2419,22 @@
         "td": 7,
         "url": "https://www.google.com/travel/flights?q=Flights%20to%20TYO%20from%20TPE%20on%202027-01-31%20through%202027-02-06%20nonstop",
         "fa": "2026-12-31 09:15"
+      },
+      {
+        "d": "2027-01-01",
+        "p": 11353,
+        "r": 14578,
+        "src": "travelpayouts",
+        "ld": 30,
+        "h": 6000,
+        "hs": "model",
+        "dep": "2027-01-31",
+        "ret": "2027-02-06",
+        "al": "樂桃航空",
+        "ts": "20:55去",
+        "td": 7,
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20TYO%20from%20TPE%20on%202027-01-31%20through%202027-02-06%20nonstop",
+        "fa": "2027-01-01 09:15"
       }
     ]
   }
