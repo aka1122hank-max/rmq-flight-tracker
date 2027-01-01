@@ -1130,7 +1130,10 @@
         box.innerHTML = `<div class="st-pillar-item" style="background:var(--st-warn-soft);">
           <strong style="font-size:0.88rem;">2027 九州雙人放空泡湯 5 天 4 夜（1/5–1/9）專冊已就緒</strong>
           <div style="font-size:0.76rem;color:var(--st-ink-soft);margin:5px 0 8px;">完整含 1 月乾冷冬季疊層、航班與 3 間住宿總覽（PIN 與電子票連結本機遮罩儲存）、忌口／REX 留貨日文放大卡、緊急聯絡保單與 5 大願望分類。</div>
-          <a class="st-btn-main" style="display:inline-block;text-decoration:none;" href="./kyushu-2027.html">開啟獨立繪本風 5 分頁專冊 ↗</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <a class="st-btn-main" style="display:inline-block;text-decoration:none;width:auto;padding:8px 14px;" href="./kyushu-2027.html">開啟獨立繪本風 5 分頁專冊 ↗</a>
+            <button type="button" class="st-m-btn add" id="stPillarKyushuOfflineDlBtn" style="padding:8px 14px;font-size:0.8rem;" onclick="downloadKyushuOfflineHandbook()">離線下載手冊（單檔 HTML）⬇</button>
+          </div>
         </div>`;
         return;
       }
@@ -1226,6 +1229,13 @@
     
       const box = document.querySelector("#stModalContent > div");
       if (box) {
+        if (STUDIO_CITY === "KYUSHU_2027") {
+          const dlBtn = document.createElement("button");
+          dlBtn.className = "st-btn-main sec";
+          dlBtn.textContent = "九州 1/5–1/9 離線單檔 HTML 下載（含本機 PIN 與筆記）";
+          dlBtn.onclick = () => { closeStudioModal(); downloadKyushuOfflineHandbook(); };
+          box.insertBefore(dlBtn, box.firstChild);
+        }
         const btn = document.createElement("button");
         btn.className = "st-btn-main";
         btn.style.background = "linear-gradient(135deg, #245953, #3B7D75)";
@@ -1233,6 +1243,110 @@
         btn.textContent = "0. 產生 LINE 一鍵同步連結（夫妻雙機免傳檔互同步）";
         btn.onclick = () => { closeStudioModal(); createStudioSyncLink(); };
         box.insertBefore(btn, box.firstChild);
+      }
+    }
+
+    async function downloadKyushuOfflineHandbook() {
+      if (localStorage.getItem(LOCK_STORAGE_KEY) !== PASSCODE_SHA256) {
+        showToast("請先解鎖戰情室再匯出離線手冊", "warn");
+        return;
+      }
+      try {
+        let res;
+        try { res = await fetch("./kyushu-2027.html", { cache: "no-cache" }); }
+        catch (_) { res = await fetch("./kyushu-2027.html"); }
+        if (!res || !res.ok) throw new Error("fetch failed");
+        const rawHtml = await res.text();
+
+        let state = null;
+        try {
+          const rawSt = localStorage.getItem("rmq_kyushu2027_handbook_v1");
+          if (rawSt) {
+            const parsedSt = JSON.parse(rawSt);
+            if (parsedSt && Array.isArray(parsedSt.days)) state = parsedSt;
+          }
+        } catch (_) {}
+
+        let priv = {};
+        try {
+          const rawPriv = localStorage.getItem("rmq_kyushu2027_private_v1");
+          if (rawPriv) {
+            const parsedPriv = JSON.parse(rawPriv);
+            if (parsedPriv && typeof parsedPriv === "object") priv = parsedPriv;
+          }
+        } catch (_) {}
+
+        const extraExpenses = [];
+        try {
+          const rawStudioKy = localStorage.getItem(studioStoreKey("KYUSHU_2027"));
+          if (rawStudioKy) {
+            const parsedKy = JSON.parse(rawStudioKy);
+            const seedIds = new Set(["ke1", "ke2", "ke3", "ke4"]);
+            (parsedKy?.expenses || []).forEach(e => {
+              if (e && e.id && !seedIds.has(e.id)) {
+                extraExpenses.push({
+                  id: String(e.id),
+                  date: String(e.date || "2027-01-05"),
+                  cat: String(e.cat || "其他"),
+                  title: String(e.title || "戰情室記帳"),
+                  amount: Number(e.amount) || 0,
+                  curr: e.curr === "TWD" ? "TWD" : "JPY",
+                  pending: false
+                });
+              }
+            });
+          }
+        } catch (_) {}
+
+        const fxRate = (Number(DASH?.fx_rates?.JPY) > 0.05 && Number(DASH?.fx_rates?.JPY) < 1)
+          ? Number(DASH.fx_rates.JPY)
+          : 0.212;
+        const snapshot = {
+          schema: "kyushu-2027-offline-v1",
+          exportedAt: new Date().toISOString(),
+          preUnlocked: true,
+          fxRate,
+          state,
+          private: priv,
+          extraExpenses
+        };
+
+        const safeJson = JSON.stringify(snapshot)
+          .replace(/</g, "\\u003c")
+          .replace(/>/g, "\\u003e")
+          .replace(/&/g, "\\u0026")
+          .replace(/\u2028/g, "\\u2028")
+          .replace(/\u2029/g, "\\u2029");
+        const sentinelRe = /\/\*__KYUSHU_OFFLINE_SNAPSHOT_START__\*\/[\s\S]*?\/\*__KYUSHU_OFFLINE_SNAPSHOT_END__\*\//;
+        if (!sentinelRe.test(rawHtml)) throw new Error("snapshot sentinel missing");
+
+        const iconSvgUri = "data:image/svg+xml," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4"/><circle cx="32" cy="36" r="14" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/><path d="M24 22c0-4 4-4 4-8M32 20c0-4 4-4 4-8M40 22c0-4 4-4 4-8" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/></svg>'
+        );
+        let finalHtml = rawHtml.replace(
+          sentinelRe,
+          () => `/*__KYUSHU_OFFLINE_SNAPSHOT_START__*/\n  const OFFLINE_SNAPSHOT = ${safeJson};\n  /*__KYUSHU_OFFLINE_SNAPSHOT_END__*/`
+        );
+        finalHtml = finalHtml.replace(/<link\b[^>]*rel=["']manifest["'][^>]*>\s*/gi, "");
+        let iconReplaced = false;
+        finalHtml = finalHtml.replace(/<link\b[^>]*href=["']\.\/icon-192\.png["'][^>]*>\s*/gi, () => {
+          if (iconReplaced) return "";
+          iconReplaced = true;
+          return `<link rel="icon" type="image/svg+xml" href="${iconSvgUri}" />\n`;
+        });
+
+        const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "kyushu-2027-offline.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast("已下載九州離線單檔手冊（kyushu-2027-offline.html）", "ok");
+      } catch (_) {
+        showToast("匯出失敗，請確認 kyushu-2027.html 可正常讀取", "warn");
       }
     }
 

@@ -12,7 +12,8 @@
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
 <style>
   :root {
     --bg: #FFFCF6;
@@ -37,7 +38,7 @@
     --shadow-sm: 0 3px 0 rgba(62, 58, 57, 0.11);
     --radius: 24px;
     --radius-sm: 16px;
-    --font: "Huninn", "Noto Sans TC", sans-serif;
+    --font: "Huninn", "jf-openhuninn-2.0", "Noto Sans TC", "PingFang TC", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, sans-serif;
   }
 
   * { box-sizing: border-box; }
@@ -868,7 +869,8 @@
       <div class="brand-title">九州雙人放空泡湯手冊</div>
     </div>
     <div class="topbar-actions">
-      <a class="btn blue sm" href="./index.html?mode=studio&amp;city=KYUSHU_2027">返回戰情室</a>
+      <a class="btn blue sm" id="btnBackToOs" href="./index.html?mode=studio&amp;city=KYUSHU_2027">返回戰情室</a>
+      <button type="button" class="btn green sm" id="btnTopOfflineDl" onclick="downloadOfflineHandbook()">離線下載</button>
       <button type="button" class="btn yellow sm" onclick="openBackupModal()">備份/重置</button>
       <button type="button" class="btn white sm" onclick="lockNow()">鎖定</button>
     </div>
@@ -916,6 +918,13 @@
             <div class="muted" style="font-weight:700;">記帳已填入累計</div>
             <div class="stat-val nums" id="homeExpStat">NT$ 0</div>
           </div>
+        </div>
+        <div style="margin-top:10px;padding:10px 12px;background:var(--green-soft);border:var(--border-thin);border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:190px;">
+            <div class="card-title-left" id="iconSlotDownload" style="font-size:0.82rem;font-weight:700;">單檔離線手冊（含本機 PIN・電子票・筆記）</div>
+            <div class="muted">匯出 kyushu-2027-offline.html 至手機或電腦，無網路直接開啟免重填。</div>
+          </div>
+          <button type="button" class="btn green sm" id="btnHomeOfflineDl" onclick="downloadOfflineHandbook()">離線下載 HTML</button>
         </div>
       </div>
     </div>
@@ -1172,6 +1181,20 @@
   const LOCK_STORAGE_KEY = "rmq_radar_unlocked_v1";
   const STATE_KEY = "rmq_kyushu2027_handbook_v1";
   const PRIVATE_KEY = "rmq_kyushu2027_private_v1";
+  const SNAPSHOT_VER_KEY = "rmq_kyushu2027_snap_ver_v1";
+  /*__KYUSHU_OFFLINE_SNAPSHOT_START__*/
+  const OFFLINE_SNAPSHOT = null;
+  /*__KYUSHU_OFFLINE_SNAPSHOT_END__*/
+
+  function safeLsGet(k) {
+    try { return localStorage.getItem(k); } catch (_) { return null; }
+  }
+  function safeLsSet(k, v) {
+    try { localStorage.setItem(k, v); return true; } catch (_) { return false; }
+  }
+  function safeLsRemove(k) {
+    try { localStorage.removeItem(k); return true; } catch (_) { return false; }
+  }
 
   const JP_CARDS = {
     diet: {
@@ -1197,7 +1220,8 @@
     card: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#3E3A39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h6"/></svg>',
     shield: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#3E3A39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>',
     checkMini: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#3E3A39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 5"/></svg>',
-    bus: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="14" rx="3"/><path d="M5 12h14M8 18v2M16 18v2M8.5 15h.01M15.5 15h.01"/></svg>'
+    bus: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="14" rx="3"/><path d="M5 12h14M8 18v2M16 18v2M8.5 15h.01M15.5 15h.01"/></svg>',
+    download: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#3E3A39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5"/><path d="M4 19h16"/></svg>'
   };
 
   function escapeHtml(str) {
@@ -1231,10 +1255,61 @@
     setTimeout(() => el.remove(), 2600);
   }
 
+  function sha256Fallback(str) {
+    const bytes = new TextEncoder().encode(String(str));
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    let H0=0x6a09e667,H1=0xbb67ae85,H2=0x3c6ef372,H3=0xa54ff53a,H4=0x510e527f,H5=0x9b05688c,H6=0x1f83d9ab,H7=0x5be0cd19;
+    const bitLen = bytes.length * 8;
+    const padLen = ((bytes.length + 9 + 63) & ~63);
+    const padded = new Uint8Array(padLen);
+    padded.set(bytes);
+    padded[bytes.length] = 0x80;
+    const dv = new DataView(padded.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+    const W = new Uint32Array(64);
+    for (let i = 0; i < padLen; i += 64) {
+      for (let t = 0; t < 16; t++) W[t] = dv.getUint32(i + t * 4, false);
+      for (let t = 16; t < 64; t++) {
+        const s0 = rotr(7, W[t-15]) ^ rotr(18, W[t-15]) ^ (W[t-15] >>> 3);
+        const s1 = rotr(17, W[t-2]) ^ rotr(19, W[t-2]) ^ (W[t-2] >>> 10);
+        W[t] = (W[t-16] + s0 + W[t-7] + s1) >>> 0;
+      }
+      let a=H0,b=H1,c=H2,d=H3,e=H4,f=H5,g=H6,h=H7;
+      for (let t = 0; t < 64; t++) {
+        const S1 = rotr(6,e) ^ rotr(11,e) ^ rotr(25,e);
+        const ch = (e & f) ^ ((~e) & g);
+        const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+        const S0 = rotr(2,a) ^ rotr(13,a) ^ rotr(22,a);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) >>> 0;
+        h=g; g=f; f=e; e=(d + temp1) >>> 0; d=c; c=b; b=a; a=(temp1 + temp2) >>> 0;
+      }
+      H0=(H0+a)>>>0; H1=(H1+b)>>>0; H2=(H2+c)>>>0; H3=(H3+d)>>>0;
+      H4=(H4+e)>>>0; H5=(H5+f)>>>0; H6=(H6+g)>>>0; H7=(H7+h)>>>0;
+    }
+    return [H0,H1,H2,H3,H4,H5,H6,H7].map(v => v.toString(16).padStart(8,"0")).join("");
+  }
+
   async function sha256Hex(str) {
-    const buf = new TextEncoder().encode(str);
-    const hash = await crypto.subtle.digest("SHA-256", buf);
-    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function") {
+      try {
+        const buf = new TextEncoder().encode(str);
+        const hash = await window.crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+      } catch (_) {}
+    }
+    return sha256Fallback(str);
   }
 
   function getDefaultPrivate() {
@@ -1398,36 +1473,73 @@
     };
   }
 
+  function initFromOfflineSnapshotIfNeeded() {
+    if (!OFFLINE_SNAPSHOT || typeof OFFLINE_SNAPSHOT !== "object") return;
+    const snapVer = String(OFFLINE_SNAPSHOT.exportedAt || "offline-v1");
+    if (safeLsGet(SNAPSHOT_VER_KEY) !== snapVer) {
+      if (OFFLINE_SNAPSHOT.state && Array.isArray(OFFLINE_SNAPSHOT.state.days)) {
+        safeLsSet(STATE_KEY, JSON.stringify(OFFLINE_SNAPSHOT.state));
+      }
+      if (OFFLINE_SNAPSHOT.private && typeof OFFLINE_SNAPSHOT.private === "object") {
+        safeLsSet(PRIVATE_KEY, JSON.stringify({ ...getDefaultPrivate(), ...OFFLINE_SNAPSHOT.private }));
+      }
+      safeLsSet(SNAPSHOT_VER_KEY, snapVer);
+    }
+  }
+
+  initFromOfflineSnapshotIfNeeded();
+
   let STATE = loadState();
   let PRIVATE = loadPrivate();
   let ACTIVE_TAB = "home";
+  let manualRelocked = false;
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STATE_KEY);
+      const raw = safeLsGet(STATE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.days)) return parsed;
       }
     } catch (_) {}
-    return getDefaultState();
+    if (OFFLINE_SNAPSHOT && OFFLINE_SNAPSHOT.state && Array.isArray(OFFLINE_SNAPSHOT.state.days)) {
+      return JSON.parse(JSON.stringify(OFFLINE_SNAPSHOT.state));
+    }
+    const def = getDefaultState();
+    if (OFFLINE_SNAPSHOT && Number(OFFLINE_SNAPSHOT.fxRate) > 0.05 && Number(OFFLINE_SNAPSHOT.fxRate) < 1) {
+      def.fxRate = Number(OFFLINE_SNAPSHOT.fxRate);
+      def.fxSource = "離線匯出快照匯率";
+    }
+    if (OFFLINE_SNAPSHOT && Array.isArray(OFFLINE_SNAPSHOT.extraExpenses) && OFFLINE_SNAPSHOT.extraExpenses.length) {
+      const exIds = new Set(def.expenses.map(e => e.id));
+      OFFLINE_SNAPSHOT.extraExpenses.slice().reverse().forEach(e => {
+        if (e && e.id && !exIds.has(e.id)) {
+          def.expenses.unshift(e);
+          exIds.add(e.id);
+        }
+      });
+    }
+    return def;
   }
 
   function saveState() {
-    try { localStorage.setItem(STATE_KEY, JSON.stringify(STATE)); } catch (_) {}
+    safeLsSet(STATE_KEY, JSON.stringify(STATE));
     renderHomeStats();
   }
 
   function loadPrivate() {
     try {
-      const raw = localStorage.getItem(PRIVATE_KEY);
+      const raw = safeLsGet(PRIVATE_KEY);
       if (raw) return { ...getDefaultPrivate(), ...JSON.parse(raw) };
     } catch (_) {}
+    if (OFFLINE_SNAPSHOT && OFFLINE_SNAPSHOT.private && typeof OFFLINE_SNAPSHOT.private === "object") {
+      return { ...getDefaultPrivate(), ...JSON.parse(JSON.stringify(OFFLINE_SNAPSHOT.private)) };
+    }
     return getDefaultPrivate();
   }
 
   function savePrivate() {
-    try { localStorage.setItem(PRIVATE_KEY, JSON.stringify(PRIVATE)); } catch (_) {}
+    safeLsSet(PRIVATE_KEY, JSON.stringify(PRIVATE));
   }
 
   function savePrivateField(key, val) {
@@ -1448,6 +1560,7 @@
       if (el) el.innerHTML = navMap[id];
     });
     const slots = [
+      ["iconSlotDownload", ICONS.download],
       ["iconSlotFlight", ICONS.plane],
       ["iconSlotHotel", ICONS.hotel],
       ["iconSlotJp", ICONS.card],
@@ -1458,14 +1571,22 @@
     ];
     slots.forEach(([id, svg]) => {
       const el = document.getElementById(id);
-      if (el) el.insertAdjacentHTML("afterbegin", svg);
+      if (el && !el.querySelector("svg")) el.insertAdjacentHTML("afterbegin", svg);
     });
     document.getElementById("jpTextDiet").textContent = JP_CARDS.diet.text;
     document.getElementById("jpTextRex").textContent = JP_CARDS.rex.text;
   }
 
+  function isUnlocked() {
+    const v = safeLsGet(LOCK_STORAGE_KEY);
+    if (v === PASSCODE_SHA256) return true;
+    if (v === "RELOCKED") return false;
+    if (manualRelocked) return false;
+    return Boolean(OFFLINE_SNAPSHOT && OFFLINE_SNAPSHOT.preUnlocked);
+  }
+
   function checkLock() {
-    const unlocked = localStorage.getItem(LOCK_STORAGE_KEY) === PASSCODE_SHA256;
+    const unlocked = isUnlocked();
     document.getElementById("lockOverlay").style.display = unlocked ? "none" : "flex";
     if (unlocked) {
       fetchLiveFxAndWeather();
@@ -1481,7 +1602,8 @@
     try {
       const digest = await sha256Hex(val);
       if (digest === PASSCODE_SHA256) {
-        localStorage.setItem(LOCK_STORAGE_KEY, PASSCODE_SHA256);
+        manualRelocked = false;
+        safeLsSet(LOCK_STORAGE_KEY, PASSCODE_SHA256);
         err.textContent = "";
         input.value = "";
         checkLock();
@@ -1495,7 +1617,9 @@
   }
 
   function lockNow() {
-    localStorage.removeItem(LOCK_STORAGE_KEY);
+    manualRelocked = true;
+    if (OFFLINE_SNAPSHOT && OFFLINE_SNAPSHOT.preUnlocked) safeLsSet(LOCK_STORAGE_KEY, "RELOCKED");
+    else safeLsRemove(LOCK_STORAGE_KEY);
     checkLock();
     toast("已重新鎖定手冊");
   }
@@ -2197,14 +2321,109 @@
   }
 
   function openBackupModal() {
+    const restoreSnapBtn = OFFLINE_SNAPSHOT
+      ? `<button type="button" class="btn white block" onclick="restoreOfflineSnapshot()">還原至本次離線匯出快照</button>`
+      : "";
     openModal("本機資料備份 / 還原 / 重置", `
-      <div class="sub-note" style="margin-bottom:10px;">匯出本機編輯的行程、待辦、記帳與願望清單（刻意排除通行碼權杖與敏感私密欄）。</div>
+      <div class="sub-note" style="margin-bottom:10px;">「離線下載單檔 HTML」會將目前 PIN、電子票連結與所有編輯狀態內嵌進下載檔，方便無網路開啟免重填；JSON 備份則刻意排除通行碼權杖與敏感私密欄。</div>
       <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn green block" onclick="downloadOfflineHandbook()">離線下載單檔 HTML（含本機 PIN 與目前進度）</button>
+        ${restoreSnapBtn}
         <button type="button" class="btn blue block" onclick="exportHandbookJson()">匯出 JSON 備份</button>
         <label class="btn yellow block" style="cursor:pointer;">匯入 JSON 備份<input type="file" accept=".json" style="display:none;" onchange="importHandbookJson(event)" /></label>
         <button type="button" class="btn del block" onclick="resetAllHandbook()">重置為 1/5–1/9 預設資料</button>
       </div>
     `);
+  }
+
+  function injectOfflineSnapshotIntoHtml(rawHtml, snapshot) {
+    const safeJson = JSON.stringify(snapshot)
+      .replace(/</g, "\\u003c")
+      .replace(/>/g, "\\u003e")
+      .replace(/&/g, "\\u0026")
+      .replace(/\u2028/g, "\\u2028")
+      .replace(/\u2029/g, "\\u2029");
+    const sentinelRe = /\/\*__KYUSHU_OFFLINE_SNAPSHOT_START__\*\/[\s\S]*?\/\*__KYUSHU_OFFLINE_SNAPSHOT_END__\*\//;
+    if (!sentinelRe.test(rawHtml)) throw new Error("snapshot sentinel missing");
+    const iconSvgUri = "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4"/><circle cx="32" cy="36" r="14" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/><path d="M24 22c0-4 4-4 4-8M32 20c0-4 4-4 4-8M40 22c0-4 4-4 4-8" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/></svg>'
+    );
+    let out = rawHtml.replace(
+      sentinelRe,
+      () => `/*__KYUSHU_OFFLINE_SNAPSHOT_START__*/\n  const OFFLINE_SNAPSHOT = ${safeJson};\n  /*__KYUSHU_OFFLINE_SNAPSHOT_END__*/`
+    );
+    out = out.replace(/<link\b[^>]*rel=["']manifest["'][^>]*>\s*/gi, "");
+    let iconReplaced = false;
+    out = out.replace(/<link\b[^>]*href=["']\.\/icon-192\.png["'][^>]*>\s*/gi, () => {
+      if (iconReplaced) return "";
+      iconReplaced = true;
+      return `<link rel="icon" type="image/svg+xml" href="${iconSvgUri}" />\n`;
+    });
+    return out;
+  }
+
+  async function downloadOfflineHandbook() {
+    if (!isUnlocked()) {
+      toast("請先解鎖手冊再匯出離線檔", "coral");
+      return;
+    }
+    try {
+      const snapshot = {
+        schema: "kyushu-2027-offline-v1",
+        exportedAt: new Date().toISOString(),
+        preUnlocked: true,
+        fxRate: Number(STATE.fxRate) || 0.212,
+        state: STATE,
+        private: PRIVATE
+      };
+      let rawHtml = "";
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        try {
+          let res;
+          try { res = await fetch("./kyushu-2027.html", { cache: "no-cache" }); }
+          catch (_) { res = await fetch("./kyushu-2027.html"); }
+          if (res && res.ok) rawHtml = await res.text();
+        } catch (_) {}
+      }
+      if (!rawHtml) {
+        const clone = document.documentElement.cloneNode(true);
+        const mBg = clone.querySelector("#modalBg");
+        if (mBg) mBg.classList.remove("open");
+        const mBody = clone.querySelector("#modalBody");
+        if (mBody) mBody.innerHTML = "";
+        const tHost = clone.querySelector("#toastHost");
+        if (tHost) tHost.innerHTML = "";
+        rawHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      }
+      const finalHtml = injectOfflineSnapshotIntoHtml(rawHtml, snapshot);
+      const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kyushu-2027-offline.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      toast("已下載 kyushu-2027-offline.html", "ok");
+    } catch (_) {
+      toast("離線單檔匯出失敗", "coral");
+    }
+  }
+
+  function restoreOfflineSnapshot() {
+    if (!OFFLINE_SNAPSHOT || typeof OFFLINE_SNAPSHOT !== "object") return;
+    if (OFFLINE_SNAPSHOT.state && Array.isArray(OFFLINE_SNAPSHOT.state.days)) {
+      STATE = JSON.parse(JSON.stringify(OFFLINE_SNAPSHOT.state));
+      saveState();
+    }
+    if (OFFLINE_SNAPSHOT.private && typeof OFFLINE_SNAPSHOT.private === "object") {
+      PRIVATE = { ...getDefaultPrivate(), ...JSON.parse(JSON.stringify(OFFLINE_SNAPSHOT.private)) };
+      savePrivate();
+    }
+    closeModal();
+    renderAll();
+    toast("已還原至離線匯出快照", "ok");
   }
 
   function exportHandbookJson() {
@@ -2257,8 +2476,10 @@
   }
 
   async function fetchLiveFxAndWeather() {
+    const isHttp = location.protocol === "http:" || location.protocol === "https:";
+    const online = navigator.onLine !== false;
     // Soft-fail offline fetch for JPY rate from Travel OS dashboard_data.json
-    if (STATE.fxSource !== "手動設定") {
+    if (isHttp && !OFFLINE_SNAPSHOT && online && STATE.fxSource !== "手動設定") {
       try {
         const r = await fetch("./dashboard_data.json");
         if (r.ok) {
@@ -2274,20 +2495,22 @@
       } catch (_) {}
     }
     // Live Beppu weather reference (with 1-month dry-cold winter offline fallback)
-    try {
-      const wr = await fetch("https://api.open-meteo.com/v1/forecast?latitude=33.2795&longitude=131.4975&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1");
-      if (wr.ok) {
-        const j = await wr.json();
-        const dd = j && j.daily;
-        if (dd && dd.temperature_2m_min && dd.temperature_2m_max) {
-          const lo = Math.round(dd.temperature_2m_min[0]);
-          const hi = Math.round(dd.temperature_2m_max[0]);
-          const rain = Math.round((dd.precipitation_probability_max && dd.precipitation_probability_max[0]) || 0);
-          document.getElementById("homeLiveMeta").textContent = `別府 ${lo}–${hi}°C｜雨 ${rain}%｜¥${STATE.fxRate.toFixed(3)}`;
-          return;
+    if (online) {
+      try {
+        const wr = await fetch("https://api.open-meteo.com/v1/forecast?latitude=33.2795&longitude=131.4975&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1");
+        if (wr.ok) {
+          const j = await wr.json();
+          const dd = j && j.daily;
+          if (dd && dd.temperature_2m_min && dd.temperature_2m_max) {
+            const lo = Math.round(dd.temperature_2m_min[0]);
+            const hi = Math.round(dd.temperature_2m_max[0]);
+            const rain = Math.round((dd.precipitation_probability_max && dd.precipitation_probability_max[0]) || 0);
+            document.getElementById("homeLiveMeta").textContent = `別府 ${lo}–${hi}°C｜雨 ${rain}%｜¥${(Number(STATE.fxRate) || 0.212).toFixed(3)}`;
+            return;
+          }
         }
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
     document.getElementById("homeLiveMeta").textContent = `1 月乾冷 3–11°C｜¥${(Number(STATE.fxRate) || 0.212).toFixed(3)}`;
   }
 
@@ -2314,15 +2537,22 @@
     toggleTodo, copyTodoText, delTodo, openTodoModal, saveTodo,
     updateFxRate, addExpenseFromForm, openFillExpenseModal, saveFillExpense, delExpense,
     setWishFilter, toggleWish, delWish, openWishModal, saveNewWish,
-    openBackupModal, exportHandbookJson, importHandbookJson, resetAllHandbook,
+    openBackupModal, downloadOfflineHandbook, restoreOfflineSnapshot, exportHandbookJson, importHandbookJson, resetAllHandbook,
     closeModal
   });
+
+  if (OFFLINE_SNAPSHOT || location.protocol === "file:") {
+    const backBtn = document.getElementById("btnBackToOs");
+    if (backBtn) backBtn.style.display = "none";
+    const kicker = document.querySelector(".brand-kicker");
+    if (kicker) kicker.textContent = "2027 KYUSHU ONSEN ・ OFFLINE EDITION";
+  }
 
   mountIcons();
   renderAll();
   checkLock();
 
-  if ("serviceWorker" in navigator) {
+  if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:") && !OFFLINE_SNAPSHOT) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
