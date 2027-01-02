@@ -934,11 +934,17 @@
       }
 
       const fx = DASH.fx_rates || {};
+      const fxLive = LIVE_INTEL?.fx_to_twd || {};
       const fxEl = document.getElementById("fxChips");
       fxEl.innerHTML = "";
-      if (fx.JPY) fxEl.innerHTML += `<span class="fx-pill nums">JPY ${fx.JPY.toFixed(3)}</span>`;
-      if (fx.THB) fxEl.innerHTML += `<span class="fx-pill nums">THB ${fx.THB.toFixed(2)}</span>`;
-      if (fx.VND_1K) fxEl.innerHTML += `<span class="fx-pill nums">千盾 ${fx.VND_1K.toFixed(2)}</span>`;
+      const jpy = fxLive.JPY || fx.JPY;
+      const thb = fxLive.THB || fx.THB;
+      const krw = fxLive.KRW || fx.KRW;
+      const vnd1k = fx.VND_1K || (fxLive.VND ? Number(fxLive.VND) * 1000 : null);
+      if (jpy) fxEl.innerHTML += `<span class="fx-pill nums">JPY ${Number(jpy).toFixed(3)}</span>`;
+      if (thb) fxEl.innerHTML += `<span class="fx-pill nums">THB ${Number(thb).toFixed(2)}</span>`;
+      if (krw) fxEl.innerHTML += `<span class="fx-pill nums">KRW ${Number(krw).toFixed(4)}</span>`;
+      if (vnd1k) fxEl.innerHTML += `<span class="fx-pill nums">千盾 ${Number(vnd1k).toFixed(2)}</span>`;
 
       const routes = DASH.routes || [];
       if (routes.length) {

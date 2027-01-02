@@ -190,7 +190,7 @@ function _renderOverviewPulseBlock(routes) {
     ? `<div class="ov-alert-strip is-warn">
         <div class="ov-alert-head">
           <strong>⚠️ 外交部／陸委會旅遊警示異常（${activeAlerts.length} 區）</strong>
-          <span class="ov-muted">灰燈自動隱藏・橙／紅燈已於雷達自動降權</span>
+          <span class="ov-muted">灰燈自動隱藏・點擊可展開說明</span>
         </div>
         <div class="ov-alert-list">
           ${activeAlerts.map(a => {
@@ -198,10 +198,16 @@ function _renderOverviewPulseBlock(routes) {
             const cls = lvl === "red" ? "b-boca-red" : (lvl === "orange" ? "b-boca-orange" : "b-boca-yellow");
             const safeUrl = typeof safeHttpUrl === "function" ? safeHttpUrl(a.source_url) : "";
             const linkHtml = safeUrl ? `<a class="ov-inline-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">來源 ↗</a>` : "";
-            return `<div class="ov-alert-item">
-              <span class="badge ${cls}">${escapeHtml(a.name_zh || a.country)}・${escapeHtml(a.label || lvl)}</span>
-              <span class="ov-alert-desc">${escapeHtml(String(a.summary || "").slice(0, 88))}${String(a.summary || "").length > 88 ? "…" : ""}</span>
-              <span class="ov-muted nums">${escapeHtml(a.effective_date || "")} ${linkHtml}</span>
+            const sumStr = String(a.summary || "");
+            return `<div class="ov-alert-item" data-alert-country="${escapeHtml(a.country || "")}">
+              <button type="button" class="ov-alert-toggle" aria-expanded="false" onclick="const p=this.parentElement;const o=p.classList.toggle('is-open');this.setAttribute('aria-expanded', o ? 'true' : 'false');">
+                <span class="badge ${cls}">${escapeHtml(a.name_zh || a.country)}・${escapeHtml(a.label || lvl)}</span>
+                <span class="ov-alert-meta nums">${escapeHtml(a.effective_date || "")} <i class="ov-alert-chev" aria-hidden="true">▾</i></span>
+              </button>
+              <div class="ov-alert-detail">
+                <span class="ov-alert-desc">${escapeHtml(sumStr.slice(0, 96))}${sumStr.length > 96 ? "…" : ""}</span>
+                ${linkHtml}
+              </div>
             </div>`;
           }).join("")}
         </div>
@@ -500,7 +506,12 @@ function _renderOverviewHeatmapBlock(routes) {
     </div>
 
     <div class="ov-hm-foot">
-      <span class="ov-muted">色階：低檔甜區（鼠尾草綠）／合理水位（和紙米）／偏高檔位（淡琥珀）；單格最多 2 個微標記，點擊開啟情報氣泡卡。</span>
+      <div class="ov-hm-legend" id="ovHmLegend">
+        <span class="ov-leg-item"><i class="ov-leg-dot ov-cell-low"></i>低檔甜區</span>
+        <span class="ov-leg-item"><i class="ov-leg-dot ov-cell-mid"></i>合理水位</span>
+        <span class="ov-leg-item"><i class="ov-leg-dot ov-cell-high"></i>偏高檔位</span>
+        <span class="ov-muted">・點擊格子開情報卡</span>
+      </div>
       ${expandBtn}
     </div>
   </article>`;
@@ -821,6 +832,8 @@ function _detectActiveUpcomingTrip() {
     return {
       title: "2027 九州雙人放空泡湯（嬉野・別府・宇佐）",
       dateRange: "2027/01/05 – 01/09",
+      startDate: "2027-01-05",
+      endDate: "2027-01-09",
       daysUntil: kyushuDays,
       destCode: "OIT",
       handbookUrl: "./kyushu-2027.html",
@@ -842,9 +855,15 @@ function _detectActiveUpcomingTrip() {
         const todos = Array.isArray(st.todos) ? st.todos : [];
         const doneCount = todos.filter(t => t.done).length;
         const cityKey = k.replace("rmq_trip_studio_v43_", "");
+        const dayLen = Math.max(1, Array.isArray(st.days) ? st.days.length : 5);
+        const endDt = new Date(st.startDate + "T00:00:00");
+        endDt.setDate(endDt.getDate() + dayLen - 1);
+        const endYmd = `${endDt.getFullYear()}-${String(endDt.getMonth() + 1).padStart(2, "0")}-${String(endDt.getDate()).padStart(2, "0")}`;
         return {
           title: st.title || `${cityKey} 行程手冊`,
           dateRange: st.startDate,
+          startDate: st.startDate,
+          endDate: endYmd,
           daysUntil: diff,
           destCode: cityKey,
           handbookUrl: "",
@@ -899,11 +918,16 @@ function _renderOverviewMissionBlock(routes) {
             <span class="ov-muted nums">${weather.min_7d}–${weather.max_7d}°C｜最高降雨 ${weather.max_rain_prob}%</span>
           </div>
           <div class="ov-wx-days nums">
-            ${weather.days.slice(0, 7).map(d => `<div class="ov-wx-day">
-              <span>${escapeHtml(String(d.date || "").slice(5))}</span>
-              <strong>${d.t_min}°/${d.t_max}°</strong>
-              <small class="${d.rain_prob >= 50 ? "is-rain" : ""}">${d.rain_prob}%</small>
-            </div>`).join("")}
+            ${weather.days.slice(0, 7).map(d => {
+              const dStr = String(d.date || "");
+              const inTrip = Boolean(activeTrip.startDate && activeTrip.endDate && dStr >= activeTrip.startDate && dStr <= activeTrip.endDate);
+              return `<div class="ov-wx-day${inTrip ? " is-trip-day" : ""}" data-trip-day="${inTrip ? "true" : "false"}">
+                ${inTrip ? `<em class="ov-wx-trip-tag">旅途</em>` : ""}
+                <span>${escapeHtml(dStr.slice(5))}</span>
+                <strong>${d.t_min}°/${d.t_max}°</strong>
+                <small class="${d.rain_prob >= 50 ? "is-rain" : ""}">${d.rain_prob}%</small>
+              </div>`;
+            }).join("")}
           </div>
         </div>`
       : `<div class="ov-wx-strip"><span class="ov-muted">天氣預報待同步（Open-Meteo）</span></div>`;
