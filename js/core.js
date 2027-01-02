@@ -226,9 +226,73 @@
       trends:   { btn: "modeTrendsBtn",   shell: "trendsShell" }
     };
 
+    function syncMobileNavState(mode) {
+      document.querySelectorAll("#mobileBottomNav [data-mb-mode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mbMode === mode);
+      });
+      const isMoreMode = mode === "journal" || mode === "trends";
+      document.getElementById("mbMoreBtn")?.classList.toggle("active", isMoreMode);
+      document.querySelectorAll("#mobileMoreSheet [data-mb-more]").forEach(item => {
+        item.classList.toggle("active", item.dataset.mbMore === mode);
+      });
+    }
+
+    function toggleHeaderUtilityDrawer(forceState) {
+      const drawer = document.getElementById("headerUtilityDrawer");
+      const btn = document.getElementById("headerUtilityToggleBtn");
+      if (!drawer || !btn) return;
+      const isDesktop = window.innerWidth > 768;
+      if (isDesktop) {
+        const shouldCollapse = typeof forceState === "boolean" ? !forceState : !drawer.classList.contains("is-desktop-collapsed");
+        drawer.classList.toggle("is-desktop-collapsed", shouldCollapse);
+        btn.classList.toggle("active", !shouldCollapse);
+        btn.setAttribute("aria-expanded", shouldCollapse ? "false" : "true");
+      } else {
+        const shouldOpen = typeof forceState === "boolean" ? forceState : !drawer.classList.contains("is-open");
+        drawer.classList.toggle("is-open", shouldOpen);
+        btn.classList.toggle("active", shouldOpen);
+        btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      }
+    }
+
+    function openMobileMoreSheet() {
+      const sheet = document.getElementById("mobileMoreSheet");
+      const bg = document.getElementById("mobileMoreBackdrop");
+      const btn = document.getElementById("mbMoreBtn");
+      if (sheet) {
+        sheet.classList.add("is-open");
+        sheet.setAttribute("aria-hidden", "false");
+      }
+      if (bg) bg.classList.add("is-open");
+      if (btn) btn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeMobileMoreSheet() {
+      const sheet = document.getElementById("mobileMoreSheet");
+      const bg = document.getElementById("mobileMoreBackdrop");
+      const btn = document.getElementById("mbMoreBtn");
+      if (sheet) {
+        sheet.classList.remove("is-open");
+        sheet.setAttribute("aria-hidden", "true");
+      }
+      if (bg) bg.classList.remove("is-open");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleMobileMoreSheet() {
+      const sheet = document.getElementById("mobileMoreSheet");
+      if (sheet && sheet.classList.contains("is-open")) closeMobileMoreSheet();
+      else openMobileMoreSheet();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMobileMoreSheet();
+    });
+
     // Single source of truth for the main stages: every shell/button is toggled here, nowhere else.
     function switchAppMode(mode) {
       if (!APP_MODES[mode]) mode = "radar";
+      closeMobileMoreSheet();
       if (mode === "atlas" && !ATLAS_USER_PICKED_REG) {
         const focusCity = (STUDIO_STATE && STUDIO_CITY) ? STUDIO_CITY : SELECTED_KEY;
         if (focusCity && CITY_TO_ATLAS_REG[focusCity]) SAKE_REGION = CITY_TO_ATLAS_REG[focusCity];
@@ -239,6 +303,7 @@
         const shell = document.getElementById(m.shell);
         if (shell) shell.style.display = key === mode ? "block" : "none";
       });
+      syncMobileNavState(mode);
       const nav = document.getElementById("stBottomNav");
       if (nav) nav.style.display = mode === "studio" ? "flex" : "none";
       const dock = document.getElementById("compareDock");
@@ -1039,11 +1104,11 @@
       const swReady = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
       const photoCnt = (typeof TRAVELOGUES !== "undefined" ? TRAVELOGUES : []).reduce((s, t) => s + (t.photos || []).length, 0);
       const vaultCnt = buildFullVaultBackupPayload().key_count;
-      openStudioModal("離線快取與同步自癒中心（v8.4）", `
+      openStudioModal("離線快取與同步自癒中心（v9.0.0）", `
         <div style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
           <div class="sync-card-grid">
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">目前連線</div><strong>${isOnline ? "🟢 線上連線中" : "✈ 離線模式"}</strong></div>
-            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v8.4 就緒" : "尚未啟動"}</strong></div>
+            <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">離線引擎</div><strong>${swReady ? "⚡ SW v9.0.0 就緒" : "尚未啟動"}</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">圖鑑模組</div><strong>${SAKE_ATLAS_ITEMS.length} 酒 / ${INTEREST_PINS.length} 釘</strong></div>
             <div class="sync-kv"><div style="color:var(--muted);font-size:0.7rem;">本機遊記相片</div><strong>${photoCnt} 張</strong></div>
           </div>

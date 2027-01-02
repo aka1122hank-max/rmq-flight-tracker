@@ -1,17 +1,17 @@
-/* Taichung Travel Concierge v8.5.2 — Offline PWA Service Worker (Network-First App Code + Zero Cache Tearing) */
-const CACHE_NAME = "rmq-travel-os-v852";
+/* Taichung Travel Concierge v9.0.0 — Offline PWA Service Worker (Network-First App Code + Zero Cache Tearing) */
+const CACHE_NAME = "rmq-travel-os-v900";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./kyushu-2027.html",
-  "./styles.css?v=852",
-  "./js/core.js?v=852",
-  "./js/radar.js?v=852",
-  "./js/dashboard.js?v=852",
-  "./js/studio.js?v=852",
-  "./js/trends.js?v=852",
-  "./js/atlas_journal.js?v=852",
-  "./js/boot.js?v=852",
+  "./styles.css?v=900",
+  "./js/core.js?v=900",
+  "./js/radar.js?v=900",
+  "./js/dashboard.js?v=900",
+  "./js/studio.js?v=900",
+  "./js/trends.js?v=900",
+  "./js/atlas_journal.js?v=900",
+  "./js/boot.js?v=900",
   "./data/dest_intel_2027.json",
   "./data/live_intel.json",
   "./data/clearance_live.json",
