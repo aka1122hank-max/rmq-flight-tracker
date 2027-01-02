@@ -165,8 +165,12 @@
           stay: "REX HOTEL Beppu（Booking 6677.342.698 / PIN ••••）",
           items: [
             { type: "transport", mode: "巴士", duration: "11:09 → 13:11", route: "嬉野溫泉巴士中心 → 博多巴士總站（九州號已訂 KKDAY-20270101-XM8D / ¥4,000 / 電子票 hop2.fun/••••••••）" },
-            { type: "spot", time: "13:20", name: "博多站寄行李＋午餐輕逛 AMU PLAZA 博多", stay: "13:20–15:00", note: "放慢節奏不趕車" },
-            { type: "transport", mode: "電車", duration: "約 2 小時", route: "15:00–15:30 前後 JR 特急 Sonic（待訂）博多 → 別府站" },
+            { type: "spot", time: "13:15–13:25", name: "博多站寄行李＋確認／領取 Sonic 車票", stay: "約 10 分", mapQuery: "博多駅 福岡", note: "1F 中央通路／DEITOS B1F 置物櫃或筑紫口 1F JR 九州寄物櫃檯寄放原行李；若採實體票順手於指定席售票機領取（帶原刷卡實體信用卡＋5 位數預約號），若選 QR チケレス則免取票。" },
+            { type: "spot", time: "13:25–13:45", name: "藍瓶咖啡博多店（Blue Bottle Coffee Hakata）", stay: "08:00–20:00", mapQuery: "Blue Bottle Coffee Hakata 福岡", note: "博多口步行 1 分鐘・西日本 City 大樓 1F（博多站前 3-1-1，08:00–20:00）；鎖定博多限定 TSUBAME 藤編馬克杯、手沖咖啡與明太子馬鈴薯吐司。" },
+            { type: "spot", time: "13:45–14:25", name: "博多阪急 8F 購買行李箱＋退稅", stay: "先領 5% 券", mapQuery: "博多阪急 福岡", note: "先至 1F 服務台憑護照領 5% 優惠券；目標 PROTECA Aeroflex DX2 71L（保留收據與免稅紀錄供離境確認；若現場無合適款可於友都八喜 1F 備案補買）。" },
+            { type: "spot", time: "14:25–15:15", name: "博多站／筑紫口午餐（無牛・無內臟・無番茄）", stay: "避峰午餐", mapQuery: "博多デイトス 福岡", note: "避開正午尖峰，優先挑博多 DEITOS 海鮮丼／烤魚定食、竹乃屋燒鳥重，或站內炸豬排／天婦羅。" },
+            { type: "spot", time: "15:15–15:55", name: "友都八喜博多店（Yodobashi Hakata）", stay: "10:00–21:00", mapQuery: "ヨドバシカメラ マルチメディア博多", note: "筑紫口步行 3 分鐘（博多駅中央街 6-12，10:00–21:00）；1F 行李箱／3C、3F 石井運動＆GU、4F LOPIA 超市買車上點心與飲料，戰利品直接裝新箱。" },
+            { type: "transport", mode: "JR 特急", duration: "約 2 小時", route: "16:00–16:20 前後｜JR 特急 Sonic 博多 → 別府站", url: "https://www.jrkyushu.co.jp/railway/netyoyaku/", urlLabel: "JR 九州網路訂票官網 ↗", note: "• 首選「九州ネットきっぷ」¥3,500／人（原價 ¥6,910，2 人省 ¥6,820）：限 JR 九州日文官網免費註冊購票，指定席且取票／進站前可手機免費改班次；支援 QR チケレス免取票進站，或刷原付款實體卡＋5 碼預約號於機台取票。\n• 次選「九州ネット早特３」¥2,950／人：搭車 3 日前（1/3 台灣時間 22:00）截止，不可改班次（錯過作廢、退票扣 ¥560），僅確定班次時選用。\n• 現場備案「2 枚きっぷ（自由席）」¥8,500（¥4,250／人）：免註冊、博多站窗口／機台直接買。\n• 約 18:10–18:30 抵別府站（REX HOTEL Beppu 可入住至 22:00、不含晚餐）。" },
             { type: "transport", mode: "計程車", duration: "約 5 分（¥800–1,000）", route: "別府站 → REX HOTEL Beppu（若草町 13-21）" },
             { type: "spot", time: "17:30", name: "關鍵任務：出示日文卡請櫃檯致電 Tokiwa 4F 留貨 DX2 71L 並確認ぶんご營業", stay: "必辦", note: "097-538-1111｜型號 01523（詳細日文卡請開 kyushu-2027.html）" },
             { type: "spot", time: "18:30", name: "晚餐（避開週三休之 やきとり勝）", stay: "建議訂位", note: "首推 Ichiriki（僅現金）；備選 福屋食堂、焼肉いちはし、Jinde；超市 Marumiya" }
@@ -218,7 +222,7 @@
         { id: "kt1", title: "吉鶴卡 × 嘟嘟房預約與天數/接駁時間", desc: "1/5 清晨 05:50 前抵達桃園一航", date: "2027-01-02", done: false },
         { id: "kt2", title: "宿屋うちろじ入住密碼信 & 1/5 共乘回覆", desc: "預約 TA8357248BAE1", date: "2027-01-03", done: false },
         { id: "kt3", title: "Booking 通知 REX 預計抵達時間（16:30–17:30）", desc: "Booking 6677.342.698", date: "2027-01-03", done: false },
-        { id: "kt4", title: "購買 1/6 博多→別府 JR 特急 Sonic", desc: "15:00–15:30 前後班次", date: "2027-01-03", done: false },
+        { id: "kt4", title: "購買 1/6 博多→別府 JR 特急 Sonic", desc: "JR 九州日文官網訂九州ネットきっぷ ¥3,500（彈性可改班次）或 1/3 22:00 前搶早特３ ¥2,950；帶原刷卡實體信用卡。", date: "2027-01-03", done: false },
         { id: "kt5", title: "Visit Japan Web & 5 天 eSIM", desc: "起飛前完成截圖備份", date: "2027-01-04", done: false },
         { id: "kt6", title: "Amazon JP Prime 指定 1/7 或 1/8 送達 AMANEK", desc: "〒874-0935 大分県別府市駅前本町6-35 AMANEK別府ゆらり フロント気付 / 1/7宿泊 TSAI PEIJUNG 様", date: "2027-01-03", done: false },
         { id: "kt7", title: "訂位 Ichiriki / やきとり勝、備足日圓現金與 DX2 託運打包", desc: "避開高壓氣瓶噴霧，蒸氣眼罩留 2 片隨身", date: "2027-01-04", done: false }
@@ -311,11 +315,42 @@
       };
     }
 
+    function migrateKyushuDay2HakataSonicV902(st) {
+      if (!st || !Array.isArray(st.days)) return false;
+      let changed = false;
+      const defDay2 = KYUSHU_PRESET_2027_0105.days[1];
+      const day2 = st.days.find(d => d && (d.md === "01/06" || d.label === "Day 2")) || st.days[1];
+      if (day2 && Array.isArray(day2.items) && defDay2 && Array.isArray(defDay2.items)) {
+        const hasOldAmu = day2.items.some(it => String(it?.name || "").includes("博多站寄行李＋午餐輕逛 AMU PLAZA 博多"));
+        const hasSonicNet = day2.items.some(it => String(it?.note || "").includes("九州ネットきっぷ") || String(it?.route || "").includes("九州ネットきっぷ"));
+        if (hasOldAmu || !hasSonicNet) {
+          const busIdx = day2.items.findIndex(it => /九州號|嬉野溫泉巴士中心/.test(String(it?.route || "") + String(it?.note || "")));
+          const rexIdx = day2.items.findIndex(it => /別府站\s*[→➔-]\s*REX HOTEL|REX HOTEL Beppu/i.test(String(it?.route || "")));
+          const headItems = busIdx >= 0 ? day2.items.slice(0, busIdx + 1) : [JSON.parse(JSON.stringify(defDay2.items[0]))];
+          const tailItems = rexIdx >= 0 ? day2.items.slice(rexIdx) : JSON.parse(JSON.stringify(defDay2.items.slice(7)));
+          const newMidItems = JSON.parse(JSON.stringify(defDay2.items.slice(1, 7)));
+          day2.items = [...headItems, ...newMidItems, ...tailItems];
+          changed = true;
+        }
+      }
+      if (Array.isArray(st.todos)) {
+        const sonicTodo = st.todos.find(t => t && (t.id === "kt4" || t.id === "t5" || /Sonic|音速號/i.test(String(t.title || ""))));
+        if (sonicTodo && !String(sonicTodo.desc || "").includes("九州ネットきっぷ")) {
+          sonicTodo.desc = "JR 九州日文官網訂九州ネットきっぷ ¥3,500（彈性可改班次）或 1/3 22:00 前搶早特３ ¥2,950；帶原刷卡實體信用卡。";
+          changed = true;
+        }
+      }
+      return changed;
+    }
+
     function loadStudioCity(cityKey) {
       STUDIO_CITY = cityKey;
       try {
         const raw = localStorage.getItem(studioStoreKey(cityKey));
         STUDIO_STATE = raw ? JSON.parse(raw) : buildDefaultCityStudioState(cityKey);
+        if (cityKey === "KYUSHU_2027" && raw && migrateKyushuDay2HakataSonicV902(STUDIO_STATE)) {
+          try { localStorage.setItem(studioStoreKey(cityKey), JSON.stringify(STUDIO_STATE)); } catch (_) {}
+        }
       } catch (_) {
         STUDIO_STATE = buildDefaultCityStudioState(cityKey);
       }
@@ -733,15 +768,18 @@
           </div>`;
         }
         if (it.type === "transport") {
-          return `<div class="st-trans">
+          const extUrl = typeof safeHttpUrl === "function" ? safeHttpUrl(it.url) : "";
+          return `<div class="st-trans" style="flex-wrap:wrap;align-items:flex-start;">
             <span class="st-trans-tag">${escapeHtml(it.mode)}</span>
-            <span style="font-size:0.74rem;font-weight:600;flex:1;">${escapeHtml(it.route)}（${escapeHtml(it.duration)}）</span>
+            <span style="font-size:0.74rem;font-weight:600;flex:1;min-width:140px;">${escapeHtml(it.route)}（${escapeHtml(it.duration)}）</span>
             <div style="display:flex;gap:4px;">
+              ${extUrl ? `<a class="st-m-btn add" href="${escapeHtml(extUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">${escapeHtml(it.urlLabel || "官方連結 ↗")}</a>` : ""}
               <button class="st-m-btn" onclick="moveStudioItem(${idx},-1)">↑</button>
               <button class="st-m-btn" onclick="moveStudioItem(${idx},1)">↓</button>
               <button class="st-m-btn" onclick="openStudioItemModal('transport',${idx})">改</button>
               <button class="st-m-btn del" onclick="delStudioItem(${idx})">刪</button>
             </div>
+            ${it.note ? `<div style="flex-basis:100%;font-size:0.73rem;color:var(--st-ink-soft);margin-top:5px;white-space:pre-line;line-height:1.5;">${escapeHtml(it.note)}</div>` : ""}
           </div>`;
         }
         return `<div class="st-spot">
@@ -750,8 +788,9 @@
             <span style="font-size:0.7rem;color:var(--st-muted);font-weight:700;">${escapeHtml(it.stay || "")}</span>
           </div>
           <div style="font-size:0.89rem;font-weight:700;margin:5px 0 3px;">${escapeHtml(it.name)}</div>
-          ${it.note ? `<div style="font-size:0.76rem;color:var(--st-ink-soft);">${escapeHtml(it.note)}</div>` : ""}
-          <div style="display:flex;gap:4px;justify-content:flex-end;margin-top:6px;">
+          ${it.note ? `<div style="font-size:0.76rem;color:var(--st-ink-soft);white-space:pre-line;">${escapeHtml(it.note)}</div>` : ""}
+          <div style="display:flex;gap:4px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap;">
+            <a class="st-m-btn" href="${escapeHtml(gmapUrl(it.mapQuery || it.name))}" target="_blank" rel="noopener" style="text-decoration:none;">地圖</a>
             <button class="st-m-btn" onclick="moveStudioItem(${idx},-1)">上移</button>
             <button class="st-m-btn" onclick="moveStudioItem(${idx},1)">下移</button>
             <button class="st-m-btn" onclick="openStudioItemModal('spot',${idx})">編輯</button>
@@ -1267,7 +1306,12 @@
           const rawSt = localStorage.getItem("rmq_kyushu2027_handbook_v1");
           if (rawSt) {
             const parsedSt = JSON.parse(rawSt);
-            if (parsedSt && Array.isArray(parsedSt.days)) state = parsedSt;
+            if (parsedSt && Array.isArray(parsedSt.days)) {
+              if (migrateKyushuDay2HakataSonicV902(parsedSt)) {
+                try { localStorage.setItem("rmq_kyushu2027_handbook_v1", JSON.stringify(parsedSt)); } catch (_) {}
+              }
+              state = parsedSt;
+            }
           }
         } catch (_) {}
 
