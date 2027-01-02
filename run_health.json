@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01 09:15:04",
+  "timestamp": "2027-01-02 09:15:07",
   "mode": "daily",
   "circuit_breaker": {
     "level": 0,
@@ -12,19 +12,19 @@
     "safety_reserve": 8,
     "projected_end": 18,
     "next_renewal": "2027-01-06",
-    "days_left": 5
+    "days_left": 4
   },
-  "duration_sec": 30.9,
+  "duration_sec": 14.7,
   "api_calls": 6,
   "retries": 0,
   "engines_used": [
-    "Travelpayouts免費廣掃(7城)",
+    "Travelpayouts免費廣掃(6城)",
     "SerpApi雙廣掃(RMQ+TPE)",
     "SerpApi精準核價(6次)"
   ],
   "serpapi_pool_size": 1,
-  "serpapi_left": 42,
-  "line_quota": "0/200",
+  "serpapi_left": 38,
+  "line_quota": "2/200",
   "windows": [
     "1月清艙",
     "2月規劃"
@@ -37,20 +37,21 @@
   "core_total": 11,
   "sniper": {
     "attempted": [
-      "台中➔東京成田(2027-05-16)",
       "台中➔峴港(2027-02-17)",
-      "台中➔高松(2027-02-16)",
-      "桃園➔清邁(2027-02-16)"
+      "台中➔高松(2027-02-19)",
+      "台中➔名古屋(2027-02-19)",
+      "台中➔清邁(2027-02-19)"
     ],
     "hits": [
-      "桃園➔清邁"
+      "台中➔高松",
+      "台中➔名古屋"
     ]
   },
   "tiered_health": {
-    "tp_live_count": 7,
+    "tp_live_count": 4,
     "core_fresh_count": 3,
     "core_total": 9,
-    "abnormal": false
+    "abnormal": true
   },
   "missed_routes": [
     "台中➔熊本",
