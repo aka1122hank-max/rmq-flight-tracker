@@ -4532,6 +4532,37 @@ font-size: 0.76rem;
   .ov-bento-grid {
     grid-template-columns: 1fr;
   }
+  .ov-block-mission.is-active-mission {
+    order: -1;
+  }
+}
+@media (max-width: 640px) {
+  .header-right {
+    width: 100%;
+    min-width: 0;
+  }
+  .mode-switch {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .mode-switch::-webkit-scrollbar {
+    display: none;
+  }
+  .mode-tab {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    font-size: 0.76rem;
+  }
+  .ov-kpi-fx .ov-fx-grid {
+    gap: 4px;
+  }
 }
 @media (max-width: 600px) {
   .ov-kpi-row {
@@ -4541,6 +4572,100 @@ font-size: 0.76rem;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ==========================================
+   v8.5.1 Mobile Polish & Clearance Quick-Paste / Stale / Sold-Out
+   ========================================== */
+.mode-tab {
+  white-space: nowrap;
+}
+.ov-pulse-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ov-quick-paste-btn {
+  padding: 4px 10px;
+  font-size: 0.73rem;
+}
+.b-clr-stale {
+  background: var(--bg-subtle);
+  color: var(--muted);
+  border: 1px dashed var(--border-strong);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+.ov-clr-right-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ov-soldout-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+.ov-soldout-btn:hover {
+  border-color: var(--terra);
+  color: var(--terra);
+  background: var(--terra-soft);
+}
+.ov-restore-link {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--teal);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.clr-clipboard-hint {
+  margin-top: 7px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 0.73rem;
+  line-height: 1.45;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+}
+.clr-clipboard-hint.is-warn {
+  background: #FDF7ED;
+  border-color: rgba(180, 123, 30, 0.38);
+  color: #7A5210;
+}
+[data-theme="cabin"] .clr-clipboard-hint.is-warn {
+  background: rgba(212, 169, 90, 0.16);
+  border-color: rgba(212, 169, 90, 0.36);
+  color: #F3DBA2;
+}
+[data-theme="cabin"] .b-clr-stale {
+  background: rgba(255, 255, 255, 0.05);
+  color: #A9B5C4;
+  border-color: #3D4B59;
+}
+[data-theme="cabin"] .ov-soldout-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: #3D4B59;
+  color: #B4C0CE;
+}
+[data-theme="cabin"] .ov-soldout-btn:hover {
+  background: rgba(201, 107, 74, 0.2);
+  border-color: rgba(244, 196, 174, 0.38);
+  color: #F4C4AE;
+}
+
 
 
 

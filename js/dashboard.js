@@ -43,6 +43,36 @@ function _ovNextMonths(count = 6) {
   return out;
 }
 
+function _ovFormatShortTimestamp(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "-";
+  const m = s.match(/(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
+  if (m) return `${m[2]}-${m[3]} ${m[4]}:${m[5]}`;
+  const d = new Date(s);
+  if (!Number.isNaN(d.getTime())) {
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mi = String(d.getMinutes()).padStart(2, "0");
+    return `${mm}-${dd} ${hh}:${mi}`;
+  }
+  return s.slice(0, 16);
+}
+
+function _ovShortHolidayLabel(h) {
+  if (!h) return "連假";
+  const preset = String(h.short || "").trim();
+  if (preset) return preset;
+  let cleaned = String(h.name || "連假")
+    .replace(/[（(][^）)]*[）)]/g, "")
+    .replace(/[（(][^）)]*$/g, "")
+    .replace(/^(?:日本|台灣|泰國|越南|韓國|新加坡|馬來西亞|香港|澳門)/, "")
+    .split(/[＆&／/・\s]+/)[0]
+    .trim();
+  cleaned = cleaned.slice(0, 4).replace(/[（(&＆／/\s]+$/g, "");
+  return cleaned || "連假";
+}
+
 function drillOverviewToRadar(opts = {}) {
   switchAppMode("radar");
   if (typeof setRadarDepth === "function") setRadarDepth("commander");
@@ -76,7 +106,9 @@ function drillOverviewToRadar(opts = {}) {
     if (panel && !panel.classList.contains("active") && typeof toggleClearanceParser === "function") {
       toggleClearanceParser();
     }
-    panel?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const ta = document.getElementById("clearancePasteInput");
+    (ta || panel)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (ta) setTimeout(() => ta.focus(), 180);
   } else {
     document.getElementById("commanderWorkspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -135,12 +167,15 @@ function _renderOverviewPulseBlock(routes) {
   const sweetNames = [...new Set(fscSweet.map(r => r.name))].slice(0, 3);
 
   const fxLive = LIVE_INTEL?.fx_to_twd || {};
-  const fxDash = DASH?.fx || {};
+  const fxDash = DASH?.fx_rates || DASH?.fx || {};
+  const vnd1kVal = fxLive.VND
+    ? Number(fxLive.VND) * 1000
+    : (fxDash.VND_1K || (fxDash.VND ? Number(fxDash.VND) * 1000 : null));
   const fxPairs = [
     { code: "JPY", label: "日圓", val: fxLive.JPY || fxDash.JPY, digits: 4 },
     { code: "THB", label: "泰銖", val: fxLive.THB || fxDash.THB, digits: 3 },
     { code: "KRW", label: "韓元", val: fxLive.KRW || fxDash.KRW, digits: 5 },
-    { code: "VND", label: "越盾", val: fxLive.VND || fxDash.VND, digits: 5 },
+    { code: "千盾", label: "每千越盾", val: vnd1kVal, digits: 2 },
   ];
 
   // BOCA alerts: hide gray, surface yellow+ only
@@ -148,6 +183,8 @@ function _renderOverviewPulseBlock(routes) {
   const activeAlerts = Object.values(bocaMap)
     .filter(a => a && String(a.level || "gray").toLowerCase() !== "gray")
     .sort((a, b) => (Number(b.level_num) || 0) - (Number(a.level_num) || 0));
+
+  const shortUpdated = _ovFormatShortTimestamp(LIVE_INTEL?.updated_at || DASH?.updated_at || "");
 
   const alertHtml = activeAlerts.length
     ? `<div class="ov-alert-strip is-warn">
@@ -171,7 +208,7 @@ function _renderOverviewPulseBlock(routes) {
       </div>`
     : `<div class="ov-alert-strip is-ok">
         <span>🟢 追蹤國別旅遊警示全數正常（無黃燈以上異常；灰燈依規則隱藏）</span>
-        <span class="ov-muted nums">同步：${escapeHtml(LIVE_INTEL?.updated_at || "本機快取")}</span>
+        <span class="ov-muted nums">同步：${escapeHtml(shortUpdated)}</span>
       </div>`;
 
   // Next 30 days cross-country holidays
@@ -195,8 +232,13 @@ function _renderOverviewPulseBlock(routes) {
         <div class="ov-hol-chips">
           ${upcomingHols.slice(0, 6).map(h => {
             const sevCls = h.severity === "peak" ? "is-peak" : "is-mid";
+            const rawName = String(h.name || "");
+            const hasCountry = h.country && rawName.includes(h.country);
+            const labelHtml = hasCountry
+              ? `<strong>${escapeHtml(rawName)}</strong>`
+              : `<strong>${escapeHtml(h.country)}</strong> ${escapeHtml(rawName)}`;
             return `<span class="ov-hol-chip ${sevCls}" title="${escapeHtml(h.tip || "")}">
-              <strong>${escapeHtml(h.country)}</strong> ${escapeHtml(h.name)}
+              ${labelHtml}
               <span class="nums">${escapeHtml(h.start.slice(5))}~${escapeHtml(h.end.slice(5))}</span>
             </span>`;
           }).join("")}
@@ -210,7 +252,10 @@ function _renderOverviewPulseBlock(routes) {
         <div class="ov-kicker">GLOBAL PULSE &amp; RISK RADAR・全域脈動與風險警報帶</div>
         <h2 class="serif ov-title">即時市場水位與地緣風險</h2>
       </div>
-      <span class="ov-muted nums">情報更新 ${escapeHtml(LIVE_INTEL?.updated_at || DASH?.updated_at || "-")}</span>
+      <div class="ov-pulse-actions">
+        <span class="ov-muted nums" id="ovUpdatedStamp">情報更新 ${escapeHtml(shortUpdated)}</span>
+        <button type="button" class="btn active ov-quick-paste-btn" id="ovTopQuickPasteBtn" onclick="drillOverviewToRadar({openParser:true,toast:'已直達清倉貼文秒算輸入區'})">＋ 貼上清倉文秒算</button>
+      </div>
     </div>
 
     <div class="ov-kpi-row">
@@ -230,11 +275,11 @@ function _renderOverviewPulseBlock(routes) {
         <span class="ov-kpi-sub">${sweetNames.length ? escapeHtml(sweetNames.join("・")) + " ➔" : "點看完整傳航價差榜 ➔"}</span>
       </button>
       <div class="ov-kpi ov-kpi-fx">
-        <span class="ov-kpi-lbl">四國即時匯率（對 TWD）</span>
+        <span class="ov-kpi-lbl">四國即時匯率（對 TWD・越盾以千盾計）</span>
         <div class="ov-fx-grid nums">
-          ${fxPairs.map(f => `<div class="ov-fx-cell"><span>${escapeHtml(f.code)}</span><strong>${f.val ? Number(f.val).toFixed(f.digits) : "-"}</strong></div>`).join("")}
+          ${fxPairs.map(f => `<div class="ov-fx-cell" title="${escapeHtml(f.label)}"><span>${escapeHtml(f.code)}</span><strong>${f.val ? Number(f.val).toFixed(f.digits) : "-"}</strong></div>`).join("")}
         </div>
-        <span class="ov-kpi-sub">點擊左側任一指標可直接鑽取雷達</span>
+        <span class="ov-kpi-sub">點擊任一指標可直接鑽取雷達</span>
       </div>
     </div>
 
@@ -370,7 +415,7 @@ function _renderOverviewHeatmapBlock(routes) {
       const markers = [];
       if (OV_LAYERS.holiday && hols.length) {
         const peakHol = hols.find(h => h.severity === "peak") || hols[0];
-        const shortHol = String(peakHol.name || "連假").replace(/日本|台灣|泰國|越南|韓國|新加坡|馬來西亞|香港|澳門/g, "").slice(0, 4);
+        const shortHol = _ovShortHolidayLabel(peakHol);
         markers.push({ cls: peakHol.severity === "peak" ? "is-hol-peak" : "is-hol", text: `🎌${shortHol}` });
       }
       if (OV_LAYERS.climate) {
@@ -560,11 +605,15 @@ function _renderOverviewSubtabRoi(routes) {
 
 function _renderOverviewSubtabClearance() {
   const saved = typeof getAllClearanceDeals === "function" ? getAllClearanceDeals() : [];
-  const pending = Array.isArray(PENDING_PARSED_DEALS) ? PENDING_PARSED_DEALS : [];
+  const pending = Array.isArray(PENDING_PARSED_DEALS)
+    ? PENDING_PARSED_DEALS.filter(d => typeof isClearanceDealHidden !== "function" || !isClearanceDealHidden(d))
+    : [];
   const merged = [];
   const seen = new Set();
   [...pending, ...saved].forEach(d => {
-    const k = `${d.origin || ""}|${d.dest || ""}|${d.dep_date || ""}|${d.price || 0}|${d.deal_type || ""}`;
+    const k = typeof getClearanceDealKey === "function"
+      ? getClearanceDealKey(d)
+      : `${d.dep_date || ""}_${d.origin || ""}_${d.dest || ""}_${d.airline || ""}_${d.price || 0}_${d.deal_type || ""}`;
     if (seen.has(k)) return;
     seen.add(k);
     merged.push(d);
@@ -574,13 +623,19 @@ function _renderOverviewSubtabClearance() {
   const visible = CLEARANCE_HIDE_GROUP_TOUR
     ? merged.filter(d => (d.deal_type || "flight_only") !== "group_tour")
     : merged;
+  const hiddenCount = Array.isArray(typeof HIDDEN_CLEARANCE_KEYS !== "undefined" ? HIDDEN_CLEARANCE_KEYS : null)
+    ? HIDDEN_CLEARANCE_KEYS.length
+    : 0;
 
   const toolbar = `<div class="ov-clr-bar">
-    <label class="ov-chk-lbl">
-      <input type="checkbox" id="ovHideGroupTourChk" ${CLEARANCE_HIDE_GROUP_TOUR ? "checked" : ""} onchange="toggleOverviewClearanceGroupTour(this.checked)" />
-      <span>預設隱藏團體旅遊（${groupCount} 筆）</span>
-    </label>
-    <button type="button" class="btn active" style="padding:3px 10px;font-size:0.73rem;" onclick="drillOverviewToRadar({openParser:true,toast:'已開啟清倉貼文秒算面板'})">＋ 貼上清倉文秒算</button>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <label class="ov-chk-lbl">
+        <input type="checkbox" id="ovHideGroupTourChk" ${CLEARANCE_HIDE_GROUP_TOUR ? "checked" : ""} onchange="toggleOverviewClearanceGroupTour(this.checked)" />
+        <span>預設隱藏團體旅遊（${groupCount} 筆）</span>
+      </label>
+      ${hiddenCount > 0 ? `<button type="button" class="ov-restore-link" onclick="restoreHiddenClearanceDeals()">還原已隱藏（${hiddenCount}）</button>` : ""}
+    </div>
+    <button type="button" class="btn active" id="ovBoardQuickPasteBtn" style="padding:3px 10px;font-size:0.73rem;" onclick="drillOverviewToRadar({openParser:true,toast:'已開啟清倉貼文秒算面板'})">＋ 貼上清倉文秒算</button>
   </div>`;
 
   if (!visible.length) {
@@ -591,6 +646,8 @@ function _renderOverviewSubtabClearance() {
     const cmp = typeof compareClearanceAgainstScan === "function" ? compareClearanceAgainstScan(d) : { mode: "avg", delta: 0, headline: "vs 均價", detail: "" };
     const visa = typeof evaluateVisaReadiness === "function" ? evaluateVisaReadiness(d.dest, d.dep_date) : { status: "go_now", label: "可說走就走" };
     const dt = d.deal_type || (d.is_package ? "flight_hotel" : "flight_only");
+    const isStale12h = typeof isClearanceDealStale12h === "function" ? isClearanceDealStale12h(d) : false;
+    const dealKey = typeof getClearanceDealKey === "function" ? getClearanceDealKey(d) : "";
 
     let verdictCls = "is-neutral";
     let verdictText = "持平觀察";
@@ -616,18 +673,22 @@ function _renderOverviewSubtabClearance() {
     if (d.cash_only) flags.push("現金價");
     if (d.non_refund !== false) flags.push("不可退改");
 
-    return `<div class="ov-clr-item" data-deal-type="${escapeHtml(dt)}">
+    return `<div class="ov-clr-item" data-deal-type="${escapeHtml(dt)}" data-clr-key="${escapeHtml(dealKey)}" data-stale-12h="${isStale12h ? "true" : "false"}">
       <div class="ov-clr-top">
-        <div>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
           <span class="ov-verdict-pill ${verdictCls}">${escapeHtml(verdictText)}</span>
           <strong>${escapeHtml(d.origin || "TPE")}➔${escapeHtml(d.dest_name || d.dest || "")}</strong>
           <span class="ov-muted nums">${escapeHtml(d.dep_date || "")}（${Number(d.trip_days || 5)}日）</span>
+          ${isStale12h ? `<span class="badge b-clr-stale">已逾 12h・請先確認餘位</span>` : ""}
         </div>
         <strong class="nums" style="color:var(--ink);">NT$ ${Number(d.price || 0).toLocaleString()}</strong>
       </div>
       <div class="ov-clr-sub">
         <span>${escapeHtml(cmp.headline || "")}${cmp.detail ? `・${escapeHtml(cmp.detail)}` : ""}</span>
-        <span class="ov-muted">${escapeHtml(d.airline || "")}${flags.length ? "｜" + escapeHtml(flags.join("・")) : ""}</span>
+        <div class="ov-clr-right-meta">
+          <span class="ov-muted">${escapeHtml(d.airline || "")}${flags.length ? "｜" + escapeHtml(flags.join("・")) : ""}</span>
+          <button type="button" class="ov-soldout-btn" data-hide-clr-key="${escapeHtml(dealKey)}" data-hide-clr-id="${escapeHtml(d.id || "")}" onclick="hideClearanceDealAsSoldOut(this.dataset.hideClrKey, this.dataset.hideClrId)">已售罄 / 隱藏</button>
+        </div>
       </div>
     </div>`;
   }).join("");
@@ -847,7 +908,7 @@ function _renderOverviewMissionBlock(routes) {
         </div>`
       : `<div class="ov-wx-strip"><span class="ov-muted">天氣預報待同步（Open-Meteo）</span></div>`;
 
-    return `<article class="ov-card ov-block-mission" id="ovBlockMission" data-b4-mode="mission">
+    return `<article class="ov-card ov-block-mission is-active-mission" id="ovBlockMission" data-b4-mode="mission">
       <div class="ov-card-head">
         <div>
           <div class="ov-kicker">MISSION CONTROL・14 天內出發任務儀表</div>

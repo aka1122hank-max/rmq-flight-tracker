@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>台中質感旅行戰情室 v8.5 ｜ Flagship Travel Intelligence OS</title>
+<title>台中質感旅行戰情室 v8.5.1 ｜ Flagship Travel Intelligence OS</title>
 <meta name="theme-color" content="#1C232B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./styles.css?v=850" />
+<link rel="stylesheet" href="./styles.css?v=851" />
 </head>
 <body>
 <!-- Passcode Lock Overlay -->
@@ -43,7 +43,7 @@
 <header class="masthead">
 <div class="brand">
 <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.5</span></h1>
+<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v8.5.1</span></h1>
 <div class="brand-sub" id="updatedMeta">解鎖後自動同步最新行情與質感住宿試算...</div>
 </div>
 <div class="header-right">
@@ -322,11 +322,13 @@
 <textarea class="parser-textarea" id="clearancePasteInput" placeholder="直接整篇貼上 FB／LINE 清倉貼文（例如老K星宇東京 11800 限量6席），或貼上多行清單（如 12/28 星宇航空 | 東京5日 | 11800→6）..."></textarea>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
 <span style="font-size:0.73rem;color:var(--muted);">自動拆解航司、航班號、起降時刻、天數、剩餘席次、行李與不可退改警示</span>
-<div style="display:flex;gap:6px;">
-<button class="btn" onclick="document.getElementById('clearancePasteInput').value='';document.getElementById('parsedPreviewBox').innerHTML='';">清空</button>
-<button class="btn active" onclick="previewParsedClearance()">1 秒解析試算</button>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<button type="button" class="btn" onclick="document.getElementById('clearancePasteInput').value='';document.getElementById('parsedPreviewBox').innerHTML='';const h=document.getElementById('clrClipboardHint');if(h){h.textContent='';h.style.display='none';}">清空</button>
+<button type="button" class="btn" id="btnClipboardQuickParse" onclick="pasteClipboardAndParseClearance()" style="border-color:var(--teal);color:var(--teal);">📋 貼上剪貼簿並秒算</button>
+<button type="button" class="btn active" onclick="previewParsedClearance()">1 秒解析試算</button>
 </div>
 </div>
+<div class="clr-clipboard-hint" id="clrClipboardHint" style="display:none;"></div>
 <div id="parsedPreviewBox"></div>
 </div>
 
@@ -1161,7 +1163,7 @@
 </div>
 </div>
 
-<footer>TAICHUNG TRAVEL CONCIERGE v8.4 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+<footer>TAICHUNG TRAVEL CONCIERGE v8.5.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
 </div>
 
 
@@ -1504,12 +1506,12 @@
 </div>
 </div>
 <div id="printZineSheet"></div>
-<script src="./js/core.js?v=850"></script>
-<script src="./js/radar.js?v=850"></script>
-<script src="./js/dashboard.js?v=850"></script>
-<script src="./js/studio.js?v=850"></script>
-<script src="./js/trends.js?v=850"></script>
-<script src="./js/atlas_journal.js?v=850"></script>
-<script src="./js/boot.js?v=850"></script>
+<script src="./js/core.js?v=851"></script>
+<script src="./js/radar.js?v=851"></script>
+<script src="./js/dashboard.js?v=851"></script>
+<script src="./js/studio.js?v=851"></script>
+<script src="./js/trends.js?v=851"></script>
+<script src="./js/atlas_journal.js?v=851"></script>
+<script src="./js/boot.js?v=851"></script>
 </body>
 </html>
