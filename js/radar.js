@@ -1283,6 +1283,7 @@
         if (fGrade === "B" && !["S", "A", "B"].includes(r.grade)) return false;
         if (CURATED_ONLY && !CURATION?.cities?.[r.key]) return false;
         if (S_GRADE_ONLY && r.grade !== "S") return false;
+        if (BUY_ONLY && r.action_signal !== "buy" && r.grade !== "S") return false;
         if (FSC_ONLY) {
           const v = getRouteFscMeta(r).verdict;
           if (!["fsc_direct", "fsc_better", "lcc_inverted"].includes(v)) return false;
@@ -1320,6 +1321,7 @@
     }
 
     function renderList() {
+      syncRadarQuickFilterUI();
       const { list, pkgMap } = getFilteredRoutesWithPkg();
       document.getElementById("rowCount").textContent = list.length;
       const container = document.getElementById("routeList");
@@ -1797,6 +1799,70 @@
       document.getElementById("sGradeOnlyBtn").classList.toggle("active", S_GRADE_ONLY);
       renderList();
       renderInspector();
+    }
+
+    function syncRadarQuickFilterUI() {
+      const origin = document.getElementById("fOrigin")?.value || "ALL";
+      const region = document.getElementById("fRegion")?.value || "ALL";
+      const win = document.getElementById("fWindow")?.value || "ALL";
+      const grade = document.getElementById("fGrade")?.value || "ALL";
+      const search = (document.getElementById("fSearch")?.value || "").trim();
+      const isAll = origin === "ALL" && region === "ALL" && win === "ALL" && grade === "ALL" && !search && !S_GRADE_ONLY && !BUY_ONLY && !FSC_ONLY && !CURATED_ONLY;
+
+      document.getElementById("rqfAllBtn")?.classList.toggle("active", isAll);
+      document.getElementById("rqfRmqBtn")?.classList.toggle("active", origin === "RMQ");
+      document.getElementById("rqfSBtn")?.classList.toggle("active", S_GRADE_ONLY);
+      document.getElementById("rqfBuyBtn")?.classList.toggle("active", BUY_ONLY);
+
+      const advCount = (region !== "ALL" ? 1 : 0) + (win !== "ALL" ? 1 : 0) + (grade !== "ALL" ? 1 : 0)
+        + (search ? 1 : 0) + (FSC_ONLY ? 1 : 0) + (CURATED_ONLY ? 1 : 0) + (origin === "TPE" ? 1 : 0);
+      const advBtn = document.getElementById("radarAdvFilterBtn");
+      if (advBtn) {
+        const isOpen = document.getElementById("radarFilterBar")?.classList.contains("is-open");
+        advBtn.textContent = advCount > 0 ? `進階篩選(${advCount}) ${isOpen ? "▴" : "▾"}` : `進階篩選 ${isOpen ? "▴" : "▾"}`;
+        advBtn.classList.toggle("active", Boolean(isOpen || advCount > 0));
+      }
+    }
+
+    function applyRadarQuickFilter(mode) {
+      const fOrigin = document.getElementById("fOrigin");
+      if (mode === "all") {
+        if (fOrigin) fOrigin.value = "ALL";
+        const fRegion = document.getElementById("fRegion");
+        const fWindow = document.getElementById("fWindow");
+        const fGrade = document.getElementById("fGrade");
+        const fSearch = document.getElementById("fSearch");
+        if (fRegion) fRegion.value = "ALL";
+        if (fWindow) fWindow.value = "ALL";
+        if (fGrade) fGrade.value = "ALL";
+        if (fSearch) fSearch.value = "";
+        S_GRADE_ONLY = false;
+        BUY_ONLY = false;
+        FSC_ONLY = false;
+        CURATED_ONLY = false;
+        document.getElementById("sGradeOnlyBtn")?.classList.remove("active");
+        document.getElementById("fscOnlyBtn")?.classList.remove("active");
+        document.getElementById("curatedOnlyBtn")?.classList.remove("active");
+      } else if (mode === "rmq") {
+        if (fOrigin) fOrigin.value = fOrigin.value === "RMQ" ? "ALL" : "RMQ";
+      } else if (mode === "s") {
+        S_GRADE_ONLY = !S_GRADE_ONLY;
+        document.getElementById("sGradeOnlyBtn")?.classList.toggle("active", S_GRADE_ONLY);
+      } else if (mode === "buy") {
+        BUY_ONLY = !BUY_ONLY;
+      }
+      renderList();
+      renderInspector();
+    }
+
+    function toggleRadarAdvancedFilters(forceState) {
+      const bar = document.getElementById("radarFilterBar");
+      const btn = document.getElementById("radarAdvFilterBtn");
+      if (!bar || !btn) return;
+      const shouldOpen = typeof forceState === "boolean" ? forceState : !bar.classList.contains("is-open");
+      bar.classList.toggle("is-open", shouldOpen);
+      btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      syncRadarQuickFilterUI();
     }
 
     function toggleCuratedOnly() {

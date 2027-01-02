@@ -91,6 +91,7 @@ function drillOverviewToRadar(opts = {}) {
   if (fSearch) fSearch.value = opts.search || "";
 
   S_GRADE_ONLY = Boolean(opts.sOnly);
+  BUY_ONLY = Boolean(opts.buyOnly);
   FSC_ONLY = Boolean(opts.fscOnly);
   CURATED_ONLY = false;
   document.getElementById("sGradeOnlyBtn")?.classList.toggle("active", S_GRADE_ONLY);

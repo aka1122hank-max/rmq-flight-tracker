@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>台中質感旅行戰情室 v9.0.0 ｜ Flagship Travel Intelligence OS</title>
+<title>台中質感旅行戰情室 v9.0.1 ｜ Flagship Travel Intelligence OS</title>
 <meta name="theme-color" content="#1C232B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./styles.css?v=900" />
+<link rel="stylesheet" href="./styles.css?v=901" />
 </head>
 <body>
 <!-- Passcode Lock Overlay -->
@@ -44,7 +44,7 @@
 <div class="masthead-top">
 <div class="brand">
 <div class="brand-kicker">Taichung Boutique Flight &amp; Stay Concierge</div>
-<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v9.0.0</span></h1>
+<h1 class="serif">台中精緻旅行戰情室 <span class="badge b-a">v9.0.1</span></h1>
 </div>
 <div class="masthead-actions">
 <button type="button" class="btn hdr-util-btn" id="headerUtilityToggleBtn" aria-expanded="false" aria-controls="headerUtilityDrawer" onclick="toggleHeaderUtilityDrawer()">匯率/工具</button>
@@ -277,7 +277,16 @@
 <section class="workspace">
 <!-- Left: Filter + Boarding-Pass Route Feed -->
 <div>
-<div class="filter-bar">
+<div class="radar-quick-row" id="radarQuickFilterRow" aria-label="航線快篩列">
+<div class="radar-quick-pills" role="group" aria-label="快捷篩選膠囊">
+<button type="button" class="rqf-pill active" id="rqfAllBtn" data-rqf="all" onclick="applyRadarQuickFilter('all')">全部</button>
+<button type="button" class="rqf-pill" id="rqfRmqBtn" data-rqf="rmq" onclick="applyRadarQuickFilter('rmq')">台中出發</button>
+<button type="button" class="rqf-pill" id="rqfSBtn" data-rqf="s" onclick="applyRadarQuickFilter('s')">S 臻選</button>
+<button type="button" class="rqf-pill" id="rqfBuyBtn" data-rqf="buy" onclick="applyRadarQuickFilter('buy')">可鎖票</button>
+</div>
+<button type="button" class="btn rqf-adv-btn" id="radarAdvFilterBtn" aria-expanded="false" aria-controls="radarFilterBar" onclick="toggleRadarAdvancedFilters()">進階篩選 ▾</button>
+</div>
+<div class="filter-bar" id="radarFilterBar">
 <select class="filter-input" id="fOrigin" onchange="renderList()">
 <option value="ALL">全部出發地</option>
 <option value="RMQ">台中出發 (RMQ)</option>
@@ -319,12 +328,12 @@
 </div>
 <!-- v7.2 清倉貼文一貼即解析面板（支援老K／機票汪單篇貼文 & 傑弟多行清單） -->
 <div class="parser-panel" id="clearanceParserPanel">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+<div class="parser-head-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
 <div>
 <strong class="serif" style="font-size:0.98rem;">貼文 3 秒裁判機・機酒套裝／清倉／A進B出（0 API 消耗）</strong>
 <span class="badge b-s" style="margin-left:6px;">自動 PK 戰情室自組價＋防雷</span>
 </div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<div class="parser-sample-row" style="display:flex;gap:6px;flex-wrap:wrap;">
 <button class="btn" onclick="fillSampleClearancePost('package')">載入清邁機酒範例</button>
 <button class="btn" onclick="fillSampleClearancePost('single')">載入星宇單篇範例</button>
 <button class="btn" onclick="fillSampleClearancePost('batch')">載入傑弟批次範例</button>
@@ -334,9 +343,9 @@
 </div>
 </div>
 <textarea class="parser-textarea" id="clearancePasteInput" placeholder="直接整篇貼上 FB／LINE 清倉貼文（例如老K星宇東京 11800 限量6席），或貼上多行清單（如 12/28 星宇航空 | 東京5日 | 11800→6）..."></textarea>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
+<div class="parser-foot-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
 <span style="font-size:0.73rem;color:var(--muted);">自動拆解航司、航班號、起降時刻、天數、剩餘席次、行李與不可退改警示</span>
-<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<div class="parser-foot-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
 <button type="button" class="btn" onclick="document.getElementById('clearancePasteInput').value='';document.getElementById('parsedPreviewBox').innerHTML='';const h=document.getElementById('clrClipboardHint');if(h){h.textContent='';h.style.display='none';}">清空</button>
 <button type="button" class="btn" id="btnClipboardQuickParse" onclick="pasteClipboardAndParseClearance()" style="border-color:var(--teal);color:var(--teal);">📋 貼上剪貼簿並秒算</button>
 <button type="button" class="btn active" onclick="previewParsedClearance()">1 秒解析試算</button>
@@ -670,6 +679,7 @@
 <strong class="serif" style="font-size:0.96rem;" id="saMapTitle">日本 8 大產區・清酒風土圖</strong>
 <span class="badge b-a" id="saActiveRegionLabel">九州・沖繩</span>
 </div>
+<div class="sa-map-frame" id="saMapFrame">
 <svg class="sa-map-svg" viewBox="0 0 360 330" width="100%" role="img" aria-label="日本八大產區互動地圖">
 <defs>
 <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
@@ -730,6 +740,7 @@
 </g>
 <g id="saMapPinOverlay" pointer-events="none"></g>
 </svg>
+</div>
 <div style="font-size:0.72rem;color:var(--muted);margin-top:8px;" id="saMapLegend">點擊任一產區切換酒單；鎏金標記代表入選 SAKETIME 全國榜。</div>
 <div class="sa-region-grid" id="saRegionGrid"></div>
 </div>
@@ -896,9 +907,9 @@
 
 <section id="studioShell" data-studio-theme="storybook">
 <div class="st-topbar">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+<div class="st-topbar-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
 <span style="font-size:0.74rem;font-weight:700;color:var(--st-ink-soft);" id="stThemeInfo">風格：日系粉彩繪本風（自動依航點特色匹配）</span>
-<div style="display:flex;gap:5px;flex-wrap:wrap;">
+<div class="st-topbar-actions" style="display:flex;gap:5px;flex-wrap:wrap;">
 <select class="st-input" id="stStyleSelect" style="width:auto;padding:3px 8px;font-size:0.73rem;" onchange="overrideStudioTheme(this.value)">
 <option value="storybook">日系繪本風</option>
 <option value="onsen_zen">和風湯煙誌</option>
@@ -915,6 +926,42 @@
 </div>
 </div>
 <div class="st-city-strip" id="stCityStrip"></div>
+</div>
+
+<!-- Studio 5-Subtab Navigation (Sticky under 56px mobile header; floating capsule on desktop) -->
+<div class="st-bottom-nav-wrap" id="stBottomNav">
+<nav class="st-bottom-nav" aria-label="行程手冊導覽">
+<button class="st-nav-btn active" data-stab="home" onclick="switchStudioTab('home')">
+<span class="st-nav-badge">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+</span>
+<span class="st-nav-lbl">首頁</span>
+</button>
+<button class="st-nav-btn" data-stab="itinerary" onclick="switchStudioTab('itinerary')">
+<span class="st-nav-badge">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M8 17h8"/></svg>
+</span>
+<span class="st-nav-lbl">行程</span>
+</button>
+<button class="st-nav-btn" data-stab="todo" onclick="switchStudioTab('todo')">
+<span class="st-nav-badge">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.8-5.2"/></svg>
+</span>
+<span class="st-nav-lbl">待辦</span>
+</button>
+<button class="st-nav-btn" data-stab="expense" onclick="switchStudioTab('expense')">
+<span class="st-nav-badge">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8.5l3 4 3-4M12 12.5V17M9 13.5h6M9 15.8h6"/></svg>
+</span>
+<span class="st-nav-lbl">記帳</span>
+</button>
+<button class="st-nav-btn" data-stab="wishlist" onclick="switchStudioTab('wishlist')">
+<span class="st-nav-badge">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7-4.4-7-9.6A4.2 4.2 0 0 1 12 6.8a4.2 4.2 0 0 1 7 3.1c0 5.2-7 9.6-7 9.6z"/></svg>
+</span>
+<span class="st-nav-lbl">清單</span>
+</button>
+</nav>
 </div>
 
 <!-- TAB 1: HOME (Hero + Dynamic Weather Layer — Hidden on Tabs 2-5!) -->
@@ -1089,42 +1136,6 @@
 </div>
 <div id="stWishList"></div>
 </div>
-
-<!-- Studio Floating Bottom Capsule Navigation (Hand-Drawn Ink SVG Icons, Zero Emojis) -->
-<div class="st-bottom-nav-wrap" id="stBottomNav">
-<nav class="st-bottom-nav" aria-label="行程手冊導覽">
-<button class="st-nav-btn active" data-stab="home" onclick="switchStudioTab('home')">
-<span class="st-nav-badge">
-<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
-</span>
-<span class="st-nav-lbl">首頁</span>
-</button>
-<button class="st-nav-btn" data-stab="itinerary" onclick="switchStudioTab('itinerary')">
-<span class="st-nav-badge">
-<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M8 17h8"/></svg>
-</span>
-<span class="st-nav-lbl">行程</span>
-</button>
-<button class="st-nav-btn" data-stab="todo" onclick="switchStudioTab('todo')">
-<span class="st-nav-badge">
-<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.8-5.2"/></svg>
-</span>
-<span class="st-nav-lbl">待辦</span>
-</button>
-<button class="st-nav-btn" data-stab="expense" onclick="switchStudioTab('expense')">
-<span class="st-nav-badge">
-<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8.5l3 4 3-4M12 12.5V17M9 13.5h6M9 15.8h6"/></svg>
-</span>
-<span class="st-nav-lbl">記帳</span>
-</button>
-<button class="st-nav-btn" data-stab="wishlist" onclick="switchStudioTab('wishlist')">
-<span class="st-nav-badge">
-<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7-4.4-7-9.6A4.2 4.2 0 0 1 12 6.8a4.2 4.2 0 0 1 7 3.1c0 5.2-7 9.6-7 9.6z"/></svg>
-</span>
-<span class="st-nav-lbl">願望</span>
-</button>
-</nav>
-</div>
 </section>
 
 <!-- ==================== v7.2 家族足跡遊記典藏館 ==================== -->
@@ -1134,7 +1145,7 @@
 <div class="brand-kicker">Family Travelogue Archive・家族足跡與內建相簿典藏館</div>
 <h2 class="serif" style="margin:2px 0 0;font-size:1.25rem;">歷史遊記典藏館（26 趟完整年表 × 免外掛 WebP 內建相簿）</h2>
 </div>
-<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+<div class="jn-topbar-controls" style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
 <span class="badge b-a nums" id="jnStorageMeter">內建相片 0 張</span>
 <select class="filter-input" id="jnFilterRegion" onchange="renderJournalAll()">
 <option value="ALL">全部區域</option>
@@ -1177,7 +1188,7 @@
 </div>
 </div>
 
-<footer>TAICHUNG TRAVEL CONCIERGE v9.0.0 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
+<footer>TAICHUNG TRAVEL CONCIERGE v9.0.1 ｜ 精緻質感旅行機酒戰情室 ｜ 自動同步 60 天時序庫</footer>
 </div>
 
 
@@ -1567,12 +1578,12 @@
 </div>
 
 <div id="printZineSheet"></div>
-<script src="./js/core.js?v=900"></script>
-<script src="./js/radar.js?v=900"></script>
-<script src="./js/dashboard.js?v=900"></script>
-<script src="./js/studio.js?v=900"></script>
-<script src="./js/trends.js?v=900"></script>
-<script src="./js/atlas_journal.js?v=900"></script>
-<script src="./js/boot.js?v=900"></script>
+<script src="./js/core.js?v=901"></script>
+<script src="./js/radar.js?v=901"></script>
+<script src="./js/dashboard.js?v=901"></script>
+<script src="./js/studio.js?v=901"></script>
+<script src="./js/trends.js?v=901"></script>
+<script src="./js/atlas_journal.js?v=901"></script>
+<script src="./js/boot.js?v=901"></script>
 </body>
 </html>
