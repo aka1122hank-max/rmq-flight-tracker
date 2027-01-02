@@ -152,7 +152,14 @@ function toggleOverviewClearanceGroupTour(checked) {
   renderOverviewDashboard();
 }
 
-/* ---------- Block 1: Global Pulse, FX, BOCA Exceptions & 30-Day Holidays ---------- */
+function toggleOverviewFold(btn) {
+  const wrap = btn?.closest(".ov-fold-strip");
+  if (!wrap) return;
+  const open = wrap.classList.toggle("is-open");
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+/* ---------- Block 1: Global Pulse, BOCA Exceptions & 30-Day Holidays ---------- */
 function _renderOverviewPulseBlock(routes) {
   const fcRoutes = FORWARD_CAL?.routes || {};
   let totalPoints = 0;
@@ -166,18 +173,6 @@ function _renderOverviewPulseBlock(routes) {
   });
   const sweetNames = [...new Set(fscSweet.map(r => r.name))].slice(0, 3);
 
-  const fxLive = LIVE_INTEL?.fx_to_twd || {};
-  const fxDash = DASH?.fx_rates || DASH?.fx || {};
-  const vnd1kVal = fxLive.VND
-    ? Number(fxLive.VND) * 1000
-    : (fxDash.VND_1K || (fxDash.VND ? Number(fxDash.VND) * 1000 : null));
-  const fxPairs = [
-    { code: "JPY", label: "日圓", val: fxLive.JPY || fxDash.JPY, digits: 4 },
-    { code: "THB", label: "泰銖", val: fxLive.THB || fxDash.THB, digits: 3 },
-    { code: "KRW", label: "韓元", val: fxLive.KRW || fxDash.KRW, digits: 5 },
-    { code: "千盾", label: "每千越盾", val: vnd1kVal, digits: 2 },
-  ];
-
   // BOCA alerts: hide gray, surface yellow+ only
   const bocaMap = LIVE_INTEL?.boca_alerts || {};
   const activeAlerts = Object.values(bocaMap)
@@ -186,34 +181,37 @@ function _renderOverviewPulseBlock(routes) {
 
   const shortUpdated = _ovFormatShortTimestamp(LIVE_INTEL?.updated_at || DASH?.updated_at || "");
 
+  const alertPreviewNames = activeAlerts.slice(0, 3).map(a => a.name_zh || a.country).join("・");
   const alertHtml = activeAlerts.length
-    ? `<div class="ov-alert-strip is-warn">
-        <div class="ov-alert-head">
-          <strong>⚠️ 外交部／陸委會旅遊警示異常（${activeAlerts.length} 區）</strong>
-          <span class="ov-muted">灰燈自動隱藏・點擊可展開說明</span>
-        </div>
-        <div class="ov-alert-list">
-          ${activeAlerts.map(a => {
-            const lvl = String(a.level || "yellow").toLowerCase();
-            const cls = lvl === "red" ? "b-boca-red" : (lvl === "orange" ? "b-boca-orange" : "b-boca-yellow");
-            const safeUrl = typeof safeHttpUrl === "function" ? safeHttpUrl(a.source_url) : "";
-            const linkHtml = safeUrl ? `<a class="ov-inline-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">來源 ↗</a>` : "";
-            const sumStr = String(a.summary || "");
-            return `<div class="ov-alert-item" data-alert-country="${escapeHtml(a.country || "")}">
-              <button type="button" class="ov-alert-toggle" aria-expanded="false" onclick="const p=this.parentElement;const o=p.classList.toggle('is-open');this.setAttribute('aria-expanded', o ? 'true' : 'false');">
-                <span class="badge ${cls}">${escapeHtml(a.name_zh || a.country)}・${escapeHtml(a.label || lvl)}</span>
-                <span class="ov-alert-meta nums">${escapeHtml(a.effective_date || "")} <i class="ov-alert-chev" aria-hidden="true">▾</i></span>
-              </button>
-              <div class="ov-alert-detail">
-                <span class="ov-alert-desc">${escapeHtml(sumStr.slice(0, 96))}${sumStr.length > 96 ? "…" : ""}</span>
-                ${linkHtml}
-              </div>
-            </div>`;
-          }).join("")}
+    ? `<div class="ov-fold-strip ov-alert-strip is-warn" id="ovBocaFold">
+        <button type="button" class="ov-fold-head" aria-expanded="false" onclick="toggleOverviewFold(this)">
+          <span class="ov-fold-title">⚠️ 旅遊警示異常（${activeAlerts.length} 區）<small class="ov-fold-preview">${escapeHtml(alertPreviewNames)}</small></span>
+          <span class="ov-fold-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="ov-fold-body">
+          <div class="ov-alert-list">
+            ${activeAlerts.map(a => {
+              const lvl = String(a.level || "yellow").toLowerCase();
+              const cls = lvl === "red" ? "b-boca-red" : (lvl === "orange" ? "b-boca-orange" : "b-boca-yellow");
+              const safeUrl = typeof safeHttpUrl === "function" ? safeHttpUrl(a.source_url) : "";
+              const linkHtml = safeUrl ? `<a class="ov-inline-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">來源 ↗</a>` : "";
+              const sumStr = String(a.summary || "");
+              return `<div class="ov-alert-item" data-alert-country="${escapeHtml(a.country || "")}">
+                <div class="ov-alert-top">
+                  <span class="badge ${cls}">${escapeHtml(a.name_zh || a.country)}・${escapeHtml(a.label || lvl)}</span>
+                  <span class="ov-alert-meta nums">${escapeHtml(a.effective_date || "")}</span>
+                </div>
+                <div class="ov-alert-detail is-always-in-fold">
+                  <span class="ov-alert-desc">${escapeHtml(sumStr.slice(0, 96))}${sumStr.length > 96 ? "…" : ""}</span>
+                  ${linkHtml}
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
         </div>
       </div>`
     : `<div class="ov-alert-strip is-ok">
-        <span>🟢 追蹤國別旅遊警示全數正常（無黃燈以上異常；灰燈依規則隱藏）</span>
+        <span>🟢 追蹤國別旅遊警示正常（灰燈自動隱藏）</span>
         <span class="ov-muted nums">同步：${escapeHtml(shortUpdated)}</span>
       </div>`;
 
@@ -233,59 +231,55 @@ function _renderOverviewPulseBlock(routes) {
   upcomingHols.sort((a, b) => String(a.start).localeCompare(String(b.start)));
 
   const holStripHtml = upcomingHols.length
-    ? `<div class="ov-hol-strip">
-        <span class="ov-hol-title">🗓️ 未來 30 天跨國連假／祭典預警</span>
-        <div class="ov-hol-chips">
-          ${upcomingHols.slice(0, 6).map(h => {
-            const sevCls = h.severity === "peak" ? "is-peak" : "is-mid";
-            const rawName = String(h.name || "");
-            const hasCountry = h.country && rawName.includes(h.country);
-            const labelHtml = hasCountry
-              ? `<strong>${escapeHtml(rawName)}</strong>`
-              : `<strong>${escapeHtml(h.country)}</strong> ${escapeHtml(rawName)}`;
-            return `<span class="ov-hol-chip ${sevCls}" title="${escapeHtml(h.tip || "")}">
-              ${labelHtml}
-              <span class="nums">${escapeHtml(h.start.slice(5))}~${escapeHtml(h.end.slice(5))}</span>
-            </span>`;
-          }).join("")}
+    ? `<div class="ov-fold-strip ov-hol-strip" id="ovHolidayFold">
+        <button type="button" class="ov-fold-head" aria-expanded="false" onclick="toggleOverviewFold(this)">
+          <span class="ov-fold-title">🗓️ 未來 30 天連假預警（${upcomingHols.length} 項）<small class="ov-fold-preview">${escapeHtml(upcomingHols.slice(0, 2).map(h => _ovShortHolidayLabel(h)).join("・"))}</small></span>
+          <span class="ov-fold-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="ov-fold-body">
+          <div class="ov-hol-chips">
+            ${upcomingHols.slice(0, 6).map(h => {
+              const sevCls = h.severity === "peak" ? "is-peak" : "is-mid";
+              const rawName = String(h.name || "");
+              const hasCountry = h.country && rawName.includes(h.country);
+              const labelHtml = hasCountry
+                ? `<strong>${escapeHtml(rawName)}</strong>`
+                : `<strong>${escapeHtml(h.country)}</strong> ${escapeHtml(rawName)}`;
+              return `<span class="ov-hol-chip ${sevCls}" title="${escapeHtml(h.tip || "")}">
+                ${labelHtml}
+                <span class="nums">${escapeHtml(h.start.slice(5))}~${escapeHtml(h.end.slice(5))}</span>
+              </span>`;
+            }).join("")}
+          </div>
         </div>
       </div>`
-    : `<div class="ov-hol-strip"><span class="ov-hol-title">🗓️ 未來 30 天暫無跨國大型連假尖峰</span></div>`;
+    : `<div class="ov-hol-strip is-empty"><span class="ov-hol-title">🗓️ 未來 30 天暫無跨國大型連假尖峰</span></div>`;
 
   return `<article class="ov-card ov-block-pulse" id="ovBlockPulse">
     <div class="ov-card-head">
-      <div>
-        <div class="ov-kicker">GLOBAL PULSE &amp; RISK RADAR・全域脈動與風險警報帶</div>
+      <div class="ov-head-title-wrap">
+        <div class="ov-kicker">全域脈動與風險警報</div>
         <h2 class="serif ov-title">即時市場水位與地緣風險</h2>
       </div>
-      <div class="ov-pulse-actions">
-        <span class="ov-muted nums" id="ovUpdatedStamp">情報更新 ${escapeHtml(shortUpdated)}</span>
-        <button type="button" class="btn active ov-quick-paste-btn" id="ovTopQuickPasteBtn" onclick="drillOverviewToRadar({openParser:true,toast:'已直達清倉貼文秒算輸入區'})">＋ 貼上清倉文秒算</button>
-      </div>
+      <span class="ov-muted nums" id="ovUpdatedStamp">更新 ${escapeHtml(shortUpdated)}</span>
     </div>
 
     <div class="ov-kpi-row">
-      <button type="button" class="ov-kpi" data-drill="all" onclick="drillOverviewToRadar({toast:'已切換至全航線掃描明細'})">
-        <span class="ov-kpi-lbl">掃描覆蓋規模</span>
-        <strong class="ov-kpi-val nums">${routes.length} <small>條航線</small></strong>
-        <span class="ov-kpi-sub nums">6 個月累積 ${totalPoints.toLocaleString()} 組日期點位 ➔</span>
-      </button>
       <button type="button" class="ov-kpi ${sOrBuy.length ? "is-accent" : ""}" data-drill="s_buy" onclick="drillOverviewToRadar({sOnly:true,toast:'已篩選 S 臻選／鎖票航線'})">
-        <span class="ov-kpi-lbl">S 臻選 / 🟢鎖票</span>
+        <span class="ov-kpi-lbl">S 臻選／鎖票</span>
         <strong class="ov-kpi-val nums">${sOrBuy.length} <small>條可出手</small></strong>
-        <span class="ov-kpi-sub">${sOrBuy.length ? escapeHtml(sOrBuy.slice(0, 2).map(x => x.name).join("・")) + " ➔" : "目前以觀察為主 ➔"}</span>
+        <span class="ov-kpi-sub">${sOrBuy.length ? escapeHtml(sOrBuy.slice(0, 2).map(x => x.name).join("・")) + " →" : "目前以觀察為主 →"}</span>
       </button>
       <button type="button" class="ov-kpi ${fscSweet.length ? "is-gold" : ""}" data-drill="fsc" onclick="drillOverviewToRadar({fscOnly:true,toast:'已切換至傳航甜區推薦榜'})">
-        <span class="ov-kpi-lbl">✈️ 傳航甜區（價差 ≤$1.5K）</span>
+        <span class="ov-kpi-lbl">✈️ 傳航甜區</span>
         <strong class="ov-kpi-val nums">${fscSweet.length} <small>條直上傳航</small></strong>
-        <span class="ov-kpi-sub">${sweetNames.length ? escapeHtml(sweetNames.join("・")) + " ➔" : "點看完整傳航價差榜 ➔"}</span>
+        <span class="ov-kpi-sub">${sweetNames.length ? escapeHtml(sweetNames.join("・")) + " →" : "點看傳航價差榜 →"}</span>
       </button>
-      <div class="ov-kpi ov-kpi-fx">
-        <span class="ov-kpi-lbl">四國即時匯率（對 TWD・越盾以千盾計）</span>
-        <div class="ov-fx-grid nums">
-          ${fxPairs.map(f => `<div class="ov-fx-cell" title="${escapeHtml(f.label)}"><span>${escapeHtml(f.code)}</span><strong>${f.val ? Number(f.val).toFixed(f.digits) : "-"}</strong></div>`).join("")}
-        </div>
-        <span class="ov-kpi-sub">點擊任一指標可直接鑽取雷達</span>
+      <div class="ov-kpi-bar" id="ovKpiSummaryBar">
+        <button type="button" class="ov-kpi-bar-link nums" data-drill="all" onclick="drillOverviewToRadar({toast:'已切換至全航線掃描明細'})">
+          <span>${routes.length} 條航線・${totalPoints.toLocaleString()} 組點位 →</span>
+        </button>
+        <button type="button" class="btn active ov-quick-paste-btn" id="ovTopQuickPasteBtn" onclick="drillOverviewToRadar({openParser:true,toast:'已直達清倉貼文秒算輸入區'})">＋ 貼上清倉文秒算</button>
       </div>
     </div>
 
@@ -487,8 +481,8 @@ function _renderOverviewHeatmapBlock(routes) {
 
   return `<article class="ov-card ov-block-heatmap" id="ovBlockHeatmap">
     <div class="ov-card-head">
-      <div>
-        <div class="ov-kicker">6-MONTH DECISION MATRIX・價格分位 × 節慶氣候 × 風險</div>
+      <div class="ov-head-title-wrap">
+        <div class="ov-kicker">價格分位 × 節慶氣候 × 風險</div>
         <h2 class="serif ov-title">未來 6 個月出發熱力矩陣</h2>
       </div>
       <div class="ov-layer-bar" role="group" aria-label="熱力圖圖層開關">
@@ -780,8 +774,8 @@ function _renderOverviewBoardBlock(routes) {
 
   return `<article class="ov-card ov-block-board" id="ovBlockBoard">
     <div class="ov-card-head">
-      <div>
-        <div class="ov-kicker">VALUATION, CLEARANCE &amp; GO-READINESS・情報決策板</div>
+      <div class="ov-head-title-wrap">
+        <div class="ov-kicker">情報決策板</div>
         <h2 class="serif ov-title">估值・清倉對決・說走就走</h2>
       </div>
       <div class="ov-subtabs" role="tablist" aria-label="情報板子分頁">
@@ -933,15 +927,15 @@ function _renderOverviewMissionBlock(routes) {
       : `<div class="ov-wx-strip"><span class="ov-muted">天氣預報待同步（Open-Meteo）</span></div>`;
 
     return `<article class="ov-card ov-block-mission is-active-mission" id="ovBlockMission" data-b4-mode="mission">
-      <div class="ov-card-head">
-        <div>
-          <div class="ov-kicker">MISSION CONTROL・14 天內出發任務儀表</div>
+      <div class="ov-card-head ov-mission-head">
+        <div class="ov-head-title-wrap">
+          <div class="ov-kicker">14 天內出發任務儀表</div>
           <h2 class="serif ov-title">${escapeHtml(activeTrip.title)}</h2>
         </div>
         ${switcher}
       </div>
 
-      <div class="ov-mission-hero">
+      <div class="ov-mission-sec ov-mission-hero">
         <div class="ov-cd-box">
           <span class="ov-cd-badge nums">${escapeHtml(cdText)}</span>
           <span class="ov-muted nums">${escapeHtml(activeTrip.dateRange)}</span>
@@ -955,8 +949,8 @@ function _renderOverviewMissionBlock(routes) {
         </div>
       </div>
 
-      <div class="ov-todo-prog">
-        <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:4px;">
+      <div class="ov-mission-sec ov-todo-prog">
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:5px;">
           <strong>行前待辦完成率</strong>
           <span class="nums">${activeTrip.doneCount} / ${activeTrip.totalCount}（${pct}%）</span>
         </div>
@@ -964,11 +958,11 @@ function _renderOverviewMissionBlock(routes) {
       </div>
 
       ${activeTrip.blockers.length
-        ? `<div class="ov-blockers">
+        ? `<div class="ov-mission-sec ov-blockers">
             <div class="ov-blocker-title">🔴 關鍵出發前斷點檢查</div>
             ${activeTrip.blockers.map(b => `<div class="ov-blocker-item">• ${escapeHtml(b)}</div>`).join("")}
           </div>`
-        : `<div class="ov-alert-strip is-ok" style="margin-top:8px;">✅ 所有行前關鍵項目皆已就緒</div>`}
+        : `<div class="ov-mission-sec ov-alert-strip is-ok">✅ 所有行前關鍵項目皆已就緒</div>`}
 
       ${weatherHtml}
     </article>`;
@@ -988,9 +982,9 @@ function _renderOverviewMissionBlock(routes) {
   });
 
   return `<article class="ov-card ov-block-mission" id="ovBlockMission" data-b4-mode="watchlist">
-    <div class="ov-card-head">
-      <div>
-        <div class="ov-kicker">WATCHLIST WALL・自選航線監控牆</div>
+    <div class="ov-card-head ov-mission-head">
+      <div class="ov-head-title-wrap">
+        <div class="ov-kicker">自選航線監控牆</div>
         <h2 class="serif ov-title">重點關注航線與下個好天氣窗口</h2>
       </div>
       ${switcher}

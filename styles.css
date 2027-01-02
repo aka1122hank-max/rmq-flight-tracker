@@ -58,7 +58,12 @@
 --gold-glow: rgba(217, 164, 65, 0.24);
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+width: 100%;
+max-width: 100%;
+overflow-x: clip;
+}
 body {
 margin: 0;
 background: var(--bg);
@@ -1338,6 +1343,7 @@ padding: 10px 12px; margin-bottom: 8px;
 @media print {
 body { background: #FFFFFF !important; color: #1C232B !important; }
 .lock-overlay, .masthead, #overviewShell, #radarShell, #atlasShell, #trendsShell, #studioShell, #journalShell, .st-bottom-nav-wrap,
+.mobile-bottom-nav, .mb-more-backdrop, .mb-more-sheet,
 #pocketToolsBg, .toast-host, .st-modal-bg, .jn-lightbox-bg, .compare-dock, .pk-modal-backdrop, footer { display: none !important; }
 #printZineSheet { display: block !important; max-width: 100%; padding: 0; font-family: "Noto Sans TC", sans-serif; }
 .pz-cover {
@@ -4873,8 +4879,690 @@ font-size: 0.76rem;
   color: #161C24;
 }
 
+/* ==========================================
+   v9.0.0 Unified App Shell, Overflow Guardrails & Overview De-Cluttering
+   ========================================== */
+:root {
+  --page-pad: 18px;
+  --card-pad: 16px;
+  --section-gap: 14px;
+  --radius-card: 16px;
+  --mb-nav-h: 62px;
+}
 
+/* 1. Global Zero-Overflow Guardrails for Containers, Shells, Flex & Grid Children */
+.container,
+#overviewShell,
+#radarShell,
+#atlasShell,
+#studioShell,
+#journalShell,
+#trendsShell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.container {
+  max-width: 1340px;
+  padding: 14px var(--page-pad) 40px;
+}
+.ov-bento-grid,
+.ov-bento-grid > *,
+.ov-card,
+.ov-card > *,
+.ov-card-head,
+.ov-card-head > *,
+.ov-head-title-wrap,
+.ov-kpi-row,
+.ov-kpi-row > *,
+.ov-fold-strip,
+.ov-fold-body,
+.workspace,
+.workspace > *,
+.sa-body,
+.sa-body > *,
+.jn-workspace,
+.jn-workspace > *,
+.kpi-grid > *,
+.strip-grid > *,
+.v7-decision-grid > *,
+.missions-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+img {
+  max-width: 100%;
+}
+@media (max-width: 1040px) {
+  .workspace,
+  .strip-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 980px) {
+  .ov-bento-grid,
+  .sa-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 960px) {
+  .jn-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
+/* 2. Slim Full-Bleed App Shell Masthead & Collapsible Utility Drawer */
+.masthead {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 12px 0;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.masthead-inner {
+  width: 100%;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.masthead .brand {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.masthead .brand h1 {
+  margin: 0;
+  font-size: 1.32rem;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.hdr-util-btn {
+  border-color: var(--border-strong);
+}
+.masthead-nav-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.masthead-nav-row .mode-switch {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.masthead-nav-row .mode-switch::-webkit-scrollbar {
+  display: none;
+}
+.masthead-nav-row .mode-tab {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.hdr-utility-drawer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+.hdr-utility-drawer.is-desktop-collapsed {
+  display: none;
+}
+.hdr-utility-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.hdr-fx-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.hdr-utility-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
 
+/* 3. Mobile Fixed Bottom Navigation & Lightweight More Sheet (<= 768px) */
+.mobile-bottom-nav,
+.mb-more-backdrop,
+.mb-more-sheet {
+  display: none;
+}
 
+@media (max-width: 768px) {
+  :root {
+    --page-pad: 12px;
+    --card-pad: 14px;
+    --section-gap: 12px;
+  }
+  .container {
+    padding: 12px var(--page-pad) calc(var(--mb-nav-h) + 22px + env(safe-area-inset-bottom, 0px));
+  }
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  [data-theme="cabin"] .masthead {
+    background: rgba(26, 37, 55, 0.94);
+  }
+  .masthead-inner {
+    padding: 0 12px;
+    gap: 0;
+  }
+  .masthead-top {
+    height: 56px;
+    min-height: 56px;
+    gap: 6px;
+  }
+  .masthead .brand-kicker {
+    display: none;
+  }
+  .masthead .brand h1 {
+    font-size: 0.96rem;
+    gap: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .masthead .brand h1 .badge {
+    font-size: 0.62rem;
+    padding: 2px 6px;
+    flex-shrink: 0;
+  }
+  .masthead-actions {
+    gap: 4px;
+  }
+  .masthead-actions .btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .masthead-nav-row {
+    display: none;
+  }
+  .hdr-utility-drawer {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .hdr-utility-drawer.is-open {
+    display: flex;
+  }
+  .hdr-utility-drawer.is-desktop-collapsed {
+    display: none;
+  }
+  .hdr-utility-drawer.is-open.is-desktop-collapsed {
+    display: flex;
+  }
+  .hdr-utility-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .hdr-fx-chips .fx-pill {
+    padding: 3px 8px;
+    font-size: 0.71rem;
+  }
+  .hdr-utility-left .brand-sub {
+    font-size: 0.71rem;
+    line-height: 1.4;
+  }
+  .hdr-utility-right {
+    width: 100%;
+    justify-content: space-between;
+  }
 
+  /* Fixed Bottom Navigation Bar */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1300;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 18px rgba(28, 35, 43, 0.08);
+    width: 100%;
+    max-width: 100%;
+  }
+  [data-theme="cabin"] .mobile-bottom-nav {
+    background: rgba(16, 23, 34, 0.96);
+    border-top-color: var(--border);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45);
+  }
+  .mb-nav-item {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    padding: 4px 2px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.14s ease, background 0.14s ease;
+    min-width: 0;
+  }
+  .mb-nav-ico {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .mb-nav-item.active {
+    color: var(--teal);
+    background: var(--teal-soft);
+  }
+  [data-theme="cabin"] .mb-nav-item.active {
+    color: var(--gold-accent);
+    background: var(--gold-soft);
+  }
+
+  /* More Bottom Sheet */
+  .mb-more-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1380;
+    background: rgba(16, 23, 34, 0.45);
+    backdrop-filter: blur(2px);
+  }
+  .mb-more-backdrop.is-open {
+    display: block;
+  }
+  .mb-more-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1400;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    padding: 10px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -10px 32px rgba(16, 23, 34, 0.25);
+    max-width: 100%;
+  }
+  .mb-more-sheet.is-open {
+    display: block;
+  }
+  .mb-more-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border-strong);
+    margin: 0 auto 10px;
+  }
+  .mb-more-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .mb-more-head strong {
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+  .mb-more-close {
+    padding: 4px 10px;
+    font-size: 0.74rem;
+  }
+  .mb-more-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mb-more-item {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface-warm);
+    color: var(--ink);
+    border-radius: 13px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .mb-more-item.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .mb-more-item.is-accent {
+    border-color: var(--terra);
+    background: var(--terra-soft);
+  }
+  .mb-more-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .mb-more-item.is-accent .mb-more-title {
+    color: var(--terra);
+  }
+  .mb-more-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Lift floating studio nav, compare dock & toast above fixed mobile bottom nav */
+  .st-bottom-nav-wrap {
+    bottom: calc(var(--mb-nav-h) + 10px + env(safe-area-inset-bottom, 0px));
+  }
+  #studioShell {
+    padding-bottom: 158px;
+  }
+  .compare-dock {
+    bottom: calc(var(--mb-nav-h) + 10px + env(safe-area-inset-bottom, 0px));
+  }
+  .toast-host {
+    bottom: calc(var(--mb-nav-h) + 16px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 380px) {
+  .masthead .brand h1 {
+    font-size: 0.88rem;
+    gap: 4px;
+  }
+  .masthead-actions .btn {
+    padding: 4px 6px;
+    font-size: 0.69rem;
+  }
+}
+
+/* 4. Overview De-Cluttering: 2-Col KPI + Full-Width Summary Bar, Collapsible Folds, Flat Mission Card & Strict 7-Day Weather Scroll */
+.ov-card {
+  border-radius: var(--radius-card);
+  padding: var(--card-pad);
+}
+.ov-bento-grid {
+  gap: var(--section-gap);
+}
+.ov-kicker {
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+.ov-mission-head {
+  align-items: center;
+}
+.ov-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ov-kpi-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.ov-kpi-bar-link {
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ov-kpi-bar-link:hover {
+  color: var(--teal);
+}
+.ov-kpi-bar .ov-quick-paste-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 5px 10px;
+  font-size: 0.73rem;
+}
+
+/* Collapsible BOCA & 30-Day Holiday Folds (collapsed by default on mobile <= 768px) */
+.ov-fold-strip {
+  margin-top: 10px;
+  border-radius: 12px;
+  padding: 8px 11px;
+}
+.ov-fold-head {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: left;
+  min-width: 0;
+}
+.ov-fold-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.ov-fold-preview {
+  font-weight: 500;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.ov-fold-chev {
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+.ov-fold-strip.is-open .ov-fold-chev {
+  transform: rotate(180deg);
+}
+.ov-fold-body {
+  margin-top: 8px;
+}
+.ov-alert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ov-alert-detail.is-always-in-fold {
+  display: flex !important;
+  margin-top: 3px;
+  padding-top: 0;
+  border-top: none;
+}
+.ov-alert-desc {
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .ov-fold-strip .ov-fold-body {
+    display: none;
+  }
+  .ov-fold-strip.is-open .ov-fold-body {
+    display: block;
+  }
+  .ov-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ov-kpi {
+    padding: 10px 10px;
+    border-radius: 12px;
+    gap: 3px;
+  }
+  .ov-kpi-lbl {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+  .ov-kpi-val {
+    font-size: 1.15rem;
+  }
+  .ov-kpi-val small {
+    font-size: 0.7rem;
+  }
+  .ov-kpi-sub {
+    font-size: 0.68rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ov-kpi-bar {
+    padding: 7px 10px;
+  }
+  .ov-kpi-bar-link {
+    font-size: 0.74rem;
+  }
+  .ov-kpi-bar .ov-quick-paste-btn {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Flattened Mission Card (Remove 4-Layer Box-in-Box) */
+.ov-block-mission .ov-mission-sec {
+  margin-top: 10px;
+  padding: 10px 0 0;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+.ov-block-mission .ov-mission-hero {
+  margin-top: 2px;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--border);
+  background: transparent;
+}
+.ov-block-mission .ov-blockers {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(184, 92, 56, 0.08);
+}
+[data-theme="cabin"] .ov-block-mission .ov-blockers {
+  background: rgba(226, 139, 104, 0.12);
+}
+
+/* Strict Inner Horizontal Scroll for 7-Day Weather & Heatmap */
+.ov-block-mission .ov-wx-strip,
+.ov-wx-strip {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  margin-top: 10px;
+  padding: 10px 0 0;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+.ov-wx-days {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: 6px;
+  padding-bottom: 3px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.ov-wx-days::-webkit-scrollbar {
+  display: none;
+}
+.ov-wx-day {
+  flex: 0 0 74px;
+  min-width: 74px;
+  width: 74px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+}
+.ov-hm-wrap,
+.ov-visa-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
