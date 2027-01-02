@@ -2271,6 +2271,7 @@
     let CAL_SHOW_REAL = true;
 
     const CLEARANCE_STORAGE_KEY = "rmq_clearance_deals_v6";
+    const CLEARANCE_HIDDEN_KEY = "rmq_clearance_hidden_v851";
     const PROMO_STORAGE_KEY = "rmq_promos_v6";
 
     // Minimal offline fallback only; full defaults load dynamically from ./promos.json
@@ -2283,6 +2284,11 @@
 
     let USER_CLEARANCE_DEALS = [];
     try { USER_CLEARANCE_DEALS = JSON.parse(localStorage.getItem(CLEARANCE_STORAGE_KEY) || "[]") || []; } catch (_) { USER_CLEARANCE_DEALS = []; }
+    let HIDDEN_CLEARANCE_KEYS = [];
+    try {
+      const parsedHidden = JSON.parse(localStorage.getItem(CLEARANCE_HIDDEN_KEY) || "[]");
+      HIDDEN_CLEARANCE_KEYS = Array.isArray(parsedHidden) ? parsedHidden.map(String) : [];
+    } catch (_) { HIDDEN_CLEARANCE_KEYS = []; }
 
     let USER_PROMOS = null;
     let USER_PROMOS_CUSTOM = false;
@@ -2339,14 +2345,70 @@
       ["日航", "日航", true], ["全日空", "ANA", true], ["國泰", "國泰", true]
     ];
 
+    function getClearanceDealKey(d) {
+      if (!d) return "";
+      return `${d.dep_date || ""}_${d.origin || ""}_${d.dest || d.dest_name || ""}_${d.airline || ""}_${d.price || 0}_${d.deal_type || ""}`;
+    }
+
+    function getClearanceDealCreatedMs(d) {
+      if (!d) return null;
+      const raw = d.created_at || d.saved_at || d.parsed_at || d.updated_at;
+      if (raw) {
+        const ms = typeof raw === "number" ? raw : Date.parse(String(raw));
+        if (Number.isFinite(ms)) return ms;
+      }
+      const m = String(d.id || "").match(/^clr_(\d{13})_/);
+      if (m) return Number(m[1]);
+      return null;
+    }
+
+    function isClearanceDealStale12h(d) {
+      const ms = getClearanceDealCreatedMs(d);
+      if (!ms) return false;
+      return (Date.now() - ms) >= 12 * 3600 * 1000;
+    }
+
+    function isClearanceDealHidden(d) {
+      if (!d) return false;
+      const sig = getClearanceDealKey(d);
+      return HIDDEN_CLEARANCE_KEYS.includes(sig) || (d.id && HIDDEN_CLEARANCE_KEYS.includes(String(d.id)));
+    }
+
+    function saveHiddenClearanceKeys() {
+      try { localStorage.setItem(CLEARANCE_HIDDEN_KEY, JSON.stringify(HIDDEN_CLEARANCE_KEYS.slice(-150))); } catch (_) {}
+    }
+
+    function hideClearanceDealAsSoldOut(dealKey, dealId = "") {
+      const k = String(dealKey || "").trim();
+      const id = String(dealId || "").trim();
+      if (k && !HIDDEN_CLEARANCE_KEYS.includes(k)) HIDDEN_CLEARANCE_KEYS.push(k);
+      if (id && !HIDDEN_CLEARANCE_KEYS.includes(id)) HIDDEN_CLEARANCE_KEYS.push(id);
+      saveHiddenClearanceKeys();
+      if (PENDING_PARSED_DEALS.length) {
+        PENDING_PARSED_DEALS = PENDING_PARSED_DEALS.filter(d => !isClearanceDealHidden(d));
+        renderParsedClearancePreview(PENDING_PARSED_DEALS);
+      }
+      if (typeof renderClearanceCalendar === "function" && CAL_VIEW_ON) renderClearanceCalendar();
+      if (APP_MODE === "overview" && typeof renderOverviewDashboard === "function") renderOverviewDashboard();
+      if (typeof showToast === "function") showToast("已標記售罄並隱藏（本機記憶）");
+    }
+
+    function restoreHiddenClearanceDeals() {
+      HIDDEN_CLEARANCE_KEYS = [];
+      saveHiddenClearanceKeys();
+      if (typeof renderClearanceCalendar === "function" && CAL_VIEW_ON) renderClearanceCalendar();
+      if (APP_MODE === "overview" && typeof renderOverviewDashboard === "function") renderOverviewDashboard();
+      if (typeof showToast === "function") showToast("已還原先前隱藏的清倉紀錄");
+    }
+
     function getAllClearanceDeals() {
       const fromDash = Array.isArray(DASH?.clearance_deals) ? DASH.clearance_deals : [];
       const fromLive = Array.isArray(CLEARANCE_LIVE_DEALS) ? CLEARANCE_LIVE_DEALS : [];
       const merged = [...USER_CLEARANCE_DEALS, ...fromLive, ...fromDash];
       const seen = new Set();
       return merged.filter(d => {
-        if (!d) return false;
-        const sig = `${d.dep_date}_${d.origin || ""}_${d.dest || d.dest_name}_${d.airline}_${d.price}_${d.deal_type || ""}`;
+        if (!d || isClearanceDealHidden(d)) return false;
+        const sig = getClearanceDealKey(d);
         if (seen.has(sig)) return false;
         seen.add(sig);
         return true;
@@ -2363,6 +2425,40 @@
       const isOpen = p.classList.toggle("active");
       btn.classList.toggle("active", isOpen);
       if (isOpen) document.getElementById("clearancePasteInput").focus();
+    }
+
+    async function pasteClipboardAndParseClearance() {
+      const ta = document.getElementById("clearancePasteInput");
+      const hintEl = document.getElementById("clrClipboardHint");
+      const setHint = (msg, isWarn = false) => {
+        if (!hintEl) return;
+        hintEl.textContent = msg;
+        hintEl.style.display = msg ? "block" : "none";
+        hintEl.classList.toggle("is-warn", Boolean(isWarn));
+      };
+      if (!navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
+        if (ta) { ta.focus(); ta.select(); }
+        setHint("此瀏覽器不支援自動讀取剪貼簿，請直接於上方輸入框貼上（長按或 Ctrl+V）後點「1 秒解析試算」。", true);
+        if (typeof showToast === "function") showToast("請直接手動貼上文案後點「1 秒解析試算」", "warn");
+        return;
+      }
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!String(text || "").trim()) {
+          if (ta) ta.focus();
+          setHint("剪貼簿目前為空，請先複製 FB／LINE 清倉貼文後再試。", true);
+          if (typeof showToast === "function") showToast("剪貼簿目前為空，請先複製貼文", "warn");
+          return;
+        }
+        if (ta) ta.value = text;
+        setHint("");
+        previewParsedClearance();
+        if (typeof showToast === "function") showToast("已讀取剪貼簿並完成 1 秒解析比價！");
+      } catch (_) {
+        if (ta) { ta.focus(); ta.select(); }
+        setHint("瀏覽器未授權讀取剪貼簿：已自動聚焦輸入框，請直接長按或按 Ctrl+V 貼上後點「1 秒解析試算」。", true);
+        if (typeof showToast === "function") showToast("未授權剪貼簿，請直接貼上文案再秒算", "warn");
+      }
     }
 
     function toggleClearanceHideGroupTour(checked) {
@@ -2621,6 +2717,7 @@
             today_only: todayOnly,
             visa_status: visaCheck.status,
             boca_level: bocaAlert.level,
+            created_at: new Date().toISOString(),
             raw_excerpt: chunk.slice(0, 140)
           });
         }
@@ -2977,9 +3074,10 @@
     }
 
     function commitParsedClearance() {
-      const toSave = CLEARANCE_HIDE_GROUP_TOUR
+      const nowIso = new Date().toISOString();
+      const toSave = (CLEARANCE_HIDE_GROUP_TOUR
         ? PENDING_PARSED_DEALS.filter(d => (d.deal_type || "flight_only") !== "group_tour")
-        : PENDING_PARSED_DEALS;
+        : PENDING_PARSED_DEALS).map(d => ({ ...d, created_at: d.created_at || nowIso }));
       if (!toSave.length) {
         if (typeof showToast === "function") showToast("目前沒有可寫入的非跟團清倉項目", "warn");
         return;
@@ -3013,6 +3111,8 @@
         ? dynCost.realCost * PAX
         : dynCost.realCost * PAX + nightly * d.nights * units;
       const isUserOwned = USER_CLEARANCE_DEALS.some(x => x.id === dealId);
+      const isStale12h = isClearanceDealStale12h(d);
+      const dealKey = getClearanceDealKey(d);
       const risks = [];
       if (d.non_refund) risks.push("訂單確認後無法退款／改期／換人");
       if (d.cash_only) risks.push("現金價（注意刷卡手續費）");
@@ -3022,8 +3122,9 @@
       openStudioModal(`清倉秒算剖析｜${d.origin_name}➔${d.is_open_jaw ? `${d.dest_name}進/${d.ret_dest_name}出` : d.dest_name}`, `
         <div style="display:flex;flex-direction:column;gap:8px;font-size:0.8rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:6px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="badge b-clr-src">清倉秒算</span>
+              ${isStale12h ? `<span class="badge b-clr-stale">已逾 12h・請先確認餘位</span>` : ""}
               <strong>${escapeHtml(d.airline)} ${escapeHtml(d.flight_nos || "")}</strong>
             </div>
             <span class="nums" style="font-size:0.74rem;color:var(--ink-soft);font-weight:700;">${d.seats != null ? `剩餘 ${d.seats} 席` : (d.is_package ? "機酒套裝" : "清倉團票")}</span>
@@ -3041,7 +3142,10 @@
             <button class="st-btn-main" onclick="copyClearanceShare('${d.id}','family')">複製家人分享卡</button>
             <button class="st-btn-main sec" onclick="copyClearanceShare('${d.id}','inquiry')">複製訂購公版</button>
           </div>
-          ${isUserOwned ? `<button class="st-m-btn del" style="padding:6px;" onclick="deleteClearanceDeal('${d.id}')">從本機月曆移除此筆</button>` : ""}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="st-m-btn" style="flex:1;padding:6px;" data-hide-clr-key="${escapeHtml(dealKey)}" data-hide-clr-id="${escapeHtml(d.id || "")}" onclick="closeStudioModal();hideClearanceDealAsSoldOut(this.dataset.hideClrKey, this.dataset.hideClrId)">已售罄 / 隱藏</button>
+            ${isUserOwned ? `<button type="button" class="st-m-btn del" style="flex:1;padding:6px;" onclick="deleteClearanceDeal('${d.id}')">從本機月曆移除此筆</button>` : ""}
+          </div>
         </div>
       `);
     }
